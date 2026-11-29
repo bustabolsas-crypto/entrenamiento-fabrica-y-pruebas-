@@ -1,0 +1,213 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "pizarron",
+  "titulo": "Por qué tu teclado no va en orden",
+  "descripcionPost": "Las letras de tu teclado están acomodadas así por un problema de hace 150 años.",
+  "hashtags": [
+    "datoscuriosos",
+    "teclado",
+    "historia",
+    "sabiasque"
+  ],
+  "gancho": "Por qué el teclado no está en orden alfabético",
+  "formato": "origen_de",
+  "escenas": [
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "¿Por qué tu teclado *no va* en orden alfabético?",
+      "props": {
+        "texto": "¿Y la A, B, C?",
+        "pose": "pensar",
+        "expresion": "sorprendido"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Todo empezó con una *máquina de escribir* en mil ochocientos sesenta y ocho.",
+      "props": {
+        "texto": "1868, Estados Unidos",
+        "pose": "senalar",
+        "expresion": "feliz"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "Su inventor, *Christopher Sholes*, primero la hizo en orden alfabético.",
+      "props": {
+        "etiqueta": "Primer intento",
+        "lineas": [
+          {
+            "texto": "A B C D E F G",
+            "color": "blanco"
+          },
+          {
+            "texto": "H I J K L M N",
+            "color": "blanco"
+          }
+        ],
+        "mascota": {
+          "pose": "normal",
+          "expresion": "feliz"
+        },
+        "superficie": "cuaderno"
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "Lista",
+      "narracion": "Pero cada letra era una *varilla de metal*",
+      "props": {
+        "titulo": "Por dentro",
+        "items": [
+          "Tecla",
+          "Varilla de metal",
+          "Golpe al papel"
+        ]
+      },
+      "sfx": [],
+      "stickers": [],
+      "camara": "flotar"
+    },
+    {
+      "narracion": "que *golpeaba* el papel.",
+      "_toma": "B",
+      "pieza": "Lista",
+      "props": {
+        "titulo": "Por dentro",
+        "items": [
+          "Tecla",
+          "Varilla de metal",
+          "Golpe al papel"
+        ]
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "Si escribías rápido dos letras vecinas, las varillas *se atoraban*.",
+      "props": {
+        "etiqueta": "El problema",
+        "titulo": "¡Se atoran!",
+        "lineas": [
+          {
+            "texto": "T + H = choque",
+            "color": "rosa"
+          }
+        ],
+        "encerrar": 0,
+        "mascota": {
+          "pose": "pensar",
+          "expresion": "preocupado"
+        }
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Como dos personas queriendo salir *por la misma puerta*.",
+      "props": {
+        "texto": "¡Uno por uno!",
+        "pose": "senalar",
+        "expresion": "preocupado"
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "La solución: *separar* las letras que más se usan juntas.",
+      "props": {
+        "etiqueta": "La solución",
+        "lineas": [
+          {
+            "texto": "TH  ER  ST",
+            "color": "amarillo"
+          },
+          {
+            "texto": "→ lejos una de otra",
+            "color": "verde"
+          }
+        ],
+        "subrayar": 1,
+        "mascota": {
+          "pose": "celebrar",
+          "expresion": "emocionado"
+        }
+      },
+      "camara": "flotar"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "Así nació el *QWERTY*, por sus primeras seis letras.",
+      "props": {
+        "etiqueta": "Fila de arriba",
+        "titulo": "Q W E R T Y",
+        "mascota": false,
+        "superficie": "pantalla"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "En mil ochocientos setenta y tres se lo vendió a *Remington*.",
+      "props": {
+        "numero": 1873,
+        "texto": "llega a las fábricas"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Y la gente aprendió a escribir *así*, sin pensarlo.",
+      "props": {
+        "texto": "Escuelas, oficinas y luego... ¡compus!",
+        "pose": "celebrar",
+        "expresion": "emocionado"
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "TextoCinetico",
+      "narracion": "Hoy ya *nada se atora*, pero nadie quiso cambiarlo.",
+      "props": {
+        "frase": "Costumbre de 150 años",
+        "claves": [
+          "150 años"
+        ]
+      },
+      "camara": "flotar"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "Dato extra: *typewriter* se escribe solo con la fila de arriba.",
+      "props": {
+        "etiqueta": "Pruébalo",
+        "titulo": "TYPEWRITER",
+        "lineas": [
+          {
+            "texto": "Q W E R T Y U I O P",
+            "color": "verde"
+          }
+        ],
+        "subrayar": 0,
+        "mascota": {
+          "pose": "celebrar",
+          "expresion": "emocionado"
+        }
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Sigue para *más datos* así.",
+      "props": {
+        "texto": "¡Nos vemos en el próximo!",
+        "pose": "saludar",
+        "expresion": "feliz"
+      },
+      "camara": "alejar"
+    }
+  ],
+  "_colaPrivada": "cola/datos_que_no_sabias/2026-11-29-datos_que_no_sabias-por-que-tu-teclado-no-va-en-orden.json"
+}

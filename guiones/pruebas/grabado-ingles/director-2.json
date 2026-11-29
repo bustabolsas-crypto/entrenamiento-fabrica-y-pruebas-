@@ -1,0 +1,352 @@
+{
+ "titulo": "The hidden city under Turquía",
+ "descripcionPost": "Derinkuyu: 18 floors underground and room for 20,000 people.",
+ "hashtags": [
+  "history",
+  "mystery",
+  "turkey",
+  "datoscuriosos"
+ ],
+ "escenas": [
+  {
+   "pieza": "MundoCorte",
+   "props": {
+    "superficie": "pueblo",
+    "cielo": "dia",
+    "niveles": 18,
+    "nivelesDesde": 2,
+    "nivelesHasta": 7,
+    "casas": 7
+   },
+   "sfx": [
+    {
+     "efecto": "braam",
+     "palabra": "hiding"
+    }
+   ],
+   "narracion": "Under this town in Turkey, there's an *entire city* hiding."
+  },
+  {
+   "pieza": "VinetaComic",
+   "props": {
+    "vinetas": [
+     {
+      "personajes": [
+       {
+        "pose": "normal",
+        "expresion": "neutral",
+        "cabello": "corto",
+        "colorCabello": "#3f2a1d",
+        "ropa": "#c2410c",
+        "cuerpo": "grueso"
+       }
+      ],
+      "texto": "His basement, 1963",
+      "onomatopeya": "BAM!"
+     },
+     {
+      "personajes": [
+       {
+        "pose": "senalar",
+        "expresion": "sorprendido",
+        "cabello": "corto",
+        "colorCabello": "#3f2a1d",
+        "ropa": "#c2410c",
+        "cuerpo": "grueso"
+       }
+      ],
+      "globo": "What's this?"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "golpe",
+     "palabra": "wall"
+    }
+   ],
+   "narracion": "In *1963*, a man knocked down a wall in his basement."
+  },
+  {
+   "pieza": "CorteTierra",
+   "props": {
+    "superficie": [
+     {
+      "icono": "casa",
+      "x": 0.3
+     }
+    ],
+    "items": [
+     {
+      "texto": "Basement",
+      "x": 0.35,
+      "y": 0.05
+     },
+     {
+      "texto": "?",
+      "x": 0.6,
+      "y": 0.75
+     }
+    ],
+    "suelo": "tierra"
+   },
+   "narracion": "Behind it, he found a *tunnel* that just kept going down."
+  },
+  {
+   "pieza": "Objetos",
+   "props": {
+    "modo": "centro",
+    "colorFondo": "radial-gradient(circle at 50% 30%, #2d4f94 0%, #142650 60%, #0b1633 100%)",
+    "items": [
+     {
+      "icono": "pick",
+      "texto": "DERINKUYU"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "golpe",
+     "palabra": "hand"
+    }
+   ],
+   "narracion": "It was *Derinkuyu*: a city carved by hand into solid rock."
+  },
+  {
+   "pieza": "MundoCorte",
+   "props": {
+    "superficie": "pueblo",
+    "cielo": "atardecer",
+    "niveles": 18,
+    "contadorPisos": true,
+    "camara": [
+     {
+      "en": 0,
+      "x": 540,
+      "y": 900,
+      "zoom": 1.4
+     },
+     {
+      "en": 1,
+      "x": 540,
+      "y": 3600,
+      "zoom": 1.4
+     }
+    ],
+    "rotulo": {
+     "texto": "85 metros",
+     "detalle": "18 floors"
+    }
+   },
+   "sfx": [
+    {
+     "efecto": "caida",
+     "palabra": "feet"
+    }
+   ],
+   "narracion": "It goes down about *280 feet*: 18 floors underground."
+  },
+  {
+   "pieza": "Objetos",
+   "props": {
+    "modo": "lluvia",
+    "cantidad": 30,
+    "colorFondo": "radial-gradient(circle at 50% 30%, #2d4f94 0%, #142650 60%, #0b1633 100%)",
+    "items": [
+     {
+      "icono": "hombre"
+     },
+     {
+      "icono": "mujer"
+     },
+     {
+      "icono": "vaca"
+     }
+    ]
+   },
+   "narracion": "Up to *20,000 people* could hide down there with their animals."
+  },
+  {
+   "pieza": "Objetos",
+   "props": {
+    "modo": "cuadricula",
+    "colorFondo": "radial-gradient(circle at 50% 30%, #2d4f94 0%, #142650 60%, #0b1633 100%)",
+    "items": [
+     {
+      "icono": "vaca",
+      "palabra": "establos"
+     },
+     {
+      "icono": "vino",
+      "palabra": "wine"
+     },
+     {
+      "icono": "bucket",
+      "palabra": "wells"
+     },
+     {
+      "icono": "escuela",
+      "palabra": "schools"
+     }
+    ]
+   },
+   "narracion": "It had *stables*, wine cellars, wells and even schools."
+  },
+  {
+   "pieza": "MundoCorte",
+   "props": {
+    "superficie": "pueblo",
+    "niveles": 18,
+    "ventilacion": true,
+    "camara": [
+     {
+      "en": 0,
+      "x": 540,
+      "y": 700,
+      "zoom": 1.3
+     },
+     {
+      "en": 1,
+      "x": 540,
+      "y": 2200,
+      "zoom": 1.3
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "viento",
+     "palabra": "air"
+    }
+   ],
+   "narracion": "Plus air shafts that pushed *fresh air* all the way down."
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "props": {
+    "personajes": [
+     {
+      "pose": "senalar",
+      "expresion": "enojado",
+      "ropa": "#7f1d1d",
+      "gorra": "#111827",
+      "camina": "der",
+      "x": 0.1
+     },
+     {
+      "pose": "normal",
+      "expresion": "asustado",
+      "cabello": "largo",
+      "ropa": "#1d4ed8",
+      "camina": "der",
+      "x": 0.55
+     },
+     {
+      "pose": "normal",
+      "expresion": "asustado",
+      "cabello": "chino",
+      "ropa": "#15803d",
+      "camina": "der",
+      "x": 0.8
+     }
+    ],
+    "globo": {
+     "de": 1,
+     "texto": "¡Al túnel!"
+    }
+   },
+   "sfx": [
+    {
+     "efecto": "redoble",
+     "palabra": "invasions"
+    }
+   ],
+   "narracion": "Why to live underground? Because of the *invasions*."
+  },
+  {
+   "pieza": "MundoCorte",
+   "props": {
+    "superficie": "pueblo",
+    "niveles": 18,
+    "puerta": {
+     "nivel": 6,
+     "en": 0.35
+    }
+   },
+   "sfx": [
+    {
+     "efecto": "impacto",
+     "palabra": "inside"
+    }
+   ],
+   "narracion": "Every floor locked with *stone doors* that only moved from inside."
+  },
+  {
+   "pieza": "CorteTierra",
+   "props": {
+    "items": [
+     {
+      "texto": "?",
+      "x": 0.2,
+      "y": 0.3
+     },
+     {
+      "texto": "?",
+      "x": 0.75,
+      "y": 0.55
+     },
+     {
+      "texto": "?",
+      "x": 0.4,
+      "y": 0.9
+     }
+    ],
+    "suelo": "tierra"
+   },
+   "narracion": "And there are still *tunnels* down there nobody has explored."
+  },
+  {
+   "pieza": "MundoCorte",
+   "props": {
+    "superficie": "pueblo",
+    "cielo": "noche",
+    "niveles": 18,
+    "camara": [
+     {
+      "en": 0,
+      "x": 540,
+      "y": 2000,
+      "zoom": 1.2
+     },
+     {
+      "en": 0.75,
+      "x": 540,
+      "y": 3500,
+      "zoom": 1.2
+     },
+     {
+      "en": 1,
+      "x": 540,
+      "y": 3500,
+      "zoom": 1.0
+     }
+    ],
+    "rotulo": {
+     "texto": "Would you?"
+    }
+   },
+   "narracion": "Would you go all the way *to the bottom*?"
+  },
+  {
+   "pieza": "Portada",
+   "props": {
+    "titulo": "Follow",
+    "subtitulo": "more lost cities"
+   },
+   "narracion": "Follow for more *lost cities* like this."
+  }
+ ],
+ "espanolPermitido": [
+  "que"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "DiagramaCenital",
+  "tipo": "diagramas",
+  "estilo": "cartoon|comic|vectorial|basico",
+  "descripcion": "Diagrama de caricatura visto DESDE ARRIBA sobre pasto (matitas, florecitas, piedras, arbustos y sombras de nubes que pasan). De 1 a 3 trayectorias gruesas con contorno negro (recta, zigzag, curva, ondas o tramos: recta hecha de segmentos con huecos) se dibujan de abajo hacia arriba con una chispa en la punta; pueden llevar nodos (tubo por tramos) y una etiqueta en píldora. Opcional: un camino que cruza con coches chiquitos, un ícono chiquito en una esquina (fábrica, casa) y una deformación: con calor la línea brilla naranja, vibra y la recta se tuerce feo, la zigzag/curva/ondas se comprime como acordeón y aguanta, y la de tramos crece derechita hasta cerrar sus huecos con una chispa verde en cada unión. Insignias de colores aparecen con rebote.",
+  "usarPara": "Explicar trayectorias y formas en el terreno visto desde arriba: por qué un tubo, riel, cable o carretera va en zigzag o con curvas, por qué las vías del tren o los puentes llevan juntas/huecos, dilatación por calor, comparar dos rutas lado a lado, cómo se dobla algo recto cuando lo empujan, por qué los caminos de montaña zigzaguean.",
+  "props": {
+    "lineas": "array de 1 a 3: {forma: recta|zigzag|curva|ondas|tramos (tramos = recta hecha de segmentos con huecos, como rieles), color?: hex, grosor?: 14 a 60 (opcional, 34 por defecto), etiqueta?: máx 12 (ej. \"SU TUBO\"), x?: 0 a 1 posición horizontal del carril (opcional), dibujar?: segundo en que empieza a dibujarse (opcional; 0 = el primer cuadro ya trae un 25%; false = ya se ve completa, úsalo en escenas que continúan), nodos?: true para circulitos en las uniones (tubo por tramos; no aplica a tramos), huecos?: solo tramos, opcional, tamaño del hueco de 0 a 1 del largo de un segmento (0.35), segmentos?: solo tramos, opcional, 4 a 10 (7)}",
+    "deformar": "opcional {linea: índice o lista de índices (ej. [0,1]), en: segundo en que se deforma, tipo: calor|empuje}. La recta se tuerce feo; zigzag, curva y ondas se comprimen como acordeón y aguantan; tramos crece sin doblarse hasta cerrar los huecos (chispa verde en cada unión, ~1.5 s después de 'en'): es la versión buena contra la recta pegadita. calor = brillo naranja, tinte cálido y ondas de calor; empuje = flecha roja que empuja. Sonido: agrega a la escena \"sfx\": [{\"efecto\": \"crujido-puerta\", \"en\": mismo segundo}].",
+    "insignias": "opcional, máx 4: [{texto: máx 8 (ej. \"CALIENTE\", \"AGUANTA\"), en: segundo, x: 0 a 1, y: 0.1 a 0.35 (la pieza las saca sola de la franja de subtítulos y 700-1250 y de encima de etiquetas/título/otras insignias), color: hex}]. 3 letras o menos = círculo; más = píldora.",
+    "camino": "opcional: horizontal | vertical | false. Carretera con línea punteada y dos cochecitos que pasan; las líneas cruzan por encima.",
+    "lejos": "opcional {icono: palabra de la biblioteca (ej. \"factory\", \"house\", \"water tower\")} ícono chiquito sobre un terreno en la esquina de abajo con más espacio. Opcional x, y (0 a 1).",
+    "titulo": "opcional, máx 22"
+  },
+  "ejemplo": {
+    "titulo": "Visto desde arriba",
+    "camino": "horizontal",
+    "lejos": {
+      "icono": "factory"
+    },
+    "lineas": [
+      {
+        "forma": "recta",
+        "color": "#3b82f6",
+        "etiqueta": "Recto",
+        "nodos": true
+      },
+      {
+        "forma": "zigzag",
+        "color": "#f59e0b",
+        "etiqueta": "Zigzag",
+        "nodos": true,
+        "dibujar": 0.8
+      }
+    ],
+    "deformar": {
+      "linea": [
+        0,
+        1
+      ],
+      "en": 2.2,
+      "tipo": "calor"
+    },
+    "insignias": [
+      {
+        "texto": "CALIENTE",
+        "en": 2,
+        "x": 0.5,
+        "y": 0.2,
+        "color": "#ff6b1a"
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh-corto",
+      "frame": 0
+    },
+    {
+      "efecto": "deslizar",
+      "frame": 6,
+      "volumen": 0.3
+    }
+  ],
+  "subtitulosY": 1450
+}

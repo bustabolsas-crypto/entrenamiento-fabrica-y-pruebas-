@@ -1,0 +1,42 @@
+{
+  "id": "VinetaComic",
+  "tipo": "personas",
+  "estilo": "vectorial|cartoon|kurzgesagt|comic",
+  "descripcion": "De 2 a 3 viñetas de cómic apiladas que aparecen una tras otra, con personas, globos y onomatopeyas.",
+  "usarPara": "Contar una mini historia en pasos, chistes, antes/durante/después.",
+  "props": {
+    "vinetas": "array de 2 a 3: {personajes?: hasta 2 personas {piel?: clara|media|morena|oscura, cabello?: corto|largo|calvo|chino|coleta|picos, colorCabello?: hex, ropa?: hex, pantalon?: hex, cuerpo?: delgado|normal|grueso, lentes?: bool, gorra?: hex|false, pose?: normal|saludar|senalar|celebrar|pensar|sorpresa|cruzados, expresion?: feliz|neutral|triste|enojado|sorprendido|asustado, camina?: izq|der, x?: 0 a 1, escala?: número, nombre?: string corto}, globo?: máx 40, onomatopeya?: ej. \"¡ZAS!\", texto?: cuadro de narración máx 30, color?: hex}"
+  },
+  "ejemplo": {
+    "vinetas": [
+      {
+        "texto": "Mientras tanto...",
+        "personajes": [
+          {
+            "cabello": "corto",
+            "pose": "normal",
+            "expresion": "feliz"
+          }
+        ],
+        "globo": "Hoy sí estudio."
+      },
+      {
+        "personajes": [
+          {
+            "cabello": "corto",
+            "pose": "sorpresa",
+            "expresion": "asustado"
+          }
+        ],
+        "onomatopeya": "¡RING!"
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "pop",
+      "frame": 4
+    }
+  ],
+  "subtitulosY": 1560
+}

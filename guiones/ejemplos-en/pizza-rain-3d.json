@@ -1,0 +1,214 @@
+{
+  "cuenta": "facts_you_didnt_know",
+  "estilo": "lowpoly3d",
+  "titulo": "What if it rained pizza?",
+  "escenas": [
+    {
+      "pieza": "Mundo3D",
+      "narracion": "What would happen if one day it *rained pizza*?",
+      "props": {
+        "escenario": "pueblo",
+        "camara": "picada",
+        "titulo": "What if it rained pizza?",
+        "personajes": [
+          {
+            "modelo": "blocky_a",
+            "x": 0,
+            "z": 1,
+            "anim": "si"
+          }
+        ],
+        "objetos": [
+          {
+            "modelo": "pizza",
+            "x": -1.5,
+            "z": 0.5,
+            "cae": true,
+            "aparece": 0.6,
+            "escala": 2.5
+          },
+          {
+            "modelo": "pizza",
+            "x": 1.4,
+            "z": 2,
+            "cae": true,
+            "aparece": 1.1,
+            "escala": 2.5
+          },
+          {
+            "modelo": "pizza",
+            "x": 0.3,
+            "z": 3,
+            "cae": true,
+            "aparece": 1.6,
+            "escala": 2.5
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "At first, everyone would go *running* for a slice.",
+      "props": {
+        "escenario": "pueblo",
+        "camara": "seguir",
+        "personajes": [
+          {
+            "modelo": "blocky_c",
+            "x": -3,
+            "hastaX": 3,
+            "z": 0,
+            "anim": "correr",
+            "dice": "It's free!"
+          },
+          {
+            "modelo": "blocky_h",
+            "x": -4.5,
+            "hastaX": 1.5,
+            "z": -1,
+            "anim": "correr",
+            "aparece": 0.4
+          }
+        ],
+        "objetos": [
+          {
+            "modelo": "pizza",
+            "x": 2.5,
+            "z": 0.5,
+            "cae": true,
+            "aparece": 0.3,
+            "escala": 2.5
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "But within an hour, the streets would be *buried* in cheese.",
+      "props": {
+        "escenario": "ciudad",
+        "acabado": "juguete",
+        "camara": "lateral",
+        "personajes": [
+          {
+            "modelo": "blocky_e",
+            "x": 0.5,
+            "z": 2.2,
+            "anim": "no",
+            "dice": "I'm so full"
+          }
+        ],
+        "objetos": [
+          {
+            "modelo": "taxi",
+            "x": -6,
+            "hastaX": -1.5,
+            "z": 0,
+            "dura": 1.5
+          },
+          {
+            "modelo": "pizza",
+            "x": 1.8,
+            "z": 0.2,
+            "escala": 4
+          },
+          {
+            "modelo": "burger",
+            "x": -2.4,
+            "z": 2,
+            "cae": true,
+            "aparece": 1,
+            "escala": 2.5
+          },
+          {
+            "modelo": "pizza",
+            "x": 2.6,
+            "z": 2.4,
+            "cae": true,
+            "aparece": 1.4,
+            "escala": 2.5
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Dogs would be *the happiest* animals on Earth.",
+      "props": {
+        "escenario": "granja",
+        "acabado": "plastilina",
+        "camara": "acercar",
+        "personajes": [
+          {
+            "modelo": "pug",
+            "x": -1,
+            "z": 1,
+            "hastaX": 0,
+            "anim": "caminar"
+          },
+          {
+            "modelo": "shiba",
+            "x": 1.4,
+            "z": 0.5,
+            "anim": "quieto",
+            "mira": -40
+          },
+          {
+            "modelo": "blocky_k",
+            "x": 0.4,
+            "z": -1.5,
+            "anim": "sentado",
+            "dice": "I give up"
+          }
+        ],
+        "objetos": [
+          {
+            "modelo": "pizza",
+            "x": 0.4,
+            "z": 1.6,
+            "escala": 2.5
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "And you: would you go out with a *plate* or an *umbrella*?",
+      "props": {
+        "escenario": "bosque",
+        "camara": "orbita",
+        "personajes": [
+          {
+            "modelo": "blocky_q",
+            "x": 1.2,
+            "z": 0.5,
+            "anim": "saludar",
+            "dice": "Plate or umbrella?"
+          }
+        ],
+        "objetos": [
+          {
+            "modelo": "pizza",
+            "x": -0.5,
+            "z": 2,
+            "cae": true,
+            "aparece": 0.8,
+            "escala": 2.5
+          }
+        ],
+        "personajes2d": [
+          {
+            "x": 330,
+            "y": 1420,
+            "cabello": "chino",
+            "ropa": "#ef4444",
+            "piel": "morena",
+            "pose": "pensar",
+            "expresion": "pensando"
+          }
+        ]
+      }
+    }
+  ],
+  "idioma": "en"
+}

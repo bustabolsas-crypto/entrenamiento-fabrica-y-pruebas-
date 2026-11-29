@@ -1,0 +1,44 @@
+node_modules
+.DS_Store
+.env
+output/
+.trabajo/
+guiones/completados/
+guiones/fallidos/
+.remotion/
+remotion-app/public/modelos/
+remotion-app/public/musica/*/gen-*
+remotion-app/public/sfx/juego-*
+modelos-voz/
+contenido/lecciones-aprendidas.json
+contenido/lecciones-equipo.json
+.compu-id
+contenido/modelos-cine/
+.trabajo-cine/
+
+# clips de juego: los videos son de quien los graba (no se suben), y el trabajo temporal
+remotion-app/public/clips/
+.trabajo-clips/
+*.momentos.json
+material/
+output/publicados.json
+output/para-cobrar.csv
+output/avisados.json
+output/campanas.json
+output/campanas.md
+bandeja/
+contenido/lecciones-director.json
+contenido/formatos-vivos.json
+contenido/temas-calientes.json
+contenido/temas-calientes-en.json
+__pycache__/
+dist
+curso/voces/
+# productos de la tienda: fotos propias (solo se sube el ejemplo)
+remotion-app/public/productos/*
+!remotion-app/public/productos/ejemplo/
+contenido/productos/*/cuadricula-*.png
+# fotos de productos de marcas ajenas (solo para pruebas): no se suben
+contenido/productos/*/*.png
+contenido/productos/*/*.jpg
+!contenido/productos/ejemplo/*.png

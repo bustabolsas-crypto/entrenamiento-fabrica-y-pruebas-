@@ -1,0 +1,29 @@
+{
+  "id": "Medidor",
+  "tipo": "noticias",
+  "estilo": "noticias",
+  "descripcion": "Medio círculo con zonas verde/ámbar/roja y aguja que se mueve a un valor de 0 a 100.",
+  "usarPara": "Riesgo, qué tan cerca está algo de un límite, nivel de algo.",
+  "props": {
+    "valor": "number de 0 a 100",
+    "texto": "opcional, lo que se ve al centro (ej. \"0.0%\")",
+    "detalle": "opcional",
+    "zonas": "opcional, 3 textos cortos",
+    "titulo": "opcional",
+    "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+  },
+  "ejemplo": {
+    "valor": 82,
+    "texto": "82%",
+    "detalle": "riesgo",
+    "titulo": "Al borde",
+    "tono": "rojo"
+  },
+  "sfx": [
+    {
+      "efecto": "subida",
+      "frame": 8
+    }
+  ],
+  "subtitulosY": 1480
+}

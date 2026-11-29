@@ -1,0 +1,41 @@
+{
+  "id": "FlechaCambio",
+  "tipo": "noticias",
+  "estilo": "noticias",
+  "descripcion": "ANTES → AHORA con una flecha neón gigante que sube o baja, el número que cuenta hasta el valor nuevo y una etiqueta con el % de cambio. Verde si mejora, rojo si empeora.",
+  "usarPara": "Algo que cambió con números de la fuente: un precio, una tasa, votos, temperatura, población, una moneda. Necesita los DOS valores reales.",
+  "props": {
+    "antes": "{valor: number, etiqueta: \"opcional, ej. OCTUBRE\"}",
+    "despues": "{valor: number, etiqueta: \"opcional, ej. HOY\"}",
+    "que": "opcional: qué es, máx 16 (ej. \"GASOLINA\")",
+    "prefijo": "opcional, ej. \"$\"",
+    "sufijo": "opcional, ej. \"%\" o \" mil\"",
+    "decimales": "opcional number",
+    "subirEsMalo": "opcional boolean: true si subir es malo (precios, desempleo) → rojo",
+    "mostrarPorcentaje": "opcional boolean (default true)",
+    "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+  },
+  "ejemplo": {
+    "que": "Tasa de interés",
+    "antes": {
+      "valor": 7.25,
+      "etiqueta": "Antes"
+    },
+    "despues": {
+      "valor": 7,
+      "etiqueta": "Hoy"
+    },
+    "sufijo": "%"
+  },
+  "sfx": [
+    {
+      "efecto": "subida",
+      "frame": 8
+    },
+    {
+      "efecto": "golpe",
+      "frame": 42
+    }
+  ],
+  "subtitulosY": 1480
+}

@@ -1,0 +1,388 @@
+{
+  "cuenta": "cosas_que_pasan",
+  "estilo": "cartoon",
+  "titulo": "Por qué olvidas a qué entraste a un cuarto",
+  "descripcionPost": "No es que estés distraído: es la puerta 🚪🧠",
+  "hashtags": [
+    "cerebro",
+    "datoscuriosos",
+    "cosasquepasan"
+  ],
+  "gancho": "pregunta",
+  "formato": "explicado_con_historia",
+  "escenas": [
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "¿Entras a un cuarto y se te *olvida* a qué ibas?",
+      "props": {
+        "lugar": "recamara",
+        "hora": "dia",
+        "puerta": {
+          "lado": "izq"
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "camina": "der",
+            "expresion": "confundido",
+            "piensa": {
+              "icono": "key",
+              "revienta": 1.0
+            },
+            "x": 0.4
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "pop",
+          "palabra": "olvida"
+        }
+      ]
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Beto estaba en la cocina y se acordó: *¡las llaves!*",
+      "props": {
+        "lugar": "cocina",
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "pose": "levantar",
+            "expresion": "sorprendido",
+            "piensa": {
+              "icono": "key"
+            },
+            "x": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Salió de la cocina *decidido*,",
+      "props": {
+        "lugar": "cocina",
+        "puerta": {
+          "lado": "der"
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "camina": "der",
+            "expresion": "feliz",
+            "piensa": {
+              "icono": "key"
+            },
+            "x": 0.35
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "cruzó la puerta de su cuarto y... *nada*.",
+      "props": {
+        "lugar": "recamara",
+        "hora": "dia",
+        "puerta": {
+          "lado": "izq"
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "camina": "der",
+            "expresion": "confundido",
+            "piensa": {
+              "icono": "key",
+              "revienta": 0.9
+            },
+            "x": 0.5
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "pop",
+          "palabra": "nada"
+        }
+      ]
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "La idea se le *borró* por completo.",
+      "props": {
+        "modo": "centro",
+        "items": [
+          {
+            "icono": "key",
+            "tachado": true
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "No es que estés *distraído*: es culpa de la puerta.",
+      "props": {
+        "lugar": "recamara",
+        "hora": "dia",
+        "puerta": {
+          "lado": "izq"
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "pose": "senalar",
+            "expresion": "enojado",
+            "mirando": "izq",
+            "x": 0.62
+          }
+        ],
+        "globo": {
+          "de": 0,
+          "texto": "¡Fuiste tú!"
+        }
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Tu cerebro guarda los recuerdos por *escenas*, como capítulos.",
+      "props": {
+        "modo": "fila",
+        "items": [
+          {
+            "icono": "fork-and-knife-with-plate",
+            "texto": "CAPÍTULO 1"
+          },
+          {
+            "icono": "door",
+            "texto": "FIN"
+          },
+          {
+            "icono": "bed",
+            "texto": "CAPÍTULO 2"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Al cruzar una puerta, *cierra* el capítulo de la cocina",
+      "props": {
+        "lugar": "cocina",
+        "puerta": {
+          "lado": "der",
+          "cierra": true
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "camina": "der",
+            "expresion": "neutral",
+            "x": 0.35
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh",
+          "palabra": "cierra"
+        }
+      ]
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "y la idea de las llaves se queda *atrás*.",
+      "props": {
+        "modo": "centro",
+        "items": [
+          {
+            "icono": "key",
+            "estado": "viejo",
+            "texto": "EN LA COCINA"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "En pruebas, la gente olvidaba *más* al cruzar una puerta.",
+      "props": {
+        "lugar": "salon",
+        "puerta": {
+          "lado": "der"
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "largo",
+            "colorCabello": "#9a6b3c",
+            "ropa": "#8ecae6",
+            "pantalon": "#023047",
+            "lentes": true,
+            "pose": "senalar",
+            "expresion": "feliz",
+            "x": 0.22,
+            "mirando": "der"
+          },
+          {
+            "cuerpo": "palito",
+            "cabello": "coleta",
+            "colorCabello": "#2b2b2b",
+            "ropa": "#e76f51",
+            "pantalon": "#264653",
+            "camina": "der",
+            "expresion": "neutral",
+            "piensa": {
+              "icono": "star",
+              "revienta": 1.2
+            },
+            "x": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "El truco: *regresa* a donde tuviste la idea.",
+      "props": {
+        "lugar": "recamara",
+        "hora": "dia",
+        "puerta": {
+          "lado": "izq"
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "camina": "izq",
+            "expresion": "neutral",
+            "x": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Beto volvió a la *cocina*...",
+      "props": {
+        "lugar": "cocina",
+        "puerta": {
+          "lado": "izq"
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "camina": "der",
+            "expresion": "neutral",
+            "x": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "¡*Pum*! Se acordó.",
+      "props": {
+        "lugar": "cocina",
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "pose": "sorpresa",
+            "expresion": "sorprendido",
+            "piensa": {
+              "icono": "key"
+            },
+            "x": 0.5
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "exito",
+          "palabra": "Pum"
+        }
+      ]
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Fue por ellas y *listo*.",
+      "props": {
+        "lugar": "recamara",
+        "hora": "dia",
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "pose": "celebrar",
+            "expresion": "feliz",
+            "sostiene": {
+              "icono": "key",
+              "tamano": 100
+            },
+            "x": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "¿Te ha pasado? *Cuéntanos* y síguenos.",
+      "props": {
+        "lugar": "recamara",
+        "hora": "dia",
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "pose": "saludar",
+            "expresion": "feliz",
+            "x": 0.5
+          }
+        ]
+      }
+    }
+  ]
+}

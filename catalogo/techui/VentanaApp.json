@@ -1,0 +1,30 @@
+{
+  "id": "VentanaApp",
+  "tipo": "techui",
+  "estilo": "techui",
+  "descripcion": "Ventana oscura de navegador o app con un contador grande encima que sube (estrellas, usuarios, descargas, ventas).",
+  "usarPara": "Presentar una cifra que crece sobre un producto, repo, página o app.",
+  "props": {
+    "titulo": "string, nombre del proyecto o página, máx 28 caracteres",
+    "url": "opcional, texto de la barra de direcciones",
+    "pestanas": "opcional, string[] de 3 a 5",
+    "contador": "opcional, {hasta: number, desde?: number, icono?: estrella|usuario|dinero|grafica, etiqueta?: string corta}",
+    "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+    "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+  },
+  "ejemplo": {
+    "titulo": "mi-proyecto",
+    "url": "github.com/mi-proyecto",
+    "contador": {
+      "hasta": 312485,
+      "etiqueta": "estrellas · mi-proyecto"
+    }
+  },
+  "sfx": [
+    {
+      "efecto": "subida",
+      "frame": 6
+    }
+  ],
+  "subtitulosY": 1330
+}

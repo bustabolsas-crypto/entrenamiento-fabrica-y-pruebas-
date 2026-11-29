@@ -1,0 +1,24 @@
+{
+  "id": "TituloCapitulo",
+  "tipo": "noticias",
+  "estilo": "noticias",
+  "descripcion": "Título enorme en neón con líneas, subtítulo y etiqueta de capítulo.",
+  "usarPara": "Portada del video (\"11 DÍAS\") y cada cambio de capítulo (\"CAPÍTULO 2 · EL DESPLOME\").",
+  "props": {
+    "titulo": "string, máx 18 caracteres",
+    "subtitulo": "opcional, máx 40",
+    "capitulo": "opcional, ej. \"CAPÍTULO 1\"",
+    "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+  },
+  "ejemplo": {
+    "titulo": "11 días",
+    "subtitulo": "una historia real · 4 capítulos"
+  },
+  "sfx": [
+    {
+      "efecto": "golpe",
+      "frame": 4
+    }
+  ],
+  "subtitulosY": 1480
+}

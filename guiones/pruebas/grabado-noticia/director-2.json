@@ -1,0 +1,84 @@
+{
+ "titulo": "El maletín nuclear de Putin, a la vista",
+ "descripcionPost": "CNN en Español reportó que captaron a un oficial militar llevando el maletín nuclear de Putin en la cumbre de la APEC.",
+ "hashtags": [
+  "noticias",
+  "putin",
+  "apec"
+ ],
+ "escenas": [
+  {
+   "pieza": "UltimaHora",
+   "narracion": "Captaron el *maletín nuclear* de Putin.",
+   "props": {
+    "titular": "Maletín nuclear",
+    "seccion": "Captado",
+    "icono": "briefcase",
+    "fecha": "19 NOV 2026",
+    "paises": [
+     "ru"
+    ],
+    "cinta": [
+     "Según CNN en Español",
+     "Cumbre APEC"
+    ],
+    "tono": "ambar",
+    "insignia": {
+     "icono": "radioactive"
+    }
+   },
+   "sfx": [
+    {
+     "efecto": "camara",
+     "palabra": "Captaron"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Lo llevaba un *oficial militar*.",
+   "props": {
+    "modo": "centro",
+    "items": [
+     {
+      "icono": "briefcase",
+      "texto": "Oficial militar",
+      "efecto": "brilla"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "golpe",
+     "palabra": "oficial"
+    }
+   ]
+  },
+  {
+   "pieza": "Periodico",
+   "narracion": "Pasó en la cumbre de la *APEC*.",
+   "props": {
+    "titular": "Cumbre APEC",
+    "seccion": "19 NOV 2026",
+    "etiqueta": "CNN en Español",
+    "sello": "Captado",
+    "tono": "ambar"
+   },
+   "sfx": [
+    {
+     "efecto": "sello",
+     "palabra": "APEC"
+    }
+   ]
+  },
+  {
+   "pieza": "TituloCapitulo",
+   "narracion": "*Síguenos* para entender las noticias del día.",
+   "props": {
+    "titulo": "+ noticias",
+    "subtitulo": "cada día, con fuente",
+    "tono": "verde"
+   }
+  }
+ ]
+}

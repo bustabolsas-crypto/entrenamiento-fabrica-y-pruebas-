@@ -1,0 +1,22 @@
+{
+  "id": "PricingCard",
+  "tipo": "plantilla",
+  "descripcion": "Tarjeta de paquete con precio y características.",
+  "usarPara": "Ofertas y paquetes (no usar en cuentas con regla de no mostrar precios).",
+  "props": {
+    "nombrePaquete": "string",
+    "precio": "string|number",
+    "features": "string[] de 3 a 5",
+    "cta": "string"
+  },
+  "ejemplo": {
+    "nombrePaquete": "Básico",
+    "precio": "$999",
+    "features": [
+      "a",
+      "b",
+      "c"
+    ],
+    "cta": "Empieza hoy"
+  }
+}

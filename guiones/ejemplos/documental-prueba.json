@@ -1,0 +1,39 @@
+{
+  "cuenta": "datos_que_no_sabias",
+  "estilo": "documental",
+  "titulo": "Las hormigas que cultivan su comida",
+  "escenas": [
+    {
+      "pieza": "FichaEspecie",
+      "narracion": "Esta hormiga fue *agricultora* millones de años antes que nosotros.",
+      "props": { "icono": "hormiga", "nombre": "Hormiga cortadora", "cientifico": "Atta mexicana", "lamina": 7, "medida": "1 cm",
+        "items": [ { "texto": "Mandíbulas", "x": 0.82, "y": 0.42, "palabra": "agricultora" }, { "texto": "Antenas", "x": 0.25, "y": 0.2, "palabra": "millones" } ] }
+    },
+    {
+      "pieza": "CorteTierra",
+      "narracion": "Bajo tierra cava *túneles*, guarda *hojas* y con ellas cultiva un *hongo* que se come.",
+      "props": { "titulo": "Dentro del hormiguero", "habitante": { "icono": "hormiga" }, "cantidad": 8,
+        "superficie": [ { "icono": "arbol", "x": 0.12 }, { "icono": "hoja", "x": 0.85 } ],
+        "items": [
+          { "texto": "Hojas", "x": 0.72, "y": 0.15, "icono": "hoja", "palabra": "túneles" },
+          { "texto": "Jardín de hongos", "x": 0.22, "y": 0.45, "icono": "hongo", "palabra": "hojas" },
+          { "texto": "La reina", "x": 0.62, "y": 0.85, "icono": "reina", "palabra": "hongo" } ] }
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "Una sola colonia puede tener *millones* de hormigas.",
+      "props": { "numero": 5, "sufijo": " millones", "texto": "de hormigas en una colonia" }
+    },
+    {
+      "pieza": "Recorrido",
+      "narracion": "Y otras viajeras, como la *monarca*, cruzan de *Canadá* hasta *Michoacán*.",
+      "props": { "titulo": "Otra viajera", "viajero": { "icono": "mariposa" }, "distancia": "hasta 4,000 km",
+        "items": [ { "texto": "Canadá", "x": 0.35, "y": 0.05, "palabra": "monarca" }, { "texto": "Texas", "x": 0.6, "y": 0.45, "palabra": "Canadá" }, { "texto": "Michoacán", "x": 0.4, "y": 0.92, "palabra": "Michoacán" } ] }
+    },
+    {
+      "pieza": "CitaCuaderno",
+      "narracion": "Los científicos las llaman los primeros *agricultores* del planeta.",
+      "props": { "cita": "Las hormigas cortadoras cultivan hongos desde hace millones de años: fueron las primeras agricultoras.", "fuente": "Hölldobler y Wilson, The Leafcutter Ants", "anio": 2011, "resaltar": ["agricultoras", "hongos"] }
+    }
+  ]
+}

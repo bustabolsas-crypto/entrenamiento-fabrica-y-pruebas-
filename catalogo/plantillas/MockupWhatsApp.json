@@ -1,0 +1,28 @@
+{
+  "id": "MockupWhatsApp",
+  "tipo": "plantilla",
+  "descripcion": "iPhone con chat de WhatsApp animado mensaje por mensaje.",
+  "usarPara": "Conversaciones, demos de bot, diálogos entre personas.",
+  "props": {
+    "mensajes": "[{tipo: \"cliente\"|\"bot\", texto: string}] de 2 a 6"
+  },
+  "ejemplo": {
+    "mensajes": [
+      {
+        "tipo": "cliente",
+        "texto": "Hola"
+      },
+      {
+        "tipo": "bot",
+        "texto": "Hola, ¿en qué te ayudo?"
+      }
+    ]
+  },
+  "subtitulosY": 1720,
+  "sfx": [
+    {
+      "efecto": "pop",
+      "frame": 12
+    }
+  ]
+}

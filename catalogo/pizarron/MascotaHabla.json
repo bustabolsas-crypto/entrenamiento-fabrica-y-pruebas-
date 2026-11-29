@@ -1,0 +1,24 @@
+{
+  "id": "MascotaHabla",
+  "tipo": "pizarron",
+  "estilo": "pizarron",
+  "descripcion": "La mascota Chispa grande con un globo de diálogo que se escribe solo.",
+  "usarPara": "Saludo inicial, preguntas al público, remates, \"sígueme para más\".",
+  "props": {
+    "texto": "string, máx 80 caracteres",
+    "pose": "opcional: normal|senalar|saludar|pensar|celebrar",
+    "expresion": "opcional: feliz|sorprendido|pensando|preocupado|emocionado"
+  },
+  "ejemplo": {
+    "texto": "¿Sabías que puedes multiplicar por 99 en tu cabeza?",
+    "pose": "saludar",
+    "expresion": "emocionado"
+  },
+  "sfx": [
+    {
+      "efecto": "pop",
+      "frame": 8
+    }
+  ],
+  "subtitulosY": 1560
+}

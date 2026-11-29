@@ -1,0 +1,18 @@
+{
+  "id": "MiniaturaYT",
+  "tipo": "clips",
+  "estilo": "clips",
+  "formatos": ["vertical", "horizontal"],
+  "interna": true,
+  "descripcion": "Miniatura de YouTube: un cuadro del mejor momento (video o imagen) con el título gigante en blanco y la palabra más larga en color, contorno negro y un cintillo opcional (\"TOP 4\"). Es un cuadro fijo, no se anima.",
+  "usarPara": "La saca producir.js sola para los videos horizontales (archivo -miniatura.png). No se pone como escena de un guion.",
+  "props": {
+    "titulo": "texto de la miniatura (corto, 3 a 6 palabras)",
+    "src": "opcional: video (clips/…mp4) o imagen de fondo",
+    "desde": "opcional: segundo del video que se usa",
+    "etiqueta": "opcional: cintillo chico arriba (ej. \"TOP 4\")",
+    "color": "opcional (#ffd400)"
+  },
+  "sfx": [],
+  "ejemplo": { "titulo": "Los momentos más locos de GTA 6", "etiqueta": "TOP 4" }
+}

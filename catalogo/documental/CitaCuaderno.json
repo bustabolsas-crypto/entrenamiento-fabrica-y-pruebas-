@@ -1,0 +1,28 @@
+{
+  "id": "CitaCuaderno",
+  "tipo": "documental",
+  "estilo": "documental",
+  "descripcion": "Hoja de cuaderno de rayas: la cita se escribe a mano letra por letra, las palabras clave se marcan con resaltador amarillo y abajo aparece la fuente con sello rojo.",
+  "usarPara": "Citar un estudio, libro, científico o dato con fuente. Dar credibilidad. Cerrar un video de ciencia.",
+  "props": {
+    "cita": "máx 120 caracteres",
+    "fuente": "máx 40, ej. \"Universidad de Harvard\"",
+    "anio": "opcional",
+    "resaltar": "opcional, palabras de la cita a marcar"
+  },
+  "ejemplo": {
+    "cita": "Una colonia puede mover más tierra que una excavadora en un año.",
+    "fuente": "Revista de Entomología",
+    "anio": 2019,
+    "resaltar": [
+      "excavadora"
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh-corto",
+      "frame": 2
+    }
+  ],
+  "subtitulosY": 1500
+}

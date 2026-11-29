@@ -1,0 +1,42 @@
+{
+  "id": "MapaNoticia",
+  "tipo": "noticias",
+  "estilo": "noticias",
+  "descripcion": "Mapa real del mundo (fronteras de verdad, sin personas) que se acerca a los países de la noticia, los ilumina, clava un pin que late y dibuja flechas animadas entre países con una etiqueta.",
+  "usarPara": "DÓNDE pasó algo: un país, una frontera, una cumbre, comercio o dinero entre países, rutas, migración, ataques, exportaciones. Ver dónde queda > decir el nombre.",
+  "props": {
+    "paises": "string[]: códigos de 2 letras (\"mx\", \"us\", \"cn\") o nombre en español; se iluminan",
+    "foco": "opcional string[]: a qué países se acerca la cámara (por defecto paises + flechas)",
+    "flechas": "opcional [{de: \"mx\", a: \"us\", texto: \"opcional, máx 3 palabras\"}] máx 3",
+    "pin": "opcional: país donde cae el pin (por defecto el primero si no hay flechas)",
+    "titulo": "opcional, máx 16",
+    "etiqueta": "opcional, ej. \"19 NOV 2026\"",
+    "nombres": "opcional boolean (default true): nombre de cada país iluminado",
+    "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+  },
+  "ejemplo": {
+    "paises": [
+      "mx",
+      "us"
+    ],
+    "flechas": [
+      {
+        "de": "mx",
+        "a": "us",
+        "texto": "exportaciones"
+      }
+    ],
+    "etiqueta": "HOY"
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh",
+      "frame": 0
+    },
+    {
+      "efecto": "pop",
+      "frame": 38
+    }
+  ],
+  "subtitulosY": 1480
+}

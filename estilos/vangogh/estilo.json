@@ -1,0 +1,35 @@
+{
+  "id": "vangogh",
+  "nombre": "Van Gogh",
+  "descripcion": "Cielo de remolinos con pinceladas, estrellas con halo, luna y ciprés; todo con filtro de óleo que se mueve. Arte, historia, frases, cultura.",
+  "subtitulos": "minimal",
+  "colorSubtitulos": "#f6c945",
+  "transiciones": [
+    "desenfoque",
+    "zoom",
+    "corte"
+  ],
+  "camaras": [
+    "flotar",
+    "empuje"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.25,
+    "volumen": 0.45,
+    "sticker": "pop"
+  },
+  "efectos": [
+    "grano"
+  ],
+  "filtro": "pintado",
+  "propsPorDefecto": {
+    "look": "vangogh"
+  },
+  "piezas": [
+    "Portada",
+    "Dato",
+    "Lista",
+    "TextoCinetico"
+  ]
+}

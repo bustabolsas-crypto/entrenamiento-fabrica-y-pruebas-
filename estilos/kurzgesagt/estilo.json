@@ -1,0 +1,36 @@
+{
+  "id": "kurzgesagt",
+  "nombre": "Kurzgesagt",
+  "descripcion": "Vector plano sin contornos, con sombras suaves, noche azul con estrellas. Ciencia, espacio, explicaciones calmadas.",
+  "subtitulos": "minimal",
+  "colorSubtitulos": "#8fd3ff",
+  "transiciones": [
+    "desenfoque",
+    "corte",
+    "desenfoque"
+  ],
+  "camaras": [
+    "empuje",
+    "fija",
+    "alejar"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.25,
+    "volumen": 0.45,
+    "sticker": "pop"
+  },
+  "propsPorDefecto": {
+    "look": "kurzgesagt"
+  },
+  "piezas": [
+    "EscenaPersonajes",
+    "VinetaComic",
+    "TextoCinetico",
+    "Dato",
+    "MascotaHabla"
+  ],
+  "efectos": [
+    "estrellas"
+  ]
+}

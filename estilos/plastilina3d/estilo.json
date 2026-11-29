@@ -1,0 +1,35 @@
+{
+  "id": "plastilina3d",
+  "nombre": "Plastilina 3D",
+  "descripcion": "Mundo de plastilina con huellas de dedos y movimiento cortado tipo stop motion. Historias cómicas, terror suave, datos raros.",
+  "subtitulos": "karaoke",
+  "colorSubtitulos": "#facc15",
+  "transiciones": [
+    "corte",
+    "zoom",
+    "corte"
+  ],
+  "camaras": [
+    "fija"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.22,
+    "volumen": 0.45,
+    "sticker": "pop"
+  },
+  "efectos": [
+    "grano",
+    "vineta"
+  ],
+  "propsPorDefecto": {
+    "acabado": "plastilina"
+  },
+  "piezas": [
+    "Mundo3D",
+    "TextoCinetico",
+    "Dato",
+    "EscenaPersonajes",
+    "QuePrefieres"
+  ]
+}

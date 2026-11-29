@@ -1,0 +1,2501 @@
+{
+  "_nota": "CATÁLOGO VIVO DE FORMATOS. Un formato es la estructura de un video (cómo empieza, cómo avanza, cómo termina), no el tema. Crece solo: npm run tendencias agrega los formatos nuevos que están pegando (estado \"probando\") y sube la \"fuerza\" de los que siguen pegando; los que dejan de verse pierden fuerza con el tiempo. Cada cuenta toma los de sus \"generos\" y su \"objetivo\" (vistas, producto, curso, servicio); también puede fijar \"formatos\" por id. objetivo: para qué sirve el video. genero: de qué tipo es. tecnicas: 2d, 3d, 2d+3d, clips. fuerza: 1 a 10 (qué tanto pega). visto: última vez que se vio pegando.",
+  "formatos": [
+    {
+      "id": "que_pasaria_si",
+      "nombre": "¿Qué pasaría si…?",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "La pregunta imposible + la primera consecuencia inesperada",
+        "Consecuencias en cadena, cada una más grande",
+        "Giro que nadie pensó",
+        "Respuesta en una frase + pregunta al público"
+      ],
+      "gancho": "¿Qué pasaría si la Luna desapareciera esta noche?",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "sabias_que",
+      "nombre": "Dato explicado (el porqué)",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "El dato en su versión más increíble",
+        "El mecanismo en 3 pasos con comparación diaria",
+        "Consecuencia: \"por eso…\"",
+        "Dato extra"
+      ],
+      "gancho": "Tu cuerpo brilla en la oscuridad, pero no lo ves",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "escala",
+      "nombre": "Comparación de escala",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "Algo pequeño y conocido",
+        "Se aleja la cámara: cada vez más grande",
+        "Lo más grande al final",
+        "Cómo te hace sentir"
+      ],
+      "gancho": "Así de pequeña es la Tierra junto a la estrella más grande",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "cuanto_cuesta",
+      "nombre": "¿Cuánto cuesta realmente…?",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "El precio que nadie imagina",
+        "Desglose: en qué se va el dinero",
+        "Comparación con algo cotidiano",
+        "Remate"
+      ],
+      "gancho": "Esto cuesta mantener un portaaviones un solo día",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "por_dentro",
+      "nombre": "Cómo es por dentro",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "El objeto/lugar por fuera",
+        "Corte: qué hay dentro capa por capa",
+        "La parte que nadie sabe",
+        "Cierre"
+      ],
+      "gancho": "Así es por dentro una lata de refresco",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "como_funciona",
+      "nombre": "Cómo funciona X (paso a paso)",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "La pregunta que todos se hacen",
+        "Paso 1, 2, 3 con diagrama",
+        "El detalle genial del diseño",
+        "Cierre"
+      ],
+      "gancho": "Cómo un avión de 400 toneladas no se cae",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "record",
+      "nombre": "El récord más extremo",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "El número del récord",
+        "Cómo se logró",
+        "Qué tan cerca estuvo de fallar",
+        "Quién podría romperlo"
+      ],
+      "gancho": "El hombre que estuvo 11 días sin dormir",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "lugar_prohibido",
+      "nombre": "Lugares donde no puedes entrar",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "El lugar y la regla rara",
+        "Por qué está prohibido",
+        "Lo que se sabe que hay dentro",
+        "Cierre"
+      ],
+      "gancho": "Esta isla tiene prohibida la entrada a todo el mundo",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "animal_extremo",
+      "nombre": "Animal con un poder increíble",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "El poder en su forma más loca",
+        "Cómo lo hace (mecanismo)",
+        "Comparación humana",
+        "Dato extra"
+      ],
+      "gancho": "Este animal puede sobrevivir en el espacio",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "cuerpo_humano",
+      "nombre": "Tu cuerpo hace esto sin que lo sepas",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "Lo que pasa ahorita en tu cuerpo",
+        "El mecanismo",
+        "Por qué existe (evolución)",
+        "Cierre"
+      ],
+      "gancho": "Cada 7 años tienes un esqueleto casi nuevo",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "mapa_dato",
+      "nombre": "El mapa que explica algo",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "Un mapa con un patrón raro",
+        "Qué significa el patrón",
+        "La causa histórica o geográfica",
+        "Cierre"
+      ],
+      "gancho": "Por qué casi nadie vive en esta parte de México",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "evolucion",
+      "nombre": "Evolución año por año",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "El antes y el ahora juntos",
+        "4 a 6 momentos con su año",
+        "El momento que lo cambió todo",
+        "Qué sigue"
+      ],
+      "gancho": "Así cambió el celular en 30 años",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "versus",
+      "nombre": "A contra B",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "¿Quién gana?",
+        "3 rondas con números",
+        "Giro en la última",
+        "Ganador + \"¿estás de acuerdo?\""
+      ],
+      "gancho": "Un oso contra 100 hombres",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "mito_realidad",
+      "nombre": "Mito o realidad",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "El mito que todos creen",
+        "Veredicto",
+        "El porqué",
+        "2 mitos más en ráfaga"
+      ],
+      "gancho": "Tronarte los dedos no da artritis",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "explicado_60",
+      "nombre": "Explicado en 60 segundos",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "\"X explicado en 60 s\"",
+        "Qué es en una frase",
+        "Cómo funciona en 3 pasos",
+        "Por qué te importa"
+      ],
+      "gancho": "La inflación explicada en 60 segundos",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "dato_imposible_numero",
+      "nombre": "Un número imposible",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "El número enorme o diminuto",
+        "Ponerlo en algo que puedas imaginar",
+        "Por qué importa",
+        "Cierre"
+      ],
+      "gancho": "Si contaras hasta un billón te tardarías 31,000 años",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "origen_de",
+      "nombre": "El origen de algo cotidiano",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "Algo que usas a diario",
+        "De dónde salió (historia corta)",
+        "El detalle sorprendente",
+        "Cierre"
+      ],
+      "gancho": "Por qué el teclado no está en orden alfabético",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "ciencia_casera",
+      "nombre": "Experimento explicado",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "Lo que pasa (resultado primero)",
+        "Por qué pasa",
+        "Cómo lo harías tú",
+        "Cuidado / dato extra"
+      ],
+      "gancho": "¿Puede un globo levantar papel sin tocarlo?",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "futuro",
+      "nombre": "Así será en 2050",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "Una escena del futuro",
+        "La tecnología que ya existe hoy",
+        "Lo bueno y lo malo",
+        "¿Te gustaría vivirlo?"
+      ],
+      "gancho": "Así vas a ir al trabajo en 2050",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "preguntas_ninos",
+      "nombre": "La pregunta de niño con respuesta seria",
+      "objetivo": "vistas",
+      "genero": "datos",
+      "estructura": [
+        "La pregunta inocente",
+        "La respuesta científica sencilla",
+        "Lo que ni los adultos saben",
+        "Cierre"
+      ],
+      "gancho": "¿Por qué el cielo es azul y no morado?",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "historia_giro",
+      "nombre": "Historia con giro final",
+      "objetivo": "vistas",
+      "genero": "historias",
+      "estructura": [
+        "El momento de tensión primero",
+        "Contexto mínimo",
+        "La tensión crece",
+        "Giro"
+      ],
+      "gancho": "Encontró una puerta en su sótano que ayer no estaba",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "pov",
+      "nombre": "POV: eres…",
+      "objetivo": "vistas",
+      "genero": "historias",
+      "estructura": [
+        "\"POV: …\" situación",
+        "3 a 5 momentos reconocibles",
+        "Remate inesperado"
+      ],
+      "gancho": "POV: eres el último humano en la Tierra",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "historia_real",
+      "nombre": "Historia real increíble",
+      "objetivo": "vistas",
+      "genero": "historias",
+      "estructura": [
+        "El momento más fuerte",
+        "Quién era y qué hacía",
+        "Qué pasó paso a paso",
+        "Qué pasó después"
+      ],
+      "gancho": "Sobrevivió 76 días solo en el mar",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "misterio",
+      "nombre": "Misterio sin resolver",
+      "objetivo": "vistas",
+      "genero": "misterio",
+      "estructura": [
+        "El hecho más raro",
+        "Qué se sabe",
+        "2 o 3 teorías",
+        "El detalle que nadie explica"
+      ],
+      "gancho": "Este pueblo desapareció en una noche",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "terror_corto",
+      "nombre": "Historia de terror corta",
+      "objetivo": "vistas",
+      "genero": "misterio",
+      "estructura": [
+        "Una regla o advertencia",
+        "Alguien la rompe",
+        "Escalada de señales",
+        "Final abierto"
+      ],
+      "gancho": "Si escuchas tu nombre a las 3 a.m., no contestes",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "reglas_raras",
+      "nombre": "Las reglas de un lugar extraño",
+      "objetivo": "vistas",
+      "genero": "misterio",
+      "estructura": [
+        "\"Si trabajas aquí, sigue estas reglas\"",
+        "Regla 1, 2, 3 cada vez más raras",
+        "Lo que pasa si rompes la última"
+      ],
+      "gancho": "Reglas para el turno de noche en un museo",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "vida_de",
+      "nombre": "Un día en la vida de…",
+      "objetivo": "vistas",
+      "genero": "historias",
+      "estructura": [
+        "Quién es y dónde vive",
+        "Mañana, tarde, noche",
+        "El momento duro del día",
+        "Reflexión"
+      ],
+      "gancho": "Un día en la vida de un faraón",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "decision",
+      "nombre": "¿Qué harías tú?",
+      "objetivo": "vistas",
+      "genero": "historias",
+      "estructura": [
+        "Una situación con dilema",
+        "Opción A y opción B",
+        "Lo que hizo el protagonista",
+        "Pregunta al público"
+      ],
+      "gancho": "Te ofrecen 1 millón pero tienes que mudarte a la Luna",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "antes_despues",
+      "nombre": "Antes y después",
+      "objetivo": "vistas",
+      "genero": "historias",
+      "estructura": [
+        "El después primero",
+        "El antes",
+        "El proceso en 3 pasos",
+        "Revelación"
+      ],
+      "gancho": "Así quedó después de 30 días",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "lo_que_nadie_ve",
+      "nombre": "Lo que nadie ve de un trabajo",
+      "objetivo": "vistas",
+      "genero": "historias",
+      "estructura": [
+        "El trabajo visto desde afuera",
+        "Lo que pasa detrás",
+        "El momento más difícil",
+        "Respeto"
+      ],
+      "gancho": "Lo que pasa en un aeropuerto a las 3 de la mañana",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "historia_animal",
+      "nombre": "Historia de un animal",
+      "objetivo": "vistas",
+      "genero": "historias",
+      "estructura": [
+        "El animal en peligro",
+        "Su viaje",
+        "El momento clave",
+        "Final emotivo"
+      ],
+      "gancho": "El perro que caminó 600 km para volver a casa",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "cuento_moraleja",
+      "nombre": "Cuento con lección",
+      "objetivo": "vistas",
+      "genero": "historias",
+      "estructura": [
+        "Personaje con un problema",
+        "Una decisión",
+        "Consecuencia",
+        "La lección en una frase"
+      ],
+      "gancho": "El hombre que vendió su sombra",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "historia_empresa",
+      "nombre": "La historia de una marca",
+      "objetivo": "vistas",
+      "genero": "historias",
+      "estructura": [
+        "El momento de casi quiebra",
+        "Cómo empezó",
+        "La decisión que la salvó",
+        "Hoy"
+      ],
+      "gancho": "Nintendo empezó vendiendo cartas",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "caida",
+      "nombre": "El ascenso y la caída",
+      "objetivo": "vistas",
+      "genero": "historias",
+      "estructura": [
+        "La cima",
+        "Cómo llegó",
+        "El error",
+        "La caída"
+      ],
+      "gancho": "El hombre más rico que lo perdió todo en un día",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "cosas_que_pasan",
+      "nombre": "Cosas que todos hemos vivido",
+      "objetivo": "vistas",
+      "genero": "humor",
+      "estructura": [
+        "Situación reconocible",
+        "3 o 4 variaciones exageradas",
+        "Remate"
+      ],
+      "gancho": "Cuando tu mamá dice \"ahorita vengo\"",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "tipos_de",
+      "nombre": "Tipos de personas en…",
+      "objetivo": "vistas",
+      "genero": "humor",
+      "estructura": [
+        "El lugar",
+        "Tipo 1, 2, 3, 4 exagerados",
+        "El tipo que eres tú"
+      ],
+      "gancho": "Tipos de personas en el gimnasio",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "expectativa_realidad",
+      "nombre": "Expectativa vs realidad",
+      "objetivo": "vistas",
+      "genero": "humor",
+      "estructura": [
+        "Lo que imaginas",
+        "Lo que pasa",
+        "Otro par",
+        "Remate"
+      ],
+      "gancho": "Cocinar según internet vs en la vida real",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "si_x_fuera_persona",
+      "nombre": "Si X fuera una persona",
+      "objetivo": "vistas",
+      "genero": "humor",
+      "estructura": [
+        "Presentación del personaje",
+        "Cómo se comporta",
+        "Situación absurda",
+        "Remate"
+      ],
+      "gancho": "Si tu celular fuera una persona",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "ranking_absurdo",
+      "nombre": "Ranking absurdo con datos reales",
+      "objetivo": "vistas",
+      "genero": "humor",
+      "estructura": [
+        "Criterio ridículo",
+        "Del último al primero",
+        "El primero sorprende"
+      ],
+      "gancho": "Animales ordenados por lo flojos que son",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "conversacion",
+      "nombre": "Conversación entre dos cosas",
+      "objetivo": "vistas",
+      "genero": "humor",
+      "estructura": [
+        "Dos objetos/personajes hablan",
+        "Discusión que escala",
+        "Remate"
+      ],
+      "gancho": "El cerebro y el estómago a las 2 a.m.",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "top_n",
+      "nombre": "Cuenta regresiva (top N)",
+      "objetivo": "vistas",
+      "genero": "listas",
+      "estructura": [
+        "Promesa del #1",
+        "Del #N al #2 rápido",
+        "El #1 con más tiempo",
+        "\"¿Cuál pondrías tú?\""
+      ],
+      "gancho": "Los animales más peligrosos que parecen tiernos",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d",
+        "clips"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "tier_list",
+      "nombre": "Tier list",
+      "objetivo": "vistas",
+      "genero": "listas",
+      "estructura": [
+        "\"Acomodé X de mejor a peor\"",
+        "Cada uno con su razón",
+        "Una decisión polémica",
+        "\"¿En qué me equivoqué?\""
+      ],
+      "gancho": "Acomodé las comidas rápidas de mejor a peor",
+      "tecnicas": [
+        "2d",
+        "clips"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "cosas_que_no_sabias_de",
+      "nombre": "Cosas que no sabías de algo famoso",
+      "objetivo": "vistas",
+      "genero": "listas",
+      "estructura": [
+        "Algo que todos conocen",
+        "3 datos ocultos",
+        "El más loco al final"
+      ],
+      "gancho": "3 cosas que no sabías de Minecraft",
+      "tecnicas": [
+        "2d",
+        "2d+3d",
+        "clips"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "adivina",
+      "nombre": "Adivina / quiz",
+      "objetivo": "vistas",
+      "genero": "listas",
+      "estructura": [
+        "Pregunta + \"solo el 5% acierta\"",
+        "Opciones",
+        "Cuenta regresiva",
+        "Respuesta y explicación"
+      ],
+      "gancho": "Solo el 5% adivina qué es esto",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "cual_eres",
+      "nombre": "¿Cuál eres tú?",
+      "objetivo": "vistas",
+      "genero": "listas",
+      "estructura": [
+        "Elige una opción",
+        "Qué dice de ti cada una",
+        "Comenta la tuya"
+      ],
+      "gancho": "Elige una puerta y te digo qué te va a pasar",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "como_ser_pro",
+      "nombre": "Cómo volverte pro en…",
+      "objetivo": "vistas",
+      "genero": "tutoriales",
+      "estructura": [
+        "El error de casi todos",
+        "3 a 5 tips de fácil a avanzado",
+        "El tip secreto"
+      ],
+      "gancho": "Haz esto y ganas 2 de cada 3 partidas",
+      "tecnicas": [
+        "2d",
+        "clips"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "errores_comunes",
+      "nombre": "Errores que estás cometiendo",
+      "objetivo": "vistas",
+      "genero": "tutoriales",
+      "estructura": [
+        "\"Estás haciendo X mal\"",
+        "Error → arreglo (x3)",
+        "El peor al final"
+      ],
+      "gancho": "3 errores al cargar tu celular",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "truco_rapido",
+      "nombre": "Un truco que te ahorra tiempo",
+      "objetivo": "vistas",
+      "genero": "tutoriales",
+      "estructura": [
+        "El resultado primero",
+        "Cómo se hace en 3 pasos",
+        "Variación extra"
+      ],
+      "gancho": "Cómo doblar una playera en 2 segundos",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "micro_habilidad",
+      "nombre": "Una habilidad en 30 segundos",
+      "objetivo": "vistas",
+      "genero": "tutoriales",
+      "estructura": [
+        "\"En 30 s aprendes…\"",
+        "Paso a paso",
+        "Prueba tú"
+      ],
+      "gancho": "Cómo calcular el 15% de cualquier número",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "frase_que_cambia",
+      "nombre": "La frase que cambia todo",
+      "objetivo": "vistas",
+      "genero": "tutoriales",
+      "estructura": [
+        "La situación incómoda",
+        "La frase exacta",
+        "Por qué funciona"
+      ],
+      "gancho": "Una frase para que no te interrumpan en una junta",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "trucos_mate",
+      "nombre": "Truco de matemáticas",
+      "objetivo": "vistas",
+      "genero": "tutoriales",
+      "estructura": [
+        "La operación difícil",
+        "El truco",
+        "Práctica con otro número"
+      ],
+      "gancho": "Multiplica por 11 en 1 segundo",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "sobrevivir",
+      "nombre": "Cómo sobrevivir a…",
+      "objetivo": "vistas",
+      "genero": "tutoriales",
+      "estructura": [
+        "La situación extrema",
+        "Lo que NO debes hacer",
+        "Los pasos correctos",
+        "Dato extra"
+      ],
+      "gancho": "Qué hacer si te atrapa una corriente en el mar",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "dinero_errores",
+      "nombre": "Errores con el dinero",
+      "objetivo": "vistas",
+      "genero": "finanzas",
+      "estructura": [
+        "El error común",
+        "Cuánto te cuesta (número)",
+        "Qué hacer en su lugar"
+      ],
+      "gancho": "Esto te hace perder $10,000 al año sin darte cuenta",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "como_gana_dinero",
+      "nombre": "Cómo gana dinero X",
+      "objetivo": "vistas",
+      "genero": "finanzas",
+      "estructura": [
+        "Lo que parece gratis",
+        "De dónde sale el dinero",
+        "El número que nadie ve"
+      ],
+      "gancho": "Cómo gana dinero Google si todo es gratis",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "interes_compuesto",
+      "nombre": "El número que crece solo",
+      "objetivo": "vistas",
+      "genero": "finanzas",
+      "estructura": [
+        "Una cantidad pequeña",
+        "Cómo crece año por año",
+        "El resultado final"
+      ],
+      "gancho": "$50 diarios durante 20 años se vuelven esto",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "ricos_hacen",
+      "nombre": "Lo que hacen los que tienen dinero",
+      "objetivo": "vistas",
+      "genero": "finanzas",
+      "estructura": [
+        "El hábito contraintuitivo",
+        "Por qué funciona",
+        "Cómo empezar tú"
+      ],
+      "gancho": "Los millonarios no ahorran: hacen esto",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "reaccion_opinion",
+      "nombre": "Respuesta a una opinión popular",
+      "objetivo": "vistas",
+      "genero": "finanzas",
+      "estructura": [
+        "La frase que todos dicen",
+        "\"Eso no es del todo cierto\"",
+        "Los datos",
+        "Conclusión"
+      ],
+      "gancho": "\"Rentar es tirar el dinero\": veamos los números",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "herramienta_ia",
+      "nombre": "La herramienta de IA que no conocías",
+      "objetivo": "vistas",
+      "genero": "tecnologia",
+      "estructura": [
+        "Lo que hace (resultado primero)",
+        "Cómo se usa en 3 pasos",
+        "Para qué te sirve"
+      ],
+      "gancho": "Esta IA hace en 1 minuto lo que te toma 1 hora",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "tecnologia_explicada",
+      "nombre": "Tecnología explicada fácil",
+      "objetivo": "vistas",
+      "genero": "tecnologia",
+      "estructura": [
+        "La pregunta",
+        "Cómo funciona con dibujo",
+        "Por qué importa"
+      ],
+      "gancho": "Cómo sabe tu celular dónde estás sin internet",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "funcion_oculta",
+      "nombre": "Función oculta de tu celular",
+      "objetivo": "vistas",
+      "genero": "tecnologia",
+      "estructura": [
+        "\"Tu celular puede hacer esto\"",
+        "Cómo activarlo",
+        "Otra más"
+      ],
+      "gancho": "Tu celular tiene un nivel escondido",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "noticia_del_dia",
+      "nombre": "Noticia del día explicada",
+      "objetivo": "vistas",
+      "genero": "noticias",
+      "estructura": [
+        "El hecho + por qué te afecta",
+        "Qué pasó (mapa o número)",
+        "Por qué pasó",
+        "Qué sigue",
+        "Fuente y fecha"
+      ],
+      "gancho": "Esto acaba de pasar y va a subir el precio de la gasolina",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "noticia_en_numeros",
+      "nombre": "La noticia en 3 números",
+      "objetivo": "vistas",
+      "genero": "noticias",
+      "estructura": [
+        "El número más fuerte",
+        "Número 2 y 3",
+        "Qué significan juntos"
+      ],
+      "gancho": "La crisis del agua en 3 números",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "linea_tiempo_noticia",
+      "nombre": "Cómo llegamos aquí",
+      "objetivo": "vistas",
+      "genero": "noticias",
+      "estructura": [
+        "Lo que pasó hoy",
+        "Línea del tiempo de 4 momentos",
+        "Qué sigue"
+      ],
+      "gancho": "Cómo llegamos a este conflicto en 60 segundos",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "receta_60",
+      "nombre": "Receta en 60 segundos",
+      "objetivo": "vistas",
+      "genero": "recetas",
+      "estructura": [
+        "El plato terminado primero",
+        "Ingredientes en pantalla",
+        "Pasos rápidos",
+        "El primer bocado"
+      ],
+      "gancho": "Pizza en sartén en 10 minutos",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "receta_3_ingredientes",
+      "nombre": "Solo con 3 ingredientes",
+      "objetivo": "vistas",
+      "genero": "recetas",
+      "estructura": [
+        "\"Solo 3 ingredientes\"",
+        "Los 3",
+        "Pasos",
+        "Resultado"
+      ],
+      "gancho": "Pan con solo 3 ingredientes y sin horno",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "mejor_que_restaurante",
+      "nombre": "Mejor que el restaurante",
+      "objetivo": "vistas",
+      "genero": "recetas",
+      "estructura": [
+        "El plato famoso",
+        "El secreto del restaurante",
+        "La versión casera",
+        "Comparación de precio"
+      ],
+      "gancho": "Las papas de McDonald's hechas en casa",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "receta_de_abuela",
+      "nombre": "La receta secreta de la abuela",
+      "objetivo": "vistas",
+      "genero": "recetas",
+      "estructura": [
+        "La historia en una frase",
+        "Ingredientes",
+        "El paso secreto",
+        "Resultado"
+      ],
+      "gancho": "El caldo que curaba todo, según mi abuela",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "error_cocina",
+      "nombre": "Lo estás cocinando mal",
+      "objetivo": "vistas",
+      "genero": "recetas",
+      "estructura": [
+        "El error común",
+        "Por qué sale mal (ciencia)",
+        "La forma correcta"
+      ],
+      "gancho": "Estás cocinando el arroz mal",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "ciencia_comida",
+      "nombre": "La ciencia de la comida",
+      "objetivo": "vistas",
+      "genero": "recetas",
+      "estructura": [
+        "La pregunta",
+        "Qué pasa a nivel químico",
+        "El truco que sale de eso"
+      ],
+      "gancho": "Por qué la cebolla te hace llorar",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "comida_del_mundo",
+      "nombre": "Comida rara del mundo",
+      "objetivo": "vistas",
+      "genero": "recetas",
+      "estructura": [
+        "El plato raro",
+        "Dónde y por qué se come",
+        "A qué sabe",
+        "¿Lo probarías?"
+      ],
+      "gancho": "En este país desayunan esto",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "meal_prep",
+      "nombre": "Comidas de la semana en minutos",
+      "objetivo": "vistas",
+      "genero": "recetas",
+      "estructura": [
+        "5 comidas listas",
+        "Lista de compras",
+        "Cómo se arman",
+        "Costo total"
+      ],
+      "gancho": "Comida de toda la semana por $400",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "momento_juego",
+      "nombre": "Momento épico o chistoso",
+      "objetivo": "vistas",
+      "genero": "gaming",
+      "estructura": [
+        "Texto gancho arriba",
+        "El momento",
+        "Remate"
+      ],
+      "gancho": "No esperaba que pasara ESTO",
+      "tecnicas": [
+        "clips"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "secreto_juego",
+      "nombre": "Secreto escondido en un juego",
+      "objetivo": "vistas",
+      "genero": "gaming",
+      "estructura": [
+        "\"Este juego esconde…\"",
+        "Dónde está",
+        "Por qué lo pusieron"
+      ],
+      "gancho": "GTA tiene un pueblo fantasma escondido",
+      "tecnicas": [
+        "clips",
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "teoria_juego",
+      "nombre": "Teoría de un videojuego",
+      "objetivo": "vistas",
+      "genero": "gaming",
+      "estructura": [
+        "La pregunta",
+        "Las pistas",
+        "La teoría",
+        "¿Tú qué crees?"
+      ],
+      "gancho": "La teoría oscura de Mario",
+      "tecnicas": [
+        "2d",
+        "clips"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "juego_vs_realidad",
+      "nombre": "El juego contra la vida real",
+      "objetivo": "vistas",
+      "genero": "gaming",
+      "estructura": [
+        "Algo del juego",
+        "Cómo sería en la vida real",
+        "El dato que lo cambia"
+      ],
+      "gancho": "Si GTA fuera real, esto pasaría",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "clips"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "evolucion_juego",
+      "nombre": "Evolución de un juego",
+      "objetivo": "vistas",
+      "genero": "gaming",
+      "estructura": [
+        "Antes vs ahora",
+        "Momentos clave por versión",
+        "Qué viene"
+      ],
+      "gancho": "Así cambió GTA en 25 años",
+      "tecnicas": [
+        "2d",
+        "clips"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "guia_rapida_juego",
+      "nombre": "Guía rápida (dinero, armas, trucos)",
+      "objetivo": "vistas",
+      "genero": "gaming",
+      "estructura": [
+        "El resultado (dinero, nivel)",
+        "Paso a paso",
+        "Truco extra"
+      ],
+      "gancho": "Cómo ganar dinero rápido en GTA 6",
+      "tecnicas": [
+        "clips",
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "psicologia",
+      "nombre": "Truco de psicología",
+      "objetivo": "vistas",
+      "genero": "mente",
+      "estructura": [
+        "El comportamiento raro",
+        "Cómo se llama y por qué pasa",
+        "Cómo usarlo"
+      ],
+      "gancho": "Por qué siempre te acuerdas de lo malo",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "habito",
+      "nombre": "Un hábito que cambia tu vida",
+      "objetivo": "vistas",
+      "genero": "mente",
+      "estructura": [
+        "El resultado",
+        "El hábito",
+        "La ciencia",
+        "Cómo empezar mañana"
+      ],
+      "gancho": "Haz esto 2 minutos al despertar",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "historia_motivacion",
+      "nombre": "Historia que motiva",
+      "objetivo": "vistas",
+      "genero": "mente",
+      "estructura": [
+        "La persona en su peor momento",
+        "Lo que hizo",
+        "Dónde está hoy",
+        "La lección"
+      ],
+      "gancho": "Lo rechazaron 1,009 veces",
+      "tecnicas": [
+        "2d",
+        "3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "capitulo_serie",
+      "nombre": "Capítulo de miniserie",
+      "objetivo": "vistas",
+      "genero": "series",
+      "estructura": [
+        "\"Parte N\" + el problema",
+        "Recordatorio en 1 frase",
+        "El capítulo",
+        "Final en suspenso"
+      ],
+      "gancho": "Parte 3: por fin abrieron la puerta",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "serie_personaje_fijo",
+      "nombre": "Mismo personaje, nueva aventura",
+      "objetivo": "vistas",
+      "genero": "series",
+      "estructura": [
+        "El personaje y su meta de hoy",
+        "El obstáculo",
+        "Cómo lo resuelve",
+        "Gancho al siguiente"
+      ],
+      "gancho": "Tito intenta cocinar por primera vez",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "producto_problema_solucion",
+      "nombre": "Problema → solución",
+      "objetivo": "producto",
+      "genero": "producto",
+      "estructura": [
+        "La molestia que ya tienes",
+        "El producto en acción",
+        "El resultado",
+        "Dónde comprarlo"
+      ],
+      "gancho": "¿Te pasa esto cada mañana?",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "producto_resultado_primero",
+      "nombre": "Resultado primero",
+      "objetivo": "producto",
+      "genero": "producto",
+      "estructura": [
+        "El resultado final en los primeros 2 s",
+        "Cómo se logra con el producto",
+        "Detalle que convence",
+        "CTA"
+      ],
+      "gancho": "Así quedó mi cocina con esto",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "producto_prueba_extrema",
+      "nombre": "Prueba extrema del producto",
+      "objetivo": "producto",
+      "genero": "producto",
+      "estructura": [
+        "El reto",
+        "La prueba",
+        "El resultado",
+        "CTA"
+      ],
+      "gancho": "¿Aguanta esta mochila 50 kilos?",
+      "tecnicas": [
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "producto_comparacion",
+      "nombre": "Este contra el caro",
+      "objetivo": "producto",
+      "genero": "producto",
+      "estructura": [
+        "El caro y el barato",
+        "3 pruebas",
+        "El ganador y el precio"
+      ],
+      "gancho": "El de $200 contra el de $2,000",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "producto_cosas_que_no_sabias",
+      "nombre": "Usos que no sabías",
+      "objetivo": "producto",
+      "genero": "producto",
+      "estructura": [
+        "\"No sabías que esto también…\"",
+        "3 usos raros",
+        "CTA"
+      ],
+      "gancho": "5 usos que no sabías de este gadget",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "producto_unboxing",
+      "nombre": "Abrir la caja",
+      "objetivo": "producto",
+      "genero": "producto",
+      "estructura": [
+        "La caja cerrada + promesa",
+        "Qué trae",
+        "Primera prueba",
+        "Veredicto"
+      ],
+      "gancho": "Lo que llegó por $199",
+      "tecnicas": [
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "producto_resena_honesta",
+      "nombre": "Reseña honesta (con un defecto)",
+      "objetivo": "producto",
+      "genero": "producto",
+      "estructura": [
+        "Lo mejor",
+        "El defecto real",
+        "A quién sí le sirve",
+        "CTA"
+      ],
+      "gancho": "Lo bueno y lo malo después de 30 días",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "producto_regalo",
+      "nombre": "Idea de regalo",
+      "objetivo": "producto",
+      "genero": "producto",
+      "estructura": [
+        "Para quién",
+        "Por qué le va a encantar",
+        "Precio",
+        "CTA"
+      ],
+      "gancho": "Regalo para el que lo tiene todo",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "producto_satisfactorio",
+      "nombre": "Video satisfactorio del producto",
+      "objetivo": "producto",
+      "genero": "producto",
+      "estructura": [
+        "Movimiento hipnótico del producto",
+        "Detalle en cámara lenta",
+        "Resultado"
+      ],
+      "gancho": "No puedo dejar de ver esto",
+      "tecnicas": [
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "curso_tip_gratis",
+      "nombre": "Un tip gratis del curso",
+      "objetivo": "curso",
+      "genero": "curso",
+      "estructura": [
+        "El problema",
+        "El tip que funciona hoy",
+        "\"Hay 20 más en el curso\""
+      ],
+      "gancho": "Haz esto antes de publicar cualquier video",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "curso_mito",
+      "nombre": "Mito del tema del curso",
+      "objetivo": "curso",
+      "genero": "curso",
+      "estructura": [
+        "El mito",
+        "La verdad con datos",
+        "Qué hacer en su lugar",
+        "Link"
+      ],
+      "gancho": "No necesitas mucho dinero para invertir",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "curso_resultado_alumno",
+      "nombre": "Resultado de un alumno",
+      "objetivo": "curso",
+      "genero": "curso",
+      "estructura": [
+        "El resultado (número)",
+        "Dónde empezó",
+        "Qué aprendió",
+        "Link"
+      ],
+      "gancho": "De 0 a 10,000 seguidores en 30 días",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "curso_detras",
+      "nombre": "Así se hace (detrás de cámaras)",
+      "objetivo": "curso",
+      "genero": "curso",
+      "estructura": [
+        "El resultado terminado",
+        "El proceso acelerado",
+        "La herramienta clave",
+        "Link"
+      ],
+      "gancho": "Así hago 30 videos al día sin grabar",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "curso_error_principiante",
+      "nombre": "El error de principiante",
+      "objetivo": "curso",
+      "genero": "curso",
+      "estructura": [
+        "El error",
+        "Lo que cuesta",
+        "La forma correcta",
+        "Link"
+      ],
+      "gancho": "El error que hace que pierdas en la bolsa",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "servicio_caso",
+      "nombre": "Caso real de cliente",
+      "objetivo": "servicio",
+      "genero": "servicio",
+      "estructura": [
+        "El problema del cliente",
+        "Lo que hicimos",
+        "El resultado (número)",
+        "Contacto"
+      ],
+      "gancho": "Este restaurante dejó de perder pedidos",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "servicio_antes_despues",
+      "nombre": "Antes y después del servicio",
+      "objetivo": "servicio",
+      "genero": "servicio",
+      "estructura": [
+        "El antes",
+        "El después",
+        "Cuánto tardó",
+        "Contacto"
+      ],
+      "gancho": "Así se veía su página y así quedó",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "servicio_dolor",
+      "nombre": "¿Te pasa esto en tu negocio?",
+      "objetivo": "servicio",
+      "genero": "servicio",
+      "estructura": [
+        "El dolor del negocio",
+        "Lo que cuesta",
+        "La solución",
+        "Contacto"
+      ],
+      "gancho": "¿Tu negocio no contesta WhatsApp de noche?",
+      "tecnicas": [
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "clip_momento",
+      "nombre": "Momento de stream",
+      "objetivo": "vistas",
+      "genero": "clips",
+      "estructura": [
+        "Gancho de 4 a 8 palabras",
+        "El momento",
+        "Remate"
+      ],
+      "gancho": "No esperaba que pasara ESTO",
+      "tecnicas": [
+        "clips"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "clip_reaccion",
+      "nombre": "Reacción del streamer",
+      "objetivo": "vistas",
+      "genero": "clips",
+      "estructura": [
+        "Lo que vio",
+        "Su reacción",
+        "El chat"
+      ],
+      "gancho": "Su cara cuando vio esto",
+      "tecnicas": [
+        "clips"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "clip_contexto",
+      "nombre": "Clip con contexto explicado",
+      "objetivo": "vistas",
+      "genero": "clips",
+      "estructura": [
+        "Texto: qué pasó antes",
+        "El momento",
+        "Por qué es importante"
+      ],
+      "gancho": "Así fue como lo traicionaron en el server",
+      "tecnicas": [
+        "clips",
+        "2d"
+      ],
+      "duracion": "corto",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "largo_lista",
+      "nombre": "Lista larga (10 cosas)",
+      "objetivo": "vistas",
+      "genero": "youtube_largo",
+      "estructura": [
+        "Adelanto de lo mejor (30 s)",
+        "10 secciones con mini historia",
+        "Gancho a la mitad",
+        "El mejor al final"
+      ],
+      "gancho": "10 lugares a los que no puedes entrar",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "largo",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "largo_documental",
+      "nombre": "Mini documental",
+      "objetivo": "vistas",
+      "genero": "youtube_largo",
+      "estructura": [
+        "El momento más fuerte",
+        "Capítulos que crecen",
+        "Clímax",
+        "Qué pasó después"
+      ],
+      "gancho": "La empresa que pasó de 0 a 1,000 millones y lo perdió todo",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "largo",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "largo_explicado",
+      "nombre": "Todo sobre X explicado",
+      "objetivo": "vistas",
+      "genero": "youtube_largo",
+      "estructura": [
+        "La gran pregunta",
+        "Partes 1 a 5",
+        "Conclusión"
+      ],
+      "gancho": "Todo lo que tienes que saber de GTA 6",
+      "tecnicas": [
+        "2d",
+        "2d+3d",
+        "clips"
+      ],
+      "duracion": "largo",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "largo_historia",
+      "nombre": "Película corta animada",
+      "objetivo": "vistas",
+      "genero": "youtube_largo",
+      "estructura": [
+        "Inicio",
+        "Problema",
+        "Aventura",
+        "Clímax",
+        "Final"
+      ],
+      "gancho": "El pueblo que se congeló para siempre",
+      "tecnicas": [
+        "3d",
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "largo",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "largo_guia_pro",
+      "nombre": "Guía completa para volverte pro",
+      "objetivo": "vistas",
+      "genero": "youtube_largo",
+      "estructura": [
+        "Lo que vas a lograr",
+        "Básico, intermedio, avanzado",
+        "Errores",
+        "Resumen"
+      ],
+      "gancho": "Cómo volverte pro en cualquier videojuego",
+      "tecnicas": [
+        "2d",
+        "clips"
+      ],
+      "duracion": "largo",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "largo_recopilacion",
+      "nombre": "Recopilación de los mejores cortos",
+      "objetivo": "vistas",
+      "genero": "youtube_largo",
+      "estructura": [
+        "Gancho",
+        "Los mejores cortos del mes en bloques",
+        "Cierre"
+      ],
+      "gancho": "Los 30 datos más locos del mes",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "clips"
+      ],
+      "duracion": "largo",
+      "fuerza": 5,
+      "estado": "activo",
+      "origen": "base"
+    },
+    {
+      "id": "producto_historia_origen",
+      "nombre": "La historia de este objeto",
+      "que_es": "la historia real y curiosa de cómo se inventó el objeto, y al final el nuestro como la versión de hoy",
+      "objetivo": "producto",
+      "genero": "producto",
+      "estructura": [
+        "Dato curioso que da gancho sobre el objeto (\"La primera carreola la jalaba una cabra\")",
+        "Quién lo inventó, cuándo y por qué (la historia real, con un personaje)",
+        "Cómo fue cambiando hasta hoy: el problema que cada versión resolvió",
+        "Puente: \"por eso hoy una buena tiene...\"",
+        "El producto como respuesta: 2-3 cualidades reales",
+        "CTA suave"
+      ],
+      "reglas": [
+        "Historia real con fuente; si no estás seguro de un dato, no lo digas",
+        "El producto entra en el último 30-40%",
+        "Cero \"compra ya\" antes del final"
+      ],
+      "gancho": "La primera carreola de la historia la jalaba una cabra",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 7,
+      "estado": "probando",
+      "origen": "vender-con-historias"
+    },
+    {
+      "id": "producto_por_que_es_asi",
+      "nombre": "¿Por qué es así?",
+      "que_es": "explica la ciencia o el diseño detrás de cómo funciona el objeto (por qué el termo enfría, por qué la esponja tiene cara) y al final el nuestro lo hace bien",
+      "objetivo": "producto",
+      "genero": "producto",
+      "estructura": [
+        "Pregunta que nadie se hace (\"¿Por qué un termo enfría y caliente a la vez?\")",
+        "La explicación sencilla, mostrada con animación (vacío, capas, materiales)",
+        "El detalle de diseño que casi nadie nota y su razón",
+        "Puente al producto: \"y este lo tiene\"",
+        "Cualidades reales del producto",
+        "CTA suave"
+      ],
+      "reglas": [
+        "La explicación tiene que ser correcta (física, química, diseño)",
+        "Se MUESTRA con animación, no solo se dice",
+        "El producto entra en el último 30-40%"
+      ],
+      "gancho": "¿Por qué el termo mantiene frío y caliente a la vez?",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 7,
+      "estado": "probando",
+      "origen": "vender-con-historias"
+    },
+    {
+      "id": "producto_momento_de_vida",
+      "nombre": "El momento que lo cambia todo",
+      "que_es": "una mini historia emocional de una persona (papá primerizo, mamá que corre, estudiante) en el momento exacto en que el producto importa",
+      "objetivo": "producto",
+      "genero": "producto",
+      "estructura": [
+        "Escena que todos reconocen (\"3 de la mañana, el bebé no se duerme\")",
+        "El problema crece, con emoción y un poco de humor",
+        "El giro: lo que cambió ese momento",
+        "Puente: \"por eso la elegimos con...\"",
+        "El producto y sus cualidades reales",
+        "Remate emocional + CTA"
+      ],
+      "reglas": [
+        "Personaje inventado pero situación real y común; no es testimonio ni reseña",
+        "Emoción honesta: nada de culpa ni miedo exagerado para vender",
+        "El producto entra en el último 30-40%"
+      ],
+      "gancho": "Tres de la mañana y el bebé no se quiere dormir",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 7,
+      "estado": "probando",
+      "origen": "vender-con-historias"
+    },
+    {
+      "id": "producto_genio_detras",
+      "nombre": "El genio detrás",
+      "que_es": "la historia real del inventor o la empresa que creó ese tipo de producto (cómo se le ocurrió, qué le salió mal) y al final el nuestro",
+      "objetivo": "producto",
+      "genero": "producto",
+      "estructura": [
+        "Gancho con el giro de la historia (\"La inventó porque odiaba lavar trastes\")",
+        "La persona y su problema",
+        "El intento fallido o el momento de la idea",
+        "Por qué funcionó: el detalle de diseño",
+        "Puente al producto",
+        "CTA suave"
+      ],
+      "reglas": [
+        "Persona real con nombre y fuente; sin inventar diálogos ni cifras",
+        "No decir que nuestro producto es de esa marca si no lo es",
+        "El producto entra en el último 30-40%"
+      ],
+      "gancho": "Esta esponja la inventó un hombre que odiaba los trastes sucios",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 6,
+      "estado": "probando",
+      "origen": "vender-con-historias"
+    },
+    {
+      "id": "curso_historia_que_lleva_al_curso",
+      "nombre": "La historia que lleva al curso",
+      "que_es": "un video de puro valor (historia, origen, dato increíble del tema del curso) que al final presenta el curso como el siguiente paso",
+      "objetivo": "curso",
+      "genero": "curso",
+      "estructura": [
+        "Gancho con la parte más increíble de la historia (\"Alguien pagó 10,000 bitcoins por dos pizzas\")",
+        "La historia real, con personajes y fechas",
+        "Por qué importa hoy",
+        "La oportunidad (sin prometer dinero)",
+        "Puente: \"si quieres entenderlo desde cero...\"",
+        "El curso + CTA suave"
+      ],
+      "reglas": [
+        "Historia real con fuente",
+        "Nunca prometer ganancias ni decir que es fácil hacerse rico",
+        "El curso se menciona solo al final (último 20%)",
+        "Bolsa y cripto: aviso de que no es consejo financiero"
+      ],
+      "gancho": "Alguien pagó diez mil bitcoins por dos pizzas",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 7,
+      "estado": "probando",
+      "origen": "vender-con-historias"
+    },
+    {
+      "id": "producto_sketch",
+      "nombre": "Sketch con el producto",
+      "que_es": "mini comedia de personajes inventados donde el producto es el centro del chiste (ej. dos vecinos que se pelean por el termo que sigue frío)",
+      "objetivo": "producto",
+      "genero": "producto",
+      "estructura": [
+        "Situación absurda o exagerada en 2 segundos",
+        "Escalada: cada escena el conflicto crece",
+        "Giro chistoso donde el producto es la razón de todo",
+        "Remate + el producto con 1 cualidad real",
+        "CTA"
+      ],
+      "reglas": [
+        "Es comedia con personajes inventados: no presentarlo como algo que pasó de verdad",
+        "El producto hace solo lo que de verdad hace",
+        "Humor sin burlarse de grupos de personas"
+      ],
+      "gancho": "Mis vecinos se pelearon por un termo",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 7,
+      "estado": "probando",
+      "origen": "vender-con-historias"
+    },
+    {
+      "id": "producto_reto_loco",
+      "nombre": "Reto loco",
+      "que_es": "le hacemos al producto una prueba exagerada pero posible y mostramos qué pasa (animado)",
+      "objetivo": "producto",
+      "genero": "producto",
+      "estructura": [
+        "El reto en una frase (\"¿Aguanta un día entero en el coche al sol?\")",
+        "La prueba paso a paso con tensión",
+        "El resultado (solo lo que el producto de verdad aguanta)",
+        "CTA"
+      ],
+      "reglas": [
+        "El resultado tiene que ser real según la ficha del producto",
+        "Nada de pruebas peligrosas que alguien pueda copiar"
+      ],
+      "gancho": "Dejé este termo un día entero en el coche al sol",
+      "tecnicas": [
+        "2d",
+        "3d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 6,
+      "estado": "probando",
+      "origen": "vender-con-historias"
+    },
+    {
+      "id": "bolsa_la_que_mas_subio",
+      "nombre": "La acción que más subió",
+      "que_es": "la historia de por qué una acción subió o cayó fuerte (qué hizo la empresa, quién estuvo detrás), con datos reales de la noticia",
+      "objetivo": "curso",
+      "genero": "finanzas",
+      "estructura": [
+        "Gancho con el movimiento (\"Esta acción subió 40% en una semana\")",
+        "Qué es la empresa en una frase sencilla",
+        "Qué pasó: la causa real según las noticias",
+        "Lo curioso o el personaje de la historia",
+        "Lección para entender la bolsa (sin decir compra o vende)",
+        "Cierre (con el curso según el plan)"
+      ],
+      "reglas": [
+        "Solo datos de noticias reales con fecha (npm run noticias)",
+        "Nunca decir compra, vende o 'va a subir'",
+        "El aviso de que no es consejo financiero va en la descripción"
+      ],
+      "gancho": "Esta acción subió cuarenta por ciento en una semana",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 7,
+      "estado": "probando",
+      "origen": "vender-con-historias"
+    },
+    {
+      "id": "cripto_la_que_mas_subio",
+      "nombre": "La cripto que más subió",
+      "que_es": "la historia de por qué una criptomoneda subió o se desplomó (una comunidad que se puso de acuerdo, un famoso que la mencionó, un hackeo), con datos reales",
+      "objetivo": "curso",
+      "genero": "finanzas",
+      "estructura": [
+        "Gancho con el movimiento o lo absurdo (\"Una moneda que empezó como chiste subió 300%\")",
+        "Qué es esa moneda en una frase",
+        "Qué pasó de verdad (según las noticias)",
+        "El riesgo o la lección (muchas se desploman igual de rápido)",
+        "Cierre (con el curso según el plan)"
+      ],
+      "reglas": [
+        "Solo datos de noticias reales con fecha",
+        "Nunca decir compra, vende ni 'te vas a hacer rico'",
+        "Siempre mencionar el riesgo",
+        "El aviso de que no es consejo financiero va en la descripción"
+      ],
+      "gancho": "Una moneda que empezó como chiste subió trescientos por ciento",
+      "tecnicas": [
+        "2d",
+        "2d+3d"
+      ],
+      "duracion": "corto",
+      "fuerza": 7,
+      "estado": "probando",
+      "origen": "vender-con-historias"
+    }
+  ]
+}

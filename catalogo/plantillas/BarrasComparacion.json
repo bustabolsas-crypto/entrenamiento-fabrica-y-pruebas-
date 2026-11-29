@@ -1,0 +1,31 @@
+{
+  "id": "BarrasComparacion",
+  "tipo": "plantilla",
+  "descripcion": "Barras 3D sobre una plataforma con brillo; cada barra crece, cuenta su valor y lleva una etiqueta flotante.",
+  "usarPara": "Comparar 2 a 4 cosas con números: empresas, países, personas, productos, rankings, 'X ya superó a Y'.",
+  "props": {
+    "titulo": "string opcional, máx 35 caracteres",
+    "barras": "[{nombre: string corto, valor: number, color?: hex}] de 2 a 4",
+    "prefijo": "string opcional (ej. '$')",
+    "sufijo": "string opcional (ej. ' M', '%')"
+  },
+  "ejemplo": {
+    "titulo": "Estrellas en GitHub",
+    "barras": [
+      {
+        "nombre": "Proyecto A",
+        "valor": 155340
+      },
+      {
+        "nombre": "Proyecto B",
+        "valor": 118403
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "subida",
+      "frame": 4
+    }
+  ]
+}

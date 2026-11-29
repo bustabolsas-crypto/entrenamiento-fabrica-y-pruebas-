@@ -1,0 +1,97 @@
+{
+  "cuenta": "producto_ganador_1",
+  "estilo": "producto",
+  "titulo": "Termo Fresko 1 L · anuncio 1",
+  "descripcionPost": "Termo Fresko 1 L. Link en el perfil.",
+  "hashtags": [
+    "termo",
+    "agua",
+    "calor"
+  ],
+  "gancho": "problema",
+  "formato": "anuncio_producto",
+  "escenas": [
+    {
+      "pieza": "Producto",
+      "narracion": "¿Tu agua ya está tibia antes del *mediodía*?",
+      "props": {
+        "modo": "heroe",
+        "imagen": "productos/ejemplo/foto-1.png",
+        "frase": "Frío por 24 horas",
+        "sello": "NUEVO",
+        "proporcion": 0.309,
+        "acento": "#1F8A5B"
+      }
+    },
+    {
+      "pieza": "Producto",
+      "narracion": "Sin él: tu agua se calienta en dos horas. Con él: fría todo el día.",
+      "props": {
+        "modo": "comparar",
+        "imagen": "productos/ejemplo/foto-1.png",
+        "sin": "Tibia",
+        "con": "Helada",
+        "proporcion": 0.309,
+        "acento": "#1F8A5B"
+      }
+    },
+    {
+      "pieza": "Producto",
+      "narracion": "Frío veinticuatro horas, caliente doce horas, tapa que no gotea.",
+      "props": {
+        "modo": "beneficios",
+        "imagen": "productos/ejemplo/foto-1.png",
+        "nombre": "Termo Fresko 1 L",
+        "beneficios": [
+          {
+            "texto": "24 h frío",
+            "x": 0.5,
+            "y": 0.55
+          },
+          {
+            "texto": "12 h calor",
+            "x": 0.5,
+            "y": 0.7
+          },
+          {
+            "texto": "Antigoteo",
+            "x": 0.5,
+            "y": 0.08
+          }
+        ],
+        "proporcion": 0.309,
+        "acento": "#1F8A5B"
+      }
+    },
+    {
+      "pieza": "Producto",
+      "narracion": "Lo volteas al revés y no cae ni una gota.",
+      "props": {
+        "modo": "detalle",
+        "imagen": "productos/ejemplo/foto-1.png",
+        "punto": {
+          "x": 0.5,
+          "y": 0.06
+        },
+        "etiqueta": "Tapa que no gotea",
+        "frase": "Cero goteras",
+        "proporcion": 0.309,
+        "acento": "#1F8A5B"
+      }
+    },
+    {
+      "pieza": "Producto",
+      "narracion": "Antes cuatrocientos noventa y nueve, hoy trescientos cuarenta y nueve pesos. Pídelo en el link del perfil.",
+      "props": {
+        "modo": "precio",
+        "imagen": "productos/ejemplo/foto-1.png",
+        "nombre": "Termo Fresko 1 L",
+        "precio": "$349",
+        "precioAntes": "$499",
+        "cta": "Link en el perfil",
+        "proporcion": 0.309,
+        "acento": "#1F8A5B"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+ "titulo": "The city under Turkey",
+ "promesa": "a hidden city",
+ "pago": "last line",
+ "descripcionPost": "Derinkuyu, the city under Turkey.",
+ "hashtags": [
+  "history",
+  "mystery"
+ ],
+ "espanolPermitido": [],
+ "frases": [
+  {
+   "narracion": "Under this town in Turkey, there's an *entire city* hiding.",
+   "muestra": "x"
+  },
+  {
+   "narracion": "In *1963*, a man knocked down a wall in his basement.",
+   "muestra": "x"
+  },
+  {
+   "narracion": "Behind it, he found a *tunnel* that kept going down.",
+   "muestra": "x"
+  },
+  {
+   "narracion": "It goes down *18 floors*, all carved by hand.",
+   "muestra": "x"
+  },
+  {
+   "narracion": "In part 2: *who* built it, and why?",
+   "muestra": "x"
+  }
+ ]
+}

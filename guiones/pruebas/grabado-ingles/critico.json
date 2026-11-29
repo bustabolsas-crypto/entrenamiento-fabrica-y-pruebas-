@@ -1,0 +1,21 @@
+{
+ "veo": [
+  "scene 1: cutaway of a town with floors below",
+  "scene 2: comic panels with ¡PUM! and ¿Y esto?"
+ ],
+ "escenas": [],
+ "global": {
+  "gancho": true,
+  "promesa": true,
+  "ritmo": true,
+  "creible": true,
+  "variedad": true,
+  "cierre": true,
+  "explica": true,
+  "nativo": false
+ },
+ "problemas": [
+  "Scene 9 still reads like a translation."
+ ],
+ "leccion": ""
+}

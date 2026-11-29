@@ -1,0 +1,17 @@
+{
+  "_nota": "Tipos de gancho para los primeros 3 segundos. La fábrica asigna uno distinto a cada guion y lo anota en el guion (campo 'gancho') para medir cuál funciona mejor. Agrega, cambia o borra tipos libremente.",
+  "ganchos": [
+    { "tipo": "dato-imposible", "formula": "Afirma algo que suena imposible pero es verdad.", "ejemplos": ["Un hombre tumbó una pared de su casa y encontró una ciudad entera.", "Hay un lugar donde el agua hierve a 70 grados."] },
+    { "tipo": "cifra-shock", "formula": "Abre con un número exacto y enorme (o ridículamente chico) y dile al espectador por qué le importa.", "ejemplos": ["Trescientas mil personas ya usan esto y tú no.", "El 90% de los negocios contesta tarde por WhatsApp."] },
+    { "tipo": "que-pasaria-si", "formula": "¿Qué pasaría si...? con una situación extrema pero imaginable, en segunda persona.", "ejemplos": ["¿Qué pasaría si mañana despertaras con 200 de IQ?", "¿Qué pasaría si la Luna desapareciera esta noche?"] },
+    { "tipo": "eres-tu", "formula": "Pon al espectador en los zapatos de alguien famoso o en una situación: 'Eres X y...'.", "ejemplos": ["Eres dueño de un restaurante y pierdes 20 clientes al día sin saberlo.", "Eres el hombre más rico del mundo y vas perdiendo."] },
+    { "tipo": "lo-que-no-te-dicen", "formula": "Promete revelar algo que alguien esconde o que casi nadie sabe.", "ejemplos": ["Lo que tu compañía de internet no te dice.", "Esto es lo que los bancos no quieren que sepas."] },
+    { "tipo": "error-comun", "formula": "Señala un error que el espectador probablemente comete.", "ejemplos": ["Si haces esto con tu celular, lo estás matando.", "Casi todos cobran mal por WhatsApp."] },
+    { "tipo": "historia-en-frio", "formula": "Empieza la historia a la mitad de la acción, con año o lugar, sin presentación.", "ejemplos": ["Era 1963 y un hombre estaba arreglando su casa...", "A las 3 de la mañana, el teléfono sonó en la casa equivocada."] },
+    { "tipo": "comparacion", "formula": "Pon dos cosas frente a frente con un resultado inesperado.", "ejemplos": ["Uno de los dos está mal, y no es el que crees.", "Esta herramienta gratis ya tiene el doble que la oficial."] },
+    { "tipo": "conteo", "formula": "Promete una lista corta y concreta.", "ejemplos": ["3 cosas que tu negocio hace mal sin darse cuenta.", "5 lugares donde no deberías dormir nunca."] },
+    { "tipo": "advertencia", "formula": "Advierte de un peligro o una pérdida concreta.", "ejemplos": ["No contestes este mensaje si te llega.", "Si tu negocio no hace esto, en un año te va a costar caro."] },
+    { "tipo": "pregunta-directa", "formula": "Pregunta algo que el espectador no sabe contestar pero quiere saber.", "ejemplos": ["¿Por qué los aviones no vuelan en línea recta?", "¿Sabes cuánto pierdes cada vez que no contestas?"] },
+    { "tipo": "contradiccion", "formula": "Contradice algo que todo mundo cree.", "ejemplos": ["El diamante no es lo más duro que existe.", "Más clientes no siempre es mejor."] }
+  ]
+}

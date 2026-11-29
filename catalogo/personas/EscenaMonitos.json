@@ -1,0 +1,51 @@
+{
+  "id": "EscenaMonitos",
+  "tipo": "personas",
+  "estilo": "monitos",
+  "formatos": [
+    "horizontal"
+  ],
+  "sinSubtitulos": true,
+  "descripcion": "Escena de video largo horizontal estilo \"¿qué pasaría si…?\": fondo fijo con luz suave (render de Blender) y desenfoque de cine según el plano, monitos de cabeza negra con sudadera encima, polvo en el aire y viñeta. Letreros del formato: etiqueta del día arriba a la izquierda, título en cápsula de neón, lista que se va armando (✕ TRABAJO ✕ CUARTO), letrero blanco junto al personaje, nombre sobre la cabeza y marcas sobre el lugar (\"VENDIDO\").",
+  "usarPara": "Casi todas las escenas de un video largo de monitos: el protagonista en su día, otros personajes, multitudes (fila, cine, subasta). Plano abierto para ubicar, medio para la acción y cerca para la emoción.",
+  "props": {
+    "fondo": "sala | sala-noche | cocina | recamara | recamara-noche | lavanderia | parque | parque-tarde | calle | calle-tarde | calle-noche | fonda | fonda-noche",
+    "plano": "abierto | medio | cerca",
+    "personajes": "lista (1 a 3): { x (0-1), ropa (color), vestido: sudadera|traje|camisa, corbata, gorra (color), chongo, lentes, pose: normal|brazos|senalar|levantar|celebrar|cruzados|pensar|jarras|telefono, expresion: neutral|feliz|riendo|triste|preocupado|sorprendido|enojado|confundido|nervioso, hablando, mirando, camina: izq|der, nombre, sostiene: {icono}, entra (0-1) }",
+    "multitud": "opcional: número de personas chiquitas atrás (cine, fila, subasta)",
+    "etiqueta": "opcional: \"LUNES · NOCHE\" (arriba a la izquierda)",
+    "titulo": "opcional: texto o {texto, icono (palabra de la biblioteca, ej. dinero), color}",
+    "lista": "opcional: [{texto, marca: no|si}] aparecen una por una junto al personaje",
+    "letrero": "opcional: texto o {texto, en (0-1)} blanco junto al personaje, 1 a 3 palabras",
+    "marcas": "opcional: [{texto, x, y, en}] sobre el lugar (ej. VENDIDO)",
+    "hora": "opcional: noche (oscurece el fondo)"
+  },
+  "sfx": [],
+  "ejemplo": {
+    "fondo": "calle-noche",
+    "plano": "medio",
+    "etiqueta": "Lunes · Noche",
+    "personajes": [
+      {
+        "x": 0.4,
+        "pose": "brazos",
+        "expresion": "preocupado"
+      }
+    ],
+    "lista": [
+      {
+        "texto": "Trabajo"
+      },
+      {
+        "texto": "Cuarto"
+      },
+      {
+        "texto": "Novia"
+      }
+    ],
+    "letrero": {
+      "texto": "En ese orden",
+      "en": 0.6
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "Testimonio",
+  "tipo": "plantilla",
+  "descripcion": "Cinco estrellas, avatar, cita y nombre del negocio.",
+  "usarPara": "Reseñas, opiniones de clientes.",
+  "props": {
+    "nombre": "string",
+    "negocio": "string",
+    "testimonio": "string, máx 120 caracteres"
+  },
+  "ejemplo": {
+    "nombre": "María",
+    "negocio": "Pastelería",
+    "testimonio": "Excelente servicio."
+  }
+}

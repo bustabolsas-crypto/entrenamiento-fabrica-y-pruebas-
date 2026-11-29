@@ -1,0 +1,144 @@
+{
+  "cuenta": "datos_que_no_sabias",
+  "estilo": "mundo",
+  "titulo": "La ciudad escondida bajo un pueblo",
+  "escenas": [
+    {
+      "pieza": "MundoCorte",
+      "narracion": "Un hombre tumbó una pared de su casa y encontró *una ciudad entera*.",
+      "props": {
+        "niveles": 14,
+        "camara": [
+          {
+            "en": 0,
+            "x": 520,
+            "y": 860,
+            "zoom": 2.6
+          },
+          {
+            "en": 1,
+            "x": 520,
+            "y": 1050,
+            "zoom": 1.6
+          }
+        ],
+        "nivelesDesde": 0,
+        "nivelesHasta": 1
+      },
+      "efectosExtra": [
+        "rayos"
+      ]
+    },
+    {
+      "pieza": "MundoCorte",
+      "narracion": "Detrás había un túnel, y el túnel *seguía bajando*.",
+      "props": {
+        "niveles": 14,
+        "contadorPisos": true,
+        "camara": [
+          {
+            "en": 0,
+            "x": 520,
+            "y": 1050,
+            "zoom": 1.6
+          },
+          {
+            "en": 1,
+            "x": 540,
+            "y": 1900,
+            "zoom": 1.1
+          }
+        ],
+        "nivelesDesde": 1,
+        "nivelesHasta": 6
+      }
+    },
+    {
+      "pieza": "MundoCorte",
+      "narracion": "Eran *catorce pisos* bajo tierra.",
+      "props": {
+        "niveles": 14,
+        "contadorPisos": true,
+        "rotulo": {
+          "texto": "14 pisos",
+          "en": 0.4
+        },
+        "camara": [
+          {
+            "en": 0,
+            "x": 540,
+            "y": 1900,
+            "zoom": 1.1
+          },
+          {
+            "en": 1,
+            "x": 540,
+            "y": 1700,
+            "zoom": 0.55
+          }
+        ],
+        "nivelesDesde": 6,
+        "nivelesHasta": 14
+      }
+    },
+    {
+      "pieza": "MundoCorte",
+      "narracion": "Ahí abajo cabían *miles de personas*, con todo y volcán vigilando arriba.",
+      "props": {
+        "niveles": 14,
+        "volcan": true,
+        "rotulo": {
+          "texto": "Miles",
+          "detalle": "de personas",
+          "en": 0.3
+        },
+        "camara": [
+          {
+            "en": 0,
+            "x": 540,
+            "y": 1700,
+            "zoom": 0.55
+          },
+          {
+            "en": 1,
+            "x": 400,
+            "y": 1200,
+            "zoom": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "MundoCorte",
+      "narracion": "¿Por qué la construyeron? *Eso, en la parte dos*.",
+      "props": {
+        "niveles": 14,
+        "cielo": "noche",
+        "camara": [
+          {
+            "en": 0,
+            "x": 540,
+            "y": 1400,
+            "zoom": 0.6
+          },
+          {
+            "en": 1,
+            "x": 540,
+            "y": 860,
+            "zoom": 2.2
+          }
+        ],
+        "rotulo": {
+          "texto": "Parte 2",
+          "en": 0.5
+        }
+      },
+      "efectos": [
+        "estrellas",
+        "niebla",
+        "grano",
+        "vineta"
+      ]
+    }
+  ]
+}

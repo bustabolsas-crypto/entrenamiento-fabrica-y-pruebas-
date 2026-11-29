@@ -1,0 +1,41 @@
+{
+  "id": "PizarronClase",
+  "tipo": "pizarron",
+  "estilo": "pizarron",
+  "descripcion": "Pizarrón, pantalla, pared o cuaderno donde se escriben a mano (gis) un título y renglones uno tras otro; puede encerrar o subrayar un renglón; la mascota Chispa señala desde abajo.",
+  "usarPara": "Explicar algo paso a paso: matemáticas, fórmulas, historia, ciencia, trucos, definiciones.",
+  "props": {
+    "etiqueta": "opcional, ej. \"¿Para qué sirve?\", máx 24",
+    "titulo": "opcional, máx 30",
+    "lineas": "opcional (o usa solo titulo), array de 1 a 6: string o {texto, color?: blanco|amarillo|azul|rosa|verde|naranja, tamano?: number}; cada uno máx 28 caracteres. Usa × ÷ ² √ π para matemáticas",
+    "encerrar": "opcional, índice del renglón a encerrar en círculo",
+    "subrayar": "opcional, índice del renglón a subrayar",
+    "mascota": "opcional: {pose?: normal|senalar|saludar|pensar|celebrar, expresion?: feliz|sorprendido|pensando|preocupado|emocionado} o false para no mostrarla",
+    "superficie": "opcional: pizarron | pantalla | pared | cuaderno (cámbiala entre videos para que no se vean iguales)"
+  },
+  "ejemplo": {
+    "etiqueta": "Al final vas a entender",
+    "lineas": [
+      {
+        "texto": "1. qué es una derivada",
+        "color": "azul"
+      },
+      {
+        "texto": "2. qué es una integral",
+        "color": "rosa"
+      },
+      {
+        "texto": "3. por qué son lo mismo",
+        "color": "amarillo"
+      }
+    ],
+    "encerrar": 2
+  },
+  "sfx": [
+    {
+      "efecto": "tecleo",
+      "frame": 4
+    }
+  ],
+  "subtitulosY": 1560
+}

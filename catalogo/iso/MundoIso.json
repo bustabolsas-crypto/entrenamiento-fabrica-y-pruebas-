@@ -1,0 +1,62 @@
+{
+  "id": "MundoIso",
+  "tipo": "iso",
+  "estilo": "isometrico",
+  "descripcion": "Mundo en vista isométrica: isla flotante con pasto donde se levantan uno por uno edificios, casas, torres, fábricas (con humo), árboles y cubos, con etiquetas y conexiones animadas entre ellos.",
+  "usarPara": "Explicar sistemas, ciudades, negocios, logística, cadenas de suministro, \"cómo funciona X\", mapas de una empresa.",
+  "props": {
+    "tamano": "opcional, tamaño de la isla en cuadros, 4 a 8",
+    "elementos": "[{tipo?: edificio|casa|torre|fabrica|arbol|cubo, x: 0 a tamano-1, y: 0 a tamano-1, alto?: 1 a 8, color?: hex, etiqueta?: máx 18}] de 1 a 16",
+    "conexiones": "opcional, [[índice, índice], ...] líneas animadas entre elementos",
+    "isla": "opcional boolean",
+    "cielo": "opcional, hex",
+    "titulo": "opcional, máx 24",
+    "yaVisibles": "opcional: cuántos de los primeros elementos ya estaban en la escena anterior (aparecen sin animarse)"
+  },
+  "ejemplo": {
+    "titulo": "Cómo llega tu pedido",
+    "elementos": [
+      {
+        "tipo": "fabrica",
+        "x": 0,
+        "y": 0,
+        "etiqueta": "Fábrica"
+      },
+      {
+        "tipo": "edificio",
+        "x": 3,
+        "y": 1,
+        "alto": 3,
+        "etiqueta": "Bodega"
+      },
+      {
+        "tipo": "casa",
+        "x": 4,
+        "y": 4,
+        "etiqueta": "Tu casa"
+      },
+      {
+        "tipo": "arbol",
+        "x": 1,
+        "y": 4
+      }
+    ],
+    "conexiones": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "pop",
+      "frame": 8
+    }
+  ],
+  "subtitulosY": 1560
+}

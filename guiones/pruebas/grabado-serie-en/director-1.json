@@ -1,0 +1,123 @@
+{
+ "titulo": "The city under Turkey",
+ "descripcionPost": "Derinkuyu, the city under Turkey.",
+ "hashtags": [
+  "history",
+  "mystery"
+ ],
+ "escenas": [
+  {
+   "pieza": "MundoCorte",
+   "narracion": "Under this town in Turkey, there's an *entire city* hiding.",
+   "props": {
+    "superficie": "pueblo",
+    "cielo": "dia",
+    "niveles": 18,
+    "nivelesDesde": 2,
+    "nivelesHasta": 7,
+    "casas": 7
+   }
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "In *1963*, a man knocked down a wall in his basement.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "ropa": "#c2410c",
+      "camina": "der",
+      "x": 0.2
+     },
+     {
+      "pose": "normal",
+      "expresion": "asustado",
+      "cabello": "largo",
+      "ropa": "#1d4ed8",
+      "camina": "der",
+      "x": 0.6
+     }
+    ],
+    "globo": {
+     "de": 0,
+     "texto": "What's this?"
+    }
+   }
+  },
+  {
+   "pieza": "CorteTierra",
+   "narracion": "Behind it, he found a *tunnel* that kept going down.",
+   "props": {
+    "superficie": [
+     {
+      "icono": "casa",
+      "x": 0.3
+     }
+    ],
+    "items": [
+     {
+      "texto": "Basement",
+      "x": 0.35,
+      "y": 0.05
+     },
+     {
+      "texto": "?",
+      "x": 0.6,
+      "y": 0.75
+     }
+    ],
+    "suelo": "tierra"
+   }
+  },
+  {
+   "pieza": "MundoCorte",
+   "narracion": "It goes down *18 floors*, all carved by hand.",
+   "props": {
+    "superficie": "pueblo",
+    "cielo": "atardecer",
+    "niveles": 18,
+    "contadorPisos": true,
+    "camara": [
+     {
+      "en": 0,
+      "x": 540,
+      "y": 900,
+      "zoom": 1.4
+     },
+     {
+      "en": 1,
+      "x": 540,
+      "y": 3000,
+      "zoom": 1.4
+     }
+    ]
+   }
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "In part 2: *who* built it, and why?",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "ropa": "#c2410c",
+      "camina": "der",
+      "x": 0.2
+     },
+     {
+      "pose": "normal",
+      "expresion": "asustado",
+      "cabello": "largo",
+      "ropa": "#1d4ed8",
+      "camina": "der",
+      "x": 0.6
+     }
+    ]
+   }
+  }
+ ]
+}

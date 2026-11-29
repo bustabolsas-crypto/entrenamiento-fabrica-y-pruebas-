@@ -1,0 +1,352 @@
+{
+  "cuenta": "que_pasaria_si",
+  "estilo": "monitos",
+  "orientacion": "horizontal",
+  "subtitulos": false,
+  "titulo": "¿Qué pasaría si fueras el único con dinero?",
+  "descripcion": "Despiertas y eres la única persona del mundo con dinero. ¿Te harías rico… o el dinero dejaría de servir?",
+  "hashtags": [
+    "quepasariasi",
+    "dinero",
+    "economia"
+  ],
+  "escenas": [
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "¿Qué pasaría si despertaras siendo la *única* persona con dinero?",
+      "props": {
+        "fondo": "calle",
+        "plano": "abierto",
+        "titulo": {
+          "arriba": "Lunes a domingo",
+          "texto": "Solo tú tienes dinero",
+          "icono": "dinero",
+          "color": "#ffd23f"
+        },
+        "multitud": 6,
+        "personajes": [
+          {
+            "x": 0.5,
+            "pose": "celebrar",
+            "expresion": "riendo",
+            "ropa": "#f2b632",
+            "escala": 1.15
+          }
+        ],
+        "multitudCara": "confundido"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Tu cartera sigue llena. Y todos los demás… *sin un peso*.",
+      "props": {
+        "fondo": "recamara",
+        "plano": "cerca",
+        "etiqueta": "Lunes · 7:00 AM",
+        "personajes": [
+          {
+            "x": 0.38,
+            "pose": "levantar",
+            "expresion": "feliz",
+            "ropa": "#f2b632",
+            "sostiene": {
+              "icono": "billete",
+              "tamano": 120
+            }
+          }
+        ],
+        "letrero": {
+          "texto": "Solo tú",
+          "en": 0.5
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Nadie entiende qué pasó. Los cajeros no dan nada y las tarjetas no pasan.",
+      "props": {
+        "fondo": "calle",
+        "plano": "medio",
+        "etiqueta": "Lunes · Calle",
+        "personajes": [
+          {
+            "x": 0.32,
+            "pose": "brazos",
+            "expresion": "confundido",
+            "ropa": "#3fb6a8",
+            "chongo": true,
+            "sostiene": {
+              "icono": "tarjeta",
+              "tamano": 100
+            }
+          },
+          {
+            "x": 0.52,
+            "pose": "pensar",
+            "expresion": "preocupado",
+            "ropa": "#9b6bd3"
+          }
+        ],
+        "lista": [
+          {
+            "texto": "Cajeros"
+          },
+          {
+            "texto": "Tarjetas"
+          },
+          {
+            "texto": "Alcancías"
+          }
+        ],
+        "marcas": [
+          {
+            "texto": "Rechazada",
+            "x": 0.3,
+            "y": 0.32,
+            "en": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Vas a la fonda de *doña Lupe*. Hoy nadie le ha pagado ni un taco.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "medio",
+        "etiqueta": "Lunes · Fonda",
+        "personajes": [
+          {
+            "x": 0.62,
+            "pose": "cruzados",
+            "expresion": "triste",
+            "ropa": "#58b85c",
+            "chongo": true,
+            "nombre": "Doña Lupe"
+          },
+          {
+            "x": 0.3,
+            "pose": "normal",
+            "expresion": "neutral",
+            "ropa": "#f2b632",
+            "camina": "der"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Sacas un billete de *cien pesos*… y casi brinca de gusto.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "x": 0.3,
+            "pose": "levantar",
+            "expresion": "feliz",
+            "ropa": "#f2b632",
+            "sostiene": {
+              "icono": "billete",
+              "tamano": 120
+            }
+          },
+          {
+            "x": 0.72,
+            "pose": "celebrar",
+            "expresion": "riendo",
+            "ropa": "#58b85c",
+            "chongo": true
+          }
+        ],
+        "titulo": {
+          "texto": "$100",
+          "color": "#5ef08a"
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Te da desayuno, comida y cena *gratis* toda la semana. Por un solo billete.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "medio",
+        "personajes": [
+          {
+            "x": 0.3,
+            "pose": "jarras",
+            "expresion": "riendo",
+            "ropa": "#f2b632"
+          },
+          {
+            "x": 0.66,
+            "pose": "senalar",
+            "expresion": "feliz",
+            "ropa": "#58b85c",
+            "chongo": true,
+            "hablando": true
+          }
+        ],
+        "lista": [
+          {
+            "texto": "Desayuno",
+            "marca": "si"
+          },
+          {
+            "texto": "Comida",
+            "marca": "si"
+          },
+          {
+            "texto": "Cena",
+            "marca": "si"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Y ahí lo entiendes: con tu dinero, *todo* es baratísimo.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "abierto",
+        "titulo": {
+          "texto": "Todo baratísimo",
+          "icono": "etiqueta",
+          "color": "#45e0d0"
+        },
+        "personajes": [
+          {
+            "x": 0.5,
+            "pose": "celebrar",
+            "expresion": "riendo",
+            "ropa": "#f2b632",
+            "escala": 1.15
+          }
+        ],
+        "marcas": [
+          {
+            "texto": "$1",
+            "x": 0.2,
+            "y": 0.42
+          },
+          {
+            "texto": "$2",
+            "x": 0.42,
+            "y": 0.36
+          },
+          {
+            "texto": "$1",
+            "x": 0.68,
+            "y": 0.4
+          },
+          {
+            "texto": "$3",
+            "x": 0.86,
+            "y": 0.35
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Pero esa noche… alguien llega a tu casa.",
+      "props": {
+        "fondo": "sala-noche",
+        "plano": "medio",
+        "etiqueta": "Lunes · Noche",
+        "hora": "noche",
+        "personajes": [
+          {
+            "x": 0.42,
+            "pose": "normal",
+            "expresion": "nervioso",
+            "ropa": "#f2b632"
+          }
+        ],
+        "letrero": {
+          "texto": "Toc toc",
+          "en": 0.4
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Es *tu jefe*. Quiere que le prestes para pagarle a toda la oficina.",
+      "props": {
+        "fondo": "sala-noche",
+        "plano": "medio",
+        "hora": "noche",
+        "personajes": [
+          {
+            "x": 0.3,
+            "pose": "brazos",
+            "expresion": "sorprendido",
+            "ropa": "#f2b632"
+          },
+          {
+            "x": 0.66,
+            "pose": "senalar",
+            "expresion": "nervioso",
+            "vestido": "traje",
+            "corbata": "#e85d75",
+            "hablando": true,
+            "nombre": "Tu jefe",
+            "camina": "izq"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Si le prestas, tu dinero ya no sería *solo tuyo*. Y si no… mañana nadie trabaja.",
+      "props": {
+        "fondo": "sala-noche",
+        "plano": "cerca",
+        "hora": "noche",
+        "personajes": [
+          {
+            "x": 0.4,
+            "pose": "pensar",
+            "expresion": "preocupado",
+            "ropa": "#f2b632"
+          }
+        ],
+        "letrero": {
+          "texto": "¿Le prestas?",
+          "en": 0.25
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Y el martes… las cosas se ponen *muy raras*.",
+      "props": {
+        "fondo": "calle-noche",
+        "plano": "abierto",
+        "hora": "noche",
+        "titulo": {
+          "texto": "Martes",
+          "icono": "calendario",
+          "color": "#ff6fb5"
+        },
+        "personajes": [
+          {
+            "x": 0.5,
+            "pose": "brazos",
+            "expresion": "confundido",
+            "ropa": "#f2b632",
+            "escala": 1.15
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "FinalYT",
+      "narracion": "¿Tú qué harías con todo el dinero? Te leo en los comentarios.",
+      "duracionMinima": 8,
+      "props": {
+        "pregunta": "¿Qué harías con todo el dinero del mundo?"
+      }
+    }
+  ]
+}

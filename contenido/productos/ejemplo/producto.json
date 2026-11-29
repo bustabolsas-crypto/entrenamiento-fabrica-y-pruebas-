@@ -1,0 +1,64 @@
+{
+  "nombre": "Termo Fresko 1 L",
+  "precio": "$349",
+  "precioAntes": "$499",
+  "cuenta": "producto_ganador_1",
+  "acento": "#1F8A5B",
+  "sello": "NUEVO",
+  "problema": "Tu agua se calienta en dos horas",
+  "solucion": "Fría todo el día",
+  "sinCorto": "Tibia",
+  "conCorto": "Helada",
+  "ganchos": [
+    "¿Tu agua ya está tibia antes del mediodía?",
+    "Este termo aguanta el calor de Mérida",
+    "Deja de tirar dinero en botellas de agua"
+  ],
+  "frasesCortas": [
+    "Frío por 24 horas",
+    "Adiós agua tibia",
+    "Tu agua, siempre fría"
+  ],
+  "beneficios": [
+    {
+      "texto": "24 h frío",
+      "x": 0.5,
+      "y": 0.55,
+      "dicho": "frío veinticuatro horas"
+    },
+    {
+      "texto": "12 h calor",
+      "x": 0.5,
+      "y": 0.7,
+      "dicho": "caliente doce horas"
+    },
+    {
+      "texto": "Antigoteo",
+      "x": 0.5,
+      "y": 0.08,
+      "dicho": "tapa que no gotea"
+    },
+    {
+      "texto": "Acero",
+      "x": 0.5,
+      "y": 0.16,
+      "dicho": "de acero inoxidable"
+    }
+  ],
+  "detalles": [
+    {
+      "etiqueta": "Tapa que no gotea",
+      "x": 0.5,
+      "y": 0.06,
+      "frase": "Cero goteras",
+      "dicho": "Lo volteas al revés y no cae ni una gota."
+    }
+  ],
+  "cta": "Link en el perfil",
+  "ctaDicho": "Pídelo en el link del perfil",
+  "hashtags": [
+    "termo",
+    "agua",
+    "calor"
+  ]
+}

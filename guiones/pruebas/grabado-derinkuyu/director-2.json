@@ -1,0 +1,313 @@
+{
+ "titulo": "La ciudad escondida bajo Turquía",
+ "descripcionPost": "Derinkuyu: 18 pisos bajo tierra y 20,000 personas escondidas.",
+ "hashtags": [
+  "historia",
+  "misterio",
+  "turquia",
+  "datoscuriosos"
+ ],
+ "escenas": [
+  {
+   "pieza": "MundoCorte",
+   "narracion": "Bajo este pueblo de Turquía hay una *ciudad entera* escondida.",
+   "props": {
+    "superficie": "pueblo",
+    "cielo": "dia",
+    "niveles": 18,
+    "nivelesDesde": 0,
+    "nivelesHasta": 4,
+    "casas": 7
+   },
+   "sfx": [
+    {
+     "efecto": "braam",
+     "palabra": "escondida"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "En *1963*, un hombre tiró una pared de su sótano.",
+   "props": {
+    "titulo": "Turquía, 1963",
+    "personajes": [
+     {
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "cabello": "corto",
+      "ropa": "#c2410c"
+     }
+    ],
+    "globo": {
+     "de": 0,
+     "texto": "¿Qué hay atrás?"
+    }
+   },
+   "sfx": [
+    {
+     "efecto": "golpe",
+     "palabra": "pared"
+    }
+   ]
+  },
+  {
+   "pieza": "CorteTierra",
+   "narracion": "Detrás encontró un *túnel* que bajaba sin fin.",
+   "props": {
+    "superficie": [
+     {
+      "icono": "casa",
+      "x": 0.3
+     }
+    ],
+    "items": [
+     {
+      "texto": "Sótano",
+      "x": 0.35,
+      "y": 0.05
+     },
+     {
+      "texto": "¿?",
+      "x": 0.6,
+      "y": 0.75
+     }
+    ],
+    "suelo": "tierra"
+   }
+  },
+  {
+   "pieza": "MundoCorte",
+   "narracion": "Era *Derinkuyu*: una ciudad tallada a mano en la roca.",
+   "props": {
+    "superficie": "pueblo",
+    "niveles": 18,
+    "nivelesDesde": 4,
+    "nivelesHasta": 10,
+    "rotulo": {
+     "texto": "Derinkuyu",
+     "en": 0.3
+    }
+   }
+  },
+  {
+   "pieza": "MundoCorte",
+   "narracion": "Bajaba *85 metros*, como un edificio de 28 pisos al revés.",
+   "props": {
+    "superficie": "pueblo",
+    "niveles": 18,
+    "nivelesDesde": 10,
+    "nivelesHasta": 18,
+    "contadorPisos": true,
+    "rotulo": {
+     "texto": "85 metros",
+     "detalle": "de profundidad",
+     "en": 0.5
+    }
+   },
+   "sfx": [
+    {
+     "efecto": "caida",
+     "palabra": "metros"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Ahí cabían hasta *20,000 personas* con sus animales.",
+   "props": {
+    "modo": "lluvia",
+    "titulo": "20,000 personas",
+    "cantidad": 30,
+    "items": [
+     {
+      "icono": "hombre"
+     },
+     {
+      "icono": "mujer"
+     },
+     {
+      "icono": "vaca"
+     }
+    ]
+   }
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Tenía *establos*, bodegas de vino, pozos y escuelas.",
+   "props": {
+    "modo": "cuadricula",
+    "items": [
+     {
+      "icono": "vaca",
+      "texto": "Establos",
+      "palabra": "establos"
+     },
+     {
+      "icono": "vino",
+      "texto": "Bodegas",
+      "palabra": "vino"
+     },
+     {
+      "icono": "agua",
+      "texto": "Pozos",
+      "palabra": "pozos"
+     },
+     {
+      "icono": "escuela",
+      "texto": "Escuelas",
+      "palabra": "escuelas"
+     }
+    ]
+   }
+  },
+  {
+   "pieza": "MundoCorte",
+   "narracion": "Y túneles de *ventilación* que mantenían el aire fresco.",
+   "props": {
+    "superficie": "pueblo",
+    "niveles": 18,
+    "personas": true,
+    "camara": [
+     {
+      "en": 0,
+      "x": 540,
+      "y": 1500,
+      "zoom": 1.6
+     },
+     {
+      "en": 1,
+      "x": 540,
+      "y": 1900,
+      "zoom": 1.3
+     }
+    ],
+    "rotulo": {
+     "texto": "Ventilación",
+     "en": 0.4
+    }
+   },
+   "sfx": [
+    {
+     "efecto": "viento",
+     "palabra": "aire"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "¿Por qué vivir bajo tierra? Por las *invasiones*.",
+   "props": {
+    "titulo": "¿Por qué?",
+    "personajes": [
+     {
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "cabello": "largo",
+      "ropa": "#1d4ed8"
+     },
+     {
+      "pose": "cruzados",
+      "expresion": "asustado",
+      "cabello": "chino",
+      "ropa": "#15803d"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "tambor",
+     "palabra": "invasiones"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Cerraban cada piso con *puertas de piedra* gigantes.",
+   "props": {
+    "modo": "centro",
+    "items": [
+     {
+      "icono": "rock",
+      "texto": "500 kg"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "impacto",
+     "palabra": "piedra"
+    }
+   ]
+  },
+  {
+   "pieza": "TextoCinetico",
+   "narracion": "Que solo se podían mover *desde adentro*.",
+   "props": {
+    "frase": "Solo desde adentro",
+    "claves": [
+     "adentro"
+    ]
+   }
+  },
+  {
+   "pieza": "CorteTierra",
+   "narracion": "Y hoy siguen apareciendo *túneles* que nadie ha explorado.",
+   "props": {
+    "items": [
+     {
+      "texto": "¿?",
+      "x": 0.2,
+      "y": 0.3
+     },
+     {
+      "texto": "¿?",
+      "x": 0.75,
+      "y": 0.55
+     },
+     {
+      "texto": "¿?",
+      "x": 0.4,
+      "y": 0.9
+     }
+    ],
+    "suelo": "tierra"
+   }
+  },
+  {
+   "pieza": "MundoCorte",
+   "narracion": "¿Te atreverías a bajar *hasta el fondo*?",
+   "props": {
+    "superficie": "pueblo",
+    "cielo": "noche",
+    "niveles": 18,
+    "camara": [
+     {
+      "en": 0,
+      "x": 540,
+      "y": 700,
+      "zoom": 1
+     },
+     {
+      "en": 1,
+      "x": 540,
+      "y": 3400,
+      "zoom": 1.5
+     }
+    ],
+    "rotulo": {
+     "texto": "¿Bajarías?",
+     "en": 0.5
+    }
+   }
+  },
+  {
+   "pieza": "Portada",
+   "narracion": "Sígueme para más ciudades *perdidas*.",
+   "props": {
+    "titulo": "Sígueme",
+    "subtitulo": "más ciudades perdidas"
+   }
+  }
+ ]
+}

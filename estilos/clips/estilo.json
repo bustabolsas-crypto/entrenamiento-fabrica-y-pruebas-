@@ -1,0 +1,25 @@
+{
+  "id": "clips",
+  "nombre": "Clips de juego",
+  "descripcion": "Gameplay en vertical con fondo borroso, número de lugar, golpe de zoom en el momento fuerte y subtítulos grandes. Para tops de momentos y para historias con gameplay de fondo.",
+  "subtitulos": "karaoke",
+  "colorSubtitulos": "#ffd400",
+  "transiciones": [
+    "corte"
+  ],
+  "camaras": [
+    "fija"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.12,
+    "volumen": 0.5,
+    "sticker": "pop"
+  },
+  "propsPorDefecto": {},
+  "piezas": [
+    "ClipJuego"
+  ],
+  "efectos": [],
+  "onomatopeyas": false
+}

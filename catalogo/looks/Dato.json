@@ -1,0 +1,26 @@
+{
+  "id": "Dato",
+  "tipo": "looks",
+  "estilo": "bauhaus|memphis|synthwave|cinetico",
+  "descripcion": "Número grande que cuenta, con texto de contexto.",
+  "usarPara": "Cifras, porcentajes, años, resultados de trucos de mate.",
+  "props": {
+    "numero": "number",
+    "prefijo": "opcional",
+    "sufijo": "opcional",
+    "texto": "opcional, máx 50",
+    "decimales": "opcional",
+    "look": "opcional: bauhaus, memphis, synthwave u oscuro (normalmente lo pone el estilo)"
+  },
+  "ejemplo": {
+    "numero": 9702,
+    "texto": "99 × 98, en dos segundos"
+  },
+  "sfx": [
+    {
+      "efecto": "pop",
+      "frame": 6
+    }
+  ],
+  "subtitulosY": 1520
+}

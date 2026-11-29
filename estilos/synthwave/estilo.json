@@ -1,0 +1,35 @@
+{
+  "id": "synthwave",
+  "nombre": "Synthwave",
+  "descripcion": "Atardecer retro de los 80: sol a rayas, montañas, grilla neón rosa que avanza, letras cromadas. Nostalgia, música, tecnología retro.",
+  "subtitulos": "mayusculas",
+  "colorSubtitulos": "#ff3ea5",
+  "transiciones": [
+    "desenfoque",
+    "zoom",
+    "destello"
+  ],
+  "camaras": [
+    "empuje",
+    "flotar"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.28,
+    "volumen": 0.45,
+    "sticker": "pop"
+  },
+  "propsPorDefecto": {
+    "look": "synthwave"
+  },
+  "piezas": [
+    "Portada",
+    "Dato",
+    "Lista",
+    "TextoCinetico"
+  ],
+  "efectos": [
+    "grano",
+    "estrellas"
+  ]
+}

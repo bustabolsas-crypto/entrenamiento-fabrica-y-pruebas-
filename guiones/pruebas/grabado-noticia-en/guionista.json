@@ -1,0 +1,39 @@
+{
+ "titulo": "Maple Falls opens a giant new library",
+ "promesa": "a town just opened a library with 2 million books",
+ "pago": "lines 1 to 4",
+ "descripcionPost": "Maple Falls opened its new public library: 2 million books on 12 floors.",
+ "hashtags": [
+  "news",
+  "library",
+  "books"
+ ],
+ "espanolPermitido": [],
+ "frases": [
+  {
+   "narracion": "A small town just opened a library with *2 million* books.",
+   "muestra": "headline with a book icon",
+   "fuente": 1
+  },
+  {
+   "narracion": "It has *12 floors* in Maple Falls.",
+   "muestra": "building with floors stacking",
+   "fuente": 2
+  },
+  {
+   "narracion": "It cost *$85 million*, approved by voters in 2020.",
+   "muestra": "big number with a ballot box",
+   "fuente": 2
+  },
+  {
+   "narracion": "Construction took *6 years*.",
+   "muestra": "timeline 2020 to 2026",
+   "fuente": 1
+  },
+  {
+   "narracion": "*Follow* to understand the news every day.",
+   "muestra": "closing card",
+   "fuente": 0
+  }
+ ]
+}

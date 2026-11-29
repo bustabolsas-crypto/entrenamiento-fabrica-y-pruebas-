@@ -1,0 +1,39 @@
+{
+ "veo": [
+  "scene 1: cutaway of a town with floors below",
+  "scene 2: comic panels with ¡PUM! and ¿Y esto?"
+ ],
+ "escenas": [
+  {
+   "escena": 2,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": true,
+   "arreglo": "Comic sound and bubble are Spanish: use BAM! and What's this?"
+  },
+  {
+   "escena": 3,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": true,
+   "arreglo": "Label 'Sótano' is Spanish: Basement"
+  }
+ ],
+ "global": {
+  "gancho": true,
+  "promesa": true,
+  "ritmo": true,
+  "creible": true,
+  "variedad": true,
+  "cierre": true,
+  "explica": true,
+  "nativo": false
+ },
+ "problemas": [
+  "Scene 2 and 3 have Spanish on screen.",
+  "Scene 9 'Why to live underground?' is not natural English."
+ ],
+ "leccion": "Comic sound effects and speech bubbles must be written in English too (BAM!, not ¡PUM!)."
+}

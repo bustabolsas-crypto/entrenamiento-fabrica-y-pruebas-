@@ -1,0 +1,20 @@
+{
+  "_nota": "Fuentes del buscador de noticias (npm run noticias). Solo medios grandes con feed RSS público y fecha en cada nota. 'dominio' = el link de cada nota TIENE que ser de ese dominio (si no, se descarta: así nadie cuela un link de otro lado). Para probar cuáles responden: npm run noticias -- --probar-fuentes. Si una deja de servir, pon \"activa\": false.",
+  "horas": 30,
+  "minFuentes": 2,
+  "excluir": ["horóscopo", "lotería", "minuto a minuto", "en vivo:", "en directo", "opinión", "columna", "podcast", "receta", "crucigrama", "patrocinado", "esquela"],
+  "fuentes": [
+    { "id": "bbc_mundo", "medio": "BBC Mundo", "url": "https://feeds.bbci.co.uk/mundo/rss.xml", "dominio": "bbc.com", "region": "mundo" },
+    { "id": "dw_espanol", "medio": "DW Español", "url": "https://rss.dw.com/xml/rss-sp-all", "dominio": "dw.com", "region": "mundo" },
+    { "id": "france24", "medio": "France 24", "url": "https://www.france24.com/es/rss", "dominio": "france24.com", "region": "mundo" },
+    { "id": "euronews", "medio": "Euronews", "url": "https://es.euronews.com/rss", "dominio": "euronews.com", "region": "mundo" },
+    { "id": "cnn_espanol", "medio": "CNN en Español", "url": "https://cnnespanol.cnn.com/feed/", "dominio": "cnn.com", "region": "mundo" },
+    { "id": "elpais_america", "medio": "El País", "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada", "dominio": "elpais.com", "region": "mundo" },
+    { "id": "europapress", "medio": "Europa Press", "url": "https://www.europapress.es/rss/rss.aspx", "dominio": "europapress.es", "region": "mundo" },
+    { "id": "infobae", "medio": "Infobae", "url": "https://www.infobae.com/arc/outboundfeeds/rss/", "dominio": "infobae.com", "region": "mundo" },
+    { "id": "el_universal", "medio": "El Universal", "url": "https://www.eluniversal.com.mx/arc/outboundfeeds/rss/?outputType=xml", "dominio": "eluniversal.com.mx", "region": "mexico" },
+    { "id": "el_financiero", "medio": "El Financiero", "url": "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml", "dominio": "elfinanciero.com.mx", "region": "mexico" },
+    { "id": "expansion", "medio": "Expansión", "url": "https://expansion.mx/rss", "dominio": "expansion.mx", "region": "mexico" },
+    { "id": "la_jornada", "medio": "La Jornada", "url": "https://www.jornada.com.mx/rss/edicion.xml", "dominio": "jornada.com.mx", "region": "mexico" }
+  ]
+}

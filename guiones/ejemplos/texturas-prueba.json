@@ -1,0 +1,75 @@
+{
+  "cuenta": "datos_que_no_sabias",
+  "estilo": "vangogh",
+  "titulo": "Prueba de texturas pintadas",
+  "escenas": [
+    {
+      "pieza": "Portada",
+      "narracion": "Van Gogh pintó esta noche *desde una ventana*.",
+      "props": {
+        "titulo": "La noche estrellada",
+        "subtitulo": "pintada desde una ventana"
+      }
+    },
+    {
+      "pieza": "TextoCinetico",
+      "narracion": "Y el cielo se mueve *como un remolino*.",
+      "props": {
+        "frase": "El cielo se mueve como un remolino",
+        "claves": [
+          "remolino"
+        ]
+      }
+    },
+    {
+      "pieza": "Portada",
+      "narracion": "Ahora, *tu cerebro* contra esta ilusión.",
+      "props": {
+        "titulo": "Tu cerebro",
+        "subtitulo": "contra esta ilusión",
+        "look": "psicodelico"
+      },
+      "filtro": "ondas"
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "El noventa por ciento ve *colores* que no están ahí.",
+      "props": {
+        "numero": 90,
+        "sufijo": "%",
+        "texto": "ve colores que no están",
+        "look": "psicodelico"
+      },
+      "filtro": "ondas"
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Los filtros también sirven *en otros estilos*: acuarela.",
+      "props": {
+        "look": "cartoon",
+        "personajes": [
+          {
+            "cabello": "coleta",
+            "colorCabello": "#a0522d",
+            "ropa": "#22c55e",
+            "piel": "clara",
+            "pose": "saludar",
+            "expresion": "feliz"
+          }
+        ]
+      },
+      "filtro": "acuarela"
+    },
+    {
+      "pieza": "CifraNeon",
+      "narracion": "O cinta *VHS* de hace treinta años.",
+      "props": {
+        "numero": 30,
+        "prefijo": " ",
+        "detalle": "años de la cinta VHS",
+        "tono": "azul"
+      },
+      "filtro": "vhs"
+    }
+  ]
+}

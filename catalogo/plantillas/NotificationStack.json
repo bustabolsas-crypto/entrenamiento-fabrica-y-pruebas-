@@ -1,0 +1,25 @@
+{
+  "id": "NotificationStack",
+  "tipo": "plantilla",
+  "descripcion": "Notificaciones de celular apiladas tipo pantalla de bloqueo.",
+  "usarPara": "Mensajes que llegan, avisos, chats, alertas.",
+  "props": {
+    "notificaciones": "[{nombre: string, mensaje: string, hora: \"9:41\"}] de 3 a 5"
+  },
+  "ejemplo": {
+    "notificaciones": [
+      {
+        "nombre": "Banco",
+        "mensaje": "Cargo aprobado",
+        "hora": "9:41"
+      }
+    ]
+  },
+  "subtitulosY": 1700,
+  "sfx": [
+    {
+      "efecto": "ding",
+      "frame": 6
+    }
+  ]
+}

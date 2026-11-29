@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- rebanada de pan compacta, sin agujeritos (pan sin reposar: duro y apelmazado) -->
+  <path d="M18 112 L18 58 Q8 52 10 38 Q14 16 40 14 Q52 6 64 10 Q76 6 88 14 Q114 16 118 38 Q120 52 110 58 L110 112 Q110 120 102 120 L26 120 Q18 120 18 112 Z" fill="#8c5a2b" stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M28 108 L28 56 Q20 50 21 40 Q24 26 42 24 Q53 17 64 20 Q75 17 86 24 Q104 26 107 40 Q108 50 100 56 L100 108 Q100 111 97 111 L31 111 Q28 111 28 108 Z" fill="#d9bf8a"/>
+  <path d="M40 70 L52 82 M70 60 L64 74 L76 86" fill="none" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round"/>
+</svg>

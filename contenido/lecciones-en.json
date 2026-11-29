@@ -1,0 +1,51 @@
+[
+  {
+    "texto": "Never leave a piece still for more than 4 seconds: if the line is long, split it into two scenes with different images.",
+    "veces": 1,
+    "origen": "Derinkuyu video (2026-11-24), English pack",
+    "fija": true,
+    "idioma": "en"
+  },
+  {
+    "texto": "If the topic is a place (city, cave, building, island), SHOW it: MundoCorte for buildings or cities from the inside, CorteTierra for what's underground, Mundo3D for places, Recorrido for trips. Don't tell it with text.",
+    "veces": 1,
+    "origen": "Derinkuyu video (2026-11-24), English pack",
+    "fija": true,
+    "idioma": "en"
+  },
+  {
+    "texto": "A lone number on screen shows nothing: pair it with what it stands for (people, floors, feet) using Objetos, MundoCorte or a side-by-side.",
+    "veces": 1,
+    "origen": "Derinkuyu video (2026-11-24), English pack",
+    "fija": true,
+    "idioma": "en"
+  },
+  {
+    "texto": "On-screen text never repeats what the voice is saying (the voice is already in the captions): 4 key words max.",
+    "veces": 1,
+    "origen": "Derinkuyu video (2026-11-24), English pack",
+    "fija": true,
+    "idioma": "en"
+  },
+  {
+    "texto": "Keep 3 visual worlds max per video (same kind of background and characters) and alternate the main place with close-ups, objects or characters walking; no piece in more than 4 of every 10 scenes.",
+    "veces": 1,
+    "origen": "independent reviewer, Derinkuyu with the agency (2026-11-25), English pack",
+    "fija": true,
+    "idioma": "en"
+  },
+  {
+    "texto": "If the voice tells an action (throw, close, invade, fall), show it happening: characters walking, things moving, a door rolling shut. People standing still don't count.",
+    "veces": 1,
+    "origen": "Derinkuyu video (2026-11-24), English pack",
+    "fija": true,
+    "idioma": "en"
+  },
+  {
+    "texto": "Write every on-screen word in English even when the catalog example is in Spanish: catalog notes are internal, never copy their wording.",
+    "veces": 1,
+    "origen": "language guard (2026-11-28)",
+    "fija": true,
+    "idioma": "en"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "id": "Lista",
+  "tipo": "looks",
+  "estilo": "bauhaus|memphis|synthwave|cinetico",
+  "descripcion": "Título y de 3 a 5 puntos que entran uno por uno.",
+  "usarPara": "Pasos, tips, trucos, razones, tops.",
+  "props": {
+    "titulo": "string, máx 26",
+    "items": "string[] de 3 a 5, cada uno máx 34",
+    "look": "opcional: bauhaus, memphis, synthwave u oscuro (normalmente lo pone el estilo)"
+  },
+  "ejemplo": {
+    "titulo": "El truco del 99",
+    "items": [
+      "Réstale 1 al otro número",
+      "Pega el 100 menos ese número",
+      "Listo: 99 × 98 = 9,702"
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "click",
+      "frame": 8
+    }
+  ],
+  "subtitulosY": 1520
+}

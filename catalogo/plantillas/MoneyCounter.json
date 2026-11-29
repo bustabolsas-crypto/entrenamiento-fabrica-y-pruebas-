@@ -1,0 +1,20 @@
+{
+  "id": "MoneyCounter",
+  "tipo": "plantilla",
+  "descripcion": "Contador de dinero grande en verde con 3 mini tarjetas de contexto.",
+  "usarPara": "Dinero ganado, perdido, ahorrado, fortunas.",
+  "props": {
+    "valor": "number",
+    "etiqueta": "string corta"
+  },
+  "ejemplo": {
+    "valor": 48000,
+    "etiqueta": "Recuperado"
+  },
+  "sfx": [
+    {
+      "efecto": "monedas",
+      "frame": 10
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "OrbitaAgentes",
+  "tipo": "techui",
+  "estilo": "techui",
+  "descripcion": "Orbe central brillante con 3 a 6 satélites girando, cada uno con etiqueta; pueden recibir una palomita verde.",
+  "usarPara": "Sistemas con partes: un agente por tarea, equipos, herramientas alrededor de algo, ecosistemas.",
+  "props": {
+    "centro": "opcional, {icono?, color?, etiqueta?}",
+    "satelites": "[{etiqueta: string corta, color?, icono?}] de 3 a 6",
+    "textoAcento": "opcional, frase corta en cursiva, máx 24 caracteres",
+    "checks": "opcional boolean: palomitas verdes a la mitad de la escena",
+    "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+    "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+  },
+  "ejemplo": {
+    "satelites": [
+      {
+        "etiqueta": "agente · tarea 1"
+      },
+      {
+        "etiqueta": "agente · tarea 2"
+      },
+      {
+        "etiqueta": "agente · tarea 3"
+      }
+    ],
+    "textoAcento": "un agente por tarea",
+    "checks": true
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh",
+      "frame": 4
+    }
+  ],
+  "subtitulosY": 1330
+}

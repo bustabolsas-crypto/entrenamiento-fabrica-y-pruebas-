@@ -1,0 +1,157 @@
+// Estilos: cómo se ve y se oye un video (subtítulos, transiciones, cámara, efectos de sonido).
+// Cada estilo vive en estilos/<id>/estilo.json + RECETA.md. Una cuenta elige su estilo en config/cuentas.json
+// ("estilo": "basico") y un guion puede cambiarlo con "estilo".
+import { idiomaDelGuion } from './idioma.js';
+import fs from 'fs';
+import path from 'path';
+import { RUTAS } from './rutas.js';
+
+const DIR_ESTILOS = path.join(RUTAS.raiz, 'estilos');
+const DIR_SFX = path.join(RUTAS.public, 'sfx');
+const EFECTOS_QUE_SACUDEN = new Set(['golpe', 'impacto', 'sello', 'explosion', 'trueno', 'braam', 'juego-impact', 'juego-boss']);
+
+export const cargarEstilo = (id = 'basico') => {
+  const archivo = path.join(DIR_ESTILOS, id, 'estilo.json');
+  if (!fs.existsSync(archivo)) {
+    const hay = fs.existsSync(DIR_ESTILOS) ? fs.readdirSync(DIR_ESTILOS).join(', ') : 'ninguno';
+    throw new Error(`No existe el estilo "${id}". Estilos disponibles: ${hay}`);
+  }
+  return JSON.parse(fs.readFileSync(archivo, 'utf8'));
+};
+
+export const listarEstilos = () =>
+  fs.existsSync(DIR_ESTILOS) ? fs.readdirSync(DIR_ESTILOS).filter((d) => fs.existsSync(path.join(DIR_ESTILOS, d, 'estilo.json'))) : [];
+
+const normalizar = (s) =>
+  String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ]/g, '');
+
+/** "Pasa las *trescientas mil*." -> { limpia: "Pasa las trescientas mil.", enfasis: [["trescientas","mil"]] } (frases) */
+export const prepararNarracion = (texto) => {
+  const enfasis = [];
+  for (const m of String(texto).matchAll(/\*([^*]+)\*/g)) {
+    const frase = m[1].split(/\s+/).map(normalizar).filter(Boolean);
+    if (frase.length) enfasis.push(frase);
+  }
+  return { limpia: String(texto).replace(/\*/g, ''), enfasis };
+};
+
+/** Marca enfasis: true en las palabras de UNA escena donde aparece cada frase completa, en orden. */
+export const marcarEnfasis = (palabras, frases) => {
+  const out = palabras.map((p) => ({ ...p }));
+  const norm = out.map((p) => normalizar(p.texto));
+  let desde = 0;
+  for (const frase of frases) {
+    for (let i = desde; i + frase.length <= norm.length; i++) {
+      if (frase.every((w, k) => norm[i + k] === w)) {
+        for (let k = 0; k < frase.length; k++) out[i + k].enfasis = true;
+        desde = i + frase.length;
+        break;
+      }
+    }
+  }
+  return out;
+};
+
+// Un efecto puede ser .wav (los nuestros) u .ogg (los de juego de Kenney, CC0)
+const archivoSfx = (nombre) => ['wav', 'ogg', 'mp3'].map((x) => `${nombre}.${x}`).find((f) => fs.existsSync(path.join(DIR_SFX, f)));
+const existeSfx = (nombre) => !!archivoSfx(nombre);
+export const listaSfx = () => (fs.existsSync(DIR_SFX) ? [...new Set(fs.readdirSync(DIR_SFX).map((f) => f.replace(/\.(wav|ogg|mp3)$/, '')))].sort() : []);
+
+/**
+ * Decide transición, cámara, efectos y sacudidas de cada escena.
+ * escenasT: escenas con tiempos (inicio/duracion en frames); palabrasPorEscena: tiempos relativos a cada escena (s).
+ */
+const ONOMATOPEYAS = { ding: '¡DING!', golpe: '¡PUM!', impacto: '¡PAF!', boing: '¡BOING!', explosion: '¡BUM!', pop: '¡POP!', zap: '¡ZAS!', caida: '¡CATAPLUM!', timbre: '¡RING!', platillo: '¡TSSS!', salto: '¡HOP!', trueno: '¡CRASH!' };
+// en inglés sin ¡ y con las del cómic gringo (error real: "¡POP!" salía en un video en inglés y el OCR no vio el ¡)
+const ONOMATOPEYAS_EN = { ding: 'DING!', golpe: 'BAM!', impacto: 'POW!', boing: 'BOING!', explosion: 'BOOM!', pop: 'POP!', zap: 'ZAP!', caida: 'CRASH!', timbre: 'RING!', platillo: 'TSSS!', salto: 'HOP!', trueno: 'CRASH!' };
+
+export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEscena, fps = 30 }) => {
+  const fichas = Object.fromEntries((indice?.piezas || []).map((p) => [p.id, p]));
+  const efectos = [];
+  const avisos = [];
+  const sfxCfg = estilo.sfx || {};
+
+  const escenas = escenasT.map((e, i) => {
+    const g = guion.escenas[i];
+    const transicion = g.transicion || estilo.transiciones?.[i % (estilo.transiciones.length || 1)] || 'corte';
+    const camara = g.camara || estilo.camaras?.[i % (estilo.camaras.length || 1)] || 'empuje';
+    const sacudidas = [];
+
+    const agregar = (efecto, frameRel, volumen) => {
+      if (!existeSfx(efecto)) { avisos.push(`Escena ${i + 1}: no existe el efecto "${efecto}"`); return; }
+      const f = Math.max(0, Math.min(e.duracion - 1, Math.round(frameRel)));
+      efectos.push({ archivo: `sfx/${archivoSfx(efecto)}`, frame: e.inicio + f, volumen: volumen ?? sfxCfg.volumen ?? 0.45 });
+      if (EFECTOS_QUE_SACUDEN.has(efecto) && !g.sinSacudida) sacudidas.push(f);
+    };
+
+    // Whoosh en cada cambio de escena (menos en cortes secos y en la primera)
+    if (i > 0 && transicion !== 'corte' && sfxCfg.transicion) agregar(sfxCfg.transicion, 0, sfxCfg.volumenTransicion ?? 0.3);
+
+    // Efectos que trae la pieza por defecto (ficha del catálogo)
+    if (!g.sinSfxPieza) for (const s of fichas[e.pieza]?.sfx || []) agregar(s.efecto, s.frame ?? 0, s.volumen);
+
+    // Efectos pedidos en el guion: en un segundo exacto o cuando la voz dice una palabra
+    for (const s of g.sfx || []) {
+      let seg = s.en ?? 0;
+      if (s.palabra) {
+        const objetivo = normalizar(s.palabra);
+        const p = (palabrasPorEscena[i] || []).find((w) => normalizar(w.texto) === objetivo);
+        if (p) seg = p.inicio;
+        else avisos.push(`Escena ${i + 1}: la palabra "${s.palabra}" no está en la narración; el efecto va al inicio`);
+      }
+      agregar(s.efecto, seg * fps, s.volumen);
+    }
+
+    // Stickers: en un segundo exacto o cuando la voz dice una palabra
+    const stickers = (g.stickers || []).map((st) => {
+      let seg = st.en ?? 0.4;
+      if (st.palabra) {
+        const p = (palabrasPorEscena[i] || []).find((w) => normalizar(w.texto) === normalizar(st.palabra));
+        if (p) seg = p.inicio;
+      }
+      const { en, palabra, ...resto } = st;
+      // en un acercamiento las cabezas llenan la pantalla: la etiqueta sube arriba de todo (antes tapaba la gorra)
+      if (g.encuadre && g.encuadre.tipo !== 'general' && g.pieza === 'EscenaPersonajes') resto.y = Math.min(resto.y ?? 400, 190);
+      return { ...resto, frame: Math.max(0, Math.min(e.duracion - 1, Math.round(seg * fps))) };
+    });
+    // Cada sticker suena como un sello si el estilo no dice otra cosa
+    for (const st of stickers) if (sfxCfg.sticker !== null && st.variante !== 'onomatopeya') agregar(sfxCfg.sticker || 'sello', st.frame, 0.35);
+    // Onomatopeyas de cómic: cuando suena un "ding", "golpe", "boing"... sale el letrero solo (si el estilo lo quiere)
+    if (estilo.onomatopeyas) {
+      for (const s of g.sfx || []) {
+        const texto = (idiomaDelGuion(guion) === 'en' ? ONOMATOPEYAS_EN : ONOMATOPEYAS)[s.efecto];
+        if (!texto || g.sinOnomatopeya) continue;
+        let seg = s.en ?? 0;
+        if (s.palabra) { const w = (palabrasPorEscena[i] || []).find((x) => normalizar(x.texto) === normalizar(s.palabra)); if (w) seg = w.inicio; }
+        const k = stickers.length;
+        // que quepa completa a lo ancho (error real: "¡BOING" sin el signo final)
+        const ancho = String(texto).length * 85 + 60;
+        const versus = g.pieza === 'Objetos' && g.props?.modo === 'versus';
+        const xo = Math.max(ancho / 2 + 30, Math.min(1050 - ancho / 2, g.pieza === 'Microbios' || versus ? 300 : k % 2 ? 300 : 760));
+        stickers.push({ texto, variante: 'onomatopeya', color: k % 2 ? 'amarillo' : 'ambar', x: xo, y: g.pieza === 'Microbios' ? 1250 : versus ? 780 : g.pieza !== 'EscenaPersonajes' ? 240 : g.encuadre && g.encuadre.tipo !== 'general' ? 1230 : g.props?.globo ? (g.props?.titulo ? 640 : 165) : 270 + (k % 3) * 50, // lejos de las cabezas // con globo va arriba de él (antes se encimaban)
+           rotacion: k % 2 ? -10 : 8, tamano: 72,
+          frame: Math.max(0, Math.min(e.duracion - 1, Math.round(seg * fps))) });
+      }
+    }
+
+    // Color de los subtítulos según el tono de la escena (si el estilo lo define)
+    const colorSubtitulos = estilo.colorSubtitulosPorTono?.[g.props?.tono] ?? (estilo.colorSubtitulosPorTono && g.props?.numero < 0 ? estilo.colorSubtitulosPorTono.rojo : undefined);
+
+    // Props que el estilo pone a todas las escenas (ej. look: 'bauhaus'); las del guion mandan.
+    const props = { ...(estilo.propsPorDefecto || {}), ...(e.props || {}) };
+
+    // Efectos visuales: los del guion reemplazan a los del estilo; "efectosExtra" se suman.
+    const efectosVisuales = [...(g.efectos ?? estilo.efectos ?? []), ...(g.efectosExtra ?? [])];
+
+    // Objetos (y cualquier lista "items"): cada uno puede aparecer cuando la voz dice su `palabra`
+    if (Array.isArray(props?.items))
+      props.items = props.items.map((it) => {
+        if (!it?.palabra) return it;
+        const p = (palabrasPorEscena[i] || []).find((w) => normalizar(w.texto) === normalizar(it.palabra));
+        return p ? { ...it, aparece: p.inicio } : it;
+      });
+    return { ...e, props, transicion, camara, sacudidas, stickers, colorSubtitulos, efectos: efectosVisuales, filtro: g.filtro ?? estilo.filtro, encuadre: g.encuadre };
+  });
+
+  return { escenas, efectos, avisos };
+};

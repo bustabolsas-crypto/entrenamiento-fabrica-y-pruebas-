@@ -1,0 +1,31 @@
+{
+  "id": "ClipJuego",
+  "tipo": "clips",
+  "estilo": "clips",
+  "descripcion": "Un pedazo de un video de juego (gameplay) en vertical: el video horizontal grande al centro con su copia borrosa de fondo (o recortado a pantalla completa), número de lugar (#3), título arriba, golpe de zoom con destello en el momento fuerte y barra de avance. En horizontal (YouTube 16:9) el clip llena la pantalla, el número va arriba a la izquierda y el título como rótulo abajo los primeros 3 s.",
+  "usarPara": "Canales de clips: tops de momentos (\"los 6 momentos más locos\"), un momento solo, o una historia narrada con gameplay de fondo. Lo arma `npm run clips` a partir de una carpeta de videos.",
+  "props": {
+    "src": "ruta dentro de public/ (la pone npm run clips)",
+    "desde": "opcional, segundo del video donde empieza",
+    "pico": "opcional, segundo dentro del clip del momento fuerte (golpe de zoom)",
+    "numero": "opcional, lugar en el top",
+    "titulo": "opcional, texto grande arriba",
+    "encuadre": "opcional: relleno (horizontal + fondo borroso) | recorte (pantalla completa) | cara (sigue la cara de quien habla; con camino y aspecto que pone npm run clips). En horizontal se ignora: llena la pantalla.",
+    "volumen": "opcional, volumen del juego 0 a 1 (0.7)",
+    "color": "opcional, color de acento (#ffd400)",
+    "aviso": "opcional, aviso de clip pagado que pide la campaña (ej. \"#ad · Clip pagado\"); se ve todo el clip, debajo del video",
+    "camino": "opcional (lo pone npm run clips con encuadre cara): [[segundo, centro 0-1], ...]",
+    "aspecto": "opcional (lo pone npm run clips): ancho/alto del video original"
+  },
+  "sfx": [],
+  "ejemplo": {
+    "src": "clips/ejemplo/partida.mp4",
+    "desde": 12,
+    "pico": 3,
+    "numero": 3
+  },
+  "formatos": [
+    "vertical",
+    "horizontal"
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "cuenta": "datos_que_no_sabias",
+  "estilo": "cartoon",
+  "titulo": "Por qué las vías del tren tienen huecos",
+  "escenas": [
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "¿Te has fijado que las vías del tren tienen *huecos*?",
+      "props": {
+        "look": "cartoon",
+        "lugar": "campo",
+        "fuga": {
+          "tipo": "via",
+          "lado": "centro",
+          "movil": {
+            "icono": "locomotive",
+            "en": 0.2,
+            "dura": 2.6
+          },
+          "huecos": true
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "picos",
+            "bigote": true,
+            "ropa": "#e63946",
+            "pantalon": "#1d3557",
+            "pose": "senalar",
+            "expresion": "sorprendido",
+            "x": 0.24
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "ding",
+          "palabra": "huecos"
+        }
+      ]
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Dos ingenieros hicieron vías: uno las dejó pegaditas, y el otro con *huecos*.",
+      "enfocar": [
+        0,
+        1
+      ],
+      "props": {
+        "look": "cartoon",
+        "lugar": "campo",
+        "plano": "abierto",
+        "lejos": {
+          "icono": "factory"
+        },
+        "fuga": {
+          "tipo": "via",
+          "lado": "centro",
+          "huecos": false
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "casco": "#ffd23f",
+            "ropa": "#3a86ff",
+            "pantalon": "#1d3557",
+            "accion": "martillar",
+            "expresion": "feliz",
+            "x": 0.26
+          },
+          {
+            "cuerpo": "palito",
+            "cabello": "picos",
+            "bigote": true,
+            "ropa": "#e63946",
+            "pantalon": "#1d3557",
+            "accion": "medir",
+            "expresion": "feliz",
+            "x": 0.74
+          }
+        ]
+      },
+      "stickers": [
+        {
+          "texto": "RIVALES",
+          "palabra": "ingenieros",
+          "x": 540,
+          "y": 300,
+          "color": "rojo"
+        }
+      ]
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Todo el pueblo se burló del de los huecos: ¡dejó su trabajo *incompleto*!",
+      "enfocar": 1,
+      "props": {
+        "look": "cartoon",
+        "lugar": "pueblo",
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "largo",
+            "colorCabello": "#9a9a9a",
+            "lentes": true,
+            "mandil": "#ff8fab",
+            "ropa": "#ffb4a2",
+            "pose": "senalar",
+            "expresion": "feliz",
+            "x": 0.3
+          },
+          {
+            "cuerpo": "palito",
+            "cabello": "picos",
+            "bigote": true,
+            "ropa": "#e63946",
+            "pantalon": "#1d3557",
+            "expresion": "triste",
+            "x": 0.72
+          }
+        ],
+        "globo": {
+          "de": 0,
+          "texto": "¡Le faltan pedazos!"
+        }
+      },
+      "sfx": [
+        {
+          "efecto": "boing",
+          "palabra": "incompleto"
+        }
+      ]
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Y las vías pegaditas del otro ganaron el *premio* del pueblo.",
+      "props": {
+        "look": "cartoon",
+        "lugar": "pueblo",
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "casco": "#ffd23f",
+            "ropa": "#3a86ff",
+            "pantalon": "#1d3557",
+            "pose": "levantar",
+            "expresion": "feliz",
+            "sostiene": {
+              "icono": "trophy",
+              "tamano": 140
+            },
+            "x": 0.5
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "exito",
+          "palabra": "premio"
+        }
+      ],
+      "stickers": [
+        {
+          "texto": "GANADOR",
+          "palabra": "premio",
+          "x": 790,
+          "y": 360,
+          "color": "verde"
+        }
+      ]
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Pero llegó el verano, y el acero *crece* cuando se calienta.",
+      "props": {
+        "look": "cartoon",
+        "lugar": "campo",
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "casco": "#ffd23f",
+            "ropa": "#3a86ff",
+            "pantalon": "#1d3557",
+            "expresion": "asustado",
+            "sostiene": {
+              "icono": "thermometer",
+              "tamano": 150
+            },
+            "x": 0.42
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "subida",
+          "palabra": "crece"
+        }
+      ],
+      "stickers": [
+        {
+          "texto": "45 °C",
+          "palabra": "verano",
+          "x": 800,
+          "y": 380,
+          "color": "rojo"
+        }
+      ]
+    },
+    {
+      "pieza": "DiagramaCenital",
+      "narracion": "Las pegaditas no tenían espacio y se *torcieron*; las otras solo cerraron sus huecos.",
+      "props": {
+        "lineas": [
+          {
+            "forma": "recta",
+            "color": "#3a86ff",
+            "etiqueta": "PEGADITAS",
+            "x": 0.3,
+            "dibujar": false,
+            "nodos": true
+          },
+          {
+            "forma": "tramos",
+            "color": "#e63946",
+            "etiqueta": "CON HUECOS",
+            "x": 0.7,
+            "dibujar": false
+          }
+        ],
+        "deformar": {
+          "linea": [
+            0,
+            1
+          ],
+          "en": 0.8,
+          "tipo": "calor"
+        },
+        "insignias": [
+          {
+            "texto": "CALIENTE",
+            "en": 0.8,
+            "x": 540,
+            "y": 330,
+            "color": "#e85d04"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "crujido-puerta",
+          "palabra": "torcieron"
+        }
+      ]
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Ningún tren podía pasar por las vías *torcidas*.",
+      "props": {
+        "look": "cartoon",
+        "lugar": "campo",
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "casco": "#ffd23f",
+            "ropa": "#3a86ff",
+            "pantalon": "#1d3557",
+            "accion": "arreglar",
+            "expresion": "asustado",
+            "x": 0.25
+          }
+        ],
+        "fuga": {
+          "tipo": "via",
+          "lado": "centro",
+          "torcida": true
+        }
+      },
+      "sfx": [
+        {
+          "efecto": "golpe",
+          "palabra": "torcidas"
+        }
+      ]
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Y por las de huecos, el tren pasó sin *problema*.",
+      "props": {
+        "look": "cartoon",
+        "lugar": "campo",
+        "fuga": {
+          "tipo": "via",
+          "lado": "centro",
+          "movil": {
+            "icono": "locomotive",
+            "en": 0.1,
+            "dura": 2.2
+          },
+          "huecos": true
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "picos",
+            "bigote": true,
+            "ropa": "#e63946",
+            "pantalon": "#1d3557",
+            "pose": "celebrar",
+            "expresion": "feliz",
+            "x": 0.2
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "victoria",
+          "palabra": "problema"
+        }
+      ]
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Ese *tacatá* que hace el tren es el sonido de esos huecos.",
+      "props": {
+        "look": "cartoon",
+        "lugar": "campo",
+        "plano": "abierto",
+        "fuga": {
+          "tipo": "via",
+          "lado": "centro",
+          "movil": {
+            "icono": "locomotive",
+            "en": 0,
+            "dura": 3
+          },
+          "huecos": true
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "largo",
+            "colorCabello": "#9a9a9a",
+            "lentes": true,
+            "mandil": "#ff8fab",
+            "ropa": "#ffb4a2",
+            "accion": "aplaudir",
+            "expresion": "feliz",
+            "x": 0.2
+          },
+          {
+            "cuerpo": "palito",
+            "cabello": "picos",
+            "bigote": true,
+            "ropa": "#e63946",
+            "pantalon": "#1d3557",
+            "pose": "saludar",
+            "expresion": "feliz",
+            "x": 0.8
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "tic",
+          "palabra": "tacatá"
+        }
+      ],
+      "stickers": [
+        {
+          "texto": "¡TACATÁ!",
+          "variante": "onomatopeya",
+          "palabra": "tacatá",
+          "x": 540,
+          "y": 360,
+          "color": "amarillo"
+        }
+      ]
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "¿Lo sabías? Síguenos para más *ingeniería* escondida.",
+      "props": {
+        "look": "cartoon",
+        "lugar": "campo",
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "picos",
+            "bigote": true,
+            "ropa": "#e63946",
+            "pantalon": "#1d3557",
+            "pose": "saludar",
+            "expresion": "feliz",
+            "x": 0.3
+          },
+          {
+            "cuerpo": "palito",
+            "casco": "#ffd23f",
+            "ropa": "#3a86ff",
+            "pantalon": "#1d3557",
+            "pose": "pensar",
+            "expresion": "neutral",
+            "x": 0.72
+          }
+        ]
+      }
+    }
+  ]
+}

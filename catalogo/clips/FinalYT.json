@@ -1,0 +1,18 @@
+{
+  "id": "FinalYT",
+  "tipo": "clips",
+  "estilo": "clips",
+  "formatos": ["horizontal"],
+  "sinSubtitulos": true,
+  "descripcion": "Pantalla final de YouTube (solo horizontal): \"¡SUSCRÍBETE!\" grande y una pregunta para comentarios a la izquierda, con huecos libres para los elementos de YouTube (2 videos sugeridos de 560×315 a la derecha y el botón redondo de suscribirse). Fondo: un clip borroso. Sin subtítulos: el texto ya está en pantalla.",
+  "usarPara": "La última escena de todo video largo horizontal. Debe durar de 8 a 20 s (YouTube pide mínimo 5 s para la pantalla final).",
+  "props": {
+    "texto": "opcional, grande (\"¡SUSCRÍBETE!\")",
+    "pregunta": "opcional, para comentarios",
+    "src": "opcional: clip de fondo (clips/…mp4), distinto de los que ya salieron",
+    "desde": "opcional: segundo del clip",
+    "color": "opcional (#ffd400)"
+  },
+  "sfx": [{ "efecto": "whoosh", "frame": 0 }],
+  "ejemplo": { "pregunta": "¿Cuál fue tu favorito? Déjalo en los comentarios" }
+}

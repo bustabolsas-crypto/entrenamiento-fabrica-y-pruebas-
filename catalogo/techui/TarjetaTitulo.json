@@ -1,0 +1,32 @@
+{
+  "id": "TarjetaTitulo",
+  "tipo": "techui",
+  "estilo": "techui",
+  "descripcion": "Tarjeta de vidrio con ícono, nombre grande y subtítulo; abajo un orbe con etiquetas opcionales.",
+  "usarPara": "Presentar el nombre de algo: \"se llama X\", producto, herramienta, concepto.",
+  "props": {
+    "titulo": "string, máx 16 caracteres",
+    "subtitulo": "opcional, máx 32 caracteres",
+    "icono": "opcional: rayo, estrella, codigo, robot, check, reloj, candado, chispa, carpeta, cerebro, cohete, dinero, grafica, usuario",
+    "etiquetaEsquina": "opcional",
+    "etiquetasOrbe": "opcional, string[] de 2 a 4",
+    "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+    "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+  },
+  "ejemplo": {
+    "titulo": "Superpoderes",
+    "subtitulo": "un complemento para tu IA",
+    "icono": "rayo",
+    "etiquetasOrbe": [
+      "pregunta",
+      "planea"
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "impacto",
+      "frame": 2
+    }
+  ],
+  "subtitulosY": 1330
+}

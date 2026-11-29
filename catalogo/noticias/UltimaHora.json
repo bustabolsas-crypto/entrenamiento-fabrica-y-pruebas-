@@ -1,0 +1,39 @@
+{
+  "id": "UltimaHora",
+  "tipo": "noticias",
+  "estilo": "noticias",
+  "descripcion": "Titular de noticiero: barra roja \"ÚLTIMA HORA\" que barre la pantalla, el titular palabra por palabra, lugar y fecha con pin, el mapa del país detrás y una cinta de noticias que corre abajo. Sin personas.",
+  "usarPara": "El gancho de una noticia del día: el hecho en 3 a 7 palabras. También para \"y esto acaba de pasar\" a mitad del video.",
+  "props": {
+    "titular": "string, máx 30 (NO repitas la frase de la voz: 2 a 4 palabras que agreguen algo)",
+    "lugar": "opcional, ej. \"Ciudad de México\"",
+    "fecha": "opcional, ej. \"26 NOV 2026\"",
+    "pais": "opcional: código de 2 letras para el mapa de fondo",
+    "seccion": "opcional (default ÚLTIMA HORA), ej. \"EN DESARROLLO\"",
+    "cinta": "opcional string[] de 2 a 4 frases cortas para la cinta de abajo",
+    "tono": "opcional (default rojo): verde, rojo, ambar, azul",
+    "icono": "opcional: objeto protagonista grande al centro (ícono de la biblioteca, ej. \"briefcase\", \"oil drum\", \"bandera:mx\"). Úsalo en el gancho para que se VEA de qué se habla",
+    "insignia": "opcional {icono}: ícono chico encima del principal para distinguirlo (maletín + \"radioactive\" = maletín nuclear)"
+  },
+  "ejemplo": {
+    "titular": "Cumbre de tres potencias",
+    "lugar": "China",
+    "fecha": "19 NOV 2026",
+    "pais": "cn",
+    "cinta": [
+      "Ucrania en la mesa",
+      "Desarme nuclear"
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "alarma",
+      "frame": 0
+    },
+    {
+      "efecto": "golpe",
+      "frame": 10
+    }
+  ],
+  "subtitulosY": 1480
+}

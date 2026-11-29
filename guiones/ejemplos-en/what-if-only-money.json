@@ -1,0 +1,353 @@
+{
+  "cuenta": "facts_you_didnt_know",
+  "estilo": "monitos",
+  "orientacion": "horizontal",
+  "subtitulos": false,
+  "titulo": "What if you were the only one with money?",
+  "descripcion": "Despiertas y eres la única persona del mundo con dinero. ¿Te harías rico… o el dinero dejaría de servir?",
+  "hashtags": [
+    "whatif",
+    "money",
+    "economy"
+  ],
+  "escenas": [
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "What if you woke up as the *only* person with money?",
+      "props": {
+        "fondo": "calle",
+        "plano": "abierto",
+        "titulo": {
+          "arriba": "Monday to Sunday",
+          "texto": "Only you have money",
+          "icono": "dinero",
+          "color": "#ffd23f"
+        },
+        "multitud": 6,
+        "personajes": [
+          {
+            "x": 0.5,
+            "pose": "celebrar",
+            "expresion": "riendo",
+            "ropa": "#f2b632",
+            "escala": 1.15
+          }
+        ],
+        "multitudCara": "confundido"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Your wallet is still full. And everyone else… *broke*.",
+      "props": {
+        "fondo": "recamara",
+        "plano": "cerca",
+        "etiqueta": "Monday · 7:00 AM",
+        "personajes": [
+          {
+            "x": 0.38,
+            "pose": "levantar",
+            "expresion": "feliz",
+            "ropa": "#f2b632",
+            "sostiene": {
+              "icono": "billete",
+              "tamano": 120
+            }
+          }
+        ],
+        "letrero": {
+          "texto": "Only you",
+          "en": 0.5
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Nobody knows what happened. ATMs give *nothing* and cards get declined.",
+      "props": {
+        "fondo": "calle",
+        "plano": "medio",
+        "etiqueta": "Monday · Street",
+        "personajes": [
+          {
+            "x": 0.32,
+            "pose": "brazos",
+            "expresion": "confundido",
+            "ropa": "#3fb6a8",
+            "chongo": true,
+            "sostiene": {
+              "icono": "tarjeta",
+              "tamano": 100
+            }
+          },
+          {
+            "x": 0.52,
+            "pose": "pensar",
+            "expresion": "preocupado",
+            "ropa": "#9b6bd3"
+          }
+        ],
+        "lista": [
+          {
+            "texto": "ATMs"
+          },
+          {
+            "texto": "Cards"
+          },
+          {
+            "texto": "Piggy banks"
+          }
+        ],
+        "marcas": [
+          {
+            "texto": "Declined",
+            "x": 0.3,
+            "y": 0.32,
+            "en": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "You go to Mrs. Lou's *diner*. Nobody's paid her a dime today.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "medio",
+        "etiqueta": "Monday · Diner",
+        "personajes": [
+          {
+            "x": 0.62,
+            "pose": "cruzados",
+            "expresion": "triste",
+            "ropa": "#58b85c",
+            "chongo": true,
+            "nombre": "Mrs. Lou"
+          },
+          {
+            "x": 0.3,
+            "pose": "normal",
+            "expresion": "neutral",
+            "ropa": "#f2b632",
+            "camina": "der"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "You pull out a hundred-dollar bill… and she nearly *jumps* for joy.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "x": 0.3,
+            "pose": "levantar",
+            "expresion": "feliz",
+            "ropa": "#f2b632",
+            "sostiene": {
+              "icono": "billete",
+              "tamano": 120
+            }
+          },
+          {
+            "x": 0.72,
+            "pose": "celebrar",
+            "expresion": "riendo",
+            "ropa": "#58b85c",
+            "chongo": true
+          }
+        ],
+        "titulo": {
+          "texto": "$100",
+          "color": "#5ef08a"
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "She gives you breakfast, lunch and dinner *free* all week. For one bill.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "medio",
+        "personajes": [
+          {
+            "x": 0.3,
+            "pose": "jarras",
+            "expresion": "riendo",
+            "ropa": "#f2b632"
+          },
+          {
+            "x": 0.66,
+            "pose": "senalar",
+            "expresion": "feliz",
+            "ropa": "#58b85c",
+            "chongo": true,
+            "hablando": true
+          }
+        ],
+        "lista": [
+          {
+            "texto": "Breakfast",
+            "marca": "si"
+          },
+          {
+            "texto": "Lunch",
+            "marca": "si"
+          },
+          {
+            "texto": "Dinner",
+            "marca": "si"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "And that's when it clicks: with your money, everything is *dirt cheap*.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "abierto",
+        "titulo": {
+          "texto": "Everything dirt cheap",
+          "icono": "etiqueta",
+          "color": "#45e0d0"
+        },
+        "personajes": [
+          {
+            "x": 0.5,
+            "pose": "celebrar",
+            "expresion": "riendo",
+            "ropa": "#f2b632",
+            "escala": 1.15
+          }
+        ],
+        "marcas": [
+          {
+            "texto": "$1",
+            "x": 0.2,
+            "y": 0.42
+          },
+          {
+            "texto": "$2",
+            "x": 0.42,
+            "y": 0.36
+          },
+          {
+            "texto": "$1",
+            "x": 0.68,
+            "y": 0.4
+          },
+          {
+            "texto": "$3",
+            "x": 0.86,
+            "y": 0.35
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "But that night… someone *knocks* at your door.",
+      "props": {
+        "fondo": "sala-noche",
+        "plano": "medio",
+        "etiqueta": "Monday · Night",
+        "hora": "noche",
+        "personajes": [
+          {
+            "x": 0.42,
+            "pose": "normal",
+            "expresion": "nervioso",
+            "ropa": "#f2b632"
+          }
+        ],
+        "letrero": {
+          "texto": "Knock knock",
+          "en": 0.4
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "It's your *boss*. He wants a loan to pay the whole office.",
+      "props": {
+        "fondo": "sala-noche",
+        "plano": "medio",
+        "hora": "noche",
+        "personajes": [
+          {
+            "x": 0.3,
+            "pose": "brazos",
+            "expresion": "sorprendido",
+            "ropa": "#f2b632"
+          },
+          {
+            "x": 0.66,
+            "pose": "senalar",
+            "expresion": "nervioso",
+            "vestido": "traje",
+            "corbata": "#e85d75",
+            "hablando": true,
+            "nombre": "Your boss",
+            "camina": "izq"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "If you lend it, your money isn't just yours anymore. And if not… *nobody* works tomorrow.",
+      "props": {
+        "fondo": "sala-noche",
+        "plano": "cerca",
+        "hora": "noche",
+        "personajes": [
+          {
+            "x": 0.4,
+            "pose": "pensar",
+            "expresion": "preocupado",
+            "ropa": "#f2b632"
+          }
+        ],
+        "letrero": {
+          "texto": "Lend it?",
+          "en": 0.25
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "And on Tuesday… things get *really* weird.",
+      "props": {
+        "fondo": "calle-noche",
+        "plano": "abierto",
+        "hora": "noche",
+        "titulo": {
+          "texto": "Tuesday",
+          "icono": "calendario",
+          "color": "#ff6fb5"
+        },
+        "personajes": [
+          {
+            "x": 0.5,
+            "pose": "brazos",
+            "expresion": "confundido",
+            "ropa": "#f2b632",
+            "escala": 1.15
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "FinalYT",
+      "narracion": "What would *you* do with all the money? Tell me in the comments.",
+      "duracionMinima": 8,
+      "props": {
+        "pregunta": "What would you do with all the money in the world?"
+      }
+    }
+  ],
+  "idioma": "en"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "QuoteEditorial",
+  "tipo": "plantilla",
+  "descripcion": "Cita elegante en letra serif con comillas y autor.",
+  "usarPara": "Frases célebres, citas de personas, declaraciones.",
+  "props": {
+    "cita": "string, máx 120 caracteres",
+    "autor": "string opcional"
+  },
+  "ejemplo": {
+    "cita": "La imaginación es más importante que el conocimiento.",
+    "autor": "Albert Einstein"
+  }
+}

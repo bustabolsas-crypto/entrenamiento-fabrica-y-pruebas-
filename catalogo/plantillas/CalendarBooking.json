@@ -1,0 +1,20 @@
+{
+  "id": "CalendarBooking",
+  "tipo": "plantilla",
+  "descripcion": "Barras de citas por día y un total grande.",
+  "usarPara": "Agendas, citas, reservaciones.",
+  "props": {
+    "citasPorDia": "[{dia: number, citas: number}] de 4 a 6",
+    "totalCitas": "number"
+  },
+  "ejemplo": {
+    "citasPorDia": [
+      {
+        "dia": 5,
+        "citas": 3
+      }
+    ],
+    "totalCitas": 3
+  },
+  "subtitulosY": 1720
+}

@@ -1,0 +1,22 @@
+{
+  "id": "Dashboard",
+  "tipo": "plantilla",
+  "descripcion": "Tarjetas de métricas con íconos y contadores.",
+  "usarPara": "Varias cifras a la vez, resultados, estadísticas.",
+  "props": {
+    "titulo": "string",
+    "metricas": "[{label: string, valor: number, sufijo: string, color: hex}] de 2 a 4"
+  },
+  "ejemplo": {
+    "titulo": "En un solo día",
+    "metricas": [
+      {
+        "label": "Ventas",
+        "valor": 120,
+        "sufijo": "",
+        "color": "#2563eb"
+      }
+    ]
+  },
+  "subtitulosY": 1720
+}

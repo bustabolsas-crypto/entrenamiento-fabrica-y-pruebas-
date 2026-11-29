@@ -1,0 +1,37 @@
+{
+  "id": "PolaroidCierre",
+  "tipo": "techui",
+  "estilo": "techui",
+  "descripcion": "Polaroid flotando con un mini resumen visual, texto escrito a mano y el llamado a la acción.",
+  "usarPara": "Cierre del video: resumen + CTA (comenta X, sígueme).",
+  "props": {
+    "texto": "string, máx 26 caracteres",
+    "cta": "opcional, ej. \"comenta PLUGIN\"",
+    "esquina": "opcional, dato chiquito arriba a la derecha",
+    "usuario": "opcional, @cuenta",
+    "nodos": "opcional, string[] de 3 a 6 etiquetas cortas",
+    "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+    "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+  },
+  "ejemplo": {
+    "texto": "Mi herramienta · 15 funciones",
+    "cta": "comenta GUIA",
+    "nodos": [
+      "ideas",
+      "planes",
+      "pruebas",
+      "revisión"
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh",
+      "frame": 0
+    },
+    {
+      "efecto": "exito",
+      "frame": 20
+    }
+  ],
+  "subtitulosY": 1330
+}

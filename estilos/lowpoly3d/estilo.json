@@ -1,0 +1,34 @@
+{
+  "id": "lowpoly3d",
+  "nombre": "Low poly 3D",
+  "descripcion": "Mundo 3D de caras planas con personajes de bloques, árboles, coches y edificios; la cámara se mueve sola. ¿Qué pasaría si...?, historias, retos.",
+  "subtitulos": "karaoke",
+  "colorSubtitulos": "#facc15",
+  "transiciones": [
+    "corte",
+    "zoom",
+    "corte"
+  ],
+  "camaras": [
+    "fija"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.22,
+    "volumen": 0.45,
+    "sticker": "pop"
+  },
+  "efectos": [
+    "polvo"
+  ],
+  "propsPorDefecto": {
+    "acabado": "lowpoly"
+  },
+  "piezas": [
+    "Mundo3D",
+    "TextoCinetico",
+    "Dato",
+    "EscenaPersonajes",
+    "QuePrefieres"
+  ]
+}

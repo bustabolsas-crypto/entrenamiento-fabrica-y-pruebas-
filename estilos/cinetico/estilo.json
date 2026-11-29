@@ -1,0 +1,35 @@
+{
+  "id": "cinetico",
+  "nombre": "Tipografía cinética",
+  "descripcion": "Fondo oscuro y palabras grandes que entran con movimiento; ideal para frases, ganchos y explicaciones rápidas.",
+  "subtitulos": "minimal",
+  "colorSubtitulos": "#facc15",
+  "transiciones": [
+    "corte",
+    "zoom",
+    "corte",
+    "deslizar"
+  ],
+  "camaras": [
+    "empuje",
+    "fija"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.28,
+    "volumen": 0.45,
+    "sticker": "pop"
+  },
+  "propsPorDefecto": {
+    "look": "oscuro"
+  },
+  "piezas": [
+    "Portada",
+    "Dato",
+    "Lista",
+    "TextoCinetico"
+  ],
+  "efectos": [
+    "grano"
+  ]
+}

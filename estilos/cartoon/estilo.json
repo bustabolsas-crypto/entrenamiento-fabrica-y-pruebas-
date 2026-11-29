@@ -1,0 +1,41 @@
+{
+  "id": "cartoon",
+  "nombre": "Cartoon",
+  "descripcion": "Personas de cabeza grande y ojos expresivos, cielo azul, sol y pasto. Alegre, para \"¿qué pasaría si?\" y cosas que pasan.",
+  "subtitulos": "karaoke",
+  "colorSubtitulos": "#facc15",
+  "transiciones": [
+    "corte",
+    "corte",
+    "deslizar",
+    "corte",
+    "zoom"
+  ],
+  "camaras": [
+    "empuje",
+    "fija",
+    "alejar"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.12,
+    "volumen": 0.45,
+    "sticker": "pop"
+  },
+  "propsPorDefecto": {
+    "look": "cartoon"
+  },
+  "piezas": [
+    "EscenaPersonajes",
+    "VinetaComic",
+    "TextoCinetico",
+    "Dato",
+    "MascotaHabla",
+    "DiagramaCenital",
+    "Microbios",
+    "Objetos"
+  ],
+  "efectos": [],
+  "onomatopeyas": true,
+  "palabrasPorToma": 6
+}

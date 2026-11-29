@@ -1,0 +1,60 @@
+name: Agencia de prueba
+
+# La agencia completa (guionista → director → reglas + crítico → director automático) con respuestas GRABADAS,
+# para probarla sin gastar IA, y el video que sale. Con GEMINI_API_KEY en los secretos se puede usar la IA de verdad.
+on:
+  workflow_dispatch:
+    inputs:
+      ia:
+        description: "grabado (sin gastar) o gemini (necesita el secreto GEMINI_API_KEY)"
+        type: choice
+        default: grabado
+        options: [grabado, gemini]
+      tema:
+        description: "Tema (solo con gemini)"
+        default: ""
+
+jobs:
+  agencia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        caso:
+          - { nombre: derinkuyu, cuenta: prueba_datos_que_no_sabias, grabado: guiones/pruebas/grabado-derinkuyu, extra: "" }
+          - { nombre: caricatura-pan, cuenta: prueba_cosas_que_pasan, grabado: guiones/pruebas/grabado-caricatura-pan, extra: "" }
+          - { nombre: ingles, cuenta: prueba_facts_you_didnt_know, grabado: guiones/pruebas/grabado-ingles, extra: "--estilo kurzgesagt --tema Derinkuyu" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-color-emoji
+      - uses: actions/cache@v4
+        with:
+          path: remotion-app/public/musica
+          key: musica-${{ hashFiles('herramientas/generar-musica.py') }}
+      - run: npm run musica
+      - name: Agencia
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.ia }}" = "gemini" ]; then
+            npm run agencia -- --cuenta ${{ matrix.caso.cuenta }} ${{ github.event.inputs.tema != '' && format('--tema "{0}"', github.event.inputs.tema) || '' }} --producir
+          else
+            LLM=grabado LLM_GRABACIONES=${{ matrix.caso.grabado }} npm run agencia -- --cuenta ${{ matrix.caso.cuenta }} ${{ matrix.caso.extra }} --producir
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agencia-${{ matrix.caso.nombre }}
+          path: |
+            output/
+            guiones/pendientes/
+            piezas-faltantes/
+          retention-days: 14
+          if-no-files-found: warn

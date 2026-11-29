@@ -1,0 +1,32 @@
+{
+  "id": "memphis",
+  "nombre": "Memphis",
+  "descripcion": "Fondo rosa pastel con patrones, garabatos y formas flotando; textos gruesos con contorno negro y sombra de color. Divertido, juvenil.",
+  "subtitulos": "karaoke",
+  "colorSubtitulos": "#ff4fa3",
+  "transiciones": [
+    "zoom",
+    "destello",
+    "subir"
+  ],
+  "camaras": [
+    "flotar",
+    "empuje"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.28,
+    "volumen": 0.45,
+    "sticker": "pop"
+  },
+  "propsPorDefecto": {
+    "look": "memphis"
+  },
+  "piezas": [
+    "Portada",
+    "Dato",
+    "Lista",
+    "TextoCinetico"
+  ],
+  "efectos": []
+}

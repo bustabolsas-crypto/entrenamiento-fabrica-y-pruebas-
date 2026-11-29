@@ -1,0 +1,48 @@
+{
+  "id": "CorteTierra",
+  "tipo": "documental",
+  "estilo": "documental",
+  "descripcion": "Corte del suelo estilo libro de ciencia: superficie con pasto y cosas encima, capas de tierra, cámaras que aparecen una por una, túnel que se va cavando hasta cada una y habitantes caminando por los túneles.",
+  "usarPara": "Hormigueros, madrigueras, raíces, cuevas, lo que hay bajo tierra, capas del suelo, nidos, cómo vive un animal escondido.",
+  "props": {
+    "titulo": "opcional, máx 22",
+    "items": "cámaras: [{texto?: máx 16, x: 0 a 1, y: 0 a 1 (profundidad), icono?: lo que hay dentro, palabra?}] de 1 a 6",
+    "habitante": "opcional {icono: quién camina por los túneles}",
+    "cantidad": "opcional, cuántos habitantes (1 a 12)",
+    "superficie": "opcional [{icono, x: 0 a 1}] de 0 a 4 (árboles, casas, cactus)",
+    "suelo": "opcional: tierra | arena | nieve"
+  },
+  "ejemplo": {
+    "titulo": "Dentro del hormiguero",
+    "habitante": {
+      "icono": "hormiga"
+    },
+    "items": [
+      {
+        "texto": "Hongos",
+        "x": 0.25,
+        "y": 0.3,
+        "icono": "hongo"
+      },
+      {
+        "texto": "Huevos",
+        "x": 0.7,
+        "y": 0.6,
+        "icono": "huevo"
+      }
+    ],
+    "superficie": [
+      {
+        "icono": "arbol",
+        "x": 0.15
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh-corto",
+      "frame": 2
+    }
+  ],
+  "subtitulosY": 1500
+}

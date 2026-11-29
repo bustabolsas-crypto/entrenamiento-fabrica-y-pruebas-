@@ -1,0 +1,38 @@
+{
+  "id": "BarrasNeon",
+  "tipo": "noticias",
+  "estilo": "noticias",
+  "descripcion": "Barras verticales con brillo; cada una verde o roja, con valor arriba y etiqueta abajo.",
+  "usarPara": "Comparar 2 a 8 cifras: ventas vs acción, semanas, empresas.",
+  "props": {
+    "barras": "[{etiqueta: string corta, valor: number, tono?: verde|rojo, texto?: string para mostrar en lugar del número}] de 2 a 8",
+    "titulo": "opcional",
+    "subtitulo": "opcional",
+    "prefijo": "opcional",
+    "sufijo": "opcional",
+    "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+  },
+  "ejemplo": {
+    "titulo": "Ventas récord",
+    "barras": [
+      {
+        "etiqueta": "ventas",
+        "valor": 115800,
+        "texto": "$115,800 M"
+      },
+      {
+        "etiqueta": "acción",
+        "valor": 60000,
+        "tono": "rojo",
+        "texto": "↓"
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "subida",
+      "frame": 6
+    }
+  ],
+  "subtitulosY": 1480
+}

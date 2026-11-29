@@ -1,0 +1,18 @@
+{
+  "id": "ConteoRegresivo",
+  "tipo": "plantilla",
+  "descripcion": "3, 2, 1 dramático con números enormes y un texto final.",
+  "usarPara": "Revelaciones, momentos de suspenso antes de un dato.",
+  "props": {
+    "textoFinal": "string, máx 25 caracteres"
+  },
+  "ejemplo": {
+    "textoFinal": "La respuesta es..."
+  },
+  "sfx": [
+    {
+      "efecto": "latido",
+      "frame": 0
+    }
+  ]
+}

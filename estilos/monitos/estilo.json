@@ -1,0 +1,13 @@
+{
+  "id": "monitos",
+  "nombre": "Monitos (YouTube largo)",
+  "descripcion": "Videos largos horizontales tipo \"¿qué pasaría si…?\": monitos de cabeza negra con sudadera sobre fondos fijos de Blender con luz suave y desenfoque de cine. Capítulos por día, letreros tipo neón y una parte de \"¿Es posible?\" con datos reales.",
+  "subtitulos": "ninguno",
+  "transiciones": ["corte", "corte", "corte", "desvanecer"],
+  "camaras": ["fija"],
+  "sfx": { "transicion": "whoosh-corto", "volumenTransicion": 0.08, "volumen": 0.4, "sticker": "pop" },
+  "propsPorDefecto": {},
+  "piezas": ["EscenaMonitos", "CapituloYT", "FinalYT"],
+  "efectos": [],
+  "onomatopeyas": false
+}

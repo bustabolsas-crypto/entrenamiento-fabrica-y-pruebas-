@@ -1,0 +1,43 @@
+{
+  "id": "techui",
+  "nombre": "Tech UI oscuro",
+  "descripcion": "UI oscura con tarjetas de vidrio, brillos, piso de grilla en perspectiva, stickers y palabras clave en cursiva. Para tecnología, IA, apps, productividad.",
+  "subtitulos": "editorial",
+  "colorSubtitulos": "#c4b5fd",
+  "transiciones": [
+    "desenfoque",
+    "zoom",
+    "subir",
+    "deslizar"
+  ],
+  "camaras": [
+    "empuje",
+    "flotar",
+    "alejar"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.28,
+    "volumen": 0.4,
+    "sticker": "sello"
+  },
+  "piezas": [
+    "VentanaApp",
+    "BarrasDuelo",
+    "OrbitaAgentes",
+    "TerminalComando",
+    "Cronometro",
+    "AbanicoTarjetas",
+    "ListaTareas",
+    "PolaroidCierre",
+    "TarjetaTitulo",
+    "CodigoBloqueado",
+    "StatBig",
+    "HookTexto",
+    "BarrasComparacion"
+  ],
+  "efectos": [
+    "polvo",
+    "grano"
+  ]
+}

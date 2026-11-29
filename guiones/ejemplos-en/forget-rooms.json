@@ -1,0 +1,388 @@
+{
+  "cuenta": "my_stories",
+  "estilo": "cartoon",
+  "titulo": "Why you forget what you walked into a room for",
+  "descripcionPost": "You're not scatterbrained: it's the door 🚪🧠",
+  "hashtags": [
+    "brain",
+    "funfacts",
+    "dailylife"
+  ],
+  "formato": "explicado_con_historia",
+  "escenas": [
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Ever walk into a room and *forget* why you went in?",
+      "props": {
+        "lugar": "recamara",
+        "hora": "dia",
+        "puerta": {
+          "lado": "izq"
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "camina": "der",
+            "expresion": "confundido",
+            "piensa": {
+              "icono": "key",
+              "revienta": 1.0
+            },
+            "x": 0.4
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "pop",
+          "palabra": "forget"
+        }
+      ]
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Ben was in the kitchen when it hit him: *the keys*!",
+      "props": {
+        "lugar": "cocina",
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "pose": "levantar",
+            "expresion": "sorprendido",
+            "piensa": {
+              "icono": "key"
+            },
+            "x": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "He walked out of the kitchen, *determined*,",
+      "props": {
+        "lugar": "cocina",
+        "puerta": {
+          "lado": "der"
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "camina": "der",
+            "expresion": "feliz",
+            "piensa": {
+              "icono": "key"
+            },
+            "x": 0.35
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "stepped through his bedroom door and... *nothing*.",
+      "props": {
+        "lugar": "recamara",
+        "hora": "dia",
+        "puerta": {
+          "lado": "izq"
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "camina": "der",
+            "expresion": "confundido",
+            "piensa": {
+              "icono": "key",
+              "revienta": 0.9
+            },
+            "x": 0.5
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "pop",
+          "palabra": "nothing"
+        }
+      ]
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "The thought was *completely* gone.",
+      "props": {
+        "modo": "centro",
+        "items": [
+          {
+            "icono": "key",
+            "tachado": true
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "You're not scatterbrained: it's the *door's* fault.",
+      "props": {
+        "lugar": "recamara",
+        "hora": "dia",
+        "puerta": {
+          "lado": "izq"
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "pose": "senalar",
+            "expresion": "enojado",
+            "mirando": "izq",
+            "x": 0.62
+          }
+        ],
+        "globo": {
+          "de": 0,
+          "texto": "It was you!"
+        }
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Your brain stores memories in *scenes*, like chapters.",
+      "props": {
+        "modo": "fila",
+        "items": [
+          {
+            "icono": "fork-and-knife-with-plate",
+            "texto": "CHAPTER 1"
+          },
+          {
+            "icono": "door",
+            "texto": "THE END"
+          },
+          {
+            "icono": "bed",
+            "texto": "CHAPTER 2"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Walking through a door *closes* the kitchen chapter",
+      "props": {
+        "lugar": "cocina",
+        "puerta": {
+          "lado": "der",
+          "cierra": true
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "camina": "der",
+            "expresion": "neutral",
+            "x": 0.35
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh",
+          "palabra": "closes"
+        }
+      ]
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "and the keys idea gets *left behind*.",
+      "props": {
+        "modo": "centro",
+        "items": [
+          {
+            "icono": "key",
+            "estado": "viejo",
+            "texto": "IN THE KITCHEN"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "In experiments, people forgot *more* after walking through a door.",
+      "props": {
+        "lugar": "salon",
+        "puerta": {
+          "lado": "der"
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "largo",
+            "colorCabello": "#9a6b3c",
+            "ropa": "#8ecae6",
+            "pantalon": "#023047",
+            "lentes": true,
+            "pose": "senalar",
+            "expresion": "sorprendido",
+            "x": 0.22,
+            "mirando": "der"
+          },
+          {
+            "cuerpo": "palito",
+            "cabello": "coleta",
+            "colorCabello": "#2b2b2b",
+            "ropa": "#e76f51",
+            "pantalon": "#264653",
+            "camina": "der",
+            "expresion": "neutral",
+            "piensa": {
+              "icono": "star",
+              "revienta": 1.2
+            },
+            "x": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "The trick: go *back* to where you had the idea.",
+      "props": {
+        "lugar": "recamara",
+        "hora": "dia",
+        "puerta": {
+          "lado": "izq"
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "camina": "izq",
+            "expresion": "neutral",
+            "x": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Ben went back to the kitchen...",
+      "props": {
+        "lugar": "cocina",
+        "puerta": {
+          "lado": "izq"
+        },
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "camina": "der",
+            "expresion": "neutral",
+            "x": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "*Bam!* He remembered.",
+      "props": {
+        "lugar": "cocina",
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "pose": "sorpresa",
+            "expresion": "sorprendido",
+            "piensa": {
+              "icono": "key"
+            },
+            "x": 0.5
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "exito",
+          "palabra": "Bam"
+        }
+      ]
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "He grabbed them and *done*.",
+      "props": {
+        "lugar": "recamara",
+        "hora": "dia",
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "pose": "celebrar",
+            "expresion": "feliz",
+            "sostiene": {
+              "icono": "key",
+              "tamano": 100
+            },
+            "x": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Has this happened to you? *Tell us* and follow for more.",
+      "props": {
+        "lugar": "recamara",
+        "hora": "dia",
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "cabello": "corto",
+            "colorCabello": "#3b2416",
+            "ropa": "#f4a261",
+            "pantalon": "#264653",
+            "pose": "saludar",
+            "expresion": "feliz",
+            "x": 0.5
+          }
+        ]
+      }
+    }
+  ],
+  "idioma": "en"
+}

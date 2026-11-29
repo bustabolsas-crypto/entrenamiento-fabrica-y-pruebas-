@@ -1,0 +1,33 @@
+{
+  "cuenta": "que_pasaria_si",
+  "estilo": "lowpoly3d",
+  "titulo": "La sala de las decisiones",
+  "escenas": [
+    { "pieza": "Mundo3D", "narracion": "Dicen que si entras a *esta sala*, tu vida cambia para siempre.",
+      "props": { "escenario": "sala", "camara": "acercar", "pantalla": { "texto": "?" },
+        "personajes": [{ "modelo": "blocky_c", "x": 0, "z": 5, "hastaZ": 1.2, "dura": 2.2, "cara": "serio" }] } },
+    { "pieza": "QuePrefieres", "narracion": "La primera pregunta parecía fácil: ¿una *bici nueva* o un *perrito*?",
+      "props": { "color": "verde", "opcion1": { "texto": "Una bici nueva", "icono": "bicicleta" }, "opcion2": { "texto": "Un perrito", "icono": "perro" }, "elegida": 2, "elegidaEn": 2.4 } },
+    { "pieza": "Mundo3D", "narracion": "Pero entonces la pantalla se puso *roja*.",
+      "props": { "escenario": "sala", "camara": "cara", "foco": 0,
+        "personajes": [{ "modelo": "blocky_f", "x": 0, "z": 1, "mira": 0, "anim": "quieto", "caras": [{ "cara": "sorprendido", "en": 0 }, { "cara": "grito", "en": 1.2 }] }] } },
+    { "pieza": "Mundo3D", "narracion": "¿Perder *las piernas* o volverte *un insecto*?",
+      "props": { "escenario": "sala", "camara": "hombro", "foco": 0, "presiona": { "boton": 1, "en": 2.2 },
+        "pantalla": { "color": "rojo", "opcion1": "Perder las piernas", "opcion2": "Volverte un insecto", "elegida": 1, "elegidaEn": 2.3 },
+        "personajes": [{ "modelo": "blocky_k", "x": 0, "z": 1, "mira": 180, "cara": "miedo" }] } },
+    { "pieza": "Mundo3D", "narracion": "En casa, nadie le *creía* lo que había visto.",
+      "props": { "escenario": "casa", "camara": "orbita",
+        "personajes": [
+          { "modelo": "blocky_k", "x": -1.2, "z": 0, "mira": 40, "cara": "preocupado", "dice": "¡Es en serio!" },
+          { "modelo": "blocky_d", "x": 1.3, "z": -0.5, "mira": -50, "anim": "no", "cara": "burlon" } ] } },
+    { "pieza": "Mundo3D", "narracion": "En la escuela, todos se *reían* de él.",
+      "props": { "escenario": "escuela", "camara": "fija",
+        "personajes": [
+          { "modelo": "blocky_a", "x": -2, "z": 1.5, "mira": 30, "cara": "risa" },
+          { "modelo": "blocky_h", "x": 2, "z": 1.5, "mira": -30, "cara": "risa" },
+          { "modelo": "blocky_k", "x": 0, "z": 3.5, "mira": 0, "cara": "triste" } ] } },
+    { "pieza": "Mundo3D", "narracion": "Hasta que en la tienda, *la pantalla* apareció otra vez.",
+      "props": { "escenario": "tienda", "camara": "seguir",
+        "personajes": [{ "modelo": "blocky_k", "x": -3, "hastaX": 1.5, "z": 1, "caras": [{ "cara": "normal", "en": 0 }, { "cara": "grito", "en": 1.8 }] }] } }
+  ]
+}

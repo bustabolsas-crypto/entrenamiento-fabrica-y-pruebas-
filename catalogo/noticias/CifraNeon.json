@@ -1,0 +1,28 @@
+{
+  "id": "CifraNeon",
+  "tipo": "noticias",
+  "estilo": "noticias",
+  "descripcion": "Número gigante con brillo (verde si sube, rojo si baja), detalle abajo y lluvia de billetes opcional.",
+  "usarPara": "Un dato que pega: \"-14% en un día\", \"+31%\", \"2 billones\".",
+  "props": {
+    "numero": "number (negativo = rojo)",
+    "prefijo": "opcional",
+    "sufijo": "opcional, ej. \"%\", \" BILLONES\"",
+    "detalle": "opcional, máx 40",
+    "lluvia": "opcional boolean: billetes cayendo",
+    "decimales": "opcional",
+    "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+  },
+  "ejemplo": {
+    "numero": -14,
+    "sufijo": "%",
+    "detalle": "en un solo día"
+  },
+  "sfx": [
+    {
+      "efecto": "golpe",
+      "frame": 4
+    }
+  ],
+  "subtitulosY": 1480
+}

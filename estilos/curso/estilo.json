@@ -1,0 +1,23 @@
+{
+  "id": "curso",
+  "nombre": "Curso (lecciones)",
+  "descripcion": "Lecciones de los cursos en video horizontal: diapositivas con voz, sin subtítulos.",
+  "subtitulos": "ninguno",
+  "transiciones": [
+    "desvanecer"
+  ],
+  "camaras": [
+    "fija"
+  ],
+  "sfx": {
+    "transicion": null,
+    "volumen": 0.2
+  },
+  "propsPorDefecto": {},
+  "piezas": [
+    "Diapositiva",
+    "Pantalla"
+  ],
+  "efectos": [],
+  "onomatopeyas": false
+}

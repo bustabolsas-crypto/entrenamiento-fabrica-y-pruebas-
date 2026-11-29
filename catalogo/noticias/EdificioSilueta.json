@@ -1,0 +1,27 @@
+{
+  "id": "EdificioSilueta",
+  "tipo": "noticias",
+  "estilo": "noticias",
+  "descripcion": "Fachada de edificio con ventanas encendidas; una silueta entra o sale por la puerta.",
+  "usarPara": "Alguien funda, se va, regresa, lo corren, renuncia; la empresa como lugar.",
+  "props": {
+    "nombre": "opcional, nombre de la empresa (inventada o real sin logo)",
+    "accion": "opcional: entra | sale | quieto",
+    "titulo": "opcional, máx 18",
+    "subtitulo": "opcional",
+    "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+  },
+  "ejemplo": {
+    "nombre": "LA EMPRESA",
+    "accion": "sale",
+    "titulo": "11 días",
+    "subtitulo": "fuera de su propia empresa"
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh",
+      "frame": 6
+    }
+  ],
+  "subtitulosY": 1480
+}

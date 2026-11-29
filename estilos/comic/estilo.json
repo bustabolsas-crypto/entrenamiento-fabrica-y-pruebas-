@@ -1,0 +1,34 @@
+{
+  "id": "comic",
+  "nombre": "Cómic",
+  "descripcion": "Contorno negro, trama de puntos, viñetas, globos y onomatopeyas. Humor e historias en pasos.",
+  "subtitulos": "karaoke",
+  "colorSubtitulos": "#ff4f4f",
+  "transiciones": [
+    "corte",
+    "zoom",
+    "corte"
+  ],
+  "camaras": [
+    "empuje",
+    "fija",
+    "alejar"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.25,
+    "volumen": 0.45,
+    "sticker": "pop"
+  },
+  "propsPorDefecto": {
+    "look": "comic"
+  },
+  "piezas": [
+    "EscenaPersonajes",
+    "VinetaComic",
+    "TextoCinetico",
+    "Dato",
+    "MascotaHabla"
+  ],
+  "efectos": []
+}

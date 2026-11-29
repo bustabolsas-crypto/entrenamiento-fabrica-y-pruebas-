@@ -1,0 +1,327 @@
+{
+  "cuenta": "datos_que_no_sabias",
+  "estilo": "cine3d",
+  "titulo": "Por qué la caja de los cachorros tiene un palo",
+  "escenas": [
+    {
+      "pieza": "Cine3D",
+      "narracion": "¿Por qué las cajas de cachorros tienen este *palo* por dentro?",
+      "props": {
+        "escenario": "lavanderia",
+        "camara": {
+          "tipo": "detalle",
+          "en": "riel",
+          "angulo": 10
+        },
+        "actores": [
+          {
+            "id": "mama",
+            "modelo": "bloque:perro",
+            "color": "#c9702f",
+            "en": "riel+0,0.3",
+            "mira": 0,
+            "anim": "echado",
+            "cara": "normal"
+          },
+          {
+            "id": "c2",
+            "modelo": "bloque:cachorro",
+            "color": "#f1d9a8",
+            "en": "debajo_riel+0.3,0",
+            "mira": 0,
+            "anim": "dormir",
+            "cara": "dormido"
+          }
+        ],
+        "efectos": [
+          {
+            "tipo": "flecha",
+            "en": [
+              0.25,
+              -0.6,
+              0.24
+            ],
+            "t": 0.0,
+            "tam": 1.2
+          }
+        ],
+        "cortes": false
+      }
+    },
+    {
+      "pieza": "Cine3D",
+      "narracion": "El *día uno*, los cachorros solo comen pegaditos a su mamá.",
+      "props": {
+        "escenario": "lavanderia",
+        "camara": {
+          "tipo": "deslizar"
+        },
+        "rotulo": "día 1",
+        "actores": [
+          {
+            "id": "mama",
+            "modelo": "bloque:perro",
+            "color": "#c9702f",
+            "en": "dentro+-0.1,0.15",
+            "mira": 90,
+            "anim": "acostado",
+            "cara": "feliz"
+          },
+          {
+            "id": "c1",
+            "modelo": "bloque:cachorro",
+            "color": "#4b4540",
+            "anim": "mamar",
+            "junto": "mama"
+          },
+          {
+            "id": "c2",
+            "modelo": "bloque:cachorro",
+            "color": "#f1d9a8",
+            "anim": "mamar",
+            "junto": "mama"
+          },
+          {
+            "id": "c3",
+            "modelo": "bloque:cachorro",
+            "color": "#7a5a44",
+            "junto": "mama",
+            "anim": "mamar"
+          },
+          {
+            "id": "c4",
+            "modelo": "bloque:cachorro",
+            "color": "#c9702f",
+            "junto": "mama",
+            "anim": "mamar"
+          }
+        ],
+        "tomas": [
+          {
+            "desde": 0,
+            "tipo": "cenital"
+          },
+          {
+            "desde": 2.3,
+            "tipo": "detalle",
+            "foco": "mama",
+            "angulo": -45
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Cine3D",
+      "narracion": "Pero la mamá es enorme, y al acostarse podría *aplastar* a uno contra la pared.",
+      "props": {
+        "escenario": "lavanderia",
+        "camara": {
+          "tipo": "picada"
+        },
+        "actores": [
+          {
+            "id": "mama",
+            "modelo": "bloque:perro",
+            "color": "#c9702f",
+            "en": "riel+0,0.2",
+            "mira": 90,
+            "anim": "quieto",
+            "acciones": [
+              {
+                "en": 1.0,
+                "anim": "acostado"
+              }
+            ],
+            "cara": "normal"
+          },
+          {
+            "id": "c2",
+            "modelo": "bloque:cachorro",
+            "color": "#f1d9a8",
+            "en": "debajo_riel+0.05,0",
+            "mira": -90,
+            "anim": "echado",
+            "cara": "normal",
+            "acciones": [
+              {
+                "en": 1.3,
+                "cara": "sorpresa"
+              }
+            ]
+          }
+        ],
+        "efectos": [
+          {
+            "tipo": "flecha",
+            "en": "c2",
+            "t": 1.6
+          }
+        ],
+        "tomas": [
+          {
+            "desde": 0,
+            "tipo": "picada"
+          },
+          {
+            "desde": 1.6,
+            "tipo": "detalle",
+            "foco": "c2",
+            "angulo": 0,
+            "distancia": 1.6,
+            "altura": 1.2
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Cine3D",
+      "narracion": "El palo deja un hueco donde el cachorro queda *a salvo*.",
+      "props": {
+        "escenario": "lavanderia",
+        "camara": {
+          "tipo": "detalle",
+          "foco": "c2",
+          "angulo": 15,
+          "distancia": 1.0,
+          "altura": 0.9
+        },
+        "actores": [
+          {
+            "id": "mama",
+            "modelo": "bloque:perro",
+            "color": "#c9702f",
+            "en": "riel+0,0.2",
+            "mira": 90,
+            "anim": "acostado",
+            "cara": "feliz"
+          },
+          {
+            "id": "c2",
+            "modelo": "bloque:cachorro",
+            "color": "#f1d9a8",
+            "en": "debajo_riel+0.05,0",
+            "mira": -90,
+            "anim": "echado",
+            "cara": "feliz"
+          }
+        ],
+        "efectos": [
+          {
+            "tipo": "corazones",
+            "en": "c2",
+            "t": 1.2,
+            "tam": 0.8
+          }
+        ],
+        "cortes": false
+      }
+    },
+    {
+      "pieza": "Cine3D",
+      "narracion": "En la *semana tres* ya se salen a explorar todo el cuarto.",
+      "props": {
+        "escenario": "lavanderia",
+        "camara": {
+          "tipo": "deslizar"
+        },
+        "rotulo": "semana 3",
+        "actores": [
+          {
+            "id": "c2",
+            "modelo": "bloque:cachorro",
+            "color": "#f1d9a8",
+            "en": "caja",
+            "ir": [
+              "entrada",
+              "afuera+0.4,0",
+              "lavadora+0.5,0.6"
+            ],
+            "vel": "correr",
+            "cara": "feliz"
+          },
+          {
+            "id": "mama",
+            "modelo": "bloque:perro",
+            "color": "#c9702f",
+            "en": "dentro+-0.22,-0.05",
+            "mira": 60,
+            "anim": "sentado",
+            "cara": "feliz"
+          },
+          {
+            "id": "c1",
+            "modelo": "bloque:cachorro",
+            "color": "#4b4540",
+            "en": "dentro+0.45,-0.15",
+            "mira": -20,
+            "anim": "sentado"
+          }
+        ],
+        "tomas": [
+          {
+            "desde": 0,
+            "tipo": "deslizar"
+          },
+          {
+            "desde": 2.6,
+            "tipo": "seguir",
+            "foco": "c2",
+            "distancia": 2.2
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Cine3D",
+      "narracion": "Y prueban su primera *comida*. Síguenos para más datos de mascotas.",
+      "props": {
+        "escenario": "lavanderia",
+        "camara": {
+          "tipo": "empuje",
+          "foco": "c2"
+        },
+        "actores": [
+          {
+            "id": "c2",
+            "modelo": "bloque:cachorro",
+            "color": "#f1d9a8",
+            "en": "afuera+0.5,0.1",
+            "ir": "comida+-0.17,0",
+            "anim_final": "comer",
+            "cara": "feliz",
+            "mira_final": 90
+          },
+          {
+            "id": "c1",
+            "modelo": "bloque:cachorro",
+            "color": "#4b4540",
+            "en": "agua+0,0.2",
+            "mira": 180,
+            "anim": "beber"
+          }
+        ],
+        "efectos": [
+          {
+            "tipo": "corazones",
+            "en": "c2",
+            "t": 3.6,
+            "tam": 0.8
+          }
+        ],
+        "tomas": [
+          {
+            "desde": 0,
+            "tipo": "empuje",
+            "foco": "c2"
+          },
+          {
+            "desde": 3.2,
+            "tipo": "detalle",
+            "foco": "c2",
+            "angulo": 75
+          }
+        ]
+      }
+    }
+  ]
+}

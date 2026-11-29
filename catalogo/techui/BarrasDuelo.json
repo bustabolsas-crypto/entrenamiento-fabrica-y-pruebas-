@@ -1,0 +1,35 @@
+{
+  "id": "BarrasDuelo",
+  "tipo": "techui",
+  "estilo": "techui",
+  "descripcion": "Panel de vidrio con 2 a 4 barras horizontales que crecen y cuentan su valor.",
+  "usarPara": "Comparar números: X ya tiene el doble que Y, rankings cortos.",
+  "props": {
+    "titulo": "opcional, máx 30 caracteres",
+    "barras": "[{nombre: string corto, valor: number, color?: string, icono?: string}] de 2 a 4",
+    "sufijo": "opcional",
+    "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+    "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+  },
+  "ejemplo": {
+    "titulo": "Estrellas",
+    "barras": [
+      {
+        "nombre": "Proyecto A",
+        "valor": 312000
+      },
+      {
+        "nombre": "Proyecto B",
+        "valor": 155000,
+        "color": "coral"
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "subida",
+      "frame": 8
+    }
+  ],
+  "subtitulosY": 1330
+}

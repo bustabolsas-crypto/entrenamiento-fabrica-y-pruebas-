@@ -1,0 +1,43 @@
+{
+  "_nota": "Fuentes en INGLÉS para las cuentas de noticias con \"idioma\": \"en\" (npm run noticias -- --cuenta news_today). Mismas reglas que las de español: medios grandes con feed RSS público, fecha en cada nota y link del mismo dominio. Mezcla de medios de distintas líneas editoriales para no cargarnos a un lado. Probar cuáles responden: npm run noticias -- --cuenta news_today --probar-fuentes. Si una deja de servir, pon \"activa\": false.",
+  "horas": 30,
+  "minFuentes": 2,
+  "excluir": [
+    "horoscope",
+    "crossword",
+    "wordle",
+    "live updates",
+    "live:",
+    "as it happened",
+    "opinion",
+    "op-ed",
+    "column",
+    "podcast",
+    "recipe",
+    "sponsored",
+    "obituary",
+    "quiz",
+    "deals",
+    "coupon",
+    "best buys",
+    "watch:",
+    "video:"
+  ],
+  "fuentes": [
+    { "id": "bbc_news", "medio": "BBC News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "dominio": ["bbc.com", "bbc.co.uk"], "region": "world" },
+    { "id": "npr", "medio": "NPR", "url": "https://feeds.npr.org/1001/rss.xml", "dominio": "npr.org", "region": "us" },
+    { "id": "guardian_us", "medio": "The Guardian", "url": "https://www.theguardian.com/us-news/rss", "dominio": "theguardian.com", "region": "us" },
+    { "id": "guardian_world", "medio": "The Guardian", "url": "https://www.theguardian.com/world/rss", "dominio": "theguardian.com", "region": "world" },
+    { "id": "cbs_news", "medio": "CBS News", "url": "https://www.cbsnews.com/latest/rss/main", "dominio": "cbsnews.com", "region": "us" },
+    { "id": "abc_news", "medio": "ABC News", "url": "https://abcnews.com/abcnews/topstories", "dominio": ["abcnews.com", "abcnews.go.com"], "region": "us" },
+    { "id": "nbc_news", "medio": "NBC News", "url": "https://feeds.nbcnews.com/nbcnews/public/news", "dominio": "nbcnews.com", "region": "us" },
+    { "id": "fox_news", "medio": "Fox News", "url": "https://moxie.foxnews.com/google-publisher/latest.xml", "dominio": "foxnews.com", "region": "us" },
+    { "id": "pbs_newshour", "medio": "PBS News", "url": "https://www.pbs.org/newshour/feeds/rss/headlines", "dominio": "pbs.org", "region": "us" },
+    { "id": "cnbc", "medio": "CNBC", "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html", "dominio": "cnbc.com", "region": "us" },
+    { "id": "aljazeera", "medio": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "dominio": "aljazeera.com", "region": "world" },
+    { "id": "dw_english", "medio": "DW", "url": "https://rss.dw.com/xml/rss-en-all", "dominio": "dw.com", "region": "world" },
+    { "id": "france24_en", "medio": "France 24", "url": "https://www.france24.com/en/rss", "dominio": "france24.com", "region": "world" },
+    { "id": "euronews_en", "medio": "Euronews", "url": "https://www.euronews.com/rss", "dominio": "euronews.com", "region": "world" },
+    { "id": "sky_news", "medio": "Sky News", "url": "https://feeds.skynews.com/feeds/rss/world.xml", "dominio": "news.sky.com", "region": "world" }
+  ]
+}

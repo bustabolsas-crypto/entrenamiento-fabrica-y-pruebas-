@@ -1,0 +1,38 @@
+[
+  {
+    "texto": "Nunca dejes una pieza quieta más de 4 segundos: si la frase es larga, pártela en dos escenas con imágenes distintas.",
+    "veces": 1,
+    "origen": "video de Derinkuyu (2026-11-24)",
+    "fija": true
+  },
+  {
+    "texto": "Si el tema es un lugar (ciudad, cueva, edificio, isla), MUÉSTRALO: MundoCorte para edificios o ciudades por dentro, CorteTierra para lo que hay bajo tierra, Mundo3D para lugares, Recorrido para viajes. No lo cuentes con texto.",
+    "veces": 1,
+    "origen": "video de Derinkuyu (2026-11-24)",
+    "fija": true
+  },
+  {
+    "texto": "Un número solo en pantalla no muestra nada: acompáñalo de lo que representa (personas, pisos, metros) con Objetos, MundoCorte o una comparación.",
+    "veces": 1,
+    "origen": "video de Derinkuyu (2026-11-24)",
+    "fija": true
+  },
+  {
+    "texto": "El texto en pantalla nunca repite la frase de la voz (la voz ya sale en subtítulos): máximo 4 palabras clave.",
+    "veces": 1,
+    "origen": "video de Derinkuyu (2026-11-24)",
+    "fija": true
+  },
+  {
+    "texto": "Mantén máximo 3 mundos visuales por video (mismo tipo de fondo y de personajes) y alterna el lugar principal con primeros planos, objetos o personajes caminando; ninguna pieza en más de 4 de cada 10 escenas.",
+    "veces": 1,
+    "origen": "revisor independiente, Derinkuyu con agencia (2026-11-25)",
+    "fija": true
+  },
+  {
+    "texto": "Si la voz cuenta una acción (tirar, cerrar, invadir, caer), muéstrala pasando: personajes que caminan, cosas que se mueven, una puerta que rueda. Gente parada no cuenta.",
+    "veces": 1,
+    "origen": "revisor independiente, Derinkuyu con agencia (2026-11-25)",
+    "fija": true
+  }
+]

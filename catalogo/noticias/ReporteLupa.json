@@ -1,0 +1,26 @@
+{
+  "id": "ReporteLupa",
+  "tipo": "noticias",
+  "estilo": "noticias",
+  "descripcion": "Documento que una lupa recorre; sello opcional al final.",
+  "usarPara": "Investigaciones, auditorías, revisar cuentas, contratos, \"lo están investigando\".",
+  "props": {
+    "titulo": "opcional, ej. REPORTE, CONTRATO",
+    "etiqueta": "opcional, ej. \"EL REGULADOR DE LA BOLSA\"",
+    "sello": "opcional, ej. SIN CONFIRMAR",
+    "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+  },
+  "ejemplo": {
+    "titulo": "REPORTE",
+    "etiqueta": "¿revisa sus cuentas?",
+    "sello": "sin confirmar",
+    "tono": "rojo"
+  },
+  "sfx": [
+    {
+      "efecto": "tecleo",
+      "frame": 0
+    }
+  ],
+  "subtitulosY": 1480
+}

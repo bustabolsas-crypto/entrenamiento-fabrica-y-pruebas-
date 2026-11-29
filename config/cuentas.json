@@ -1,0 +1,580 @@
+{
+  "_nota": "Cuentas de PRUEBA del repo de entrenamiento: no se publican, solo sirven para probar estilos y la pirámide.",
+  "reglasGlobales": [
+    "Español mexicano neutro, natural, como si una persona lo contara.",
+    "Sin emojis nunca.",
+    "Sin clichés tipo 'transforma tu negocio' o 'el futuro es ahora'.",
+    "En 'narracion' escribe los números y símbolos como se pronuncian: '24/7' -> 'veinticuatro siete', '%' -> 'por ciento'.",
+    "Hook brutal en los primeros 3 segundos.",
+    "70% valor, 30% entretenimiento.",
+    "Cierra con el CTA de la cuenta o una pregunta provocadora."
+  ],
+  "reglasGlobalesEn": [
+    "Natural American English, like a real person telling a friend. Never translated-sounding.",
+    "No emojis, ever.",
+    "No clichés like 'game changer', 'unlock your potential' or 'the future is now'.",
+    "Brutal hook in the first 3 seconds.",
+    "70% value, 30% entertainment.",
+    "End with the account's CTA or a provocative question."
+  ],
+  "cuentas": {
+    "prueba_miedo_nocturno": {
+      "handle": "@miedo.nocturno",
+      "plataformas": [
+        "tiktok",
+        "youtube",
+        "instagram"
+      ],
+      "nicho": "Historias de terror narradas por capítulos.",
+      "audiencia": "Gente que ve historias de terror y misterio de noche.",
+      "tono": "Oscuro, suspenso, narración pausada e inquietante.",
+      "voces": [
+        "jorge-grave",
+        "alonso-narrador"
+      ],
+      "musica": [
+        "terror",
+        "misterio",
+        "suspenso"
+      ],
+      "videosPorDia": 3,
+      "marca": false,
+      "reglas": [
+        "Cada video es una parte de una serie de 3 a 5 partes.",
+        "Cierra con cliffhanger.",
+        "Muestra 'PARTE X' en pantalla."
+      ],
+      "estilos": {
+        "mundo": 3,
+        "comic": 2,
+        "plastilina3d": 1
+      },
+      "duracion": "medio",
+      "generos": [
+        "misterio",
+        "series"
+      ],
+      "activa": true
+    },
+    "prueba_datos_que_no_sabias": {
+      "handle": "@datos.que.no.sabias",
+      "plataformas": [
+        "tiktok",
+        "instagram",
+        "youtube"
+      ],
+      "nicho": "Datos curiosos, '¿qué pasaría si...?', historia, ciencia, empresas famosas y cifras sorprendentes.",
+      "audiencia": "Público general curioso, 16 a 40 años.",
+      "tono": "Curioso, narrativa estilo documental, ritmo rápido.",
+      "voces": [
+        "dalia",
+        "jorge",
+        "alonso",
+        "paloma"
+      ],
+      "musica": [
+        "misterio",
+        "documental",
+        "lofi",
+        "cinematica"
+      ],
+      "videosPorDia": 6,
+      "marca": false,
+      "reglas": [],
+      "estilos": {
+        "kurzgesagt": 2,
+        "pizarron": 2,
+        "lowpoly3d": 2,
+        "vectorial": 1,
+        "mundo": 1,
+        "cinetico": 1,
+        "vangogh": 1,
+        "psicodelico": 1,
+        "documental": 2
+      },
+      "duracion": "corto",
+      "generos": [
+        "datos",
+        "listas",
+        "mente"
+      ],
+      "activa": true
+    },
+    "prueba_cosas_que_pasan": {
+      "handle": "@cosas.que.pasan",
+      "plataformas": [
+        "tiktok",
+        "instagram"
+      ],
+      "nicho": "Cosas aleatorias virales, POVs, observaciones de la vida diaria.",
+      "audiencia": "Jóvenes 15 a 30 años.",
+      "tono": "Relajado, conversacional.",
+      "voces": [
+        "dalia-rapida",
+        "jorge-rapido",
+        "gonzalo"
+      ],
+      "musica": [
+        "divertida",
+        "alegre",
+        "energetica"
+      ],
+      "videosPorDia": 4,
+      "marca": false,
+      "reglas": [],
+      "estilos": {
+        "lowpoly3d": 3,
+        "cartoon": 2,
+        "comic": 2,
+        "memphis": 1,
+        "juguete3d": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "humor",
+        "historias"
+      ],
+      "activa": true
+    },
+    "prueba_que_pasaria_si": {
+      "handle": "(por definir)",
+      "plataformas": [
+        "youtube"
+      ],
+      "nicho": "Videos largos horizontales '¿qué pasaría si…?' con monitos, día por día, con una parte de '¿es posible?' con datos reales.",
+      "audiencia": "Público general curioso, 13 a 40 años.",
+      "tono": "Narrador cercano, con humor y suspenso; cada día termina con algo que engancha al siguiente.",
+      "voces": [
+        "alonso",
+        "jorge"
+      ],
+      "musica": [
+        "misterio",
+        "lofi",
+        "cinematica"
+      ],
+      "videosPorDia": 1,
+      "marca": false,
+      "reglas": [
+        "Horizontal: \"orientacion\": \"horizontal\"; 8 a 10 minutos; capítulos por día con CapituloYT; termina con FinalYT"
+      ],
+      "estilos": {
+        "monitos": 1
+      },
+      "duracion": "largo",
+      "generos": [
+        "youtube_largo"
+      ],
+      "activa": true
+    },
+    "prueba_finanzas_claras": {
+      "handle": "@por_definir",
+      "activa": true,
+      "plataformas": [
+        "tiktok",
+        "instagram"
+      ],
+      "nicho": "Finanzas personales para mexicanos: ahorro, deudas, tarjetas, inversiones simples, errores con el dinero.",
+      "audiencia": "Jóvenes de 18 a 35 años que empiezan a ganar dinero.",
+      "tono": "Claro, práctico, sin rollo de gurú.",
+      "voces": [
+        "jorge",
+        "paloma",
+        "alonso"
+      ],
+      "musica": [
+        "lofi",
+        "corporativa"
+      ],
+      "videosPorDia": 10,
+      "marca": false,
+      "reglas": [],
+      "estilos": {
+        "noticias": 2,
+        "pizarron": 2,
+        "techui": 1,
+        "cinetico": 1,
+        "isometrico": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "finanzas"
+      ]
+    },
+    "prueba_trucos_escuela": {
+      "handle": "@por_definir",
+      "activa": true,
+      "plataformas": [
+        "tiktok",
+        "instagram"
+      ],
+      "nicho": "Trucos y tips de escuela: matemáticas rápidas, memorizar, estudiar menos y mejor, ortografía, exámenes.",
+      "audiencia": "Estudiantes de secundaria, prepa y universidad.",
+      "tono": "Rápido, de compa a compa, con ejemplos.",
+      "voces": [
+        "camila",
+        "alex",
+        "dalia-rapida"
+      ],
+      "musica": [
+        "lofi",
+        "alegre"
+      ],
+      "videosPorDia": 10,
+      "marca": false,
+      "reglas": [],
+      "estilos": {
+        "pizarron": 3,
+        "cinetico": 1,
+        "vectorial": 1,
+        "memphis": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "tutoriales",
+        "listas"
+      ]
+    },
+    "prueba_noticias_mundo": {
+      "handle": "@por_definir",
+      "activa": true,
+      "plataformas": [
+        "tiktok",
+        "instagram"
+      ],
+      "nicho": "Noticias del mundo explicadas fácil: qué pasó, por qué importa y qué sigue.",
+      "audiencia": "Adultos de 18 a 45 años que quieren entender las noticias rápido.",
+      "tono": "Serio pero sencillo, sin tomar partido.",
+      "voces": [
+        "paloma",
+        "alonso"
+      ],
+      "musica": [
+        "noticias"
+      ],
+      "videosPorDia": 10,
+      "marca": false,
+      "reglas": [],
+      "estilos": {
+        "noticias": 3,
+        "kurzgesagt": 1,
+        "isometrico": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "noticias"
+      ]
+    },
+    "prueba_noticias_del_dia": {
+      "handle": "@por_definir",
+      "activa": true,
+      "plataformas": [
+        "tiktok",
+        "instagram",
+        "youtube"
+      ],
+      "nicho": "Las noticias más importantes del día, explicadas en 30 segundos con mapas, flechas, números, gráficas y titulares. Solo hechos de medios grandes, con fecha y fuente.",
+      "audiencia": "Adultos de 18 a 45 años en México y Latinoamérica que quieren entender rápido qué pasó hoy.",
+      "tono": "Noticiero serio pero sencillo, neutral: no toma partido ni opina.",
+      "voces": [
+        "paloma",
+        "alonso"
+      ],
+      "musica": [
+        "noticias"
+      ],
+      "videosPorDia": 5,
+      "marca": false,
+      "reglas": [
+        "Solo hechos que vienen en las fuentes del día; ninguna cifra inventada.",
+        "Sin personajes, caras ni siluetas: mapas, flechas, números, gráficas y titulares.",
+        "Cada video dice de qué medio sale y la fecha.",
+        "Neutral: sin adjetivos de opinión sobre personas, partidos o países."
+      ],
+      "estilos": {
+        "noticias": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "noticias"
+      ],
+      "rama": "noticias",
+      "tecnica": "2d",
+      "noticias": true,
+      "formatos": [
+        "noticia_del_dia",
+        "noticia_en_numeros",
+        "linea_tiempo_noticia"
+      ],
+      "piezasProhibidas": [
+        "Personaje",
+        "EscenaPersonajes",
+        "VinetaComic",
+        "MascotaHabla",
+        "PizarronClase",
+        "Testimonio",
+        "EdificioSilueta",
+        "Microbios",
+        "Cine3D",
+        "Mundo3D",
+        "MundoIso",
+        "QuePrefieres",
+        "ClipJuego"
+      ]
+    },
+    "prueba_tec_ia": {
+      "handle": "@por_definir",
+      "activa": true,
+      "plataformas": [
+        "tiktok",
+        "instagram"
+      ],
+      "nicho": "Tecnología e inteligencia artificial: herramientas nuevas, trucos, qué cambia y cómo usarlo.",
+      "audiencia": "Jóvenes y profesionistas interesados en tecnología.",
+      "tono": "Emocionado pero con los pies en la tierra.",
+      "voces": [
+        "jorge",
+        "alonso",
+        "paloma"
+      ],
+      "musica": [
+        "tecno",
+        "energetica"
+      ],
+      "videosPorDia": 10,
+      "marca": false,
+      "reglas": [],
+      "estilos": {
+        "techui": 3,
+        "synthwave": 1,
+        "isometrico": 1,
+        "cinetico": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "tecnologia"
+      ]
+    },
+    "prueba_gta_momentos": {
+      "handle": "@gta_momentos_mx",
+      "plataformas": [
+        "tiktok",
+        "youtube",
+        "instagram"
+      ],
+      "nicho": "Los momentos más locos, chistosos y épicos de GTA 6.",
+      "audiencia": "Jugadores de 13 a 30 años en México y Latinoamérica.",
+      "tono": "Chistoso, rápido, como amigo que ve el clip contigo.",
+      "voces": [
+        "jorge"
+      ],
+      "musica": [
+        "tecno"
+      ],
+      "videosPorDia": 6,
+      "estilos": {
+        "clips": 1
+      },
+      "duracion": "corto",
+      "juego": "GTA 6",
+      "clips": true,
+      "postiz": {
+        "tiktok": "",
+        "youtube": "",
+        "instagram": ""
+      },
+      "canales": [],
+      "buscarCampanas": [
+        "gta",
+        "grand theft",
+        "roleplay",
+        "\\brp\\b",
+        "marathon",
+        "kick",
+        "twitch",
+        "stream"
+      ],
+      "generos": [
+        "gaming",
+        "clips"
+      ],
+      "buscarTendencias": [
+        "gta 6",
+        "gta 6 momentos"
+      ],
+      "activa": true
+    },
+    "prueba_recetas_rapidas": {
+      "plataformas": [
+        "tiktok",
+        "instagram",
+        "youtube"
+      ],
+      "voces": [
+        "dalia",
+        "jorge",
+        "alonso",
+        "paloma"
+      ],
+      "musica": [
+        "misterio",
+        "documental",
+        "lofi",
+        "cinematica"
+      ],
+      "videosPorDia": 6,
+      "marca": false,
+      "reglas": [
+        "Cantidades y tiempos reales; nunca inventar una receta que no funcione",
+        "Mostrar el plato terminado en los primeros 2 segundos"
+      ],
+      "duracion": "corto",
+      "handle": "",
+      "nicho": "Recetas rápidas y fáciles: de 3 ingredientes, en 10 minutos, 'mejor que el restaurante', comida del mundo y la ciencia de la comida.",
+      "audiencia": "Gente de 16 a 40 que cocina en casa con poco tiempo y poco dinero.",
+      "tono": "Antojable, rápido, práctico.",
+      "estilos": {
+        "cartoon": 2,
+        "vectorial": 2,
+        "isometrico": 1
+      },
+      "generos": [
+        "recetas"
+      ],
+      "buscarTendencias": [
+        "recetas fáciles",
+        "recetas con 3 ingredientes"
+      ],
+      "activa": true
+    },
+    "prueba_facts_you_didnt_know": {
+      "_nota": "Gemela en inglés de datos_que_no_sabias (agencia en inglés: fabrica/agencia/idiomas/en.js). Apagada hasta abrir la cuenta.",
+      "handle": "@por_definir",
+      "activa": true,
+      "idioma": "en",
+      "plataformas": [
+        "tiktok",
+        "instagram",
+        "youtube"
+      ],
+      "nicho": "Datos curiosos para EE. UU. (gemela en inglés de datos_que_no_sabias).",
+      "nichoEn": "Mind-blowing facts, 'what would happen if…', history, science, famous companies and surprising numbers.",
+      "audiencia": "Público general curioso de EE. UU., 16 a 40 años.",
+      "audienciaEn": "Curious general audience in the US, ages 16 to 40.",
+      "tono": "Curioso, documental, rápido.",
+      "tonoEn": "Curious, documentary-style storytelling, fast pace.",
+      "voces": [
+        "andrew",
+        "ava",
+        "brian",
+        "emma"
+      ],
+      "musica": [
+        "misterio",
+        "documental",
+        "lofi",
+        "cinematica"
+      ],
+      "ctaEn": "Follow for more facts like this",
+      "videosPorDia": 6,
+      "marca": false,
+      "reglas": [],
+      "reglasEn": [],
+      "estilos": {
+        "kurzgesagt": 2,
+        "pizarron": 2,
+        "lowpoly3d": 2,
+        "vectorial": 1,
+        "mundo": 1,
+        "cinetico": 1,
+        "vangogh": 1,
+        "psicodelico": 1,
+        "documental": 2
+      },
+      "duracion": "corto",
+      "generos": [
+        "datos",
+        "listas",
+        "mente"
+      ],
+      "buscarTendencias": [
+        "did you know facts",
+        "psychology facts",
+        "fun facts shorts"
+      ]
+    },
+    "prueba_news_today": {
+      "_nota": "Gemela en inglés de noticias_del_dia: medios en inglés (config/fuentes-noticias-en.json), agencia en inglés. Apagada hasta abrir la cuenta.",
+      "handle": "@por_definir",
+      "activa": true,
+      "idioma": "en",
+      "plataformas": [
+        "tiktok",
+        "instagram",
+        "youtube"
+      ],
+      "nicho": "Noticias del día para EE. UU. (gemela en inglés de noticias_del_dia).",
+      "nichoEn": "The day's biggest news explained in 30 seconds with maps, arrows, numbers, charts and headlines. Only facts from major outlets, with date and source.",
+      "audiencia": "Adultos de 18 a 45 años en EE. UU.",
+      "audienciaEn": "Adults 18 to 45 in the US who want to quickly understand what happened today.",
+      "tono": "Noticiero serio, sencillo y neutral.",
+      "tonoEn": "Serious but simple newscast, neutral: never takes sides or gives opinions.",
+      "voces": [
+        "ava",
+        "andrew"
+      ],
+      "musica": [
+        "noticias"
+      ],
+      "ctaEn": "Follow to understand the news every day",
+      "videosPorDia": 5,
+      "marca": false,
+      "reglas": [
+        "Solo hechos que vienen en las fuentes del día; ninguna cifra inventada.",
+        "Sin personajes, caras ni siluetas: mapas, flechas, números, gráficas y titulares.",
+        "Cada video dice de qué medio sale y la fecha.",
+        "Neutral: sin adjetivos de opinión sobre personas, partidos o países."
+      ],
+      "reglasEn": [
+        "Only facts that are in today's sources; never an invented number.",
+        "No characters, faces or silhouettes: maps, arrows, numbers, charts and headlines.",
+        "Every video says which outlet it comes from and the date.",
+        "Neutral: no opinion adjectives about people, parties or countries."
+      ],
+      "estilos": {
+        "noticias": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "noticias"
+      ],
+      "buscarTendencias": [
+        "news explained",
+        "news today shorts"
+      ],
+      "rama": "noticias",
+      "tecnica": "2d",
+      "noticias": true,
+      "formatos": [
+        "noticia_del_dia",
+        "noticia_en_numeros",
+        "linea_tiempo_noticia"
+      ],
+      "piezasProhibidas": [
+        "Personaje",
+        "EscenaPersonajes",
+        "VinetaComic",
+        "MascotaHabla",
+        "PizarronClase",
+        "Testimonio",
+        "EdificioSilueta",
+        "Microbios",
+        "Cine3D",
+        "Mundo3D",
+        "MundoIso",
+        "QuePrefieres",
+        "ClipJuego"
+      ]
+    }
+  }
+}

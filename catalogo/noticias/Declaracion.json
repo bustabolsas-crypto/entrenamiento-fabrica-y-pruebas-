@@ -1,0 +1,23 @@
+{
+  "id": "Declaracion",
+  "tipo": "noticias",
+  "estilo": "noticias",
+  "descripcion": "Tarjeta con micrófono: \"X ASEGURA\" y lo que dijo.",
+  "usarPara": "Citas y declaraciones de personas en la noticia.",
+  "props": {
+    "quien": "string, máx 24",
+    "dice": "string, máx 70",
+    "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+  },
+  "ejemplo": {
+    "quien": "El presidente",
+    "dice": "que él ayudó a cerrar el trato"
+  },
+  "sfx": [
+    {
+      "efecto": "ding",
+      "frame": 6
+    }
+  ],
+  "subtitulosY": 1480
+}

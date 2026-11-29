@@ -1,0 +1,27 @@
+{
+  "cuenta": "cosas_que_pasan",
+  "estilo": "cartoon",
+  "titulo": "Microbios: ejemplo",
+  "escenas": [
+    {
+      "pieza": "Microbios",
+      "narracion": "Dentro de la masa viven millones de *levaduras* que comen azúcar.",
+      "props": {
+        "criatura": "levadura",
+        "dentro": "masa",
+        "texto": "CO₂"
+      }
+    },
+    {
+      "pieza": "Microbios",
+      "narracion": "Y cuando te enfermas, los *virus* se meten a tu cuerpo.",
+      "props": {
+        "criatura": "virus",
+        "dentro": "cuerpo",
+        "come": false,
+        "suelta": "nada",
+        "cantidad": 10
+      }
+    }
+  ]
+}

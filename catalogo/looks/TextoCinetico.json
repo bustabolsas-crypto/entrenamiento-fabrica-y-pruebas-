@@ -1,0 +1,25 @@
+{
+  "id": "TextoCinetico",
+  "tipo": "looks",
+  "estilo": "bauhaus|memphis|synthwave|cinetico",
+  "descripcion": "Tipografía cinética: la frase aparece palabra por palabra, grande, con movimientos distintos; las palabras clave salen más grandes y de color.",
+  "usarPara": "Frases de gancho, ideas fuertes, remates, transiciones entre temas.",
+  "props": {
+    "frase": "string, de 3 a 12 palabras",
+    "claves": "opcional, string[] con las palabras que deben destacar",
+    "look": "opcional: bauhaus, memphis, synthwave u oscuro (normalmente lo pone el estilo)"
+  },
+  "ejemplo": {
+    "frase": "Nadie te enseñó esto en la escuela",
+    "claves": [
+      "escuela"
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh-corto",
+      "frame": 0
+    }
+  ],
+  "subtitulosY": 1520
+}

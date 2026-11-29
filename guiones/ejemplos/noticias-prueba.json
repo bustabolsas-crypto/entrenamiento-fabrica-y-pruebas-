@@ -1,0 +1,22 @@
+{
+  "cuenta": "datos_que_no_sabias",
+  "estilo": "noticias",
+  "titulo": "La tienda de la esquina que le ganó a la cadena",
+  "descripcionPost": "Historia de prueba (inventada) para el estilo de periodismo de datos.",
+  "escenas": [
+    { "pieza": "TituloCapitulo", "narracion": "*Treinta días* para salvar su negocio.", "props": { "titulo": "30 días", "subtitulo": "una historia de prueba · 3 capítulos" } },
+    { "pieza": "EdificioSilueta", "narracion": "Ella fundó la tienda y un día *la dejó*.", "props": { "nombre": "LA TIENDA", "accion": "sale" } },
+    { "pieza": "TituloCapitulo", "narracion": "Capítulo uno: *el desplome*.", "props": { "titulo": "El desplome", "capitulo": "Capítulo 1", "tono": "rojo" }, "transicion": "destello" },
+    { "pieza": "GraficaLinea", "narracion": "Las ventas cayeron *siete semanas* seguidas.", "props": { "valores": [120, 180, 239, 210, 190, 160, 150, 125], "titulo": "7 semanas en rojo", "marca": { "indice": 2, "texto": "RÉCORD · $239" }, "prefijo": "$", "tono": "rojo" }, "sfx": [{ "efecto": "golpe", "palabra": "cayeron" }] },
+    { "pieza": "CifraNeon", "narracion": "En un solo día perdió *catorce por ciento*.", "props": { "numero": -14, "sufijo": "%", "detalle": "en un solo día" } },
+    { "pieza": "Periodico", "narracion": "Y el diario local publicó *otra sorpresa*.", "props": { "titular": "Otra sorpresa", "bajada": "La cadena abre enfrente", "etiqueta": "días después · el mismo diario" } },
+    { "pieza": "ReporteLupa", "narracion": "Hasta revisaron *sus cuentas*.", "props": { "etiqueta": "¿revisan sus cuentas?", "sello": "sin confirmar", "tono": "rojo" } },
+    { "pieza": "Medidor", "narracion": "Estaba *al borde* de cerrar.", "props": { "valor": 88, "texto": "88%", "detalle": "riesgo de cierre", "titulo": "Al borde", "tono": "rojo" } },
+    { "pieza": "TituloCapitulo", "narracion": "Capítulo dos: *el regreso*.", "props": { "titulo": "El regreso", "capitulo": "Capítulo 2" }, "transicion": "destello" },
+    { "pieza": "Personaje", "narracion": "La fundadora *volvió*.", "props": { "nombre": "La fundadora", "cargo": "regresa al negocio" } },
+    { "pieza": "BarrasNeon", "narracion": "Y las ventas *se duplicaron* en un mes.", "props": { "titulo": "Ventas récord", "barras": [ { "etiqueta": "antes", "valor": 50, "tono": "rojo", "texto": "$50 mil" }, { "etiqueta": "después", "valor": 100, "texto": "$100 mil" } ] } },
+    { "pieza": "CifraNeon", "narracion": "*Más treinta y uno* por ciento en un día.", "props": { "numero": 31, "sufijo": "%", "detalle": "en un solo día", "lluvia": true }, "sfx": [{ "efecto": "monedas", "en": 0.3 }] },
+    { "pieza": "Declaracion", "narracion": "Y la cadena asegura que *no fue por ella*.", "props": { "quien": "La cadena", "dice": "que su salida no tuvo nada que ver" } },
+    { "pieza": "TituloCapitulo", "narracion": "*Esto no ha terminado*. Sigue para la parte dos.", "props": { "titulo": "No ha terminado", "subtitulo": "sigue para la parte 2" } }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "cuenta": "datos_que_no_sabias",
+  "estilo": "caricatura3d",
+  "titulo": "La caja de los perritos",
+  "escenas": [
+    {
+      "pieza": "Mundo3D",
+      "narracion": "El *día uno*, la mamá no se separa de sus perritos.",
+      "props": {
+        "escenario": "lavanderia",
+        "acabado": "caricatura",
+        "camara": "deslizar",
+        "personajes": [
+          {
+            "modelo": "shiba",
+            "alto": 1.5,
+            "x": -0.31,
+            "z": -0.23,
+            "mira": 90,
+            "anim": "acostado",
+            "color": "#b5652f"
+          },
+          {
+            "modelo": "shiba",
+            "alto": 0.42,
+            "x": 0.31,
+            "z": 0.39,
+            "mira": -150,
+            "anim": "comer",
+            "color": "#2b2b30",
+            "aparece": -1
+          },
+          {
+            "modelo": "shiba",
+            "alto": 0.42,
+            "x": 0.0,
+            "z": 0.51,
+            "mira": -170,
+            "anim": "comer",
+            "color": "#f1d9a8",
+            "aparece": -1
+          },
+          {
+            "modelo": "shiba",
+            "alto": 0.42,
+            "x": -0.39,
+            "z": 0.47,
+            "mira": 170,
+            "anim": "comer",
+            "color": "#8a4a22",
+            "aparece": -1
+          },
+          {
+            "modelo": "shiba",
+            "alto": 0.42,
+            "x": 1.25,
+            "z": 0.78,
+            "hastaX": 0.7,
+            "hastaZ": 0.47,
+            "dura": 3,
+            "anim": "caminar",
+            "color": "#f1d9a8",
+            "aparece": -1
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Desde arriba se ve el *riel* que los protege.",
+      "props": {
+        "escenario": "lavanderia",
+        "acabado": "caricatura",
+        "camara": "cenital",
+        "personajes": [
+          {
+            "modelo": "shiba",
+            "alto": 1.5,
+            "x": -0.31,
+            "z": -0.23,
+            "mira": 90,
+            "anim": "acostado",
+            "color": "#b5652f"
+          },
+          {
+            "modelo": "shiba",
+            "alto": 0.42,
+            "x": 1.4,
+            "z": -0.94,
+            "hastaX": 1.56,
+            "hastaZ": 0.62,
+            "anim": "caminar",
+            "color": "#2b2b30",
+            "aparece": -1
+          },
+          {
+            "modelo": "shiba",
+            "alto": 0.42,
+            "x": -1.56,
+            "z": 0.94,
+            "hastaX": -0.62,
+            "hastaZ": 0.78,
+            "anim": "caminar",
+            "color": "#f1d9a8",
+            "aparece": -1
+          },
+          {
+            "modelo": "shiba",
+            "alto": 0.42,
+            "x": 0.23,
+            "z": 0.47,
+            "mira": -160,
+            "anim": "comer",
+            "color": "#8a4a22",
+            "aparece": -1
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Este chiquito ya quiere *explorar*.",
+      "props": {
+        "escenario": "lavanderia",
+        "acabado": "caricatura",
+        "camara": "detalle",
+        "foco": 1,
+        "personajes": [
+          {
+            "modelo": "shiba",
+            "alto": 1.5,
+            "x": -0.31,
+            "z": -0.23,
+            "mira": 90,
+            "anim": "acostado",
+            "color": "#b5652f"
+          },
+          {
+            "modelo": "shiba",
+            "alto": 0.42,
+            "x": 0.3,
+            "z": 0.6,
+            "hastaX": 1.1,
+            "hastaZ": 0.9,
+            "anim": "caminar",
+            "color": "#f1d9a8",
+            "aparece": -1
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Y la mamá sale a *comer* por fin.",
+      "props": {
+        "escenario": "lavanderia",
+        "acabado": "caricatura",
+        "camara": "seguir",
+        "personajes": [
+          {
+            "modelo": "shiba",
+            "alto": 1.5,
+            "x": 0,
+            "z": 0.3,
+            "hastaX": 3.0,
+            "hastaZ": 2.2,
+            "anim": "caminar",
+            "color": "#b5652f",
+            "aparece": -1
+          },
+          {
+            "modelo": "shiba",
+            "alto": 0.42,
+            "x": -0.62,
+            "z": -0.47,
+            "mira": 30,
+            "anim": "quieto",
+            "color": "#2b2b30",
+            "aparece": -1
+          },
+          {
+            "modelo": "shiba",
+            "alto": 0.42,
+            "x": -1.09,
+            "z": 0.16,
+            "mira": 40,
+            "anim": "quieto",
+            "color": "#f1d9a8",
+            "aparece": -1
+          }
+        ]
+      }
+    }
+  ]
+}

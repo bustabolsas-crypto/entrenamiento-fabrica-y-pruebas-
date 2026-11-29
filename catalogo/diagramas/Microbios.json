@@ -1,0 +1,26 @@
+{
+  "id": "Microbios",
+  "tipo": "diagramas",
+  "estilo": "cartoon|comic|vectorial|basico|kurzgesagt",
+  "descripcion": "Una lupa gigante de caricatura que deja ver POR DENTRO de algo (masa, agua, cuerpo, tierra) con bichitos con ojos y boca: levaduras, bacterias, virus o células. Se mueven, se comen cubitos de azúcar (la boca abre y cierra, el cubito se encoge) y sueltan burbujas de gas que suben y crecen. Arriba, una etiqueta opcional en píldora.",
+  "usarPara": "Explicar procesos que no se ven a simple vista con personajitos: por qué se infla el pan o la cerveza (levadura que come azúcar y suelta gas), cómo te enfermas (virus, bacterias), qué hacen tus células, el yogurt, la composta. Úsala justo en la frase que explica el porqué.",
+  "props": {
+    "criatura": "opcional: levadura (por defecto) | bacteria | virus | celula",
+    "cantidad": "opcional, 3 a 14 (8)",
+    "dentro": "opcional: masa (por defecto) | agua | cuerpo | tierra (color y textura de adentro)",
+    "come": "opcional, boolean (true): cubitos de azúcar que se comen",
+    "suelta": "opcional: burbujas (por defecto) | nada",
+    "texto": "opcional, máx 16: etiqueta arriba que NO repita la voz (ej. \"CO₂\", \"x 1,000,000\")"
+  },
+  "sfx": [
+    {
+      "efecto": "burbuja",
+      "frame": 36
+    }
+  ],
+  "ejemplo": {
+    "criatura": "levadura",
+    "dentro": "masa",
+    "texto": "CO₂"
+  }
+}

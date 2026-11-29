@@ -1,0 +1,109 @@
+{
+ "veo": [
+  "..."
+ ],
+ "escenas": [
+  {
+   "escena": 1,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": true
+  },
+  {
+   "escena": 2,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": true
+  },
+  {
+   "escena": 3,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": true
+  },
+  {
+   "escena": 4,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": true
+  },
+  {
+   "escena": 5,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": true
+  },
+  {
+   "escena": 6,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": true
+  },
+  {
+   "escena": 7,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": true
+  },
+  {
+   "escena": 8,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": true
+  },
+  {
+   "escena": 9,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": true
+  },
+  {
+   "escena": 10,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": true
+  },
+  {
+   "escena": 11,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": true
+  },
+  {
+   "escena": 12,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": true
+  },
+  {
+   "escena": 13,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": true
+  }
+ ],
+ "global": {
+  "gancho": true,
+  "promesa": true,
+  "ritmo": true,
+  "creible": true,
+  "variedad": true,
+  "cierre": true,
+  "explica": true
+ },
+ "problemas": [],
+ "leccion": ""
+}

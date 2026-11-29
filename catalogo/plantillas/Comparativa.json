@@ -1,0 +1,29 @@
+{
+  "id": "Comparativa",
+  "tipo": "plantilla",
+  "descripcion": "Pantalla dividida ANTES vs DESPUÉS con 3 puntos por lado.",
+  "usarPara": "Comparar dos situaciones, opciones, épocas o productos.",
+  "props": {
+    "antes": "{titulo: string corto, puntos: string[3]}",
+    "despues": "{titulo: string corto, puntos: string[3]}"
+  },
+  "ejemplo": {
+    "antes": {
+      "titulo": "ANTES",
+      "puntos": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "despues": {
+      "titulo": "AHORA",
+      "puntos": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  },
+  "subtitulosY": 1720
+}

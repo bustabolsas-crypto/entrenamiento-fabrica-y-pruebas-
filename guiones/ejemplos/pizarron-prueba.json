@@ -1,0 +1,13 @@
+{
+  "cuenta": "datos_que_no_sabias",
+  "estilo": "pizarron",
+  "titulo": "El truco para multiplicar por 99",
+  "escenas": [
+    { "pieza": "MascotaHabla", "narracion": "¿Sabías que puedes multiplicar por noventa y nueve *en tu cabeza*?", "props": { "texto": "¿Multiplicar por 99 en tu cabeza? ¡Sí se puede!", "pose": "saludar", "expresion": "emocionado" } },
+    { "pieza": "PizarronClase", "narracion": "Por ejemplo, noventa y nueve por *noventa y ocho*.", "props": { "etiqueta": "El truco del 99", "titulo": "99 × 98 = ?", "mascota": { "pose": "pensar", "expresion": "pensando" } } },
+    { "pieza": "PizarronClase", "narracion": "Primero, réstale uno al otro número: *noventa y siete*.", "props": { "etiqueta": "Paso 1", "lineas": [ { "texto": "98 − 1 = 97", "color": "azul" } ], "encerrar": 0 } },
+    { "pieza": "PizarronClase", "narracion": "Luego, lo que le falta a noventa y ocho para cien: *dos*.", "props": { "etiqueta": "Paso 2", "lineas": [ { "texto": "100 − 98 = 2", "color": "rosa" } ], "encerrar": 0 } },
+    { "pieza": "PizarronClase", "narracion": "Júntalos: noventa y siete, cero dos. *Nueve mil setecientos dos*.", "props": { "etiqueta": "Paso 3", "lineas": [ { "texto": "97 | 02", "color": "azul" }, { "texto": "99 × 98 = 9,702", "color": "amarillo", "tamano": 80 } ], "encerrar": 1, "mascota": { "pose": "celebrar", "expresion": "emocionado" } } },
+    { "pieza": "MascotaHabla", "narracion": "Sígueme para *más trucos* así.", "props": { "texto": "¡Sígueme para más trucos así!", "pose": "celebrar", "expresion": "feliz" } }
+  ]
+}

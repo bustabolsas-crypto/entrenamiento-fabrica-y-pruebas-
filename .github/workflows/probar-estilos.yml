@@ -1,0 +1,73 @@
+name: Probar estilos
+
+# Una máquina por guion de ejemplo: hoja de revisión (3 cuadros por escena) y, si se pide, el video con voz.
+on:
+  workflow_dispatch:
+    inputs:
+      guiones:
+        description: "Guiones (separados por coma, sin .json) o 'todos'"
+        default: "todos"
+      video:
+        description: "¿También el video completo con voz?"
+        type: boolean
+        default: false
+
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    outputs:
+      guiones: ${{ steps.l.outputs.guiones }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          if [ "${{ github.event.inputs.guiones }}" = "todos" ]; then
+            L=$(ls guiones/ejemplos/*.json guiones/ejemplos-en/*.json | jq -R -s -c 'split("\n") | map(select(length>0))')
+          else
+            L=$(echo "${{ github.event.inputs.guiones }}" | tr ',' '\n' | sed 's/ //g' | while read g; do ls guiones/ejemplos*/$g.json 2>/dev/null; done | jq -R -s -c 'split("\n") | map(select(length>0))')
+          fi
+          echo "guiones=$L" >> "$GITHUB_OUTPUT"
+          echo "$L"
+
+  probar:
+    needs: lista
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        guion: ${{ fromJSON(needs.lista.outputs.guiones) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-color-emoji
+      - name: Música (se genera una vez y se guarda en caché)
+        uses: actions/cache@v4
+        with:
+          path: remotion-app/public/musica
+          key: musica-${{ hashFiles('herramientas/generar-musica.py') }}
+      - run: npm run musica
+      - name: Nombre corto
+        id: n
+        run: echo "n=$(basename '${{ matrix.guion }}' .json)" >> "$GITHUB_OUTPUT"
+      - name: Hoja de revisión
+        run: REVISION_ESCALA=0.5 npm run -s revisar -- "${{ matrix.guion }}" --sin-voz
+      - name: Video con voz
+        if: ${{ github.event.inputs.video == 'true' }}
+        run: node fabrica/producir.js "${{ matrix.guion }}" --hilos 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ steps.n.outputs.n }}
+          path: |
+            output/revision/*.png
+            output/**/*.mp4
+            piezas-faltantes/
+          retention-days: 14
+          if-no-files-found: warn

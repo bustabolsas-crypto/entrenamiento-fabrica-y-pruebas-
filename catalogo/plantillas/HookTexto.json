@@ -1,0 +1,20 @@
+{
+  "id": "HookTexto",
+  "tipo": "plantilla",
+  "descripcion": "Texto grande que entra con rebote y una pastilla de subtítulo abajo.",
+  "usarPara": "Ganchos de apertura, frases impactantes, cambios de tema.",
+  "props": {
+    "textoPrincipal": "string, máx 30 caracteres",
+    "textoSecundario": "string opcional, máx 40 caracteres"
+  },
+  "ejemplo": {
+    "textoPrincipal": "Nadie te dijo esto",
+    "textoSecundario": "y cambia todo"
+  },
+  "sfx": [
+    {
+      "efecto": "impacto",
+      "frame": 2
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ReciboAnimado",
+  "tipo": "plantilla",
+  "descripcion": "Factura o recibo de papel que entra girando, renglones que se dibujan y un total grande que cuenta; sello opcional.",
+  "usarPara": "Costos, cobros, cuánto cuesta algo, cuentas absurdas, 'te cobran esto al mes'.",
+  "props": {
+    "empresa": "string corto (inventada, nunca una marca real)",
+    "concepto": "string, máx 30 caracteres",
+    "detalle": "string opcional, máx 35 caracteres",
+    "total": "number",
+    "moneda": "string opcional, por defecto '$'",
+    "periodo": "string opcional (ej. '/mes')",
+    "sello": "string opcional (ej. 'PAGADO', 'VENCIDO')"
+  },
+  "ejemplo": {
+    "empresa": "wifi.net",
+    "concepto": "Plan PREMIUM",
+    "detalle": "Internet 1000 megas",
+    "total": 47,
+    "periodo": "/mes"
+  },
+  "subtitulosY": 1640,
+  "sfx": [
+    {
+      "efecto": "monedas",
+      "frame": 28
+    }
+  ]
+}

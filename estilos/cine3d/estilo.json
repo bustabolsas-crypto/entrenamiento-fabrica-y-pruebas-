@@ -1,0 +1,29 @@
+{
+  "id": "cine3d",
+  "nombre": "Cine 3D (Blender)",
+  "descripcion": "El nivel más alto: 3D hecho en Blender con luz y sombras reales, físicas, animales y personas animados, cámaras de cine y contorno de caricatura. Para videos especiales: mascotas, 'un día en la vida de...', procesos en un mismo lugar.",
+  "subtitulos": "karaoke",
+  "colorSubtitulos": "#ffd23f",
+  "transiciones": [
+    "corte",
+    "corte",
+    "zoom"
+  ],
+  "camaras": [
+    "fija"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.22,
+    "volumen": 0.45,
+    "sticker": "pop"
+  },
+  "propsPorDefecto": {
+    "look": "caricatura"
+  },
+  "piezas": [
+    "Cine3D",
+    "TextoCinetico",
+    "Dato"
+  ]
+}

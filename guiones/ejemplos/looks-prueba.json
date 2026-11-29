@@ -1,0 +1,15 @@
+{
+  "cuenta": "datos_que_no_sabias",
+  "estilo": "cinetico",
+  "titulo": "Prueba de looks 2D",
+  "escenas": [
+    { "pieza": "TextoCinetico", "narracion": "Nadie te enseñó *este truco* en la escuela.", "props": { "frase": "Nadie te enseñó esto en la escuela", "claves": ["escuela"] } },
+    { "pieza": "Portada", "narracion": "Multiplica por noventa y nueve *en dos segundos*.", "props": { "titulo": "El truco del 99", "subtitulo": "en dos segundos", "look": "bauhaus" } },
+    { "pieza": "Lista", "narracion": "Réstale uno, pega lo que falta para cien, y *listo*.", "props": { "titulo": "El truco del 99", "items": ["Réstale 1 al otro número", "Pega lo que le falta para 100", "99 × 98 = 9,702"], "look": "bauhaus" } },
+    { "pieza": "Dato", "narracion": "Noventa y nueve por noventa y ocho: *nueve mil setecientos dos*.", "props": { "numero": 9702, "texto": "99 × 98", "look": "memphis" } },
+    { "pieza": "Lista", "narracion": "Funciona con cualquier número *cerca de cien*.", "props": { "titulo": "Pruébalo", "items": ["99 × 97 = 9,603", "99 × 95 = 9,405", "99 × 91 = 9,009"], "look": "memphis" } },
+    { "pieza": "Portada", "narracion": "Y en los ochenta *nadie lo sabía*.", "props": { "titulo": "Nadie lo sabía", "subtitulo": "edición 1985", "look": "synthwave" } },
+    { "pieza": "Dato", "narracion": "Ahorras *noventa por ciento* del tiempo.", "props": { "numero": 90, "sufijo": "%", "texto": "menos tiempo", "look": "synthwave" } },
+    { "pieza": "TextoCinetico", "narracion": "Sigue para *más trucos* así.", "props": { "frase": "Sigue para más trucos así", "claves": ["trucos"] } }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "cuenta": "que_pasaria_si",
+  "estilo": "lowpoly3d",
+  "titulo": "Prueba de escenarios",
+  "escenas": [
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Una ciudad entera, con *tráfico* de verdad.",
+      "props": {
+        "escenario": "ciudad",
+        "camara": "dron",
+        "personajes": [
+          {
+            "modelo": "blocky_a",
+            "x": 0,
+            "z": 2,
+            "anim": "saludar"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Una playa con *olas* que se mueven.",
+      "props": {
+        "escenario": "playa",
+        "camara": "panoramica",
+        "personajes": [
+          {
+            "modelo": "blocky_b",
+            "x": 0,
+            "z": 2,
+            "anim": "saludar"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Montañas con *nieve* y un lago.",
+      "props": {
+        "escenario": "montana",
+        "camara": "dron",
+        "personajes": [
+          {
+            "modelo": "blocky_c",
+            "x": 0,
+            "z": 2,
+            "anim": "saludar"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Una isla en medio del *mar*.",
+      "props": {
+        "escenario": "isla",
+        "camara": "orbita",
+        "personajes": [
+          {
+            "modelo": "blocky_d",
+            "x": 0,
+            "z": 2,
+            "anim": "saludar"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Un lago con su *barco*.",
+      "props": {
+        "escenario": "lago",
+        "camara": "panoramica",
+        "personajes": [
+          {
+            "modelo": "blocky_e",
+            "x": 0,
+            "z": 2,
+            "anim": "saludar"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Dunas en el *desierto*.",
+      "props": {
+        "escenario": "desierto",
+        "camara": "lateral",
+        "personajes": [
+          {
+            "modelo": "blocky_f",
+            "x": 0,
+            "z": 2,
+            "anim": "saludar"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Un bosque *nevado*.",
+      "props": {
+        "escenario": "nieve",
+        "camara": "acercar",
+        "personajes": [
+          {
+            "modelo": "blocky_g",
+            "x": 0,
+            "z": 2,
+            "anim": "saludar"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Y un *pueblo* con su calle.",
+      "props": {
+        "escenario": "pueblo",
+        "camara": "panoramica",
+        "personajes": [
+          {
+            "modelo": "blocky_h",
+            "x": 0,
+            "z": 2,
+            "anim": "saludar"
+          }
+        ]
+      }
+    }
+  ]
+}

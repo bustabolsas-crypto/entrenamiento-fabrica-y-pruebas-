@@ -1,0 +1,42 @@
+{
+ "veo": [
+  "escena 1: texto grande sobre fondo oscuro",
+  "escena 3: el número 85 solo"
+ ],
+ "escenas": [
+  {
+   "escena": 1,
+   "muestra": false,
+   "sinAudio": false,
+   "nuevo": true,
+   "arreglo": "Mostrar la ciudad: MundoCorte con superficie pueblo y niveles 18 revelándose"
+  },
+  {
+   "escena": 3,
+   "muestra": false,
+   "sinAudio": false,
+   "nuevo": true,
+   "arreglo": "MundoCorte con contadorPisos bajando hasta el fondo"
+  },
+  {
+   "escena": 4,
+   "muestra": false,
+   "sinAudio": false,
+   "nuevo": true,
+   "arreglo": "Objetos en lluvia con personas y vacas"
+  }
+ ],
+ "global": {
+  "gancho": false,
+  "promesa": true,
+  "ritmo": true,
+  "creible": true,
+  "variedad": false,
+  "cierre": false
+ },
+ "problemas": [
+  "El video nunca muestra la ciudad subterránea: es un lugar, debe verse por dentro.",
+  "Demasiado texto y números solos."
+ ],
+ "leccion": "Si el tema es un lugar escondido, el gancho debe mostrarlo por dentro desde la primera escena."
+}

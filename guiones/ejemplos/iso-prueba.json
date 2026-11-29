@@ -1,0 +1,142 @@
+{
+  "cuenta": "somos_digitaliza",
+  "estilo": "isometrico",
+  "titulo": "Cómo llega tu pedido en automático",
+  "escenas": [
+    {
+      "pieza": "MundoIso",
+      "narracion": "Todo empieza en *tu negocio*.",
+      "props": {
+        "titulo": "Tu negocio",
+        "elementos": [
+          {
+            "tipo": "edificio",
+            "x": 1,
+            "y": 1,
+            "alto": 3,
+            "etiqueta": "Tu negocio",
+            "color": "#5b8def"
+          },
+          {
+            "tipo": "arbol",
+            "x": 4,
+            "y": 0
+          },
+          {
+            "tipo": "arbol",
+            "x": 0,
+            "y": 4
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "MundoIso",
+      "narracion": "El cliente escribe por WhatsApp desde *su casa*.",
+      "props": {
+        "elementos": [
+          {
+            "tipo": "edificio",
+            "x": 1,
+            "y": 1,
+            "alto": 3,
+            "etiqueta": "Tu negocio",
+            "color": "#5b8def"
+          },
+          {
+            "tipo": "arbol",
+            "x": 4,
+            "y": 0
+          },
+          {
+            "tipo": "arbol",
+            "x": 0,
+            "y": 4
+          },
+          {
+            "tipo": "casa",
+            "x": 4,
+            "y": 4,
+            "etiqueta": "Cliente"
+          }
+        ],
+        "conexiones": [
+          [
+            3,
+            0
+          ]
+        ],
+        "yaVisibles": 3
+      }
+    },
+    {
+      "pieza": "MundoIso",
+      "narracion": "El bot toma el pedido y lo manda *a la bodega* sin que muevas un dedo.",
+      "props": {
+        "elementos": [
+          {
+            "tipo": "edificio",
+            "x": 1,
+            "y": 1,
+            "alto": 3,
+            "etiqueta": "Tu negocio",
+            "color": "#5b8def"
+          },
+          {
+            "tipo": "arbol",
+            "x": 4,
+            "y": 0
+          },
+          {
+            "tipo": "arbol",
+            "x": 0,
+            "y": 4
+          },
+          {
+            "tipo": "casa",
+            "x": 4,
+            "y": 4,
+            "etiqueta": "Cliente"
+          },
+          {
+            "tipo": "fabrica",
+            "x": 4,
+            "y": 1,
+            "etiqueta": "Bodega",
+            "color": "#f2a541"
+          },
+          {
+            "tipo": "torre",
+            "x": 1,
+            "y": 4,
+            "alto": 5,
+            "etiqueta": "Bot 24/7",
+            "color": "#a77bdb"
+          }
+        ],
+        "conexiones": [
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "yaVisibles": 4
+      },
+      "efectosExtra": [
+        "destello"
+      ]
+    }
+  ]
+}

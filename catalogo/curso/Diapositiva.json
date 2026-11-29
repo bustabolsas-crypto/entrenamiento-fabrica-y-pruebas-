@@ -1,0 +1,36 @@
+{
+  "id": "Diapositiva",
+  "tipo": "curso",
+  "estilo": "curso",
+  "formatos": [
+    "horizontal"
+  ],
+  "sinSubtitulos": true,
+  "interna": true,
+  "descripcion": "Diapositiva de lección de curso (diseño editorial: papel, tinta, marcatexto): título, puntos que aparecen uno por uno, imagen/video/terminal al lado y nota Ojo. Tipos: normal, portada y cierre.",
+  "usarPara": "Las lecciones de los cursos (las arma herramientas/armar-curso.js desde curso/*.md). No es para videos de redes.",
+  "props": {
+    "tipo": "normal | portada | cierre",
+    "leccion": "\"2.1\"",
+    "curso": "nombre del curso",
+    "titulo": "título; **así** va en amarillo",
+    "puntos": "lista de frases cortas",
+    "codigo": "opcional: comandos (una línea cada uno; # comentario)",
+    "imagen": "opcional: ruta en public/",
+    "nota": "opcional: aviso importante",
+    "siguiente": "opcional: título de la lección que sigue (solo cierre)",
+    "grafica": "opcional: { tipo: \"barras\" | \"linea\", datos: [{ etiqueta, valor, texto }], titulo } (en el .md: \"grafica: barras | 1 año=1,100; 5 años=1,611\")"
+  },
+  "sfx": [],
+  "ejemplo": {
+    "leccion": "2.1",
+    "titulo": "Tu **primer video**",
+    "puntos": [
+      "Instala el kit",
+      "Haz la hoja de cuadros",
+      "Saca el video"
+    ],
+    "codigo": "npm install\nnpm run producir -- guiones/ejemplos/caricatura-olvido.json",
+    "nota": "Primero la hoja, luego el video."
+  }
+}

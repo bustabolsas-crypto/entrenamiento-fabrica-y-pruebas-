@@ -1,0 +1,183 @@
+/* Escena — Envuelve cada pieza con una transición de entrada y un movimiento de cámara.
+ *
+ * transicion: 'corte' | 'deslizar' | 'subir' | 'zoom' | 'desenfoque' | 'barrido' | 'destello'
+ * camara:     'fija' | 'empuje' | 'alejar' | 'paneo-izq' | 'paneo-der' | 'flotar'
+ * encuadre:   {tipo: general | medio | primerPlano, x, y} acerca la toma a un punto (una cara, un objeto)
+ * sacudidas:  frames (relativos a la escena) donde la cámara tiembla, p. ej. cuando suena un golpe.
+ */
+import type { ReactNode } from 'react';
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+
+export type Transicion = 'corte' | 'deslizar' | 'subir' | 'zoom' | 'desenfoque' | 'barrido' | 'destello';
+export type Camara = 'fija' | 'empuje' | 'alejar' | 'paneo-izq' | 'paneo-der' | 'flotar';
+
+export type Filtro = 'pintado' | 'ondas' | 'acuarela' | 'vhs';
+
+interface EscenaProps {
+  children: ReactNode;
+  duracion: number;
+  transicion?: Transicion;
+  camara?: Camara;
+  encuadre?: { tipo?: 'general' | 'medio' | 'primerPlano'; x?: number; y?: number };
+  sacudidas?: number[];
+  filtro?: Filtro; // vuelve pintada / deformada toda la escena
+}
+
+/* Filtros SVG que se aplican a toda la escena:
+ *  pintado   trazos de óleo que "hierven" (estilo Van Gogh)
+ *  ondas     deformación líquida + colores que giran (psicodélico)
+ *  acuarela  bordes suaves y manchados
+ *  vhs       líneas y desfase de color de cinta vieja
+ */
+const DefsFiltro = ({ tipo, frame, id }: { tipo: Filtro; frame: number; id: string }) => {
+  const semilla = Math.floor(frame / 4);
+  return (
+    <svg width={0} height={0} style={{ position: 'absolute' }}>
+      <defs>
+        <filter id={id} x="-5%" y="-5%" width="110%" height="110%">
+          {tipo === 'pintado' ? (<>
+            <feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves={2} seed={semilla} result="ruido" />
+            <feDisplacementMap in="SourceGraphic" in2="ruido" scale={9} xChannelSelector="R" yChannelSelector="G" result="d" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={1} seed={3} result="grano" />
+            <feColorMatrix in="grano" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.10 0" result="g2" />
+            <feComposite in="g2" in2="d" operator="over" />
+          </>) : null}
+          {tipo === 'ondas' ? (<>
+            <feTurbulence type="turbulence" baseFrequency={`${0.004 + 0.002 * Math.sin(frame / 30)} 0.01`} numOctaves={2} seed={7} result="ruido" />
+            <feDisplacementMap in="SourceGraphic" in2="ruido" scale={20 + 8 * Math.sin(frame / 12)} xChannelSelector="R" yChannelSelector="B" />
+          </>) : null}
+          {tipo === 'acuarela' ? (<>
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves={3} seed={semilla % 3} result="ruido" />
+            <feDisplacementMap in="SourceGraphic" in2="ruido" scale={10} xChannelSelector="R" yChannelSelector="G" result="d" />
+            <feGaussianBlur in="d" stdDeviation={1.4} />
+          </>) : null}
+          {tipo === 'vhs' ? (<>
+            <feOffset in="SourceGraphic" dx={8 + 4 * Math.sin(frame / 3)} dy={0} result="r" />
+            <feColorMatrix in="r" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rojo" />
+            <feOffset in="SourceGraphic" dx={-8} dy={0} result="b" />
+            <feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cian" />
+            <feBlend in="rojo" in2="cian" mode="screen" />
+          </>) : null}
+        </filter>
+      </defs>
+    </svg>
+  );
+};
+
+const DUR_TRANSICION = 10; // frames
+
+// Ruido suave y determinista (mismo resultado en cada render).
+const ruido = (x: number) => Math.sin(x * 12.9898) * 43758.5453 % 1;
+
+export const Escena = ({ children, duracion, transicion = 'corte', camara = 'empuje', sacudidas = [], filtro, encuadre }: EscenaProps) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = Math.min(1, frame / DUR_TRANSICION);
+  const entrada = spring({ frame, fps, config: { damping: 18, stiffness: 160, mass: 0.7 } });
+  const avance = frame / Math.max(1, duracion);
+
+  // ── Cámara ──
+  let escala = 1;
+  let x = 0;
+  let y = 0;
+  switch (camara) {
+    case 'empuje': escala = interpolate(avance, [0, 1], [1, 1.07]); break;
+    case 'alejar': escala = interpolate(avance, [0, 1], [1.1, 1]); break;
+    case 'paneo-izq': escala = 1.08; x = interpolate(avance, [0, 1], [40, -40]); break;
+    case 'paneo-der': escala = 1.08; x = interpolate(avance, [0, 1], [-40, 40]); break;
+    case 'flotar': escala = 1.03; y = Math.sin(frame / 25) * 10; x = Math.cos(frame / 33) * 8; break;
+    default: break;
+  }
+
+  // ── Encuadre: acercamiento a un punto (plano medio o primer plano), además del movimiento de cámara ──
+  const zoomEncuadre = encuadre?.tipo === 'primerPlano' ? 2 : encuadre?.tipo === 'medio' ? 1.45 : 1; // más cerca: las reacciones se ven en la cara (antes salía casi cuerpo entero)
+  escala *= zoomEncuadre;
+  const origen = '50% 50%';
+  if (encuadre && zoomEncuadre > 1) {
+    // mover la toma para que lo enfocado quede al centro, sin enseñar las orillas del cuadro
+    const fx = encuadre.x ?? 540;
+    const fy = encuadre.y ?? 900;
+    const mx = (escala - 1) * 540;
+    const my = (escala - 1) * 960;
+    x += Math.max(-mx, Math.min(mx, -(fx - 540) * escala));
+    y += Math.max(-my, Math.min(my, -(fy - 760) * escala));
+  }
+
+  // ── Durante una transición con desenfoque la orilla se ve transparente: se agranda un poco para taparla ──
+  if (['deslizar', 'zoom', 'desenfoque'].includes(transicion) && p < 1) escala *= 1 + (1 - p) * 0.08;
+
+  // ── Que el movimiento nunca enseñe las orillas del cuadro (franjas negras) ──
+  { const mx = Math.max(0, (escala - 1) * 540); const my = Math.max(0, (escala - 1) * 960); x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y)); }
+
+  // ── Sacudidas (decaen en ~12 frames) ──
+  for (const s of sacudidas) {
+    const d = frame - s;
+    if (d >= 0 && d < 14) {
+      const fuerza = 26 * Math.exp(-d / 4);
+      x += ruido(frame + s) * fuerza;
+      y += ruido(frame * 1.7 + s) * fuerza;
+    }
+  }
+
+  // ── Transición de entrada ──
+  let opacidad = 1;
+  let filtroCss = 'none';
+  const filtroSvg = filtro;
+  const idFiltro = `filtro-${filtro ?? 'x'}-${duracion}`;
+  let clip = 'none';
+  let destello = 0;
+  switch (transicion) {
+    case 'deslizar':
+      // se desliza poquito y se agranda lo justo para no enseñar la orilla (antes: franja oscura de 260 px)
+      x += (1 - entrada) * 60;
+      escala *= 1 + Math.max(0, 1 - entrada) * 0.14;
+      opacidad = interpolate(p, [0, 1], [0.75, 1]);
+      filtroCss = `blur(${(1 - p) * 14}px)`;
+      break;
+    case 'subir':
+      y += (1 - entrada) * 80;
+      escala *= 1 + Math.max(0, 1 - entrada) * 0.1;
+      opacidad = p;
+      break;
+    case 'zoom':
+      escala *= interpolate(entrada, [0, 1], [1.25, 1]);
+      opacidad = interpolate(p, [0, 1], [0.75, 1]);
+      filtroCss = `blur(${(1 - p) * 10}px)`;
+      break;
+    case 'desenfoque':
+      opacidad = p;
+      filtroCss = `blur(${(1 - p) * 30}px)`;
+      break;
+    case 'barrido':
+      clip = `inset(0 ${(1 - entrada) * 100}% 0 0)`;
+      break;
+    case 'destello':
+      destello = interpolate(frame, [0, 2, 9], [0, 0.85, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+      escala *= interpolate(entrada, [0, 1], [1.08, 1]);
+      break;
+    default:
+      break;
+  }
+
+  return (
+    <AbsoluteFill style={{ overflow: 'hidden' }}>
+      {filtroSvg ? <DefsFiltro tipo={filtroSvg} frame={frame} id={idFiltro} /> : null}
+      <AbsoluteFill style={{
+        transform: `translate(${x}px, ${y}px) scale(${escala})`,
+        transformOrigin: origen,
+        opacity: opacidad,
+        filter: [filtroCss, filtroSvg ? `url(#${idFiltro})` : '', filtroSvg === 'ondas' ? `hue-rotate(${frame * 3}deg) saturate(1.5)` : '', filtroSvg === 'vhs' ? 'contrast(1.1) saturate(0.85)' : ''].filter((f) => f && f !== 'none').join(' ') || 'none',
+        clipPath: clip,
+      }}>
+        {children}
+        {filtroSvg === 'vhs' ? (<>
+          <AbsoluteFill style={{ backgroundImage: 'repeating-linear-gradient(180deg, #0000 0 3px, #0005 3px 5px)', pointerEvents: 'none' }} />
+          {/* banda de "tracking" que baja por la pantalla */}
+          <div style={{ position: 'absolute', left: 0, right: 0, top: ((frame * 23) % 2200) - 200, height: 90, background: 'linear-gradient(180deg, #fff0, #ffffff22 40%, #ffffff44 50%, #ffffff22 60%, #fff0)', mixBlendMode: 'screen', pointerEvents: 'none' }} />
+          <div style={{ position: 'absolute', left: 50, top: 70, fontFamily: 'monospace', fontSize: 52, color: '#fff', textShadow: '3px 0 #f00, -3px 0 #0ff', opacity: Math.floor(frame / 15) % 2 ? 1 : 0.4 }}>▶ PLAY</div>
+        </>) : null}
+      </AbsoluteFill>
+      {destello > 0 ? <AbsoluteFill style={{ background: '#fff', opacity: destello }} /> : null}
+    </AbsoluteFill>
+  );
+};

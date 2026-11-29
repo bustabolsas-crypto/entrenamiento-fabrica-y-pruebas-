@@ -1,0 +1,120 @@
+{
+ "veo": [
+  "..."
+ ],
+ "escenas": [
+  {
+   "escena": 1,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 2,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 3,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 4,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 5,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 6,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 7,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 8,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 9,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 10,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 11,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 12,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 13,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 14,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  }
+ ],
+ "leccion": ""
+}

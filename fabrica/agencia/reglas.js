@@ -1,0 +1,259 @@
+// Revisor de guion con REGLAS MEDIBLES (sin IA, gratis, siempre igual).
+// Cada regla salió de un error real (ver contenido/fallas.md). Lo que se puede medir no se le pregunta a la IA.
+//
+//   npm run revisar-guion -- guiones/pendientes/mi-guion.json
+//
+// Devuelve { puntaje 0-100, aprobado, fallas: [{ regla, escena?, detalle, grave }] }
+import { KIT_EN } from '../lib/kit-idioma.js';
+import { buscarIcono } from '../lib/recursos.js';
+import { listaSfx } from '../lib/estilo.js';
+import { espanolEnGuion, idiomaDelGuion } from '../lib/idioma.js';
+
+export const PALABRAS_POR_SEGUNDO = 2.7; // voz de Edge a +5%
+
+// Piezas que son casi solo texto o un número: si dominan, el video parece presentación
+export const PIEZAS_TEXTO = new Set(['TextoCinetico', 'Dato', 'HookTexto', 'StatBig', 'CifraNeon', 'TarjetaTitulo', 'TituloCapitulo', 'Declaracion', 'Portada', 'Lista', 'QuoteEditorial', 'ListaNumerada']);
+// Piezas con movimiento propio (cámara 3D, cosas que se dibujan o recorren): aguantan tomas más largas
+export const TOMAS_POR_CAMARA = new Set(['Mundo3D', 'MundoIso', 'Recorrido', 'Cine3D']);
+export const PIEZAS_DINAMICAS = new Set(['DiagramaCenital', 'Cine3D', 'Mundo3D', 'MundoCorte', 'MundoIso', 'CorteTierra', 'Recorrido', 'QuePrefieres', 'CitaCuaderno', 'PizarronClase', 'TerminalComando', 'GraficaLinea', 'BarrasDuelo', 'OrbitaAgentes', 'VentanaApp', 'Objetos', 'EscenaPersonajes', 'FichaEspecie', 'MockupWhatsApp', 'NotificationStack', 'ReciboAnimado', 'VinetaComic', 'Microbios', 'MapaNoticia', 'FlechaCambio', 'LineaTiempo', 'UltimaHora', 'EscenaMonitos', 'FinalYT', 'Producto']);
+// Piezas que MUESTRAN cosas (lugares, objetos, personajes): al menos la mitad del video debería ser de estas
+export const PIEZAS_VISUALES = new Set([...PIEZAS_DINAMICAS, 'EdificioSilueta', 'Periodico', 'Personaje', 'ReporteLupa', 'MascotaHabla', 'PhoneTilt', 'PolaroidCierre', 'AbanicoTarjetas', 'Testimonio', 'FuenteNoticia']);
+
+// Escenas con poco movimiento propio: más de 2 seguidas = "valle quieto" donde la gente se va
+export const esQuieta = (e) => PIEZAS_TEXTO.has(e.pieza) || (e.pieza === 'Objetos' && (e.props?.modo ?? 'centro') === 'centro' && !(e.props?.items || []).some((it) => it?.efecto)) ||
+  (e.pieza === 'EscenaPersonajes' && !(e.props?.personajes || []).some((p) => p?.camina || p?.caminando || p?.accion || ['saludar', 'celebrar', 'sorpresa', 'levantar'].includes(p?.pose)));
+
+export const LIMITES = {
+  palabrasEstatica: 11, // ~4 s: más que eso con una pieza quieta aburre
+  palabrasDinamica: 16, // ~6 s para piezas con movimiento propio
+  palabrasGancho: 13,
+  maxPorcentajeTexto: 0.35,
+  minPorcentajeVisual: 0.5,
+  maxRepeticionesSeguidas: 2,
+  minPiezasDistintas: 3,
+};
+
+const limpio = (s) => String(s ?? '').replace(/\*/g, '');
+export const palabras = (s) => limpio(s).split(/\s+/).filter(Boolean);
+const norm = (s) => limpio(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ ]/g, ' ').split(/\s+/).filter((w) => w.length > 2);
+
+/** Qué tanto del texto en pantalla repite la narración (0 a 1). */
+export const repeticion = (textoPantalla, narracion) => {
+  const a = norm(textoPantalla);
+  if (a.length < 4) return 0;
+  const b = new Set(norm(narracion));
+  return a.filter((w) => b.has(w)).length / a.length;
+};
+
+// Para textos cortos: qué parte de sus palabras (aunque sean cortas) dice la voz
+const repeticionSimple = (t, narracion) => {
+  const a = limpio(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9ñ]+/).filter(Boolean);
+  const b = new Set(limpio(narracion).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9ñ]+/).filter(Boolean));
+  return a.length ? a.filter((w) => b.has(w)).length / a.length : 0;
+};
+
+// Textos que se ven en pantalla dentro de las props (los largos son los peligrosos)
+const textosEnPantalla = (props = {}) => [
+  ...['frase', 'titulo', 'texto', 'subtitulo', 'cita', 'declaracion', 'mensaje'].map((k) => props[k]),
+  ...(Array.isArray(props.items) ? props.items.map((it) => it?.texto) : []),
+  props.globo?.texto,
+].filter((v) => typeof v === 'string');
+
+// Todos los íconos pedidos en una escena
+const iconosDe = (v, out = []) => {
+  if (Array.isArray(v)) v.forEach((x) => iconosDe(x, out));
+  else if (v && typeof v === 'object') {
+    if (typeof v.icono === 'string') out.push(v.icono);
+    Object.values(v).forEach((x) => iconosDe(x, out));
+  }
+  return out;
+};
+
+export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo } = {}) => {
+  const fallas = [];
+  const escenas = guion.escenas || [];
+  const falla = (regla, detalle, escena, grave = true) => fallas.push({ regla, detalle, ...(escena ? { escena } : {}), grave });
+
+  if (!escenas.length) return { puntaje: 0, aprobado: false, fallas: [{ regla: 'vacio', detalle: 'El guion no tiene escenas.', grave: true }] };
+
+  // 0. Idioma: en un video en inglés no puede ir ni una palabra en español (ver INGLES.md)
+  // Las reglas sirven para los dos idiomas: lo que detectan palabras de la voz trae su versión en inglés.
+  const ingles = idiomaDelGuion(guion) === 'en';
+  // mensajes en inglés si el guion es en inglés (el director en inglés no debe ver ejemplos en español) o si es el kit en inglés
+  const T = (es, en) => (KIT_EN || ingles ? en : es);
+  if (ingles) {
+    for (const h of espanolEnGuion(guion).slice(0, 8)) falla('idioma-mezclado', `Spanish in an English video: "${h.palabra}" (${h.motivo}) at ${h.donde}: "${h.texto}". Rewrite it in natural English; only if the topic truly needs that Spanish word, add it to "espanolPermitido".`, Number(String(h.donde).match(/escena (\d+)/)?.[1]) || undefined);
+  }
+
+  // 1. Gancho: la primera escena es corta, fuerte y con énfasis
+  const g = escenas[0];
+  if (palabras(g.narracion).length > LIMITES.palabrasGancho) falla('gancho-largo', T(`El gancho tiene ${palabras(g.narracion).length} palabras; máximo ${LIMITES.palabrasGancho}. Debe pegar en menos de 3 segundos.`, `The hook has ${palabras(g.narracion).length} words; max ${LIMITES.palabrasGancho}. It has to land in under 3 seconds.`), 1);
+  if (!/\*/.test(g.narracion || '')) falla('gancho-sin-enfasis', T('El gancho no marca ninguna palabra con *asteriscos*.', 'The hook doesn\'t mark any word with *asterisks*.'), 1, false);
+  if (PIEZAS_TEXTO.has(g.pieza) && escenas.length > 1 && PIEZAS_TEXTO.has(escenas[1].pieza)) falla('gancho-solo-texto', T('Las dos primeras escenas son solo texto: el gancho necesita una imagen que llame la atención.', 'The first two scenes are text only: the hook needs an eye-catching image.'), 1);
+
+  // 2. Escenas cortas (el director automático parte las largas, pero el guion ya debería venir corto)
+  escenas.forEach((e, i) => {
+    const n = palabras(e.narracion).length;
+    const max = PIEZAS_DINAMICAS.has(e.pieza) ? LIMITES.palabrasDinamica : LIMITES.palabrasEstatica;
+    if (n > max + 6) falla('escena-larga', T(`${n} palabras con la pieza ${e.pieza} (máximo ${max}). Pártela en dos escenas con imágenes distintas.`, `${n} words with the piece ${e.pieza} (max ${max}). Split it into two scenes with different images.`), i + 1);
+    else if (n > max) falla('escena-larga', T(`${n} palabras con la pieza ${e.pieza} (máximo ${max}).`, `${n} words with the piece ${e.pieza} (max ${max}).`), i + 1, false);
+    if (n < 2) falla('escena-vacia', T('La narración es demasiado corta.', 'The narration is too short.'), i + 1, false);
+  });
+
+  // 3. Duración total
+  const totalPalabras = escenas.reduce((s, e) => s + palabras(e.narracion).length, 0);
+  const segundos = totalPalabras / PALABRAS_POR_SEGUNDO;
+  const rango = { corto: [20, 50], medio: [40, 80], largo: [70, 125] }[duracion] || [20, 50];
+  // YouTube largo (horizontal): de 30 s (pedazo de prueba) a 20 min
+  if (guion.orientacion === 'horizontal' ? segundos > 1200 : segundos < rango[0] || segundos > rango[1]) falla('duracion', T(`Dura ~${Math.round(segundos)} s; para "${duracion}" debe estar entre ${rango[0]} y ${rango[1]} s.`, `It runs ~${Math.round(segundos)} s; a ${({ corto: 'short', medio: 'medium', largo: 'long' })[duracion] || duracion} video should be between ${rango[0]} and ${rango[1]} s.`), undefined, segundos > rango[1] + 15 || segundos < rango[0] - 8);
+
+  // 4. Variedad de tomas. En los mundos 3D cada cámara cuenta como toma distinta (un solo escenario con
+  // tomas de lado, desde arriba y de detalle se ve variado, como los videos de "caricatura 3D").
+  const camaraDe = (c) => (typeof c === 'string' ? c : c?.tipo);
+  // En escenas con personajes, cada lugar/plano/encuadre es otra toma (así se cuentan las historias de caricatura)
+  const tomaPersonajes = (e) => e.pieza === 'EscenaPersonajes' && e.props?.lugar ? `${e.pieza} (${e.props.lugar}${e.props.plano === 'abierto' ? ' abierto' : ''}${e.encuadre?.tipo ? ` ${e.encuadre.tipo}` : ''})` : null;
+  // En anuncios de producto cada modo (heroe, beneficios, precio...) es otra toma
+  const tomaProducto = (e) => (e.pieza === 'Producto' ? `Producto (${e.props?.modo ?? 'heroe'})` : null);
+  const ids = escenas.map((e) => tomaProducto(e) ?? (TOMAS_POR_CAMARA.has(e.pieza) && camaraDe(e.props?.camara) ? `${e.pieza} (${camaraDe(e.props.camara)})` : tomaPersonajes(e) ?? (e.encuadre?.tipo ? `${e.pieza} (${e.encuadre.tipo})` : e.pieza)));
+  const distintas = new Set(ids).size;
+  const monitos = escenas.filter((e) => e.pieza === 'EscenaMonitos').length > escenas.length / 2; // video largo de monitos: la variedad la dan fondo, plano y personajes
+  if (!monitos && distintas < Math.min(LIMITES.minPiezasDistintas + 1, Math.ceil(escenas.length / 2.5))) falla('poca-variedad', T(`Solo usa ${distintas} piezas distintas en ${escenas.length} escenas.`, `It only uses ${distintas} different pieces in ${escenas.length} scenes.`));
+  for (let i = 0; i + LIMITES.maxRepeticionesSeguidas < ids.length; i++) {
+    const tramo = ids.slice(i, i + LIMITES.maxRepeticionesSeguidas + 1);
+    if (tramo.every((x) => x === tramo[0]) && !PIEZAS_DINAMICAS.has(tramo[0])) { falla('repetida', T(`${tramo[0]} ${tramo.length} veces seguidas.`, `${tramo[0]} ${tramo.length} times in a row.`), i + 1); break; }
+  }
+
+  // 4b. La misma pieza en demasiadas escenas o muchas seguidas (aunque tenga movimiento propio)
+  const conteo = {};
+  ids.forEach((x) => { conteo[x] = (conteo[x] || 0) + 1; });
+  // en los videos largos de monitos casi todo es la misma pieza a propósito (cambian fondo, plano y personajes)
+  for (const [id, n] of Object.entries(conteo)) if (escenas.length >= 6 && n / escenas.length > 0.4 && id !== 'EscenaMonitos') falla('pieza-dominante', T(`${id} está en ${n} de ${escenas.length} escenas: se ve repetido. Alterna con otras tomas (primer plano, objeto, mapa, personaje).`, `${id} is in ${n} of ${escenas.length} scenes: it looks repetitive. Mix in other shots (close-up, object, map, character).`));
+  // la misma pieza sin personajes dos veces seguidas con el mismo fondo se ve igual (error real: dos lupas de levaduras, 9 s)
+  for (let i = 0; i + 1 < escenas.length; i++) {
+    const [a, b] = [escenas[i], escenas[i + 1]];
+    if (a.pieza === b.pieza && ['Microbios', 'Objetos', 'Dato', 'TextoCinetico', 'DiagramaCenital'].includes(a.pieza) && (a.props?.dentro ?? a.props?.modo) === (b.props?.dentro ?? b.props?.modo)) { falla('misma-toma', T(`Escenas ${i + 1} y ${i + 2} son la misma imagen (${a.pieza}): cambia una por otra pieza o por una cara.`, `Scenes ${i + 1} and ${i + 2} are the same image (${a.pieza}): swap one for another piece or a face.`), i + 2, false); break; }
+  }
+  for (let i = 0; i + 2 < ids.length; i++) if (ids[i] === ids[i + 1] && ids[i] === ids[i + 2] && PIEZAS_DINAMICAS.has(ids[i]) && ids[i] !== 'EscenaMonitos') { falla('repetida', T(`${ids[i]} 3 veces seguidas: intercala otra toma.`, `${ids[i]} 3 times in a row: put another shot in between.`), i + 1, false); break; }
+
+  // 4c. Valle quieto: 3 o más escenas seguidas casi sin movimiento propio
+  for (let i = 0; i + 2 < escenas.length; i++) {
+    if ([0, 1, 2].every((k) => esQuieta(escenas[i + k]))) { falla('valle-quieto', T(`Escenas ${i + 1} a ${i + 3} casi no se mueven (texto, objeto suelto o personas paradas). Mete un lugar, una acción o personajes caminando.`, `Scenes ${i + 1} to ${i + 3} barely move (text, a lone object or people standing still). Add a place, an action or characters walking.`), i + 1); break; }
+  }
+
+  // 4d. La voz dice una cifra de pisos/niveles y la pantalla dibuja otra
+  escenas.forEach((e, i) => {
+    const m = limpio(e.narracion).match(/(\d+)\s+(pisos|niveles|plantas|floors|levels|stories|storeys)/i);
+    if (m && typeof e.props?.niveles === 'number' && Number(m[1]) !== e.props.niveles) falla('cifra-contradice', T(`La voz dice "${m[0]}" pero la escena dibuja ${e.props.niveles} niveles.`, `The voice says "${m[0]}" but the scene draws ${e.props.niveles} levels.`), i + 1);
+  });
+
+  // 5. Riesgo de "presentación de diapositivas": mucho texto, poca imagen
+  const pctTexto = ids.filter((x) => PIEZAS_TEXTO.has(x)).length / ids.length;
+  const pctVisual = escenas.map((e) => e.pieza).filter((x) => PIEZAS_VISUALES.has(x)).length / ids.length;
+  if (pctTexto > LIMITES.maxPorcentajeTexto) falla('mucho-texto', T(`${Math.round(pctTexto * 100)}% de las escenas son solo texto o números (máximo ${LIMITES.maxPorcentajeTexto * 100}%). Muestra el lugar, el objeto o la acción.`, `${Math.round(pctTexto * 100)}% of the scenes are only text or numbers (max ${LIMITES.maxPorcentajeTexto * 100}%). Show the place, the object or the action.`));
+  if (pctVisual < LIMITES.minPorcentajeVisual) falla('poca-imagen', T(`Solo ${Math.round(pctVisual * 100)}% de las escenas muestran algo concreto (mínimo ${LIMITES.minPorcentajeVisual * 100}%).`, `Only ${Math.round(pctVisual * 100)}% of the scenes show something concrete (min ${LIMITES.minPorcentajeVisual * 100}%).`));
+
+  // 6. El texto en pantalla NO repite lo que dice la voz
+  escenas.forEach((e, i) => {
+    for (const t of textosEnPantalla(e.props)) {
+      const r = repeticion(t, e.narracion);
+      // también los rótulos de Objetos y los globos (error real: "SE QUEDÓ ATRÁS" encima de "…se queda atrás")
+      const rotulo = ['frase', 'titulo', 'texto'].some((k) => e.props?.[k] === t) || (e.props?.items || []).some((it) => it?.texto === t) || e.props?.globo?.texto === t;
+      const corto = palabras(t).length >= 3 && palabras(t).length <= 5 && repeticionSimple(t, e.narracion) >= 0.67 && rotulo;
+      if ((palabras(t).length > 5 && r > 0.6) || corto) falla('texto-repite-voz', T(`El texto en pantalla "${t.slice(0, 50)}" repite lo que dice la voz. En pantalla van 1 a 4 palabras clave, no la frase.`, `The on-screen text "${t.slice(0, 50)}" repeats what the voice says. On screen: 1 to 4 key words, not the sentence.`), i + 1);
+      else if (palabras(t).length > 9) falla('texto-largo', T(`Texto en pantalla de ${palabras(t).length} palabras: nadie lo lee mientras escucha. Máximo 8.`, `On-screen text with ${palabras(t).length} words: nobody reads that while listening. Max 8.`), i + 1, false);
+    }
+  });
+
+  // 6b. Lo que la voz nombra se tiene que ver: si dice "puerta" y la escena de personajes no trae puerta (error real: "¡Fuiste tú, puerta!" señalando la nada)
+  escenas.forEach((e, i) => {
+    // monitos (YouTube largo): las cosas que nombra la voz tienen que salir en la mano de alguien, en un letrero o en el fondo
+    // (error real: "los cajeros no dan nada y las tarjetas no pasan" sin cajero ni tarjeta; "tocan tu puerta" sin puerta)
+    if (e.pieza === 'EscenaMonitos') {
+      const visto = JSON.stringify([e.props?.fondo, (e.props?.personajes || []).map((p) => p?.sostiene?.icono), e.props?.titulo, e.props?.lista, e.props?.letrero, e.props?.marcas]).toLowerCase();
+      const voz = limpio(e.narracion).toLowerCase();
+      for (const [re, se, nombre] of [[/\b(puertas?|doors?)\b/, /puerta|door/, 'puerta'], [/\b(cajeros?|atms?)\b/, /cajero|banco|tarjeta|atm|bank|card/, 'cajero'], [/\b(tarjetas?|cards?)\b/, /tarjeta|card/, 'tarjeta'], [/\b(carteras?|wallets?)\b/, /cartera|billete|dinero|wallet|money|cash/, 'cartera'], [/\b(coche|carro|car)s?\b/, /carro|coche|car/, 'coche'], [/\b(celular|tel[eé]fono|phones?|cellphones?)\b/, /celular|tel[eé]fono|phone/, 'celular']]) {
+        if (re.test(voz) && !se.test(visto) && !(e.props?.personajes || []).some((p) => p?.pose === 'telefono' && nombre === 'celular')) falla('no-muestra-objeto', T(`La voz dice "${nombre}" pero no se ve: ponlo en la mano de alguien (sostiene), en la lista o en una marca.`, `The voice says "${nombre}" but it isn't shown: put it in someone's hand (sostiene), in the list or in a callout.`), i + 1, nombre === 'puerta');
+      }
+    }
+    if (e.pieza === 'EscenaPersonajes' && /\b(puertas?|doors?)\b/i.test(limpio(e.narracion)) && !e.props?.puerta) falla('no-muestra-objeto', T('La voz dice "puerta" pero la escena no tiene puerta: agrega "puerta": {"lado": "izq"|"der"}.', 'The voice mentions a door but the scene has none: add "puerta": {"lado": "izq"|"der"}.'), i + 1);
+  });
+
+  // 6c. La cara no puede contradecir la frase (error real: sonriendo justo cuando "…y nada", se le olvidó)
+  escenas.forEach((e, i) => {
+    if (e.pieza !== 'EscenaPersonajes' || !/\b(olvid\w*|se le borr\w*|no se acuerd\w*|nada|forg[eo]t\w*|nothing)\b/i.test(limpio(e.narracion))) return;
+    if ((e.props?.personajes || []).some((p) => p?.expresion === 'feliz' || p?.expresion === 'riendo')) falla('cara-contradice', T('La voz habla de olvidar y el personaje sonríe: usa "confundido" (o "sorprendido").', 'The voice talks about forgetting and the character is smiling: give them a confused or surprised face.'), i + 1, false);
+  });
+
+  // 7. Íconos que no existen (salen vacíos)
+  escenas.forEach((e, i) => {
+    for (const ic of iconosDe([e.props, e.stickers])) if (!buscarIcono(ic)) falla('icono-inexistente', T(`El ícono "${ic}" no existe. Usa otra palabra (en inglés o español común).`, `The icon "${ic}" doesn\'t exist. Use another common word.`), i + 1);
+  });
+
+  // 8. Efectos de sonido que no existen (no suenan)
+  const sfx = new Set(listaSfx());
+  if (sfx.size) escenas.forEach((e, i) => (e.sfx || []).forEach((x) => { if (x?.efecto && !sfx.has(x.efecto)) falla('sfx-inexistente', T(`El efecto "${x.efecto}" no existe.`, `The sound effect "${x.efecto}" doesn\'t exist.`), i + 1, false); }));
+
+  // 9. Cierre: la última escena paga la promesa o invita a algo
+  const ultima = escenas[escenas.length - 1];
+  if (palabras(ultima.narracion).length < 4) falla('cierre-debil', T('El cierre es muy corto: debe pagar la promesa del gancho o dejar una pregunta.', 'The ending is too short: it should pay off the hook or leave a question.'), escenas.length, false);
+  if (escenas.length >= 5 && !/síg|sig[uau]e|comenta|comparte|guarda|parte \d|p[ií]del[oa]|c[oó]mpral[oa]|link|enlace|perfil|curso|follow|comment|share|save|subscribe|\bbio\b|profile|course|part \d|\?|¿/i.test(limpio(ultima.narracion))) falla('sin-cta', T('El video termina en seco: la última frase lleva un remate, una pregunta o un CTA corto ("Síguenos para más").', 'The video ends abruptly: the last line needs a punchline, a question or a short CTA ("Follow for more").'), escenas.length, false);
+
+  // 10. Lo que pregunta el gancho tiene que verse en algún lado (error real: "¿por qué el pan tiene agujeritos?" y nunca salió un pan partido)
+  const clave = (g.narracion || '').match(/\*([^*]+)\*/)?.[1];
+  const iconoClave = clave && buscarIcono(clave);
+  if (iconoClave) {
+    const usados = new Set(iconosDe(escenas.map((e) => [e.props, e.stickers])).map((ic) => buscarIcono(ic)?.nombre).filter(Boolean));
+    if (!usados.has(iconoClave.nombre)) falla('gancho-no-se-ve', T(`El gancho habla de "${clave}" pero ninguna escena lo enseña. Ponlo en el gancho y en el pago (ícono "${clave}").`, `The hook talks about "${clave}" but no scene shows it. Put it in the hook and the payoff (icon "${clave}").`), 1, false);
+  }
+
+  // 11. Estilos de caricatura: la historia la cuentan los personajes (error real: 3 escenas de datos seguidas, 8 s sin nadie)
+  const conPersonajes = (e) => ['EscenaPersonajes', 'VinetaComic', 'MascotaHabla', 'Cine3D', 'Microbios'].includes(e.pieza);
+  if (['cartoon', 'comic', 'vectorial'].includes(estilo)) {
+    let seguidas = 0;
+    for (const [i, e] of escenas.entries()) {
+      seguidas = conPersonajes(e) ? 0 : seguidas + 1;
+      if (seguidas === 2) { falla('sin-personajes', T(`Escenas ${i} y ${i + 1} no tienen personajes: en la caricatura máximo una escena seguida sin ellos.`, `Scenes ${i} and ${i + 1} have no characters: in a cartoon, at most one scene in a row without them.`), i + 1, false); }
+      if (seguidas === 3) { falla('sin-personajes', T(`Escenas ${i - 1} a ${i + 1} sin personajes: el mundo de la caricatura desaparece.`, `Scenes ${i - 1} to ${i + 1} have no characters: the cartoon world disappears.`), i + 1); break; }
+    }
+  }
+
+  // 12. YouTube largo (horizontal): pantalla final de 5 s o más, cortinillas con nombre y sin clips repetidos
+  // (error real: cierre de 2 s sobre el mismo pedazo del #1 y cortinillas "#4 LUGAR 4")
+  if (guion.orientacion === 'horizontal') {
+    const ultima = escenas[escenas.length - 1];
+    const segUltima = Math.max(ultima.duracionMinima || 0, palabras(ultima.narracion).length / PALABRAS_POR_SEGUNDO);
+    if (ultima.pieza !== 'FinalYT' && segUltima < 5) falla('sin-pantalla-final', T(`La última escena dura ~${segUltima.toFixed(1)} s: YouTube pide 5 a 20 s para la pantalla final. Termina con FinalYT.`, `The last scene runs ~${segUltima.toFixed(1)} s: YouTube needs 5 to 20 s for the end screen. End with FinalYT.`), escenas.length);
+    const vistos = new Map();
+    escenas.forEach((e, i) => {
+      if (e.pieza === 'CapituloYT' && e.props?.titulo && (/^lugar\s*\d+$/i.test(e.props.titulo.trim()) || (e.props.numero !== undefined && new RegExp(`\\b${e.props.numero}\\b`).test(e.props.titulo))))
+        falla('capitulo-sin-nombre', T(`La cortinilla dice "${e.props.titulo}": repite el número. Ponle el nombre del momento (2 a 4 palabras).`, `The chapter card says "${e.props.titulo}": it just repeats the number. Name the moment (2 to 4 words).`), i + 1, false);
+      if (e.pieza !== 'ClipJuego' || !e.props?.src) return;
+      const llave = `${e.props.src}@${Math.round(e.props.desde || 0)}`;
+      if (vistos.has(llave)) falla('clip-repetido', T(`Repite el mismo pedazo de video que la escena ${vistos.get(llave)}.`, `It repeats the same clip segment as scene ${vistos.get(llave)}.`), i + 1, false);
+      else vistos.set(llave, i + 1);
+    });
+  }
+
+  const graves = fallas.filter((f) => f.grave).length;
+  const leves = fallas.length - graves;
+  const puntaje = Math.max(0, 100 - graves * 12 - leves * 4);
+  return { puntaje, aprobado: graves === 0 && puntaje >= 75, fallas, segundos: Math.round(segundos), idioma: ingles ? 'en' : 'es' };
+};
+
+// en inglés (guion en inglés o kit en inglés): "SERIOUS / minor · scene N"
+export const resumenFallas = (r) => {
+  const en = KIT_EN || r.idioma === 'en';
+  return r.fallas.map((f) => `- [${f.grave ? (en ? 'SERIOUS' : 'GRAVE') : (en ? 'minor' : 'leve')}] ${f.escena ? `${en ? 'scene' : 'escena'} ${f.escena}: ` : ''}${f.detalle}${en ? '' : ` (${f.regla})`}`).join('\n'); // en inglés sin el nombre interno de la regla
+};
+
+// Vender con historias: el producto real sale al final, no al principio (ver VENDER-CON-HISTORIAS.md)
+export const reglasProducto = (g) => {
+  const n = g.escenas.length;
+  const conProducto = g.escenas.map((e, i) => (e.pieza === 'Producto' ? i : -1)).filter((i) => i >= 0);
+  const errores = [];
+  if (!conProducto.length) errores.push('El producto nunca aparece: usa la pieza Producto en las escenas finales.');
+  else if (conProducto[0] < Math.floor(n * 0.55)) errores.push(`El producto aparece en la escena ${conProducto[0] + 1}: primero va la historia; el producto entra en el último 40% del video.`);
+  if (g.escenas[n - 1]?.pieza !== 'Producto') errores.push('La última escena debe ser el producto (modo "precio" o "heroe") con el CTA.');
+  return errores;
+};
+

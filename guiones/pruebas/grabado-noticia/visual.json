@@ -1,0 +1,48 @@
+{
+ "veo": [
+  "..."
+ ],
+ "escenas": [
+  {
+   "escena": 1,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 2,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 3,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 4,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  },
+  {
+   "escena": 5,
+   "coincide": true,
+   "legible": true,
+   "limpio": true,
+   "vivo": true,
+   "lleno": true
+  }
+ ],
+ "leccion": ""
+}

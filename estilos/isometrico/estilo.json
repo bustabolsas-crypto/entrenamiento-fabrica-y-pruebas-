@@ -1,0 +1,32 @@
+{
+  "id": "isometrico",
+  "nombre": "Isométrico",
+  "descripcion": "Mundo en vista isométrica tipo maqueta: isla flotante con edificios, casas y árboles que se levantan, etiquetas y conexiones. Explicaciones de sistemas y negocios.",
+  "subtitulos": "minimal",
+  "colorSubtitulos": "#f2a541",
+  "transiciones": [
+    "corte",
+    "zoom",
+    "corte"
+  ],
+  "camaras": [
+    "empuje",
+    "flotar"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.22,
+    "volumen": 0.45,
+    "sticker": "pop"
+  },
+  "efectos": [
+    "polvo"
+  ],
+  "piezas": [
+    "MundoIso",
+    "TextoCinetico",
+    "Dato",
+    "Lista",
+    "EscenaPersonajes"
+  ]
+}

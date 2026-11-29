@@ -1,0 +1,37 @@
+{
+  "id": "Pantalla",
+  "tipo": "curso",
+  "estilo": "curso",
+  "formatos": [
+    "horizontal"
+  ],
+  "sinSubtitulos": true,
+  "interna": true,
+  "descripcion": "Grabación de pantalla hecha con código para lecciones: ventana con sombra sobre papel; la terminal escribe los comandos y saca la salida real; zoom suave a la línea importante con anotación. Modos: terminal, editor (archivo con números de línea), imagen, video.",
+  "usarPara": "Pasos prácticos de los cursos (las arma herramientas/armar-curso.js con 'pantalla:' en el .md). No es para videos de redes.",
+  "props": {
+    "modo": "terminal | editor | imagen | video",
+    "titulo": "opcional: qué estamos haciendo (arriba)",
+    "lineas": "opcional: terminal: '$ comando' o salida, '...' = espera; editor: líneas del archivo",
+    "marcas": "opcional: [{ buscar: 'texto de la línea', texto: 'anotación' }]",
+    "imagen": "opcional: ruta en public/",
+    "video": "opcional: ruta en public/",
+    "nota": "opcional: anotación para imagen/video"
+  },
+  "sfx": [],
+  "ejemplo": {
+    "modo": "terminal",
+    "titulo": "Instala todo",
+    "lineas": [
+      "$ npm install",
+      "...",
+      "added 254 packages in 32s"
+    ],
+    "marcas": [
+      {
+        "buscar": "added",
+        "texto": "Esto quiere decir que **ya quedó**"
+      }
+    ]
+  }
+}

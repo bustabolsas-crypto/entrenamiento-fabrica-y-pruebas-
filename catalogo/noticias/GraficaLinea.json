@@ -1,0 +1,41 @@
+{
+  "id": "GraficaLinea",
+  "tipo": "noticias",
+  "estilo": "noticias",
+  "descripcion": "Gráfica de línea con brillo que se dibuja, con eje de valores y marca opcional.",
+  "usarPara": "Precio de una acción, crecimiento, caída, cualquier serie en el tiempo.",
+  "props": {
+    "valores": "number[] de 4 a 12",
+    "titulo": "opcional, máx 22",
+    "subtitulo": "opcional",
+    "marca": "opcional {indice: number, texto: string corto}",
+    "prefijo": "opcional, ej. \"$\"",
+    "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+  },
+  "ejemplo": {
+    "valores": [
+      120,
+      180,
+      239,
+      210,
+      190,
+      160,
+      150,
+      125
+    ],
+    "titulo": "7 semanas en rojo",
+    "marca": {
+      "indice": 2,
+      "texto": "RÉCORD · $239"
+    },
+    "prefijo": "$",
+    "tono": "rojo"
+  },
+  "sfx": [
+    {
+      "efecto": "subida",
+      "frame": 4
+    }
+  ],
+  "subtitulosY": 1480
+}

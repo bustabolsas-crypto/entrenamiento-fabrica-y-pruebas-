@@ -1,0 +1,40 @@
+{
+  "id": "LineaTiempo",
+  "tipo": "noticias",
+  "estilo": "noticias",
+  "descripcion": "Línea del tiempo vertical que se dibuja: de 3 a 5 momentos (fecha + pocas palabras) que se encienden en orden; el último brilla más.",
+  "usarPara": "\"Cómo llegamos aquí\": los antecedentes de una noticia con fechas reales de la fuente, o un plazo (qué sigue y cuándo).",
+  "props": {
+    "momentos": "[{fecha: \"ej. 2024 o 18 NOV\", texto: \"máx 4 palabras\"}] de 3 a 5",
+    "titulo": "opcional, máx 16",
+    "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+  },
+  "ejemplo": {
+    "titulo": "Cómo llegamos",
+    "momentos": [
+      {
+        "fecha": "18 NOV",
+        "texto": "Xi y Putin hablan"
+      },
+      {
+        "fecha": "19 NOV",
+        "texto": "Llega Trump"
+      },
+      {
+        "fecha": "HOY",
+        "texto": "Cumbre de tres"
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "tic",
+      "frame": 4
+    },
+    {
+      "efecto": "ding",
+      "frame": 40
+    }
+  ],
+  "subtitulosY": 1480
+}

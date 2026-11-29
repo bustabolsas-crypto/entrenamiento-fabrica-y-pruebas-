@@ -1,0 +1,38 @@
+{
+  "id": "MundoCorte",
+  "tipo": "mundo",
+  "estilo": "mundo",
+  "descripcion": "Mundo ilustrado en corte: cielo, casas o edificios en la superficie, volcán opcional, y debajo tierra con cuartos tipo cueva iluminados por pisos, escaleras y personitas. La cámara lo recorre con zoom y paneo.",
+  "usarPara": "Ciudades subterráneas, minas, búnkeres, hormigueros, \"¿qué hay debajo de...?\", mostrar algo enorme acercándose y alejándose.",
+  "props": {
+    "cielo": "opcional: atardecer | dia | noche",
+    "superficie": "opcional: pueblo | ciudad | desierto",
+    "casas": "opcional, 3 a 10",
+    "niveles": "opcional, pisos bajo tierra, 0 a 20",
+    "cuartosPorNivel": "opcional, 2 a 7",
+    "personas": "opcional boolean",
+    "volcan": "opcional boolean",
+    "camara": "opcional: [{en: 0 a 1, x: 0 a 1080, y: 0 (cielo) a 900 (superficie) a 900+150×niveles (fondo), zoom: 0.3 a 3}] de 2 a 4 puntos. Sin cámara: empieza cerca de la superficie y se aleja hasta ver todo",
+    "rotulo": "opcional {texto: máx 16, detalle?: máx 14, en?: 0 a 1}",
+    "contadorPisos": "opcional boolean: muestra \"PISO n\" grande mientras la cámara baja",
+    "nivelesDesde": "opcional: pisos visibles al empezar la escena (para que la ciudad se vaya construyendo)",
+    "nivelesHasta": "opcional: pisos visibles al terminar la escena; los cuartos y túneles aparecen uno a uno",
+    "ventilacion": "opcional boolean: tiros de ventilación de la superficie al fondo con aire bajando (para \"aire\", \"respirar\", \"ventilación\")",
+    "puerta": "opcional {nivel: piso donde está, en?: 0 a 1}: una puerta de piedra redonda rueda y tapa el túnel de ese piso (la cámara se acerca sola)"
+  },
+  "ejemplo": {
+    "niveles": 18,
+    "contadorPisos": true,
+    "rotulo": {
+      "texto": "18 pisos",
+      "en": 0.6
+    }
+  },
+  "sfx": [
+    {
+      "efecto": "subida",
+      "frame": 6
+    }
+  ],
+  "subtitulosY": 1470
+}

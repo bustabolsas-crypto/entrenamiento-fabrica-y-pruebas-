@@ -1,0 +1,44 @@
+{
+  "id": "Recorrido",
+  "tipo": "documental",
+  "estilo": "documental",
+  "descripcion": "Mapa de explorador sobre papel: curvas de nivel, cuadrícula, río y rosa de los vientos. La ruta punteada roja se dibuja de parada en parada, el viajero (cualquier ícono) avanza y cada parada se marca con sello y nota a mano.",
+  "usarPara": "Migraciones, viajes, expediciones, rutas comerciales, cómo llega algo de un lugar a otro, historia de un recorrido.",
+  "props": {
+    "titulo": "opcional, máx 22",
+    "items": "paradas: [{texto?: máx 16, x: 0 a 1, y: 0 a 1, icono?, palabra?}] de 2 a 7",
+    "viajero": "opcional {icono: quien viaja (mariposa, barco, ballena, avion)}",
+    "distancia": "opcional, ej. \"4,000 km\""
+  },
+  "ejemplo": {
+    "titulo": "La gran migración",
+    "viajero": {
+      "icono": "mariposa"
+    },
+    "items": [
+      {
+        "texto": "Canadá",
+        "x": 0.3,
+        "y": 0.08
+      },
+      {
+        "texto": "Texas",
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "texto": "Michoacán",
+        "x": 0.45,
+        "y": 0.9
+      }
+    ],
+    "distancia": "4,000 km"
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh-corto",
+      "frame": 2
+    }
+  ],
+  "subtitulosY": 1500
+}

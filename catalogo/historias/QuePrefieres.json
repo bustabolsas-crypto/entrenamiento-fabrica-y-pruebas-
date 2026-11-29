@@ -1,0 +1,39 @@
+{
+  "id": "QuePrefieres",
+  "tipo": "historias",
+  "estilo": "lowpoly3d",
+  "descripcion": "Tablero de \"¿Qué prefieres...?\" a pantalla completa: entra el tablero, salen las dos opciones (con ícono opcional), una se elige (brilla con palomita y la otra se apaga) y pueden salir porcentajes de cuánta gente eligió cada una.",
+  "usarPara": "Videos de \"¿Qué prefieres?\" / \"would you rather\", dilemas, encuestas, historias donde un personaje debe elegir.",
+  "props": {
+    "titulo": "opcional, por defecto \"¿QUÉ PREFIERES...?\"",
+    "opcion1": "texto (máx 30) o {texto, icono?, porcentaje?}",
+    "opcion2": "texto (máx 30) o {texto, icono?, porcentaje?}",
+    "color": "opcional: verde | rojo | azul | morado (rojo para dilemas duros)",
+    "elegida": "opcional: 1 | 2",
+    "elegidaEn": "opcional, segundo en que se elige"
+  },
+  "ejemplo": {
+    "opcion1": {
+      "texto": "Un millón de dólares",
+      "icono": "dinero"
+    },
+    "opcion2": {
+      "texto": "Tres superdeportivos",
+      "icono": "coche"
+    },
+    "color": "verde",
+    "elegida": 2,
+    "elegidaEn": 2.2
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh",
+      "frame": 0
+    },
+    {
+      "efecto": "ding",
+      "frame": 20
+    }
+  ],
+  "subtitulosY": 1560
+}

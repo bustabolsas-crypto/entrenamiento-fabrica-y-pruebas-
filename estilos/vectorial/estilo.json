@@ -1,0 +1,39 @@
+{
+  "id": "vectorial",
+  "nombre": "Caricatura vectorial",
+  "descripcion": "Personas planas con contorno grueso sobre fondo oscuro con foco de luz (rojo, morado). Dramático, de explicación.",
+  "subtitulos": "mayusculas",
+  "colorSubtitulos": "#ffd23f",
+  "transiciones": [
+    "corte",
+    "zoom",
+    "corte",
+    "destello"
+  ],
+  "camaras": [
+    "empuje",
+    "fija",
+    "alejar"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.25,
+    "volumen": 0.45,
+    "sticker": "pop"
+  },
+  "propsPorDefecto": {
+    "look": "vectorial"
+  },
+  "piezas": [
+    "EscenaPersonajes",
+    "VinetaComic",
+    "TextoCinetico",
+    "Dato",
+    "MascotaHabla"
+  ],
+  "efectos": [
+    "polvo",
+    "grano",
+    "vineta"
+  ]
+}

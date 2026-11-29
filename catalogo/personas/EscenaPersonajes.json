@@ -1,0 +1,43 @@
+{
+  "id": "EscenaPersonajes",
+  "tipo": "personas",
+  "estilo": "vectorial|cartoon|kurzgesagt|comic",
+  "descripcion": "De 1 a 3 personas por partes (pelo, ropa, cuerpo, cara y pose configurables) sobre el fondo del look; pueden caminar y una puede hablar con globo; título opcional arriba.",
+  "usarPara": "Historias, \"¿qué pasaría si?\", POVs, conversaciones, reacciones, cualquier escena con gente.",
+  "props": {
+    "personajes": "array de 1 a 3: {piel?: clara|media|morena|oscura, cabello?: corto|largo|calvo|chino|coleta|picos, colorCabello?: hex, ropa?: hex, pantalon?: hex, cuerpo?: delgado|normal|grueso|palito (cabezón de caricatura), accion?: soldar|martillar|medir|tocar|escribir|comer|barrer|empujar|aplaudir|llamar|leer|arreglar (se mueve haciendo eso, con su objeto en la mano) | hornear (solo en cocina: se abre el horno y lo que trae en la mano entra volando), acostado?: true (solo en recamara: dormido en la cama con la cobija hasta el cuello; usa expresion dormido), cobija?: hex, lentes?: bool, gorra?: hex|false, casco?: hex (de obra), careta?: true|hex (de soldar), mandil?: hex, bigote?: true|hex, corbata?: hex, sostiene?: {icono: palabra (\"regla\", \"acordeón\", \"termómetro\", \"llave\", \"pan partido\", \"masa\"...), tamano?: 60 a 160, estado?: nuevo (brilla) | viejo (gris y agrietado)} (lo trae en la mano), pose?: normal|saludar|senalar|celebrar|pensar|sorpresa|cruzados|sostener|levantar, expresion?: feliz|neutral|triste|enojado|sorprendido|asustado|dormido (ojos cerrados y zetas)|riendo (carcajada con JA JA)|confundido (una ceja arriba, boca chueca: \"se me olvidó\", \"¿eh?\"), piensa?: {icono?: palabra, revienta?: segundo} (burbuja de pensamiento arriba de la cabeza con lo que piensa: una idea, un recuerdo, un antojo; con revienta se rompe en ese segundo y queda un \"?\" grande: \"se le olvidó\"; sin icono = solo \"?\"), camina?: izq|der, x?: 0 a 1, escala?: número, nombre?: string corto} | o {tipo: 'peep', pose?: parado|caminando|senalar|brazosCruzados|bailar|relajado|saco|camisa|doctor|lunares, expresion?: feliz|neutral|sorprendido|enojado|triste|miedo|pensando|risa|enamorado|cansado|serio|preocupado|emocionado|explicando, cabello?: Afro|Bun|Long|Short|Mohawk|Hijab|Beanie|LongCurly|ShortCurly|Bald..., barba?: Full|Goatee|None..., lentes?: GlassRound|SunglassWayfarer|None..., x?} (personitas dibujadas a mano) | o {tipo: 'avatar', estilo?, semilla, expresion?, x?} (solo cara)",
+    "globo": "opcional {de: índice del personaje que habla, texto: máx 60}",
+    "titulo": "opcional, máx 22",
+    "colorFondo": "opcional, hex",
+    "look": "opcional: vectorial | cartoon | kurzgesagt | comic (normalmente lo pone el estilo)",
+    "lugar": "opcional: campo (colinas, montañas, árboles, granero, cerca) | pueblo (casas de colores con banderitas) | ciudad (edificios y calle) | salon (salón de CLASES con pizarrón) | cocina (estufa con horno, refri, alacenas) | recamara (cama al centro, de noche) | playa | noche (campo de noche). Sin lugar = fondo del look.",
+    "hora": "opcional: dia | noche. Solo recamara (por defecto de noche): de día si la historia pasa de día, para que no cambie de noche a día entre escenas seguidas.",
+    "puerta": "opcional {lado?: izq|der, abierta?: bool (por defecto true), color?: hex} una puerta grande en la orilla con el pasillo iluminado atrás: para \"cruzó la puerta\", \"entró\", \"salió\". Si un personaje tiene camina hacia ese lado, llega hasta adentro del marco (cruza la puerta). Mejor en interiores (recamara, cocina, salon).",
+    "lejos": "opcional {icono: palabra} algo en el horizonte (una fábrica, un castillo, una montaña). Solo con lugar.",
+    "camino": "opcional true: un camino que se va al fondo (profundidad). Solo con lugar.",
+    "fuga": "opcional {tipo: tubo|cerca|via, lado?: izq|der|centro, color?, delante?: bool, huecos?: bool (vía/riel con huecos entre tramos), torcida?: bool (la vía se dobla), movil?: {icono (ej. \"train\", \"car\"), en?: segundo, dura?: segundos} algo que viene por la vía desde el fondo hacia la cámara} algo largo que se va al fondo (perspectiva). Mejor con lugar: campo.",
+    "plano": "opcional: abierto (personajes chiquitos: se ve el lugar, el tubo, la fábrica) | normal. Alterna: toma abierta para ubicar, normal para las caras."
+  },
+  "ejemplo": {
+    "titulo": "200 de IQ",
+    "personajes": [
+      {
+        "cabello": "picos",
+        "ropa": "#ef4444",
+        "pose": "pensar",
+        "expresion": "neutral"
+      }
+    ],
+    "globo": {
+      "de": 0,
+      "texto": "Ya entendí todo el universo."
+    }
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh-corto",
+      "frame": 0
+    }
+  ],
+  "subtitulosY": 1500
+}

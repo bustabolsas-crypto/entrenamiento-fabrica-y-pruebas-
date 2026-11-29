@@ -1,0 +1,36 @@
+{
+  "id": "Objetos",
+  "tipo": "recursos",
+  "estilo": "cualquiera",
+  "descripcion": "Escena con objetos de la biblioteca (13,600 íconos a color y de línea, banderas, caras y personitas dibujadas). Cada objeto entra con rebote, flota y se puede tachar con una X roja. Modos: centro (uno grande con rayos), versus (dos con VS), fila (2-3), cuadricula (4-8), orbita (uno al centro y los demás girando), lluvia (caen del cielo y se apilan).",
+  "usarPara": "Mostrar la cosa de la que se habla: \"esto vs esto\", listas de cosas, \"lo que no debes hacer\" (tachado), lluvias de dinero/comida, ingredientes, productos, emociones con caras. Acercamiento a UN objeto que cambia mientras lo explicas (modo centro + efecto): la masa que se infla, el pan caliente que echa vapor.",
+  "props": {
+    "items": "[{icono?: nombre en español o inglés (pizza, cohete, dinero, money-bag, noto:rocket, tabler:bolt, bandera:mx), avatar?: {estilo?: avataaars|lorelei|notionists|openPeeps|bottts|pixelArt|thumbs, semilla: texto, expresion?: feliz|sorprendido|triste|enojado|enamorado|mareado|pensando|asco}, peep?: {pose?, expresion?, cabello?}, estado?: viejo (gris y apagado, para comparar contra el bueno), efecto?: crece (se infla poco a poco, con burbujas: masa, globo, pastel) | burbujas | vapor (caliente, recién hecho) | brilla (nuevo, limpio), texto?: máx 16, tachado?: boolean, palabra?: aparece cuando la voz dice esta palabra, aparece?: segundo}] de 1 a 8",
+    "modo": "opcional: centro | versus | fila | cuadricula | orbita | lluvia (si no se pone, se elige por cantidad)",
+    "titulo": "opcional, máx 28",
+    "cantidad": "opcional, cuántos caen en modo lluvia (10 a 40)",
+    "colorFondo": "opcional, color o degradado CSS",
+    "look": "opcional: cartoon (cielo con pasto, como las escenas de personajes). Normalmente lo pone el estilo."
+  },
+  "ejemplo": {
+    "modo": "versus",
+    "titulo": "¿Cuál llena más?",
+    "items": [
+      {
+        "icono": "pizza",
+        "texto": "Pizza"
+      },
+      {
+        "icono": "hamburguesa",
+        "texto": "Hamburguesa"
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "pop",
+      "frame": 6
+    }
+  ],
+  "subtitulosY": 1500
+}

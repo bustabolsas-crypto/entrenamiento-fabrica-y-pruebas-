@@ -1,0 +1,417 @@
+{
+ "titulo": "Por qué el pan tiene agujeritos",
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "¿Por qué el pan tiene *agujeritos* por dentro?",
+   "encuadre": {
+    "tipo": "primerPlano"
+   },
+   "props": {
+    "look": "cartoon",
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "chino",
+      "colorCabello": "#6b3e26",
+      "ropa": "#3a86ff",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "gorra": "#ffffff",
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "sostiene": {
+       "icono": "pan partido",
+       "tamano": 140
+      },
+      "x": 0.5
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "ding",
+     "palabra": "agujeritos"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Dos panaderos hicieron pan: uno con *prisa*, y otro con calma.",
+   "props": {
+    "look": "cartoon",
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "picos",
+      "bigote": true,
+      "ropa": "#e63946",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "camina": "der",
+      "expresion": "asustado",
+      "x": 0.27
+     },
+     {
+      "cuerpo": "palito",
+      "cabello": "chino",
+      "colorCabello": "#6b3e26",
+      "ropa": "#3a86ff",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "gorra": "#ffffff",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.73
+     }
+    ]
+   }
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "El de prisa metió la masa al *horno* luego luego.",
+   "props": {
+    "look": "cartoon",
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "picos",
+      "bigote": true,
+      "ropa": "#e63946",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "accion": "hornear",
+      "sostiene": {
+       "icono": "masa",
+       "tamano": 120
+      },
+      "expresion": "feliz",
+      "x": 0.62
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "whoosh",
+     "palabra": "horno"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "El otro tapó su masa y la dejó *reposar*.",
+   "props": {
+    "modo": "centro",
+    "items": [
+     {
+      "icono": "masa",
+      "efecto": "crece",
+      "texto": "8 HORAS"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "pop",
+     "palabra": "reposar"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y se fue a *dormir* toda la noche.",
+   "props": {
+    "look": "cartoon",
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "chino",
+      "colorCabello": "#6b3e26",
+      "ropa": "#3a86ff",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "gorra": "#ffffff",
+      "acostado": true,
+      "expresion": "dormido"
+     }
+    ]
+   }
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Todo el pueblo se burló: ¡qué panadero tan *flojo*!",
+   "enfocar": 2,
+   "props": {
+    "look": "cartoon",
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "largo",
+      "colorCabello": "#9a9a9a",
+      "lentes": true,
+      "ropa": "#ffb4a2",
+      "mandil": "#ff8fab",
+      "pose": "senalar",
+      "expresion": "riendo",
+      "x": 0.2
+     },
+     {
+      "cuerpo": "palito",
+      "cabello": "calvo",
+      "bigote": "#ffffff",
+      "ropa": "#2a9d8f",
+      "pantalon": "#264653",
+      "corbata": "#e9c46a",
+      "accion": "aplaudir",
+      "expresion": "riendo",
+      "x": 0.5
+     },
+     {
+      "cuerpo": "palito",
+      "cabello": "chino",
+      "colorCabello": "#6b3e26",
+      "ropa": "#3a86ff",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "gorra": "#ffffff",
+      "expresion": "triste",
+      "x": 0.82
+     }
+    ],
+    "globo": {
+     "de": 0,
+     "texto": "¡Ni ha horneado!"
+    }
+   },
+   "sfx": [
+    {
+     "efecto": "boing",
+     "palabra": "flojo"
+    }
+   ]
+  },
+  {
+   "pieza": "Microbios",
+   "narracion": "Pero en su masa, *miles de millones* de levaduras comían azúcar.",
+   "props": {
+    "criatura": "levadura",
+    "dentro": "masa",
+    "texto": "x 1,000,000,000"
+   },
+   "sfx": [
+    {
+     "efecto": "pop",
+     "palabra": "levaduras"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Y eructaban *burbujas* que inflaban la masa como globo.",
+   "props": {
+    "modo": "centro",
+    "items": [
+     {
+      "icono": "masa",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "burbuja",
+     "palabra": "burbujas"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Al hornear, las burbujas quedan *atrapadas* en el pan.",
+   "props": {
+    "look": "cartoon",
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "chino",
+      "colorCabello": "#6b3e26",
+      "ropa": "#3a86ff",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "gorra": "#ffffff",
+      "accion": "hornear",
+      "sostiene": {
+       "icono": "masa",
+       "tamano": 130
+      },
+      "expresion": "feliz",
+      "x": 0.62
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "exito",
+     "palabra": "atrapadas"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Al de prisa, sin tiempo, no le hizo burbujas: ¡pan *piedra*!",
+   "encuadre": {
+    "tipo": "primerPlano"
+   },
+   "props": {
+    "look": "cartoon",
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "picos",
+      "bigote": true,
+      "ropa": "#e63946",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "pose": "sostener",
+      "expresion": "triste",
+      "sostiene": {
+       "icono": "pan",
+       "tamano": 120,
+       "estado": "viejo"
+      },
+      "x": 0.5
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "golpe",
+     "palabra": "piedra"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Esos agujeritos son las *burbujas* que dejó la levadura.",
+   "props": {
+    "modo": "versus",
+    "items": [
+     {
+      "icono": "pan partido",
+      "efecto": "burbujas",
+      "texto": "CON CALMA"
+     },
+     {
+      "icono": "rebanada lisa",
+      "estado": "viejo",
+      "texto": "CON PRISA"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "ding",
+     "palabra": "burbujas"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Ahora todo el pueblo le compra *a él*.",
+   "props": {
+    "look": "cartoon",
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "largo",
+      "colorCabello": "#9a9a9a",
+      "lentes": true,
+      "ropa": "#ffb4a2",
+      "mandil": "#ff8fab",
+      "accion": "aplaudir",
+      "expresion": "feliz",
+      "x": 0.18
+     },
+     {
+      "cuerpo": "palito",
+      "cabello": "chino",
+      "colorCabello": "#6b3e26",
+      "ropa": "#3a86ff",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "gorra": "#ffffff",
+      "pose": "levantar",
+      "expresion": "feliz",
+      "sostiene": {
+       "icono": "pan partido",
+       "tamano": 110
+      },
+      "x": 0.45
+     },
+     {
+      "cuerpo": "palito",
+      "cabello": "picos",
+      "bigote": true,
+      "ropa": "#e63946",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "expresion": "triste",
+      "x": 0.84
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "aplausos",
+     "palabra": "él"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "¿Lo sabías? *Síguenos*.",
+   "props": {
+    "look": "cartoon",
+    "lugar": "campo",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "picos",
+      "bigote": true,
+      "ropa": "#e63946",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "pose": "saludar",
+      "expresion": "feliz",
+      "x": 0.3
+     },
+     {
+      "cuerpo": "palito",
+      "cabello": "chino",
+      "colorCabello": "#6b3e26",
+      "ropa": "#3a86ff",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "gorra": "#ffffff",
+      "pose": "celebrar",
+      "expresion": "feliz",
+      "x": 0.7
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "pop",
+     "palabra": "síguenos"
+    }
+   ]
+  }
+ ]
+}

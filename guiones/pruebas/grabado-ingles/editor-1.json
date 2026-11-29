@@ -1,0 +1,11 @@
+{
+ "cambios": [
+  { "id": "t1", "nuevo": "The hidden city under Turkey", "por": "Turquía is Spanish; in English it's Turkey" },
+  { "id": "t21", "nuevo": "stables", "por": "Spanish word" },
+  { "id": "t26", "nuevo": "Why live underground? Because of *invasions*.", "por": "'Why to live' is a literal translation" },
+  { "id": "t27", "nuevo": "To the tunnels!", "por": "Spanish bubble" },
+  { "id": "t99", "nuevo": "this id does not exist", "por": "should be ignored" }
+ ],
+ "nativo": false,
+ "leccion": "Write place names the English way (Turkey, not Turquía) and keep speech bubbles in English."
+}

@@ -1,0 +1,2775 @@
+{
+  "generado": "2026-11-28T05:58:15.071Z",
+  "piezas": [
+    {
+      "tipo": "cine",
+      "id": "Cine3D",
+      "estilo": "cine3d",
+      "descripcion": "Escena 3D de calidad de cine hecha en Blender: luz y sombras reales, físicas de verdad (las cosas caen, rebotan y chocan; nadie atraviesa paredes ni muebles), personajes y animales animados que caminan solos por donde se puede, cámaras de cine y contorno de caricatura. Es la pieza más bonita y la más lenta: úsala para los videos especiales.",
+      "usarPara": "Historias de animales y mascotas, 'un día en la vida de...', procesos paso a paso en un mismo lugar (la caja de los perritos día 1, semana 3...), qué pasaría si, explicaciones con objetos que caen o se juntan, escenas de casa (sala, cocina, recámara), parque.",
+      "props": {
+        "escenario": "estudio (fondo infinito de un color, para objetos) | lavanderia (lavadoras y caja de madera para perritos al centro, tazones afuera) | sala (sillón, mesa de centro, tapete, lámpara) | cocina (barra, estufa, refri, mesa con sillas) | recamara (cama, buró, tapete) | parque (pasto, camino, árboles)",
+        "look": "opcional: caricatura (sombras planas + contorno negro, por defecto) | suave (luz realista sin contorno) | comic (contorno grueso)",
+        "luz": "opcional: dia | tarde | noche",
+        "fondoColor": "opcional, solo estudio: hex",
+        "camara": "opcional, texto o {tipo, foco?: id del actor, lente?: mm, mano?: boolean (temblor de cámara en mano), enfoque?: boolean (fondo borroso), distancia?: 0.6 a 1.6, altura?: 0.5 a 1.5}. Tipos: deslizar (pasa de lado, riel de cine) | orbita | empuje (se acerca) | revelar (empieza pegada y se aleja) | grua (sube) | picada | contrapicada (desde abajo) | cenital (desde arriba) | lateral | seguir (sigue al foco) | detalle (pegadita a algo chiquito, fondo borroso) | fija. En seguir/detalle con foco en un personaje, angulo?: grados RELATIVOS a su cara (0 = de frente, 90 = de lado; por defecto 30). Si la escena dura más de 2.5 s, el director 3D la corta solo en tomas de ~2 s (general → acercamiento a la cara → otra); para darlas a mano: \"tomas\": [{desde: segundo, tipo, foco?, angulo?}], o \"cortes\": false para una sola toma. Cambia de cámara en cada escena aunque el escenario sea el mismo.",
+        "actores": "opcional, [{id, modelo (RECOMENDADO: bloque:perro | bloque:cachorro | bloque:gato | bloque:humano | bloque:nino, personajes de bloques con carita 2D que se ven mejor; los demás son modelos importados), alto?: metros reales (perro 0.5, cachorro 0.16, gato 0.3, niño 1.2, adulto 1.7), color?: hex del pelaje (animales), en: [x, z] (x: -2 a 2 izquierda/derecha, z: -1.5 a 1.5, positivo = hacia la cámara), mira?: grados (0 = a la cámara, 90 = a la derecha), cara?: normal|feliz|triste|sorpresa|enojado|dormido|hablar (solo bloque:), habla?: [[seg_inicio, seg_fin]] (mueve la boca), junto?: id de la mamá acostada (el cachorro se pega a su panza y mama), anim?: quieto|mamar|echado|dormir|olfatear|beber|pensar|senalar|caminar|correr|comer|acostado|sentado|saludar|si|no|festejar|saltar|agarrar|caer|golpear|patear|cabeza_abajo|sorpresa|mirar, ir?: [x, z] o [[x, z], ...] (camina hasta ahí rodeando lo que estorbe), vel?: caminar|correr, sale?: segundo en que empieza a caminar, anim_final?: anim al llegar, mira_final?: grados, acciones?: [{en: segundo, anim?, cara?}], aparece?: segundo}] de 1 a 8",
+        "objetos": "opcional, [{modelo, en: [x, z], y?: altura, mira?: grados, alto?: metros (comida: su lado largo), escala?, cae?: boolean (cae y rebota con físicas), desde?: metros de altura de la caída (1.6), aparece?: segundo, rebote?: 0 a 0.9, color?, solido?: boolean}] de 0 a 12",
+        "efectos": "opcional, [{tipo: puf (nubecitas blancas al aparecer algo) | chispas | corazones | humo | confeti | chorro (agua cayendo: {desde: [x, z, y]}), en: [x, z, y] o id de un actor, t: segundo, tam?: 0.5 a 2, color?}]",
+        "rotulo": "opcional, texto arriba a la izquierda con flechas de adelantar, ej. \"día 10\" o \"semana 3\" (máx 14)",
+        "tarjetas": "opcional, [{texto: máx 12 (ej. \"0.8 kg\"), sub?: máx 18, icono?: nombre de la biblioteca (báscula, termómetro...), en: segundo, hasta?: segundo, x?, y?}] tarjetas que aparecen con rebote",
+        "barra": "opcional, {texto?: máx 18, desde: número, hasta: número, max: número, etiquetas?: [textos chiquitos abajo]} barra de progreso que se llena",
+        "lugares": "opcional (no es prop: es ayuda). En 'en' e 'ir' puedes usar el NOMBRE de un lugar del escenario en vez de números, y ajustarlo: \"tazones\", \"caja+0.3,0\" (0.3 a la derecha). lavanderia: caja, dentro, entrada, afuera, tazones, comida, agua, lavadora, ventana, esquina_izq, esquina_der, fondo_caja · sala: sillon, mesa, tapete, centro, sillon_chico, lampara, librero, ventana, puerta, frente · cocina: mesa, barra, fregadero, estufa, refri, centro, frente, silla_izq, silla_der · recamara: cama, pie_cama, buro, tapete, librero, centro, frente · parque: camino, centro, arbol, arbusto, lejos, frente · estudio: centro, izquierda, derecha, fondo, frente. Recuerda: z positivo = hacia la cámara."
+      },
+      "modelos": {
+        "animales": [
+          "shiba",
+          "husky",
+          "pug",
+          "cat",
+          "fox",
+          "wolf",
+          "wolf_cartoon",
+          "deer",
+          "stag",
+          "frog",
+          "crab",
+          "fish",
+          "bat",
+          "bee",
+          "dino",
+          "trex",
+          "raptor",
+          "triceratops"
+        ],
+        "personas": [
+          "mini_male_a",
+          "mini_male_b",
+          "mini_male_c",
+          "mini_male_d",
+          "mini_male_e",
+          "mini_male_f",
+          "mini_female_a",
+          "mini_female_b",
+          "mini_female_c",
+          "mini_female_d",
+          "mini_female_e",
+          "mini_female_f",
+          "blocky_a",
+          "blocky_b",
+          "blocky_c",
+          "blocky_d",
+          "blocky_e",
+          "blocky_f",
+          "Knight",
+          "Mage",
+          "Rogue",
+          "Barbarian"
+        ],
+        "comida": [
+          "apple",
+          "banana",
+          "burger",
+          "cake",
+          "carrot",
+          "cheese",
+          "cookie",
+          "cupcake",
+          "donut",
+          "fries",
+          "hot_dog",
+          "ice_cream",
+          "pizza",
+          "sushi",
+          "taco",
+          "watermelon"
+        ],
+        "cosas": [
+          "barrel",
+          "crate",
+          "chest",
+          "coin",
+          "pumpkin",
+          "campfire",
+          "tent",
+          "bush",
+          "rock_small",
+          "rock_large",
+          "tree_oak",
+          "tree_pine",
+          "tree_palm",
+          "sedan",
+          "taxi",
+          "police_car",
+          "van",
+          "truck",
+          "rocket"
+        ],
+        "muebles (usa 'muebles/<nombre>')": [
+          "armchair",
+          "armchair_pillows",
+          "bed_double_A",
+          "bed_double_B",
+          "bed_single_A",
+          "bed_single_B",
+          "book_set",
+          "book_single",
+          "cabinet_medium",
+          "cabinet_medium_decorated",
+          "cabinet_small",
+          "cabinet_small_decorated",
+          "cactus_medium_A",
+          "cactus_medium_B",
+          "cactus_small_A",
+          "cactus_small_B",
+          "chair_A",
+          "chair_A_wood",
+          "chair_B",
+          "chair_B_wood",
+          "chair_C",
+          "chair_stool",
+          "chair_stool_wood",
+          "couch",
+          "couch_pillows",
+          "lamp_standing",
+          "lamp_table",
+          "pictureframe_large_A",
+          "pictureframe_large_B",
+          "pictureframe_medium",
+          "pictureframe_small_A",
+          "pictureframe_small_B",
+          "pictureframe_small_C",
+          "pictureframe_standing_A",
+          "pictureframe_standing_B",
+          "pillow_A",
+          "pillow_B",
+          "rug_oval_A",
+          "rug_oval_B",
+          "rug_rectangle_A",
+          "rug_rectangle_B",
+          "rug_rectangle_stripes_A",
+          "rug_rectangle_stripes_B",
+          "shelf_A_big",
+          "shelf_A_small",
+          "shelf_B_large",
+          "shelf_B_large_decorated",
+          "shelf_B_small",
+          "shelf_B_small_decorated",
+          "table_low",
+          "table_medium",
+          "table_medium_long",
+          "table_small"
+        ],
+        "cocina (usa 'cocina/<nombre>')": [
+          "bowl",
+          "bowl_dirty",
+          "bowl_small",
+          "chair_A",
+          "chair_B",
+          "chair_stool",
+          "crate",
+          "crate_buns",
+          "crate_carrots",
+          "crate_cheese",
+          "crate_ham",
+          "crate_lettuce",
+          "crate_lid",
+          "crate_onions",
+          "crate_potatoes",
+          "crate_steak",
+          "crate_tomatoes",
+          "cuttingboard",
+          "dishrack",
+          "dishrack_plates",
+          "door_A",
+          "door_B",
+          "extractorhood",
+          "floor_kitchen",
+          "floor_kitchen_small",
+          "food_burger",
+          "food_dinner",
+          "food_stew",
+          "food_vegetableburger",
+          "fridge_A",
+          "fridge_A_decorated",
+          "fridge_B",
+          "jar_A_large",
+          "jar_A_medium",
+          "jar_A_small",
+          "jar_B_large",
+          "jar_B_medium",
+          "jar_B_small",
+          "jar_C_large",
+          "jar_C_medium",
+          "jar_C_small",
+          "jar_D_large",
+          "jar_D_medium",
+          "jar_D_small",
+          "ketchup",
+          "kitchencabinet",
+          "kitchencabinet_corner",
+          "kitchencabinet_corner_half",
+          "kitchencabinet_half",
+          "kitchencounter_innercorner",
+          "kitchencounter_innercorner_backsplash",
+          "kitchencounter_outercorner",
+          "kitchencounter_outercorner_backsplash",
+          "kitchencounter_sink",
+          "kitchencounter_sink_backsplash",
+          "kitchencounter_straight_A",
+          "kitchencounter_straight_A_backsplash",
+          "kitchencounter_straight_A_decorated",
+          "kitchencounter_straight_B",
+          "kitchencounter_straight_B_backsplash",
+          "kitchencounter_straight_decorated",
+          "kitchentable_A",
+          "kitchentable_A_large",
+          "kitchentable_A_large_decorated",
+          "kitchentable_B",
+          "kitchentable_B_large",
+          "kitchentable_sink",
+          "kitchentable_sink_large",
+          "kitchentable_sink_large_decorated",
+          "knife",
+          "lid_A",
+          "lid_B",
+          "lid_large",
+          "menu",
+          "mustard",
+          "oven",
+          "pan_006",
+          "pan_A",
+          "pan_B",
+          "papertowel",
+          "pillar_A",
+          "pillar_B",
+          "plate",
+          "plate_dirty",
+          "plate_small",
+          "pot_A",
+          "pot_A_stew",
+          "pot_B",
+          "pot_B_stew",
+          "pot_large",
+          "shelf_papertowel",
+          "shelf_papertowel_decorated",
+          "stew_bowl",
+          "stew_pot",
+          "stove_multi",
+          "stove_multi_countertop",
+          "stove_multi_decorated",
+          "stove_single",
+          "stove_single_countertop",
+          "table_round_A",
+          "table_round_A_decorated",
+          "table_round_A_small",
+          "table_round_A_small_decorated",
+          "table_round_B",
+          "towelrail",
+          "wall",
+          "wall_decorated",
+          "wall_doorway",
+          "wall_half",
+          "wall_orderwindow",
+          "wall_orderwindow_decorated",
+          "wall_window_closed",
+          "wall_window_open"
+        ],
+        "bloques": [
+          "bloque:perro",
+          "bloque:cachorro",
+          "bloque:gato",
+          "bloque:humano",
+          "bloque:nino"
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh-corto",
+          "frame": 2
+        }
+      ],
+      "subtitulosY": 1500,
+      "ejemplo": {
+        "escenario": "lavanderia",
+        "camara": {
+          "tipo": "deslizar"
+        },
+        "rotulo": "día 1",
+        "actores": [
+          {
+            "id": "mama",
+            "modelo": "shiba",
+            "alto": 0.5,
+            "color": "#b5652f",
+            "en": [
+              -0.2,
+              0.1
+            ],
+            "mira": 90,
+            "anim": "acostado"
+          },
+          {
+            "id": "cachorro",
+            "modelo": "shiba",
+            "alto": 0.16,
+            "color": "#2b2b30",
+            "en": "esquina_der",
+            "ir": "dentro+0.15,0.1",
+            "anim_final": "comer"
+          }
+        ],
+        "efectos": [
+          {
+            "tipo": "corazones",
+            "en": "mama",
+            "t": 2
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "clips",
+      "id": "CapituloYT",
+      "estilo": "clips",
+      "formatos": [
+        "vertical",
+        "horizontal"
+      ],
+      "descripcion": "Cortinilla de capítulo: número grande (#5 o \"Capítulo 2\") y título sobre una barra de color que barre la pantalla, con franjas que se mueven. Entra con golpe y sale deslizándose. Se adapta sola a horizontal (16:9) o vertical. Sin subtítulos encima: la cortinilla ya dice lo que dice la voz.",
+      "usarPara": "Separar capítulos en videos largos de YouTube (compilaciones \"Top 20\", mini documentales) o partes de una miniserie. Dura 1 a 2 s.",
+      "props": {
+        "numero": "opcional: número (se pone #) o texto como \"Capítulo 2\"",
+        "titulo": "opcional: nombre del momento, 2 a 4 palabras, sin repetir el número",
+        "subtitulo": "opcional, texto chico debajo",
+        "color": "opcional, color de la barra (#ffd400)",
+        "src": "opcional: el clip que viene (clips/…mp4), sale borroso de fondo",
+        "desde": "opcional: segundo del clip"
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh",
+          "frame": 0
+        }
+      ],
+      "ejemplo": {
+        "numero": 5,
+        "titulo": "El robo más rápido",
+        "subtitulo": "GTA RP"
+      },
+      "sinSubtitulos": true
+    },
+    {
+      "tipo": "clips",
+      "id": "ClipJuego",
+      "estilo": "clips",
+      "descripcion": "Un pedazo de un video de juego (gameplay) en vertical: el video horizontal grande al centro con su copia borrosa de fondo (o recortado a pantalla completa), número de lugar (#3), título arriba, golpe de zoom con destello en el momento fuerte y barra de avance. En horizontal (YouTube 16:9) el clip llena la pantalla, el número va arriba a la izquierda y el título como rótulo abajo los primeros 3 s.",
+      "usarPara": "Canales de clips: tops de momentos (\"los 6 momentos más locos\"), un momento solo, o una historia narrada con gameplay de fondo. Lo arma `npm run clips` a partir de una carpeta de videos.",
+      "props": {
+        "src": "ruta dentro de public/ (la pone npm run clips)",
+        "desde": "opcional, segundo del video donde empieza",
+        "pico": "opcional, segundo dentro del clip del momento fuerte (golpe de zoom)",
+        "numero": "opcional, lugar en el top",
+        "titulo": "opcional, texto grande arriba",
+        "encuadre": "opcional: relleno (horizontal + fondo borroso) | recorte (pantalla completa) | cara (sigue la cara de quien habla; con camino y aspecto que pone npm run clips). En horizontal se ignora: llena la pantalla.",
+        "volumen": "opcional, volumen del juego 0 a 1 (0.7)",
+        "color": "opcional, color de acento (#ffd400)",
+        "aviso": "opcional, aviso de clip pagado que pide la campaña (ej. \"#ad · Clip pagado\"); se ve todo el clip, debajo del video",
+        "camino": "opcional (lo pone npm run clips con encuadre cara): [[segundo, centro 0-1], ...]",
+        "aspecto": "opcional (lo pone npm run clips): ancho/alto del video original"
+      },
+      "sfx": [],
+      "ejemplo": {
+        "src": "clips/ejemplo/partida.mp4",
+        "desde": 12,
+        "pico": 3,
+        "numero": 3
+      },
+      "formatos": [
+        "vertical",
+        "horizontal"
+      ]
+    },
+    {
+      "tipo": "clips",
+      "id": "FinalYT",
+      "estilo": "clips",
+      "formatos": [
+        "horizontal"
+      ],
+      "sinSubtitulos": true,
+      "descripcion": "Pantalla final de YouTube (solo horizontal): \"¡SUSCRÍBETE!\" grande y una pregunta para comentarios a la izquierda, con huecos libres para los elementos de YouTube (2 videos sugeridos de 560×315 a la derecha y el botón redondo de suscribirse). Fondo: un clip borroso. Sin subtítulos: el texto ya está en pantalla.",
+      "usarPara": "La última escena de todo video largo horizontal. Debe durar de 8 a 20 s (YouTube pide mínimo 5 s para la pantalla final).",
+      "props": {
+        "texto": "opcional, grande (\"¡SUSCRÍBETE!\")",
+        "pregunta": "opcional, para comentarios",
+        "src": "opcional: clip de fondo (clips/…mp4), distinto de los que ya salieron",
+        "desde": "opcional: segundo del clip",
+        "color": "opcional (#ffd400)"
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh",
+          "frame": 0
+        }
+      ],
+      "ejemplo": {
+        "pregunta": "¿Cuál fue tu favorito? Déjalo en los comentarios"
+      }
+    },
+    {
+      "tipo": "clips",
+      "id": "MiniaturaYT",
+      "estilo": "clips",
+      "formatos": [
+        "vertical",
+        "horizontal"
+      ],
+      "interna": true,
+      "descripcion": "Miniatura de YouTube: un cuadro del mejor momento (video o imagen) con el título gigante en blanco y la palabra más larga en color, contorno negro y un cintillo opcional (\"TOP 4\"). Es un cuadro fijo, no se anima.",
+      "usarPara": "La saca producir.js sola para los videos horizontales (archivo -miniatura.png). No se pone como escena de un guion.",
+      "props": {
+        "titulo": "texto de la miniatura (corto, 3 a 6 palabras)",
+        "src": "opcional: video (clips/…mp4) o imagen de fondo",
+        "desde": "opcional: segundo del video que se usa",
+        "etiqueta": "opcional: cintillo chico arriba (ej. \"TOP 4\")",
+        "color": "opcional (#ffd400)"
+      },
+      "sfx": [],
+      "ejemplo": {
+        "titulo": "Los momentos más locos de GTA 6",
+        "etiqueta": "TOP 4"
+      }
+    },
+    {
+      "tipo": "curso",
+      "id": "Diapositiva",
+      "estilo": "curso",
+      "formatos": [
+        "horizontal"
+      ],
+      "sinSubtitulos": true,
+      "interna": true,
+      "descripcion": "Diapositiva de lección de curso (diseño editorial: papel, tinta, marcatexto): título, puntos que aparecen uno por uno, imagen/video/terminal al lado y nota Ojo. Tipos: normal, portada y cierre.",
+      "usarPara": "Las lecciones de los cursos (las arma herramientas/armar-curso.js desde curso/*.md). No es para videos de redes.",
+      "props": {
+        "tipo": "normal | portada | cierre",
+        "leccion": "\"2.1\"",
+        "curso": "nombre del curso",
+        "titulo": "título; **así** va en amarillo",
+        "puntos": "lista de frases cortas",
+        "codigo": "opcional: comandos (una línea cada uno; # comentario)",
+        "imagen": "opcional: ruta en public/",
+        "nota": "opcional: aviso importante",
+        "siguiente": "opcional: título de la lección que sigue (solo cierre)"
+      },
+      "sfx": [],
+      "ejemplo": {
+        "leccion": "2.1",
+        "titulo": "Tu **primer video**",
+        "puntos": [
+          "Instala el kit",
+          "Haz la hoja de cuadros",
+          "Saca el video"
+        ],
+        "codigo": "npm install\nnpm run producir -- guiones/ejemplos/caricatura-olvido.json",
+        "nota": "Primero la hoja, luego el video."
+      }
+    },
+    {
+      "tipo": "curso",
+      "id": "Pantalla",
+      "estilo": "curso",
+      "formatos": [
+        "horizontal"
+      ],
+      "sinSubtitulos": true,
+      "interna": true,
+      "descripcion": "Grabación de pantalla hecha con código para lecciones: ventana con sombra sobre papel; la terminal escribe los comandos y saca la salida real; zoom suave a la línea importante con anotación. Modos: terminal, editor (archivo con números de línea), imagen, video.",
+      "usarPara": "Pasos prácticos de los cursos (las arma herramientas/armar-curso.js con 'pantalla:' en el .md). No es para videos de redes.",
+      "props": {
+        "modo": "terminal | editor | imagen | video",
+        "titulo": "opcional: qué estamos haciendo (arriba)",
+        "lineas": "opcional: terminal: '$ comando' o salida, '...' = espera; editor: líneas del archivo",
+        "marcas": "opcional: [{ buscar: 'texto de la línea', texto: 'anotación' }]",
+        "imagen": "opcional: ruta en public/",
+        "video": "opcional: ruta en public/",
+        "nota": "opcional: anotación para imagen/video"
+      },
+      "sfx": [],
+      "ejemplo": {
+        "modo": "terminal",
+        "titulo": "Instala todo",
+        "lineas": [
+          "$ npm install",
+          "...",
+          "added 254 packages in 32s"
+        ],
+        "marcas": [
+          {
+            "buscar": "added",
+            "texto": "Esto quiere decir que **ya quedó**"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "diagramas",
+      "id": "DiagramaCenital",
+      "estilo": "cartoon|comic|vectorial|basico",
+      "descripcion": "Diagrama de caricatura visto DESDE ARRIBA sobre pasto (matitas, florecitas, piedras, arbustos y sombras de nubes que pasan). De 1 a 3 trayectorias gruesas con contorno negro (recta, zigzag, curva, ondas o tramos: recta hecha de segmentos con huecos) se dibujan de abajo hacia arriba con una chispa en la punta; pueden llevar nodos (tubo por tramos) y una etiqueta en píldora. Opcional: un camino que cruza con coches chiquitos, un ícono chiquito en una esquina (fábrica, casa) y una deformación: con calor la línea brilla naranja, vibra y la recta se tuerce feo, la zigzag/curva/ondas se comprime como acordeón y aguanta, y la de tramos crece derechita hasta cerrar sus huecos con una chispa verde en cada unión. Insignias de colores aparecen con rebote.",
+      "usarPara": "Explicar trayectorias y formas en el terreno visto desde arriba: por qué un tubo, riel, cable o carretera va en zigzag o con curvas, por qué las vías del tren o los puentes llevan juntas/huecos, dilatación por calor, comparar dos rutas lado a lado, cómo se dobla algo recto cuando lo empujan, por qué los caminos de montaña zigzaguean.",
+      "props": {
+        "lineas": "array de 1 a 3: {forma: recta|zigzag|curva|ondas|tramos (tramos = recta hecha de segmentos con huecos, como rieles), color?: hex, grosor?: 14 a 60 (opcional, 34 por defecto), etiqueta?: máx 12 (ej. \"SU TUBO\"), x?: 0 a 1 posición horizontal del carril (opcional), dibujar?: segundo en que empieza a dibujarse (opcional; 0 = el primer cuadro ya trae un 25%; false = ya se ve completa, úsalo en escenas que continúan), nodos?: true para circulitos en las uniones (tubo por tramos; no aplica a tramos), huecos?: solo tramos, opcional, tamaño del hueco de 0 a 1 del largo de un segmento (0.35), segmentos?: solo tramos, opcional, 4 a 10 (7)}",
+        "deformar": "opcional {linea: índice o lista de índices (ej. [0,1]), en: segundo en que se deforma, tipo: calor|empuje}. La recta se tuerce feo; zigzag, curva y ondas se comprimen como acordeón y aguantan; tramos crece sin doblarse hasta cerrar los huecos (chispa verde en cada unión, ~1.5 s después de 'en'): es la versión buena contra la recta pegadita. calor = brillo naranja, tinte cálido y ondas de calor; empuje = flecha roja que empuja. Sonido: agrega a la escena \"sfx\": [{\"efecto\": \"crujido-puerta\", \"en\": mismo segundo}].",
+        "insignias": "opcional, máx 4: [{texto: máx 8 (ej. \"CALIENTE\", \"AGUANTA\"), en: segundo, x: 0 a 1, y: 0.1 a 0.35 (la pieza las saca sola de la franja de subtítulos y 700-1250 y de encima de etiquetas/título/otras insignias), color: hex}]. 3 letras o menos = círculo; más = píldora.",
+        "camino": "opcional: horizontal | vertical | false. Carretera con línea punteada y dos cochecitos que pasan; las líneas cruzan por encima.",
+        "lejos": "opcional {icono: palabra de la biblioteca (ej. \"factory\", \"house\", \"water tower\")} ícono chiquito sobre un terreno en la esquina de abajo con más espacio. Opcional x, y (0 a 1).",
+        "titulo": "opcional, máx 22"
+      },
+      "ejemplo": {
+        "titulo": "Visto desde arriba",
+        "camino": "horizontal",
+        "lejos": {
+          "icono": "factory"
+        },
+        "lineas": [
+          {
+            "forma": "recta",
+            "color": "#3b82f6",
+            "etiqueta": "Recto",
+            "nodos": true
+          },
+          {
+            "forma": "zigzag",
+            "color": "#f59e0b",
+            "etiqueta": "Zigzag",
+            "nodos": true,
+            "dibujar": 0.8
+          }
+        ],
+        "deformar": {
+          "linea": [
+            0,
+            1
+          ],
+          "en": 2.2,
+          "tipo": "calor"
+        },
+        "insignias": [
+          {
+            "texto": "CALIENTE",
+            "en": 2,
+            "x": 0.5,
+            "y": 0.2,
+            "color": "#ff6b1a"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh-corto",
+          "frame": 0
+        },
+        {
+          "efecto": "deslizar",
+          "frame": 6,
+          "volumen": 0.3
+        }
+      ],
+      "subtitulosY": 1450
+    },
+    {
+      "tipo": "diagramas",
+      "id": "Microbios",
+      "estilo": "cartoon|comic|vectorial|basico|kurzgesagt",
+      "descripcion": "Una lupa gigante de caricatura que deja ver POR DENTRO de algo (masa, agua, cuerpo, tierra) con bichitos con ojos y boca: levaduras, bacterias, virus o células. Se mueven, se comen cubitos de azúcar (la boca abre y cierra, el cubito se encoge) y sueltan burbujas de gas que suben y crecen. Arriba, una etiqueta opcional en píldora.",
+      "usarPara": "Explicar procesos que no se ven a simple vista con personajitos: por qué se infla el pan o la cerveza (levadura que come azúcar y suelta gas), cómo te enfermas (virus, bacterias), qué hacen tus células, el yogurt, la composta. Úsala justo en la frase que explica el porqué.",
+      "props": {
+        "criatura": "opcional: levadura (por defecto) | bacteria | virus | celula",
+        "cantidad": "opcional, 3 a 14 (8)",
+        "dentro": "opcional: masa (por defecto) | agua | cuerpo | tierra (color y textura de adentro)",
+        "come": "opcional, boolean (true): cubitos de azúcar que se comen",
+        "suelta": "opcional: burbujas (por defecto) | nada",
+        "texto": "opcional, máx 16: etiqueta arriba que NO repita la voz (ej. \"CO₂\", \"x 1,000,000\")"
+      },
+      "sfx": [
+        {
+          "efecto": "burbuja",
+          "frame": 36
+        }
+      ],
+      "ejemplo": {
+        "criatura": "levadura",
+        "dentro": "masa",
+        "texto": "CO₂"
+      }
+    },
+    {
+      "tipo": "documental",
+      "id": "CitaCuaderno",
+      "estilo": "documental",
+      "descripcion": "Hoja de cuaderno de rayas: la cita se escribe a mano letra por letra, las palabras clave se marcan con resaltador amarillo y abajo aparece la fuente con sello rojo.",
+      "usarPara": "Citar un estudio, libro, científico o dato con fuente. Dar credibilidad. Cerrar un video de ciencia.",
+      "props": {
+        "cita": "máx 120 caracteres",
+        "fuente": "máx 40, ej. \"Universidad de Harvard\"",
+        "anio": "opcional",
+        "resaltar": "opcional, palabras de la cita a marcar"
+      },
+      "ejemplo": {
+        "cita": "Una colonia puede mover más tierra que una excavadora en un año.",
+        "fuente": "Revista de Entomología",
+        "anio": 2019,
+        "resaltar": [
+          "excavadora"
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh-corto",
+          "frame": 2
+        }
+      ],
+      "subtitulosY": 1500
+    },
+    {
+      "tipo": "documental",
+      "id": "CorteTierra",
+      "estilo": "documental",
+      "descripcion": "Corte del suelo estilo libro de ciencia: superficie con pasto y cosas encima, capas de tierra, cámaras que aparecen una por una, túnel que se va cavando hasta cada una y habitantes caminando por los túneles.",
+      "usarPara": "Hormigueros, madrigueras, raíces, cuevas, lo que hay bajo tierra, capas del suelo, nidos, cómo vive un animal escondido.",
+      "props": {
+        "titulo": "opcional, máx 22",
+        "items": "cámaras: [{texto?: máx 16, x: 0 a 1, y: 0 a 1 (profundidad), icono?: lo que hay dentro, palabra?}] de 1 a 6",
+        "habitante": "opcional {icono: quién camina por los túneles}",
+        "cantidad": "opcional, cuántos habitantes (1 a 12)",
+        "superficie": "opcional [{icono, x: 0 a 1}] de 0 a 4 (árboles, casas, cactus)",
+        "suelo": "opcional: tierra | arena | nieve"
+      },
+      "ejemplo": {
+        "titulo": "Dentro del hormiguero",
+        "habitante": {
+          "icono": "hormiga"
+        },
+        "items": [
+          {
+            "texto": "Hongos",
+            "x": 0.25,
+            "y": 0.3,
+            "icono": "hongo"
+          },
+          {
+            "texto": "Huevos",
+            "x": 0.7,
+            "y": 0.6,
+            "icono": "huevo"
+          }
+        ],
+        "superficie": [
+          {
+            "icono": "arbol",
+            "x": 0.15
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh-corto",
+          "frame": 2
+        }
+      ],
+      "subtitulosY": 1500
+    },
+    {
+      "tipo": "documental",
+      "id": "FichaEspecie",
+      "estilo": "documental",
+      "descripcion": "Lámina de libro de ciencia: el sujeto (animal, planta, objeto: cualquier ícono) grabado en puntitos sobre papel viejo, con nombre, nombre científico, flechas a sus partes que se dibujan cuando la voz las dice y barra de escala.",
+      "usarPara": "Presentar un animal, insecto, planta, órgano o invento y señalar sus partes. Datos de naturaleza y ciencia.",
+      "props": {
+        "icono": "nombre del ícono (hormiga, tiburon, pulpo, cerebro, cactus, ...)",
+        "nombre": "máx 22",
+        "cientifico": "opcional, nombre científico en latín",
+        "items": "opcional, partes señaladas: [{texto: máx 18, x: 0 a 1, y: 0 a 1 (punto sobre el dibujo), palabra?: aparece cuando la voz la dice}] de 0 a 5",
+        "medida": "opcional, ej. \"1 cm\", \"3 metros\"",
+        "lamina": "opcional, número de lámina"
+      },
+      "ejemplo": {
+        "icono": "hormiga",
+        "nombre": "Hormiga cortadora",
+        "cientifico": "Atta mexicana",
+        "items": [
+          {
+            "texto": "Mandíbulas",
+            "x": 0.8,
+            "y": 0.35
+          },
+          {
+            "texto": "Antenas",
+            "x": 0.7,
+            "y": 0.15
+          }
+        ],
+        "medida": "1 cm"
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh-corto",
+          "frame": 2
+        }
+      ],
+      "subtitulosY": 1500
+    },
+    {
+      "tipo": "documental",
+      "id": "Recorrido",
+      "estilo": "documental",
+      "descripcion": "Mapa de explorador sobre papel: curvas de nivel, cuadrícula, río y rosa de los vientos. La ruta punteada roja se dibuja de parada en parada, el viajero (cualquier ícono) avanza y cada parada se marca con sello y nota a mano.",
+      "usarPara": "Migraciones, viajes, expediciones, rutas comerciales, cómo llega algo de un lugar a otro, historia de un recorrido.",
+      "props": {
+        "titulo": "opcional, máx 22",
+        "items": "paradas: [{texto?: máx 16, x: 0 a 1, y: 0 a 1, icono?, palabra?}] de 2 a 7",
+        "viajero": "opcional {icono: quien viaja (mariposa, barco, ballena, avion)}",
+        "distancia": "opcional, ej. \"4,000 km\""
+      },
+      "ejemplo": {
+        "titulo": "La gran migración",
+        "viajero": {
+          "icono": "mariposa"
+        },
+        "items": [
+          {
+            "texto": "Canadá",
+            "x": 0.3,
+            "y": 0.08
+          },
+          {
+            "texto": "Texas",
+            "x": 0.5,
+            "y": 0.5
+          },
+          {
+            "texto": "Michoacán",
+            "x": 0.45,
+            "y": 0.9
+          }
+        ],
+        "distancia": "4,000 km"
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh-corto",
+          "frame": 2
+        }
+      ],
+      "subtitulosY": 1500
+    },
+    {
+      "tipo": "historias",
+      "id": "QuePrefieres",
+      "estilo": "lowpoly3d",
+      "descripcion": "Tablero de \"¿Qué prefieres...?\" a pantalla completa: entra el tablero, salen las dos opciones (con ícono opcional), una se elige (brilla con palomita y la otra se apaga) y pueden salir porcentajes de cuánta gente eligió cada una.",
+      "usarPara": "Videos de \"¿Qué prefieres?\" / \"would you rather\", dilemas, encuestas, historias donde un personaje debe elegir.",
+      "props": {
+        "titulo": "opcional, por defecto \"¿QUÉ PREFIERES...?\"",
+        "opcion1": "texto (máx 30) o {texto, icono?, porcentaje?}",
+        "opcion2": "texto (máx 30) o {texto, icono?, porcentaje?}",
+        "color": "opcional: verde | rojo | azul | morado (rojo para dilemas duros)",
+        "elegida": "opcional: 1 | 2",
+        "elegidaEn": "opcional, segundo en que se elige"
+      },
+      "ejemplo": {
+        "opcion1": {
+          "texto": "Un millón de dólares",
+          "icono": "dinero"
+        },
+        "opcion2": {
+          "texto": "Tres superdeportivos",
+          "icono": "coche"
+        },
+        "color": "verde",
+        "elegida": 2,
+        "elegidaEn": 2.2
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh",
+          "frame": 0
+        },
+        {
+          "efecto": "ding",
+          "frame": 20
+        }
+      ],
+      "subtitulosY": 1560
+    },
+    {
+      "tipo": "iso",
+      "id": "MundoIso",
+      "estilo": "isometrico",
+      "descripcion": "Mundo en vista isométrica: isla flotante con pasto donde se levantan uno por uno edificios, casas, torres, fábricas (con humo), árboles y cubos, con etiquetas y conexiones animadas entre ellos.",
+      "usarPara": "Explicar sistemas, ciudades, negocios, logística, cadenas de suministro, \"cómo funciona X\", mapas de una empresa.",
+      "props": {
+        "tamano": "opcional, tamaño de la isla en cuadros, 4 a 8",
+        "elementos": "[{tipo?: edificio|casa|torre|fabrica|arbol|cubo, x: 0 a tamano-1, y: 0 a tamano-1, alto?: 1 a 8, color?: hex, etiqueta?: máx 18}] de 1 a 16",
+        "conexiones": "opcional, [[índice, índice], ...] líneas animadas entre elementos",
+        "isla": "opcional boolean",
+        "cielo": "opcional, hex",
+        "titulo": "opcional, máx 24",
+        "yaVisibles": "opcional: cuántos de los primeros elementos ya estaban en la escena anterior (aparecen sin animarse)"
+      },
+      "ejemplo": {
+        "titulo": "Cómo llega tu pedido",
+        "elementos": [
+          {
+            "tipo": "fabrica",
+            "x": 0,
+            "y": 0,
+            "etiqueta": "Fábrica"
+          },
+          {
+            "tipo": "edificio",
+            "x": 3,
+            "y": 1,
+            "alto": 3,
+            "etiqueta": "Bodega"
+          },
+          {
+            "tipo": "casa",
+            "x": 4,
+            "y": 4,
+            "etiqueta": "Tu casa"
+          },
+          {
+            "tipo": "arbol",
+            "x": 1,
+            "y": 4
+          }
+        ],
+        "conexiones": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "pop",
+          "frame": 8
+        }
+      ],
+      "subtitulosY": 1560
+    },
+    {
+      "tipo": "looks",
+      "id": "Dato",
+      "estilo": "bauhaus|memphis|synthwave|cinetico",
+      "descripcion": "Número grande que cuenta, con texto de contexto.",
+      "usarPara": "Cifras, porcentajes, años, resultados de trucos de mate.",
+      "props": {
+        "numero": "number",
+        "prefijo": "opcional",
+        "sufijo": "opcional",
+        "texto": "opcional, máx 50",
+        "decimales": "opcional",
+        "look": "opcional: bauhaus, memphis, synthwave u oscuro (normalmente lo pone el estilo)"
+      },
+      "ejemplo": {
+        "numero": 9702,
+        "texto": "99 × 98, en dos segundos"
+      },
+      "sfx": [
+        {
+          "efecto": "pop",
+          "frame": 6
+        }
+      ],
+      "subtitulosY": 1520
+    },
+    {
+      "tipo": "looks",
+      "id": "Lista",
+      "estilo": "bauhaus|memphis|synthwave|cinetico",
+      "descripcion": "Título y de 3 a 5 puntos que entran uno por uno.",
+      "usarPara": "Pasos, tips, trucos, razones, tops.",
+      "props": {
+        "titulo": "string, máx 26",
+        "items": "string[] de 3 a 5, cada uno máx 34",
+        "look": "opcional: bauhaus, memphis, synthwave u oscuro (normalmente lo pone el estilo)"
+      },
+      "ejemplo": {
+        "titulo": "El truco del 99",
+        "items": [
+          "Réstale 1 al otro número",
+          "Pega el 100 menos ese número",
+          "Listo: 99 × 98 = 9,702"
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "click",
+          "frame": 8
+        }
+      ],
+      "subtitulosY": 1520
+    },
+    {
+      "tipo": "looks",
+      "id": "Portada",
+      "estilo": "bauhaus|memphis|synthwave|cinetico",
+      "descripcion": "Título grande con subtítulo en el look del estilo.",
+      "usarPara": "Abrir el video, cambiar de tema, frases clave.",
+      "props": {
+        "titulo": "string, máx 26 caracteres",
+        "subtitulo": "opcional, máx 40",
+        "look": "opcional: bauhaus, memphis, synthwave u oscuro (normalmente lo pone el estilo)"
+      },
+      "ejemplo": {
+        "titulo": "Lo que nadie te dice",
+        "subtitulo": "sobre el dinero"
+      },
+      "sfx": [
+        {
+          "efecto": "impacto",
+          "frame": 2
+        }
+      ],
+      "subtitulosY": 1520
+    },
+    {
+      "tipo": "looks",
+      "id": "TextoCinetico",
+      "estilo": "bauhaus|memphis|synthwave|cinetico",
+      "descripcion": "Tipografía cinética: la frase aparece palabra por palabra, grande, con movimientos distintos; las palabras clave salen más grandes y de color.",
+      "usarPara": "Frases de gancho, ideas fuertes, remates, transiciones entre temas.",
+      "props": {
+        "frase": "string, de 3 a 12 palabras",
+        "claves": "opcional, string[] con las palabras que deben destacar",
+        "look": "opcional: bauhaus, memphis, synthwave u oscuro (normalmente lo pone el estilo)"
+      },
+      "ejemplo": {
+        "frase": "Nadie te enseñó esto en la escuela",
+        "claves": [
+          "escuela"
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh-corto",
+          "frame": 0
+        }
+      ],
+      "subtitulosY": 1520
+    },
+    {
+      "tipo": "mundo",
+      "id": "MundoCorte",
+      "estilo": "mundo",
+      "descripcion": "Mundo ilustrado en corte: cielo, casas o edificios en la superficie, volcán opcional, y debajo tierra con cuartos tipo cueva iluminados por pisos, escaleras y personitas. La cámara lo recorre con zoom y paneo.",
+      "usarPara": "Ciudades subterráneas, minas, búnkeres, hormigueros, \"¿qué hay debajo de...?\", mostrar algo enorme acercándose y alejándose.",
+      "props": {
+        "cielo": "opcional: atardecer | dia | noche",
+        "superficie": "opcional: pueblo | ciudad | desierto",
+        "casas": "opcional, 3 a 10",
+        "niveles": "opcional, pisos bajo tierra, 0 a 20",
+        "cuartosPorNivel": "opcional, 2 a 7",
+        "personas": "opcional boolean",
+        "volcan": "opcional boolean",
+        "camara": "opcional: [{en: 0 a 1, x: 0 a 1080, y: 0 (cielo) a 900 (superficie) a 900+150×niveles (fondo), zoom: 0.3 a 3}] de 2 a 4 puntos. Sin cámara: empieza cerca de la superficie y se aleja hasta ver todo",
+        "rotulo": "opcional {texto: máx 16, detalle?: máx 14, en?: 0 a 1}",
+        "contadorPisos": "opcional boolean: muestra \"PISO n\" grande mientras la cámara baja",
+        "nivelesDesde": "opcional: pisos visibles al empezar la escena (para que la ciudad se vaya construyendo)",
+        "nivelesHasta": "opcional: pisos visibles al terminar la escena; los cuartos y túneles aparecen uno a uno",
+        "ventilacion": "opcional boolean: tiros de ventilación de la superficie al fondo con aire bajando (para \"aire\", \"respirar\", \"ventilación\")",
+        "puerta": "opcional {nivel: piso donde está, en?: 0 a 1}: una puerta de piedra redonda rueda y tapa el túnel de ese piso (la cámara se acerca sola)"
+      },
+      "ejemplo": {
+        "niveles": 18,
+        "contadorPisos": true,
+        "rotulo": {
+          "texto": "18 pisos",
+          "en": 0.6
+        }
+      },
+      "sfx": [
+        {
+          "efecto": "subida",
+          "frame": 6
+        }
+      ],
+      "subtitulosY": 1560
+    },
+    {
+      "tipo": "noticias",
+      "id": "BarrasNeon",
+      "estilo": "noticias",
+      "descripcion": "Barras verticales con brillo; cada una verde o roja, con valor arriba y etiqueta abajo.",
+      "usarPara": "Comparar 2 a 8 cifras: ventas vs acción, semanas, empresas.",
+      "props": {
+        "barras": "[{etiqueta: string corta, valor: number, tono?: verde|rojo, texto?: string para mostrar en lugar del número}] de 2 a 8",
+        "titulo": "opcional",
+        "subtitulo": "opcional",
+        "prefijo": "opcional",
+        "sufijo": "opcional",
+        "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+      },
+      "ejemplo": {
+        "titulo": "Ventas récord",
+        "barras": [
+          {
+            "etiqueta": "ventas",
+            "valor": 115800,
+            "texto": "$115,800 M"
+          },
+          {
+            "etiqueta": "acción",
+            "valor": 60000,
+            "tono": "rojo",
+            "texto": "↓"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "subida",
+          "frame": 6
+        }
+      ],
+      "subtitulosY": 1480
+    },
+    {
+      "tipo": "noticias",
+      "id": "CifraNeon",
+      "estilo": "noticias",
+      "descripcion": "Número gigante con brillo (verde si sube, rojo si baja), detalle abajo y lluvia de billetes opcional.",
+      "usarPara": "Un dato que pega: \"-14% en un día\", \"+31%\", \"2 billones\".",
+      "props": {
+        "numero": "number (negativo = rojo)",
+        "prefijo": "opcional",
+        "sufijo": "opcional, ej. \"%\", \" BILLONES\"",
+        "detalle": "opcional, máx 40",
+        "lluvia": "opcional boolean: billetes cayendo",
+        "decimales": "opcional",
+        "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+      },
+      "ejemplo": {
+        "numero": -14,
+        "sufijo": "%",
+        "detalle": "en un solo día"
+      },
+      "sfx": [
+        {
+          "efecto": "golpe",
+          "frame": 4
+        }
+      ],
+      "subtitulosY": 1480
+    },
+    {
+      "tipo": "noticias",
+      "id": "Declaracion",
+      "estilo": "noticias",
+      "descripcion": "Tarjeta con micrófono: \"X ASEGURA\" y lo que dijo.",
+      "usarPara": "Citas y declaraciones de personas en la noticia.",
+      "props": {
+        "quien": "string, máx 24",
+        "dice": "string, máx 70",
+        "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+      },
+      "ejemplo": {
+        "quien": "El presidente",
+        "dice": "que él ayudó a cerrar el trato"
+      },
+      "sfx": [
+        {
+          "efecto": "ding",
+          "frame": 6
+        }
+      ],
+      "subtitulosY": 1480
+    },
+    {
+      "tipo": "noticias",
+      "id": "EdificioSilueta",
+      "estilo": "noticias",
+      "descripcion": "Fachada de edificio con ventanas encendidas; una silueta entra o sale por la puerta.",
+      "usarPara": "Alguien funda, se va, regresa, lo corren, renuncia; la empresa como lugar.",
+      "props": {
+        "nombre": "opcional, nombre de la empresa (inventada o real sin logo)",
+        "accion": "opcional: entra | sale | quieto",
+        "titulo": "opcional, máx 18",
+        "subtitulo": "opcional",
+        "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+      },
+      "ejemplo": {
+        "nombre": "LA EMPRESA",
+        "accion": "sale",
+        "titulo": "11 días",
+        "subtitulo": "fuera de su propia empresa"
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh",
+          "frame": 6
+        }
+      ],
+      "subtitulosY": 1480
+    },
+    {
+      "tipo": "noticias",
+      "id": "FlechaCambio",
+      "estilo": "noticias",
+      "descripcion": "ANTES → AHORA con una flecha neón gigante que sube o baja, el número que cuenta hasta el valor nuevo y una etiqueta con el % de cambio. Verde si mejora, rojo si empeora.",
+      "usarPara": "Algo que cambió con números de la fuente: un precio, una tasa, votos, temperatura, población, una moneda. Necesita los DOS valores reales.",
+      "props": {
+        "antes": "{valor: number, etiqueta: \"opcional, ej. OCTUBRE\"}",
+        "despues": "{valor: number, etiqueta: \"opcional, ej. HOY\"}",
+        "que": "opcional: qué es, máx 16 (ej. \"GASOLINA\")",
+        "prefijo": "opcional, ej. \"$\"",
+        "sufijo": "opcional, ej. \"%\" o \" mil\"",
+        "decimales": "opcional number",
+        "subirEsMalo": "opcional boolean: true si subir es malo (precios, desempleo) → rojo",
+        "mostrarPorcentaje": "opcional boolean (default true)",
+        "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+      },
+      "ejemplo": {
+        "que": "Tasa de interés",
+        "antes": {
+          "valor": 7.25,
+          "etiqueta": "Antes"
+        },
+        "despues": {
+          "valor": 7,
+          "etiqueta": "Hoy"
+        },
+        "sufijo": "%"
+      },
+      "sfx": [
+        {
+          "efecto": "subida",
+          "frame": 8
+        },
+        {
+          "efecto": "golpe",
+          "frame": 42
+        }
+      ],
+      "subtitulosY": 1480
+    },
+    {
+      "tipo": "noticias",
+      "id": "FuenteNoticia",
+      "estilo": "noticias",
+      "descripcion": "De dónde sale la noticia: tarjetas de 1 a 3 medios con su nombre, fecha y el dominio del link que se teclea, y un sello \"N MEDIOS · CON FECHA\". Solo texto, sin logos.",
+      "usarPara": "La escena de \"fuente y fecha\" de toda noticia (casi siempre la penúltima o la última). La fábrica pone sola los medios y links reales.",
+      "props": {
+        "fuentes": "[{medio: string, fecha: \"opcional\", link: \"opcional, el link real\"}] de 1 a 3",
+        "titulo": "opcional (default FUENTES)",
+        "sello": "opcional (default N MEDIOS · CON FECHA). \"CONFIRMADO\" solo si todos los medios dicen el mismo dato",
+        "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+      },
+      "ejemplo": {
+        "fuentes": [
+          {
+            "medio": "Euronews",
+            "fecha": "19 NOV 2026",
+            "link": "https://es.euronews.com/2026/11/19"
+          },
+          {
+            "medio": "CNN en Español",
+            "fecha": "19 NOV 2026",
+            "link": "https://cnnespanol.cnn.com/"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "tecleo",
+          "frame": 8
+        },
+        {
+          "efecto": "sello",
+          "frame": 30
+        }
+      ],
+      "subtitulosY": 1480
+    },
+    {
+      "tipo": "noticias",
+      "id": "GraficaLinea",
+      "estilo": "noticias",
+      "descripcion": "Gráfica de línea con brillo que se dibuja, con eje de valores y marca opcional.",
+      "usarPara": "Precio de una acción, crecimiento, caída, cualquier serie en el tiempo.",
+      "props": {
+        "valores": "number[] de 4 a 12",
+        "titulo": "opcional, máx 22",
+        "subtitulo": "opcional",
+        "marca": "opcional {indice: number, texto: string corto}",
+        "prefijo": "opcional, ej. \"$\"",
+        "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+      },
+      "ejemplo": {
+        "valores": [
+          120,
+          180,
+          239,
+          210,
+          190,
+          160,
+          150,
+          125
+        ],
+        "titulo": "7 semanas en rojo",
+        "marca": {
+          "indice": 2,
+          "texto": "RÉCORD · $239"
+        },
+        "prefijo": "$",
+        "tono": "rojo"
+      },
+      "sfx": [
+        {
+          "efecto": "subida",
+          "frame": 4
+        }
+      ],
+      "subtitulosY": 1480
+    },
+    {
+      "tipo": "noticias",
+      "id": "LineaTiempo",
+      "estilo": "noticias",
+      "descripcion": "Línea del tiempo vertical que se dibuja: de 3 a 5 momentos (fecha + pocas palabras) que se encienden en orden; el último brilla más.",
+      "usarPara": "\"Cómo llegamos aquí\": los antecedentes de una noticia con fechas reales de la fuente, o un plazo (qué sigue y cuándo).",
+      "props": {
+        "momentos": "[{fecha: \"ej. 2024 o 18 NOV\", texto: \"máx 4 palabras\"}] de 3 a 5",
+        "titulo": "opcional, máx 16",
+        "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+      },
+      "ejemplo": {
+        "titulo": "Cómo llegamos",
+        "momentos": [
+          {
+            "fecha": "18 NOV",
+            "texto": "Xi y Putin hablan"
+          },
+          {
+            "fecha": "19 NOV",
+            "texto": "Llega Trump"
+          },
+          {
+            "fecha": "HOY",
+            "texto": "Cumbre de tres"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "tic",
+          "frame": 4
+        },
+        {
+          "efecto": "ding",
+          "frame": 40
+        }
+      ],
+      "subtitulosY": 1480
+    },
+    {
+      "tipo": "noticias",
+      "id": "MapaNoticia",
+      "estilo": "noticias",
+      "descripcion": "Mapa real del mundo (fronteras de verdad, sin personas) que se acerca a los países de la noticia, los ilumina, clava un pin que late y dibuja flechas animadas entre países con una etiqueta.",
+      "usarPara": "DÓNDE pasó algo: un país, una frontera, una cumbre, comercio o dinero entre países, rutas, migración, ataques, exportaciones. Ver dónde queda > decir el nombre.",
+      "props": {
+        "paises": "string[]: códigos de 2 letras (\"mx\", \"us\", \"cn\") o nombre en español; se iluminan",
+        "foco": "opcional string[]: a qué países se acerca la cámara (por defecto paises + flechas)",
+        "flechas": "opcional [{de: \"mx\", a: \"us\", texto: \"opcional, máx 3 palabras\"}] máx 3",
+        "pin": "opcional: país donde cae el pin (por defecto el primero si no hay flechas)",
+        "titulo": "opcional, máx 16",
+        "etiqueta": "opcional, ej. \"19 NOV 2026\"",
+        "nombres": "opcional boolean (default true): nombre de cada país iluminado",
+        "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+      },
+      "ejemplo": {
+        "paises": [
+          "mx",
+          "us"
+        ],
+        "flechas": [
+          {
+            "de": "mx",
+            "a": "us",
+            "texto": "exportaciones"
+          }
+        ],
+        "etiqueta": "HOY"
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh",
+          "frame": 0
+        },
+        {
+          "efecto": "pop",
+          "frame": 38
+        }
+      ],
+      "subtitulosY": 1480
+    },
+    {
+      "tipo": "noticias",
+      "id": "Medidor",
+      "estilo": "noticias",
+      "descripcion": "Medio círculo con zonas verde/ámbar/roja y aguja que se mueve a un valor de 0 a 100.",
+      "usarPara": "Riesgo, qué tan cerca está algo de un límite, nivel de algo.",
+      "props": {
+        "valor": "number de 0 a 100",
+        "texto": "opcional, lo que se ve al centro (ej. \"0.0%\")",
+        "detalle": "opcional",
+        "zonas": "opcional, 3 textos cortos",
+        "titulo": "opcional",
+        "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+      },
+      "ejemplo": {
+        "valor": 82,
+        "texto": "82%",
+        "detalle": "riesgo",
+        "titulo": "Al borde",
+        "tono": "rojo"
+      },
+      "sfx": [
+        {
+          "efecto": "subida",
+          "frame": 8
+        }
+      ],
+      "subtitulosY": 1480
+    },
+    {
+      "tipo": "noticias",
+      "id": "Periodico",
+      "estilo": "noticias",
+      "descripcion": "Hoja de periódico que cae con titular grande; sello opcional.",
+      "usarPara": "Una noticia, una revelación, \"según un diario...\", escándalos.",
+      "props": {
+        "titular": "string, máx 30",
+        "seccion": "opcional, ej. EDICIÓN ESPECIAL",
+        "bajada": "opcional, máx 50",
+        "etiqueta": "opcional, ej. \"SEGÚN UN DIARIO DE EE. UU.\"",
+        "sello": "opcional",
+        "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+      },
+      "ejemplo": {
+        "titular": "¿Una espía?",
+        "bajada": "Funcionarios sospechan de una empresaria",
+        "etiqueta": "según un diario"
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh",
+          "frame": 0
+        },
+        {
+          "efecto": "golpe",
+          "frame": 14
+        }
+      ],
+      "subtitulosY": 1480
+    },
+    {
+      "tipo": "noticias",
+      "id": "Personaje",
+      "estilo": "noticias",
+      "descripcion": "Silueta brillante de una persona (sin rostro ni foto) con tarjeta de nombre y cargo, o \"?\" si es un misterio.",
+      "usarPara": "Presentar a alguien de la historia sin usar su foto.",
+      "props": {
+        "nombre": "opcional",
+        "cargo": "opcional",
+        "misterio": "opcional boolean: signo de pregunta",
+        "titulo": "opcional",
+        "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+      },
+      "ejemplo": {
+        "nombre": "Una empresaria",
+        "misterio": true
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh-corto",
+          "frame": 0
+        }
+      ],
+      "subtitulosY": 1480
+    },
+    {
+      "tipo": "noticias",
+      "id": "ReporteLupa",
+      "estilo": "noticias",
+      "descripcion": "Documento que una lupa recorre; sello opcional al final.",
+      "usarPara": "Investigaciones, auditorías, revisar cuentas, contratos, \"lo están investigando\".",
+      "props": {
+        "titulo": "opcional, ej. REPORTE, CONTRATO",
+        "etiqueta": "opcional, ej. \"EL REGULADOR DE LA BOLSA\"",
+        "sello": "opcional, ej. SIN CONFIRMAR",
+        "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+      },
+      "ejemplo": {
+        "titulo": "REPORTE",
+        "etiqueta": "¿revisa sus cuentas?",
+        "sello": "sin confirmar",
+        "tono": "rojo"
+      },
+      "sfx": [
+        {
+          "efecto": "tecleo",
+          "frame": 0
+        }
+      ],
+      "subtitulosY": 1480
+    },
+    {
+      "tipo": "noticias",
+      "id": "TituloCapitulo",
+      "estilo": "noticias",
+      "descripcion": "Título enorme en neón con líneas, subtítulo y etiqueta de capítulo.",
+      "usarPara": "Portada del video (\"11 DÍAS\") y cada cambio de capítulo (\"CAPÍTULO 2 · EL DESPLOME\").",
+      "props": {
+        "titulo": "string, máx 18 caracteres",
+        "subtitulo": "opcional, máx 40",
+        "capitulo": "opcional, ej. \"CAPÍTULO 1\"",
+        "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+      },
+      "ejemplo": {
+        "titulo": "11 días",
+        "subtitulo": "una historia real · 4 capítulos"
+      },
+      "sfx": [
+        {
+          "efecto": "golpe",
+          "frame": 4
+        }
+      ],
+      "subtitulosY": 1480
+    },
+    {
+      "tipo": "noticias",
+      "id": "UltimaHora",
+      "estilo": "noticias",
+      "descripcion": "Titular de noticiero: barra roja \"ÚLTIMA HORA\" que barre la pantalla, el titular palabra por palabra, lugar y fecha con pin, el mapa del país detrás y una cinta de noticias que corre abajo. Sin personas.",
+      "usarPara": "El gancho de una noticia del día: el hecho en 3 a 7 palabras. También para \"y esto acaba de pasar\" a mitad del video.",
+      "props": {
+        "titular": "string, máx 30 (NO repitas la frase de la voz: 2 a 4 palabras que agreguen algo)",
+        "lugar": "opcional, ej. \"Ciudad de México\"",
+        "fecha": "opcional, ej. \"26 NOV 2026\"",
+        "pais": "opcional: código de 2 letras para el mapa de fondo",
+        "seccion": "opcional (default ÚLTIMA HORA), ej. \"EN DESARROLLO\"",
+        "cinta": "opcional string[] de 2 a 4 frases cortas para la cinta de abajo",
+        "tono": "opcional (default rojo): verde, rojo, ambar, azul",
+        "icono": "opcional: objeto protagonista grande al centro (ícono de la biblioteca, ej. \"briefcase\", \"oil drum\", \"bandera:mx\"). Úsalo en el gancho para que se VEA de qué se habla",
+        "insignia": "opcional {icono}: ícono chico encima del principal para distinguirlo (maletín + \"radioactive\" = maletín nuclear)"
+      },
+      "ejemplo": {
+        "titular": "Cumbre de tres potencias",
+        "lugar": "China",
+        "fecha": "19 NOV 2026",
+        "pais": "cn",
+        "cinta": [
+          "Ucrania en la mesa",
+          "Desarme nuclear"
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "alarma",
+          "frame": 0
+        },
+        {
+          "efecto": "golpe",
+          "frame": 10
+        }
+      ],
+      "subtitulosY": 1480
+    },
+    {
+      "tipo": "personas",
+      "id": "EscenaMonitos",
+      "estilo": "monitos",
+      "formatos": [
+        "horizontal"
+      ],
+      "sinSubtitulos": true,
+      "descripcion": "Escena de video largo horizontal estilo \"¿qué pasaría si…?\": fondo fijo con luz suave (render de Blender) y desenfoque de cine según el plano, monitos de cabeza negra con sudadera encima, polvo en el aire y viñeta. Letreros del formato: etiqueta del día arriba a la izquierda, título en cápsula de neón, lista que se va armando (✕ TRABAJO ✕ CUARTO), letrero blanco junto al personaje, nombre sobre la cabeza y marcas sobre el lugar (\"VENDIDO\").",
+      "usarPara": "Casi todas las escenas de un video largo de monitos: el protagonista en su día, otros personajes, multitudes (fila, cine, subasta). Plano abierto para ubicar, medio para la acción y cerca para la emoción.",
+      "props": {
+        "fondo": "sala | sala-noche | cocina | recamara | recamara-noche | lavanderia | parque | parque-tarde | calle | calle-tarde | calle-noche | fonda | fonda-noche",
+        "plano": "abierto | medio | cerca",
+        "personajes": "lista (1 a 3): { x (0-1), ropa (color), vestido: sudadera|traje|camisa, corbata, gorra (color), chongo, lentes, pose: normal|brazos|senalar|levantar|celebrar|cruzados|pensar|jarras|telefono, expresion: neutral|feliz|riendo|triste|preocupado|sorprendido|enojado|confundido|nervioso, hablando, mirando, camina: izq|der, nombre, sostiene: {icono}, entra (0-1) }",
+        "multitud": "opcional: número de personas chiquitas atrás (cine, fila, subasta)",
+        "etiqueta": "opcional: \"LUNES · NOCHE\" (arriba a la izquierda)",
+        "titulo": "opcional: texto o {texto, icono (palabra de la biblioteca, ej. dinero), color}",
+        "lista": "opcional: [{texto, marca: no|si}] aparecen una por una junto al personaje",
+        "letrero": "opcional: texto o {texto, en (0-1)} blanco junto al personaje, 1 a 3 palabras",
+        "marcas": "opcional: [{texto, x, y, en}] sobre el lugar (ej. VENDIDO)",
+        "hora": "opcional: noche (oscurece el fondo)"
+      },
+      "sfx": [],
+      "ejemplo": {
+        "fondo": "calle-noche",
+        "plano": "medio",
+        "etiqueta": "Lunes · Noche",
+        "personajes": [
+          {
+            "x": 0.4,
+            "pose": "brazos",
+            "expresion": "preocupado"
+          }
+        ],
+        "lista": [
+          {
+            "texto": "Trabajo"
+          },
+          {
+            "texto": "Cuarto"
+          },
+          {
+            "texto": "Novia"
+          }
+        ],
+        "letrero": {
+          "texto": "En ese orden",
+          "en": 0.6
+        }
+      }
+    },
+    {
+      "tipo": "personas",
+      "id": "EscenaPersonajes",
+      "estilo": "vectorial|cartoon|kurzgesagt|comic",
+      "descripcion": "De 1 a 3 personas por partes (pelo, ropa, cuerpo, cara y pose configurables) sobre el fondo del look; pueden caminar y una puede hablar con globo; título opcional arriba.",
+      "usarPara": "Historias, \"¿qué pasaría si?\", POVs, conversaciones, reacciones, cualquier escena con gente.",
+      "props": {
+        "personajes": "array de 1 a 3: {piel?: clara|media|morena|oscura, cabello?: corto|largo|calvo|chino|coleta|picos, colorCabello?: hex, ropa?: hex, pantalon?: hex, cuerpo?: delgado|normal|grueso|palito (cabezón de caricatura), accion?: soldar|martillar|medir|tocar|escribir|comer|barrer|empujar|aplaudir|llamar|leer|arreglar (se mueve haciendo eso, con su objeto en la mano) | hornear (solo en cocina: se abre el horno y lo que trae en la mano entra volando), acostado?: true (solo en recamara: dormido en la cama con la cobija hasta el cuello; usa expresion dormido), cobija?: hex, lentes?: bool, gorra?: hex|false, casco?: hex (de obra), careta?: true|hex (de soldar), mandil?: hex, bigote?: true|hex, corbata?: hex, sostiene?: {icono: palabra (\"regla\", \"acordeón\", \"termómetro\", \"llave\", \"pan partido\", \"masa\"...), tamano?: 60 a 160, estado?: nuevo (brilla) | viejo (gris y agrietado)} (lo trae en la mano), pose?: normal|saludar|senalar|celebrar|pensar|sorpresa|cruzados|sostener|levantar, expresion?: feliz|neutral|triste|enojado|sorprendido|asustado|dormido (ojos cerrados y zetas)|riendo (carcajada con JA JA)|confundido (una ceja arriba, boca chueca: \"se me olvidó\", \"¿eh?\"), piensa?: {icono?: palabra, revienta?: segundo} (burbuja de pensamiento arriba de la cabeza con lo que piensa: una idea, un recuerdo, un antojo; con revienta se rompe en ese segundo y queda un \"?\" grande: \"se le olvidó\"; sin icono = solo \"?\"), camina?: izq|der, x?: 0 a 1, escala?: número, nombre?: string corto} | o {tipo: 'peep', pose?: parado|caminando|senalar|brazosCruzados|bailar|relajado|saco|camisa|doctor|lunares, expresion?: feliz|neutral|sorprendido|enojado|triste|miedo|pensando|risa|enamorado|cansado|serio|preocupado|emocionado|explicando, cabello?: Afro|Bun|Long|Short|Mohawk|Hijab|Beanie|LongCurly|ShortCurly|Bald..., barba?: Full|Goatee|None..., lentes?: GlassRound|SunglassWayfarer|None..., x?} (personitas dibujadas a mano) | o {tipo: 'avatar', estilo?, semilla, expresion?, x?} (solo cara)",
+        "globo": "opcional {de: índice del personaje que habla, texto: máx 60}",
+        "titulo": "opcional, máx 22",
+        "colorFondo": "opcional, hex",
+        "look": "opcional: vectorial | cartoon | kurzgesagt | comic (normalmente lo pone el estilo)",
+        "lugar": "opcional: campo (colinas, montañas, árboles, granero, cerca) | pueblo (casas de colores con banderitas) | ciudad (edificios y calle) | salon (salón de CLASES con pizarrón) | cocina (estufa con horno, refri, alacenas) | recamara (cama al centro, de noche) | playa | noche (campo de noche). Sin lugar = fondo del look.",
+        "hora": "opcional: dia | noche. Solo recamara (por defecto de noche): de día si la historia pasa de día, para que no cambie de noche a día entre escenas seguidas.",
+        "puerta": "opcional {lado?: izq|der, abierta?: bool (por defecto true), color?: hex} una puerta grande en la orilla con el pasillo iluminado atrás: para \"cruzó la puerta\", \"entró\", \"salió\". Si un personaje tiene camina hacia ese lado, llega hasta adentro del marco (cruza la puerta). Mejor en interiores (recamara, cocina, salon).",
+        "lejos": "opcional {icono: palabra} algo en el horizonte (una fábrica, un castillo, una montaña). Solo con lugar.",
+        "camino": "opcional true: un camino que se va al fondo (profundidad). Solo con lugar.",
+        "fuga": "opcional {tipo: tubo|cerca|via, lado?: izq|der|centro, color?, delante?: bool, huecos?: bool (vía/riel con huecos entre tramos), torcida?: bool (la vía se dobla), movil?: {icono (ej. \"train\", \"car\"), en?: segundo, dura?: segundos} algo que viene por la vía desde el fondo hacia la cámara} algo largo que se va al fondo (perspectiva). Mejor con lugar: campo.",
+        "plano": "opcional: abierto (personajes chiquitos: se ve el lugar, el tubo, la fábrica) | normal. Alterna: toma abierta para ubicar, normal para las caras."
+      },
+      "ejemplo": {
+        "titulo": "200 de IQ",
+        "personajes": [
+          {
+            "cabello": "picos",
+            "ropa": "#ef4444",
+            "pose": "pensar",
+            "expresion": "neutral"
+          }
+        ],
+        "globo": {
+          "de": 0,
+          "texto": "Ya entendí todo el universo."
+        }
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh-corto",
+          "frame": 0
+        }
+      ],
+      "subtitulosY": 1500
+    },
+    {
+      "tipo": "personas",
+      "id": "VinetaComic",
+      "estilo": "vectorial|cartoon|kurzgesagt|comic",
+      "descripcion": "De 2 a 3 viñetas de cómic apiladas que aparecen una tras otra, con personas, globos y onomatopeyas.",
+      "usarPara": "Contar una mini historia en pasos, chistes, antes/durante/después.",
+      "props": {
+        "vinetas": "array de 2 a 3: {personajes?: hasta 2 personas {piel?: clara|media|morena|oscura, cabello?: corto|largo|calvo|chino|coleta|picos, colorCabello?: hex, ropa?: hex, pantalon?: hex, cuerpo?: delgado|normal|grueso, lentes?: bool, gorra?: hex|false, pose?: normal|saludar|senalar|celebrar|pensar|sorpresa|cruzados, expresion?: feliz|neutral|triste|enojado|sorprendido|asustado, camina?: izq|der, x?: 0 a 1, escala?: número, nombre?: string corto}, globo?: máx 40, onomatopeya?: ej. \"¡ZAS!\", texto?: cuadro de narración máx 30, color?: hex}"
+      },
+      "ejemplo": {
+        "vinetas": [
+          {
+            "texto": "Mientras tanto...",
+            "personajes": [
+              {
+                "cabello": "corto",
+                "pose": "normal",
+                "expresion": "feliz"
+              }
+            ],
+            "globo": "Hoy sí estudio."
+          },
+          {
+            "personajes": [
+              {
+                "cabello": "corto",
+                "pose": "sorpresa",
+                "expresion": "asustado"
+              }
+            ],
+            "onomatopeya": "¡RING!"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "pop",
+          "frame": 4
+        }
+      ],
+      "subtitulosY": 1560
+    },
+    {
+      "tipo": "pizarron",
+      "id": "MascotaHabla",
+      "estilo": "pizarron",
+      "descripcion": "La mascota Chispa grande con un globo de diálogo que se escribe solo.",
+      "usarPara": "Saludo inicial, preguntas al público, remates, \"sígueme para más\".",
+      "props": {
+        "texto": "string, máx 80 caracteres",
+        "pose": "opcional: normal|senalar|saludar|pensar|celebrar",
+        "expresion": "opcional: feliz|sorprendido|pensando|preocupado|emocionado"
+      },
+      "ejemplo": {
+        "texto": "¿Sabías que puedes multiplicar por 99 en tu cabeza?",
+        "pose": "saludar",
+        "expresion": "emocionado"
+      },
+      "sfx": [
+        {
+          "efecto": "pop",
+          "frame": 8
+        }
+      ],
+      "subtitulosY": 1560
+    },
+    {
+      "tipo": "pizarron",
+      "id": "PizarronClase",
+      "estilo": "pizarron",
+      "descripcion": "Pizarrón, pantalla, pared o cuaderno donde se escriben a mano (gis) un título y renglones uno tras otro; puede encerrar o subrayar un renglón; la mascota Chispa señala desde abajo.",
+      "usarPara": "Explicar algo paso a paso: matemáticas, fórmulas, historia, ciencia, trucos, definiciones.",
+      "props": {
+        "etiqueta": "opcional, ej. \"¿Para qué sirve?\", máx 24",
+        "titulo": "opcional, máx 30",
+        "lineas": "opcional (o usa solo titulo), array de 1 a 6: string o {texto, color?: blanco|amarillo|azul|rosa|verde|naranja, tamano?: number}; cada uno máx 28 caracteres. Usa × ÷ ² √ π para matemáticas",
+        "encerrar": "opcional, índice del renglón a encerrar en círculo",
+        "subrayar": "opcional, índice del renglón a subrayar",
+        "mascota": "opcional: {pose?: normal|senalar|saludar|pensar|celebrar, expresion?: feliz|sorprendido|pensando|preocupado|emocionado} o false para no mostrarla",
+        "superficie": "opcional: pizarron | pantalla | pared | cuaderno (cámbiala entre videos para que no se vean iguales)"
+      },
+      "ejemplo": {
+        "etiqueta": "Al final vas a entender",
+        "lineas": [
+          {
+            "texto": "1. qué es una derivada",
+            "color": "azul"
+          },
+          {
+            "texto": "2. qué es una integral",
+            "color": "rosa"
+          },
+          {
+            "texto": "3. por qué son lo mismo",
+            "color": "amarillo"
+          }
+        ],
+        "encerrar": 2
+      },
+      "sfx": [
+        {
+          "efecto": "tecleo",
+          "frame": 4
+        }
+      ],
+      "subtitulosY": 1560
+    },
+    {
+      "tipo": "plantilla",
+      "id": "BarrasComparacion",
+      "descripcion": "Barras 3D sobre una plataforma con brillo; cada barra crece, cuenta su valor y lleva una etiqueta flotante.",
+      "usarPara": "Comparar 2 a 4 cosas con números: empresas, países, personas, productos, rankings, 'X ya superó a Y'.",
+      "props": {
+        "titulo": "string opcional, máx 35 caracteres",
+        "barras": "[{nombre: string corto, valor: number, color?: hex}] de 2 a 4",
+        "prefijo": "string opcional (ej. '$')",
+        "sufijo": "string opcional (ej. ' M', '%')"
+      },
+      "ejemplo": {
+        "titulo": "Estrellas en GitHub",
+        "barras": [
+          {
+            "nombre": "Proyecto A",
+            "valor": 155340
+          },
+          {
+            "nombre": "Proyecto B",
+            "valor": 118403
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "subida",
+          "frame": 4
+        }
+      ]
+    },
+    {
+      "tipo": "plantilla",
+      "id": "CTAFinal",
+      "descripcion": "Cierre con logo, botón de llamada a la acción y teléfono.",
+      "usarPara": "Último segundo de videos de marca (cuentas con marca: true).",
+      "props": {
+        "mensajePrincipal": "string",
+        "cta": "string",
+        "telefono": "string"
+      },
+      "ejemplo": {
+        "mensajePrincipal": "Empieza en 7 días",
+        "cta": "Escríbenos por WhatsApp",
+        "telefono": "999 123 4567"
+      },
+      "sfx": [
+        {
+          "efecto": "exito",
+          "frame": 8
+        }
+      ]
+    },
+    {
+      "tipo": "plantilla",
+      "id": "CalendarBooking",
+      "descripcion": "Barras de citas por día y un total grande.",
+      "usarPara": "Agendas, citas, reservaciones.",
+      "props": {
+        "citasPorDia": "[{dia: number, citas: number}] de 4 a 6",
+        "totalCitas": "number"
+      },
+      "ejemplo": {
+        "citasPorDia": [
+          {
+            "dia": 5,
+            "citas": 3
+          }
+        ],
+        "totalCitas": 3
+      },
+      "subtitulosY": 1720
+    },
+    {
+      "tipo": "plantilla",
+      "id": "Comparativa",
+      "descripcion": "Pantalla dividida ANTES vs DESPUÉS con 3 puntos por lado.",
+      "usarPara": "Comparar dos situaciones, opciones, épocas o productos.",
+      "props": {
+        "antes": "{titulo: string corto, puntos: string[3]}",
+        "despues": "{titulo: string corto, puntos: string[3]}"
+      },
+      "ejemplo": {
+        "antes": {
+          "titulo": "ANTES",
+          "puntos": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "despues": {
+          "titulo": "AHORA",
+          "puntos": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "subtitulosY": 1720
+    },
+    {
+      "tipo": "plantilla",
+      "id": "ConteoRegresivo",
+      "descripcion": "3, 2, 1 dramático con números enormes y un texto final.",
+      "usarPara": "Revelaciones, momentos de suspenso antes de un dato.",
+      "props": {
+        "textoFinal": "string, máx 25 caracteres"
+      },
+      "ejemplo": {
+        "textoFinal": "La respuesta es..."
+      },
+      "sfx": [
+        {
+          "efecto": "latido",
+          "frame": 0
+        }
+      ]
+    },
+    {
+      "tipo": "plantilla",
+      "id": "Dashboard",
+      "descripcion": "Tarjetas de métricas con íconos y contadores.",
+      "usarPara": "Varias cifras a la vez, resultados, estadísticas.",
+      "props": {
+        "titulo": "string",
+        "metricas": "[{label: string, valor: number, sufijo: string, color: hex}] de 2 a 4"
+      },
+      "ejemplo": {
+        "titulo": "En un solo día",
+        "metricas": [
+          {
+            "label": "Ventas",
+            "valor": 120,
+            "sufijo": "",
+            "color": "#2563eb"
+          }
+        ]
+      },
+      "subtitulosY": 1720
+    },
+    {
+      "tipo": "plantilla",
+      "id": "HookTexto",
+      "descripcion": "Texto grande que entra con rebote y una pastilla de subtítulo abajo.",
+      "usarPara": "Ganchos de apertura, frases impactantes, cambios de tema.",
+      "props": {
+        "textoPrincipal": "string, máx 30 caracteres",
+        "textoSecundario": "string opcional, máx 40 caracteres"
+      },
+      "ejemplo": {
+        "textoPrincipal": "Nadie te dijo esto",
+        "textoSecundario": "y cambia todo"
+      },
+      "sfx": [
+        {
+          "efecto": "impacto",
+          "frame": 2
+        }
+      ]
+    },
+    {
+      "tipo": "plantilla",
+      "id": "ListaNumerada",
+      "descripcion": "Título y de 3 a 5 elementos numerados que aparecen uno por uno.",
+      "usarPara": "Tops, razones, pasos, curiosidades en lista.",
+      "props": {
+        "titulo": "string, máx 35 caracteres",
+        "items": "string[] de 3 a 5, cada uno máx 40 caracteres"
+      },
+      "ejemplo": {
+        "titulo": "3 cosas que no sabías",
+        "items": [
+          "uno",
+          "dos",
+          "tres"
+        ]
+      }
+    },
+    {
+      "tipo": "plantilla",
+      "id": "MockupWhatsApp",
+      "descripcion": "iPhone con chat de WhatsApp animado mensaje por mensaje.",
+      "usarPara": "Conversaciones, demos de bot, diálogos entre personas.",
+      "props": {
+        "mensajes": "[{tipo: \"cliente\"|\"bot\", texto: string}] de 2 a 6"
+      },
+      "ejemplo": {
+        "mensajes": [
+          {
+            "tipo": "cliente",
+            "texto": "Hola"
+          },
+          {
+            "tipo": "bot",
+            "texto": "Hola, ¿en qué te ayudo?"
+          }
+        ]
+      },
+      "subtitulosY": 1720,
+      "sfx": [
+        {
+          "efecto": "pop",
+          "frame": 12
+        }
+      ]
+    },
+    {
+      "tipo": "plantilla",
+      "id": "MoneyCounter",
+      "descripcion": "Contador de dinero grande en verde con 3 mini tarjetas de contexto.",
+      "usarPara": "Dinero ganado, perdido, ahorrado, fortunas.",
+      "props": {
+        "valor": "number",
+        "etiqueta": "string corta"
+      },
+      "ejemplo": {
+        "valor": 48000,
+        "etiqueta": "Recuperado"
+      },
+      "sfx": [
+        {
+          "efecto": "monedas",
+          "frame": 10
+        }
+      ]
+    },
+    {
+      "tipo": "plantilla",
+      "id": "NotificationStack",
+      "descripcion": "Notificaciones de celular apiladas tipo pantalla de bloqueo.",
+      "usarPara": "Mensajes que llegan, avisos, chats, alertas.",
+      "props": {
+        "notificaciones": "[{nombre: string, mensaje: string, hora: \"9:41\"}] de 3 a 5"
+      },
+      "ejemplo": {
+        "notificaciones": [
+          {
+            "nombre": "Banco",
+            "mensaje": "Cargo aprobado",
+            "hora": "9:41"
+          }
+        ]
+      },
+      "subtitulosY": 1700,
+      "sfx": [
+        {
+          "efecto": "ding",
+          "frame": 6
+        }
+      ]
+    },
+    {
+      "tipo": "plantilla",
+      "id": "PhoneTilt",
+      "descripcion": "iPhone girando en 3D con una imagen en pantalla.",
+      "usarPara": "Mostrar una app o captura (requiere imagen en remotion-app/public).",
+      "props": {
+        "imagenUrl": "string, nombre de archivo en public/ o URL"
+      },
+      "ejemplo": {
+        "imagenUrl": "captura.png"
+      },
+      "subtitulosY": 1720
+    },
+    {
+      "tipo": "plantilla",
+      "id": "PricingCard",
+      "descripcion": "Tarjeta de paquete con precio y características.",
+      "usarPara": "Ofertas y paquetes (no usar en cuentas con regla de no mostrar precios).",
+      "props": {
+        "nombrePaquete": "string",
+        "precio": "string|number",
+        "features": "string[] de 3 a 5",
+        "cta": "string"
+      },
+      "ejemplo": {
+        "nombrePaquete": "Básico",
+        "precio": "$999",
+        "features": [
+          "a",
+          "b",
+          "c"
+        ],
+        "cta": "Empieza hoy"
+      }
+    },
+    {
+      "tipo": "plantilla",
+      "id": "Producto",
+      "estilo": "producto",
+      "descripcion": "Anuncio de un producto real con SU foto recortada (sin fondo). Modos: heroe (cae y rebota con sombra, nombre y sello), beneficios (flechas a partes de la foto con cada beneficio), detalle (acercamiento a un punto de la foto con etiqueta), comparar (SIN problema / CON producto), precio (precio de antes tachado, precio nuevo y botón).",
+      "usarPara": "Videos de anuncios de productos de tienda (Shopify). La foto sale de contenido/productos/<id>/ preparada con 'npm run producto'. Nunca inventar reseñas, testimonios ni cifras que no estén en producto.json.",
+      "props": {
+        "modo": "heroe | beneficios | detalle | comparar | precio",
+        "imagen": "ruta en public/, ej. productos/<id>/foto-1.png",
+        "nombre": "opcional: nombre del producto",
+        "frase": "opcional: frase corta arriba (heroe, detalle), máx 6 palabras",
+        "sello": "opcional (heroe): 'NUEVO', '2x1', '-30%'",
+        "beneficios": "opcional: beneficios: [{ texto (máx 5 palabras), x, y }] de 2 a 4; x,y de 0 a 1 = punto de la foto",
+        "punto": "opcional: detalle: { x, y } de 0 a 1",
+        "etiqueta": "opcional: detalle: texto corto",
+        "sin": "opcional: comparar: el problema, corto",
+        "con": "opcional: comparar: con el producto, corto",
+        "precio": "opcional: precio: '$349'",
+        "precioAntes": "opcional (precio): '$499'",
+        "cta": "opcional (precio): 'Link en el perfil'",
+        "fondo": "opcional: color de fondo",
+        "acento": "opcional: color de marca",
+        "proporcion": "opcional: ancho/alto de la foto (lo pone npm run producto)"
+      },
+      "sfx": [
+        {
+          "efecto": "pop",
+          "frame": 18
+        }
+      ],
+      "subtitulosY": 1500,
+      "ejemplo": {
+        "modo": "heroe",
+        "imagen": "productos/ejemplo/foto-1.png",
+        "frase": "Frío por 24 horas",
+        "sello": "NUEVO"
+      }
+    },
+    {
+      "tipo": "plantilla",
+      "id": "QuoteEditorial",
+      "descripcion": "Cita elegante en letra serif con comillas y autor.",
+      "usarPara": "Frases célebres, citas de personas, declaraciones.",
+      "props": {
+        "cita": "string, máx 120 caracteres",
+        "autor": "string opcional"
+      },
+      "ejemplo": {
+        "cita": "La imaginación es más importante que el conocimiento.",
+        "autor": "Albert Einstein"
+      }
+    },
+    {
+      "tipo": "plantilla",
+      "id": "ReciboAnimado",
+      "descripcion": "Factura o recibo de papel que entra girando, renglones que se dibujan y un total grande que cuenta; sello opcional.",
+      "usarPara": "Costos, cobros, cuánto cuesta algo, cuentas absurdas, 'te cobran esto al mes'.",
+      "props": {
+        "empresa": "string corto (inventada, nunca una marca real)",
+        "concepto": "string, máx 30 caracteres",
+        "detalle": "string opcional, máx 35 caracteres",
+        "total": "number",
+        "moneda": "string opcional, por defecto '$'",
+        "periodo": "string opcional (ej. '/mes')",
+        "sello": "string opcional (ej. 'PAGADO', 'VENCIDO')"
+      },
+      "ejemplo": {
+        "empresa": "wifi.net",
+        "concepto": "Plan PREMIUM",
+        "detalle": "Internet 1000 megas",
+        "total": 47,
+        "periodo": "/mes"
+      },
+      "subtitulosY": 1640,
+      "sfx": [
+        {
+          "efecto": "monedas",
+          "frame": 28
+        }
+      ]
+    },
+    {
+      "tipo": "plantilla",
+      "id": "StatBig",
+      "descripcion": "Número gigante que cuenta desde cero con brillo, y una línea de contexto.",
+      "usarPara": "Cifras sorprendentes, porcentajes, años, cantidades.",
+      "props": {
+        "numero": "number",
+        "prefijo": "string opcional (ej. \"$\")",
+        "sufijo": "string opcional (ej. \"%\", \"M\")",
+        "contexto": "string, máx 45 caracteres"
+      },
+      "ejemplo": {
+        "numero": 340,
+        "sufijo": "%",
+        "contexto": "más ventas en un año"
+      },
+      "sfx": [
+        {
+          "efecto": "pop",
+          "frame": 6
+        }
+      ]
+    },
+    {
+      "tipo": "plantilla",
+      "id": "Testimonio",
+      "descripcion": "Cinco estrellas, avatar, cita y nombre del negocio.",
+      "usarPara": "Reseñas, opiniones de clientes.",
+      "props": {
+        "nombre": "string",
+        "negocio": "string",
+        "testimonio": "string, máx 120 caracteres"
+      },
+      "ejemplo": {
+        "nombre": "María",
+        "negocio": "Pastelería",
+        "testimonio": "Excelente servicio."
+      }
+    },
+    {
+      "tipo": "recursos",
+      "id": "Objetos",
+      "estilo": "cualquiera",
+      "descripcion": "Escena con objetos de la biblioteca (13,600 íconos a color y de línea, banderas, caras y personitas dibujadas). Cada objeto entra con rebote, flota y se puede tachar con una X roja. Modos: centro (uno grande con rayos), versus (dos con VS), fila (2-3), cuadricula (4-8), orbita (uno al centro y los demás girando), lluvia (caen del cielo y se apilan).",
+      "usarPara": "Mostrar la cosa de la que se habla: \"esto vs esto\", listas de cosas, \"lo que no debes hacer\" (tachado), lluvias de dinero/comida, ingredientes, productos, emociones con caras. Acercamiento a UN objeto que cambia mientras lo explicas (modo centro + efecto): la masa que se infla, el pan caliente que echa vapor.",
+      "props": {
+        "items": "[{icono?: nombre en español o inglés (pizza, cohete, dinero, money-bag, noto:rocket, tabler:bolt, bandera:mx), avatar?: {estilo?: avataaars|lorelei|notionists|openPeeps|bottts|pixelArt|thumbs, semilla: texto, expresion?: feliz|sorprendido|triste|enojado|enamorado|mareado|pensando|asco}, peep?: {pose?, expresion?, cabello?}, estado?: viejo (gris y apagado, para comparar contra el bueno), efecto?: crece (se infla poco a poco, con burbujas: masa, globo, pastel) | burbujas | vapor (caliente, recién hecho) | brilla (nuevo, limpio), texto?: máx 16, tachado?: boolean, palabra?: aparece cuando la voz dice esta palabra, aparece?: segundo}] de 1 a 8",
+        "modo": "opcional: centro | versus | fila | cuadricula | orbita | lluvia (si no se pone, se elige por cantidad)",
+        "titulo": "opcional, máx 28",
+        "cantidad": "opcional, cuántos caen en modo lluvia (10 a 40)",
+        "colorFondo": "opcional, color o degradado CSS",
+        "look": "opcional: cartoon (cielo con pasto, como las escenas de personajes). Normalmente lo pone el estilo."
+      },
+      "ejemplo": {
+        "modo": "versus",
+        "titulo": "¿Cuál llena más?",
+        "items": [
+          {
+            "icono": "pizza",
+            "texto": "Pizza"
+          },
+          {
+            "icono": "hamburguesa",
+            "texto": "Hamburguesa"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "pop",
+          "frame": 6
+        }
+      ],
+      "subtitulosY": 1500
+    },
+    {
+      "tipo": "techui",
+      "id": "AbanicoTarjetas",
+      "estilo": "techui",
+      "descripcion": "De 3 a 6 tarjetas con borde de neón que se reparten en abanico, cada una con ícono, título y estado.",
+      "usarPara": "Mostrar un conjunto: habilidades, herramientas, opciones, planes, funciones.",
+      "props": {
+        "tarjetas": "[{titulo: string corto (2-3 palabras), icono?, color?, estado?}] de 3 a 6",
+        "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+        "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+      },
+      "ejemplo": {
+        "tarjetas": [
+          {
+            "titulo": "lluvia de ideas",
+            "icono": "cerebro"
+          },
+          {
+            "titulo": "escribir planes",
+            "icono": "carpeta"
+          },
+          {
+            "titulo": "pruebas primero",
+            "icono": "check"
+          },
+          {
+            "titulo": "revisar código",
+            "icono": "codigo"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh",
+          "frame": 4
+        }
+      ],
+      "subtitulosY": 1330
+    },
+    {
+      "tipo": "techui",
+      "id": "BarrasDuelo",
+      "estilo": "techui",
+      "descripcion": "Panel de vidrio con 2 a 4 barras horizontales que crecen y cuentan su valor.",
+      "usarPara": "Comparar números: X ya tiene el doble que Y, rankings cortos.",
+      "props": {
+        "titulo": "opcional, máx 30 caracteres",
+        "barras": "[{nombre: string corto, valor: number, color?: string, icono?: string}] de 2 a 4",
+        "sufijo": "opcional",
+        "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+        "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+      },
+      "ejemplo": {
+        "titulo": "Estrellas",
+        "barras": [
+          {
+            "nombre": "Proyecto A",
+            "valor": 312000
+          },
+          {
+            "nombre": "Proyecto B",
+            "valor": 155000,
+            "color": "coral"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "subida",
+          "frame": 8
+        }
+      ],
+      "subtitulosY": 1330
+    },
+    {
+      "tipo": "techui",
+      "id": "CodigoBloqueado",
+      "estilo": "techui",
+      "descripcion": "Ventana con código que se tacha con una X roja enorme y un sello.",
+      "usarPara": "Lo que NO hace algo, errores, prohibido, \"no arranca a escribir código\".",
+      "props": {
+        "lineas": "string[] de 3 a 6 líneas de código cortas",
+        "sello": "opcional, ej. BLOQUEADO, PROHIBIDO, ERROR",
+        "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+        "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+      },
+      "ejemplo": {
+        "lineas": [
+          "function cobrar(total) {",
+          "  if (total > 0)",
+          "    enviarRecibo(total);",
+          "}"
+        ],
+        "sello": "BLOQUEADO"
+      },
+      "sfx": [
+        {
+          "efecto": "error",
+          "frame": 18
+        },
+        {
+          "efecto": "sello",
+          "frame": 30
+        }
+      ],
+      "subtitulosY": 1330
+    },
+    {
+      "tipo": "techui",
+      "id": "Cronometro",
+      "estilo": "techui",
+      "descripcion": "Reloj digital que corre con rayos de luz, barra de avance por pasos y texto de acento opcional.",
+      "usarPara": "Tiempo trabajando, horas ahorradas, duración de algo, \"trabaja solo por horas\".",
+      "props": {
+        "hasta": "number, segundos finales",
+        "desde": "opcional, segundos iniciales",
+        "etiqueta": "opcional, texto arriba del reloj",
+        "pasos": "opcional, 3 a 8",
+        "textoAcento": "opcional, ej. \"¡solo!\"",
+        "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+        "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+      },
+      "ejemplo": {
+        "desde": 2477,
+        "hasta": 7632,
+        "textoAcento": "¡solo!"
+      },
+      "sfx": [
+        {
+          "efecto": "tecleo",
+          "frame": 0
+        }
+      ],
+      "subtitulosY": 1330
+    },
+    {
+      "tipo": "techui",
+      "id": "ListaTareas",
+      "estilo": "techui",
+      "descripcion": "Ventana plan.md con tareas numeradas; cada una llena su barra y muestra su tiempo.",
+      "usarPara": "Planes por pasos, procesos, checklists, rutinas.",
+      "props": {
+        "tareas": "[{texto: string corto, tiempo?: string corto}] de 3 a 6",
+        "archivo": "opcional, nombre del archivo",
+        "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+        "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+      },
+      "ejemplo": {
+        "tareas": [
+          {
+            "texto": "Tarea 1",
+            "tiempo": "3 min"
+          },
+          {
+            "texto": "Tarea 2",
+            "tiempo": "2 min"
+          },
+          {
+            "texto": "Tarea 3",
+            "tiempo": "4 min"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "click",
+          "frame": 10
+        }
+      ],
+      "subtitulosY": 1330
+    },
+    {
+      "tipo": "techui",
+      "id": "OrbitaAgentes",
+      "estilo": "techui",
+      "descripcion": "Orbe central brillante con 3 a 6 satélites girando, cada uno con etiqueta; pueden recibir una palomita verde.",
+      "usarPara": "Sistemas con partes: un agente por tarea, equipos, herramientas alrededor de algo, ecosistemas.",
+      "props": {
+        "centro": "opcional, {icono?, color?, etiqueta?}",
+        "satelites": "[{etiqueta: string corta, color?, icono?}] de 3 a 6",
+        "textoAcento": "opcional, frase corta en cursiva, máx 24 caracteres",
+        "checks": "opcional boolean: palomitas verdes a la mitad de la escena",
+        "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+        "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+      },
+      "ejemplo": {
+        "satelites": [
+          {
+            "etiqueta": "agente · tarea 1"
+          },
+          {
+            "etiqueta": "agente · tarea 2"
+          },
+          {
+            "etiqueta": "agente · tarea 3"
+          }
+        ],
+        "textoAcento": "un agente por tarea",
+        "checks": true
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh",
+          "frame": 4
+        }
+      ],
+      "subtitulosY": 1330
+    },
+    {
+      "tipo": "techui",
+      "id": "PolaroidCierre",
+      "estilo": "techui",
+      "descripcion": "Polaroid flotando con un mini resumen visual, texto escrito a mano y el llamado a la acción.",
+      "usarPara": "Cierre del video: resumen + CTA (comenta X, sígueme).",
+      "props": {
+        "texto": "string, máx 26 caracteres",
+        "cta": "opcional, ej. \"comenta PLUGIN\"",
+        "esquina": "opcional, dato chiquito arriba a la derecha",
+        "usuario": "opcional, @cuenta",
+        "nodos": "opcional, string[] de 3 a 6 etiquetas cortas",
+        "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+        "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+      },
+      "ejemplo": {
+        "texto": "Mi herramienta · 15 funciones",
+        "cta": "comenta GUIA",
+        "nodos": [
+          "ideas",
+          "planes",
+          "pruebas",
+          "revisión"
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh",
+          "frame": 0
+        },
+        {
+          "efecto": "exito",
+          "frame": 20
+        }
+      ],
+      "subtitulosY": 1330
+    },
+    {
+      "tipo": "techui",
+      "id": "TarjetaTitulo",
+      "estilo": "techui",
+      "descripcion": "Tarjeta de vidrio con ícono, nombre grande y subtítulo; abajo un orbe con etiquetas opcionales.",
+      "usarPara": "Presentar el nombre de algo: \"se llama X\", producto, herramienta, concepto.",
+      "props": {
+        "titulo": "string, máx 16 caracteres",
+        "subtitulo": "opcional, máx 32 caracteres",
+        "icono": "opcional: rayo, estrella, codigo, robot, check, reloj, candado, chispa, carpeta, cerebro, cohete, dinero, grafica, usuario",
+        "etiquetaEsquina": "opcional",
+        "etiquetasOrbe": "opcional, string[] de 2 a 4",
+        "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+        "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+      },
+      "ejemplo": {
+        "titulo": "Superpoderes",
+        "subtitulo": "un complemento para tu IA",
+        "icono": "rayo",
+        "etiquetasOrbe": [
+          "pregunta",
+          "planea"
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "impacto",
+          "frame": 2
+        }
+      ],
+      "subtitulosY": 1330
+    },
+    {
+      "tipo": "techui",
+      "id": "TerminalComando",
+      "estilo": "techui",
+      "descripcion": "Terminal donde se escribe un comando letra por letra; luego salen respuestas en verde.",
+      "usarPara": "Instalar algo, \"un solo comando\", mostrar código o comandos.",
+      "props": {
+        "comando": "string, máx 60 caracteres",
+        "respuestas": "opcional, string[] de 1 a 3",
+        "titulo": "opcional, título de la ventana",
+        "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+        "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+      },
+      "ejemplo": {
+        "comando": "npm install mi-herramienta",
+        "respuestas": [
+          "instalado",
+          "listo para usar"
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "tecleo",
+          "frame": 8
+        },
+        {
+          "efecto": "ding",
+          "frame": 60
+        }
+      ],
+      "subtitulosY": 1330
+    },
+    {
+      "tipo": "techui",
+      "id": "VentanaApp",
+      "estilo": "techui",
+      "descripcion": "Ventana oscura de navegador o app con un contador grande encima que sube (estrellas, usuarios, descargas, ventas).",
+      "usarPara": "Presentar una cifra que crece sobre un producto, repo, página o app.",
+      "props": {
+        "titulo": "string, nombre del proyecto o página, máx 28 caracteres",
+        "url": "opcional, texto de la barra de direcciones",
+        "pestanas": "opcional, string[] de 3 a 5",
+        "contador": "opcional, {hasta: number, desde?: number, icono?: estrella|usuario|dinero|grafica, etiqueta?: string corta}",
+        "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+        "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+      },
+      "ejemplo": {
+        "titulo": "mi-proyecto",
+        "url": "github.com/mi-proyecto",
+        "contador": {
+          "hasta": 312485,
+          "etiqueta": "estrellas · mi-proyecto"
+        }
+      },
+      "sfx": [
+        {
+          "efecto": "subida",
+          "frame": 6
+        }
+      ],
+      "subtitulosY": 1330
+    },
+    {
+      "tipo": "tres",
+      "id": "Mundo3D",
+      "estilo": "lowpoly3d",
+      "descripcion": "Escenario 3D completo con terreno, agua con olas, nubes y tráfico (ciudad, playa, montaña, isla, lago, pueblo, bosque, desierto, granja, nieve, espacio o vacío) con modelos low poly. Los personajes caminan, corren, saludan o se caen; los objetos aparecen o caen del cielo; la cámara se mueve sola. Acabado lowpoly, juguete (plástico brillante), plastilina (stop motion) o caricatura (sombras planas y contorno negro, se ve dibujado a mano; el más bonito para animales e historias de casa). Personajes de bloques: blocky_a a blocky_r.",
+      "usarPara": "¿Qué pasaría si...?, historias con personajes, carreras, retos, pueblos, invasiones, \"un día en...\", cualquier historia que se vea mejor en 3D.",
+      "props": {
+        "escenario": "opcional: pueblo | ciudad (calles, tráfico, rascacielos) | playa (mar con olas, palmeras, sombrillas) | montana (montañas nevadas, lago, campamento) | isla | lago | bosque | desierto (dunas) | granja (parcelas, tractor) | nieve | espacio (cráteres) | vacio | INTERIORES: sala (cuarto de elección: neón, mármol, pantalla gigante y 2 botones) | casa (sala con sillón y tele) | escuela (salón con pizarrón y pupitres) | tienda (estantes con comida) | lavanderia (lavadoras, repisa, lámpara colgada y caja de madera para perritos con tapete de huellitas en el centro; tazones afuera)",
+        "acabado": "opcional: lowpoly | juguete | plastilina | caricatura",
+        "personajes": "opcional, [{modelo, x?: -3 a 3, z?: -3 a 3, hastaX?, hastaZ? (camina hasta ahí), dura?: segundos, anim?: quieto|caminar|correr|saludar|si|no|sentado|caer|acostado (animales echados)|comer (animales)|galopar|patear|golpear|agarrar|manejar, mira?: grados (0 = a la cámara), dice?: globo de diálogo máx 30, cara?: normal|feliz|sonrisa|risa|sorprendido|grito|miedo|preocupado|enojado|triste|llorando|serio|pensando|burlon|dormido|enamorado|mareado (solo personajes blocky_*), caras?: [{cara, en: segundo}] para cambiar de cara, pelo?: corto|largo|picos|coleta|chino|copete|gorra|flequillo|calvo, colorPelo?: hex, colorGorra?: hex, aparece?: segundo, cae?: boolean, color?: hex (pelaje de animales: perritos negros, cafés, cremita), alto?: metros (mamá perro 1.5, cachorro 0.42)}] de 1 a 6",
+        "objetos": "opcional, [{modelo, x?, z?, hastaX?, hastaZ?, aparece?, cae?: boolean (cae del cielo), alto?, escala?}] de 0 a 10",
+        "camara": "opcional: orbita | acercar | alejar | lateral | picada | seguir (sigue al primer personaje) | panoramica (paisaje amplio) | dron (vuela desde lejos hasta el centro) | fija | cara (primer plano a la cara del personaje \"foco\") | hombro (por encima del hombro del personaje \"foco\"; en la sala mira a la pantalla) | deslizar (pasa de lado despacio y cerca, tipo riel de cine) | cenital (desde arriba, girando tantito) | detalle (muy cerca de algo chiquito: el personaje \"foco\")",
+        "camino": "opcional boolean: carretera a lo ancho",
+        "titulo": "opcional, máx 22, arriba",
+        "personajes2d": "opcional, personajes 2D encima del mundo: [{x: 0 a 1080, y?: 1100 a 1450 (pies), tipo?: persona|peep|avatar, ...sus props}]",
+        "cielo": "opcional, color o degradado CSS",
+        "suelo": "opcional, hex",
+        "foco": "opcional, número del personaje (0 = el primero) al que miran las cámaras cara, hombro y seguir",
+        "pantalla": "opcional, solo escenario sala: {opcion1, opcion2, color?: verde|rojo|azul|morado, elegida?: 1|2, elegidaEn?: segundo, titulo?} o {texto: \"?\"}",
+        "presiona": "opcional, solo escenario sala: {boton: 1 (verde) | 2 (rojo), en: segundo}"
+      },
+      "modelos": {
+        "personajes": [
+          "adventurer",
+          "alien_big",
+          "astronaut",
+          "blocky_a",
+          "blocky_b",
+          "blocky_c",
+          "blocky_d",
+          "blocky_e",
+          "blocky_f",
+          "blocky_g",
+          "blocky_h",
+          "blocky_i",
+          "blocky_j",
+          "blocky_k",
+          "blocky_l",
+          "blocky_m",
+          "blocky_n",
+          "blocky_o",
+          "blocky_p",
+          "blocky_q",
+          "blocky_r",
+          "demon",
+          "demon_blue",
+          "goblin",
+          "hooded_adventurer",
+          "imp",
+          "mini_female_a",
+          "mini_female_b",
+          "mini_female_c",
+          "mini_female_d",
+          "mini_female_e",
+          "mini_female_f",
+          "mini_male_a",
+          "mini_male_b",
+          "mini_male_c",
+          "mini_male_d",
+          "mini_male_e",
+          "mini_male_f",
+          "monarch",
+          "mushroom_king",
+          "ninja_brute",
+          "orc_brute",
+          "pirate",
+          "rogue",
+          "skeleton",
+          "skeleton_crew",
+          "skeleton_grunt",
+          "soldier",
+          "worker",
+          "yeti",
+          "zombie",
+          "zombie_grunt"
+        ],
+        "animales_y_criaturas": [
+          "armored_bee",
+          "bat",
+          "bee",
+          "blob_alien",
+          "blob_bird",
+          "blob_ninja",
+          "blob_orc",
+          "blob_wizard",
+          "blob_yeti",
+          "cat",
+          "crab",
+          "deer",
+          "dino",
+          "dragon",
+          "dragon_whelp",
+          "fish",
+          "fluffy_flyer",
+          "fox",
+          "frog",
+          "ghost",
+          "ghost_skull",
+          "husky",
+          "jelly_flyer",
+          "mushroom_imp",
+          "pebble_flyer",
+          "pug",
+          "raptor",
+          "shiba",
+          "skull_hopper",
+          "slime_drop",
+          "slime_green",
+          "slime_horned",
+          "slime_pink",
+          "slime_spiky",
+          "stag",
+          "trex",
+          "triceratops",
+          "wolf",
+          "wolf_cartoon",
+          "wyvern"
+        ],
+        "vehiculos": [
+          "ambulance",
+          "cargo_ship",
+          "delivery_flat",
+          "delivery_van",
+          "digger",
+          "firetruck",
+          "garbage_truck",
+          "hatchback_sports",
+          "kart_a",
+          "kart_b",
+          "kart_c",
+          "kart_d",
+          "kart_e",
+          "mech",
+          "mech_heavy",
+          "miner_ship",
+          "police_car",
+          "race_car",
+          "race_car_future",
+          "racer_ship",
+          "robot_flyer",
+          "robot_flyer_gun",
+          "robot_gunner",
+          "robot_large",
+          "robot_walker",
+          "rocket",
+          "rover",
+          "sedan",
+          "sedan_sports",
+          "speeder_a",
+          "speeder_b",
+          "speeder_c",
+          "suv",
+          "suv_luxury",
+          "tank",
+          "tank_heavy",
+          "taxi",
+          "tractor",
+          "truck",
+          "truck_flat",
+          "van"
+        ],
+        "lugares_y_naturaleza": [
+          "building_a",
+          "building_b",
+          "building_c",
+          "building_d",
+          "building_e",
+          "building_f",
+          "building_g",
+          "building_h",
+          "bush",
+          "bush_large",
+          "cactus",
+          "campfire",
+          "column",
+          "column_broken",
+          "crystal",
+          "crystal_rock",
+          "fence",
+          "flower_red",
+          "gem_pink",
+          "generator",
+          "generator_large",
+          "hangar",
+          "log",
+          "meteor",
+          "mushroom_red",
+          "obelisk",
+          "rock_large",
+          "rock_small",
+          "rock_tall",
+          "rocket",
+          "satellite_dish",
+          "skyscraper_a",
+          "skyscraper_b",
+          "skyscraper_c",
+          "stump",
+          "target",
+          "tent",
+          "tree_autumn",
+          "tree_dark",
+          "tree_fat",
+          "tree_oak",
+          "tree_palm",
+          "tree_pine",
+          "tree_pine_tall",
+          "turret",
+          "turret_double"
+        ],
+        "cosas_y_comida": [
+          "apple",
+          "axe",
+          "banana",
+          "barrel",
+          "barrels",
+          "blaster_a",
+          "blaster_b",
+          "blaster_c",
+          "blaster_d",
+          "blaster_e",
+          "blaster_f",
+          "blaster_g",
+          "blaster_h",
+          "blaster_i",
+          "blaster_j",
+          "blaster_k",
+          "blaster_l",
+          "blaster_m",
+          "blaster_n",
+          "blaster_o",
+          "blaster_p",
+          "blaster_q",
+          "blaster_r",
+          "burger",
+          "cake",
+          "carrot",
+          "cheese",
+          "chest",
+          "coin",
+          "cookie",
+          "crate",
+          "cupcake",
+          "donut",
+          "fries",
+          "greatsword",
+          "grenade",
+          "hot_dog",
+          "ice_cream",
+          "pizza",
+          "pumpkin",
+          "sushi",
+          "sword",
+          "taco",
+          "watermelon"
+        ]
+      },
+      "ejemplo": {
+        "escenario": "pueblo",
+        "camara": "acercar",
+        "personajes": [
+          {
+            "modelo": "blocky_a",
+            "x": -2,
+            "hastaX": 0.5,
+            "dice": "¿Y el agua?"
+          },
+          {
+            "modelo": "blocky_f",
+            "x": 2,
+            "anim": "no"
+          }
+        ],
+        "objetos": [
+          {
+            "modelo": "crate",
+            "x": 0,
+            "z": 1.5,
+            "cae": true,
+            "aparece": 1
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "whoosh-corto",
+          "frame": 2
+        }
+      ],
+      "subtitulosY": 1520
+    }
+  ]
+}

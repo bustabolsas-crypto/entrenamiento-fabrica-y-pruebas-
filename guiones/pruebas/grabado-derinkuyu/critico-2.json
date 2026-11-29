@@ -1,0 +1,122 @@
+{
+ "veo": [
+  "escena 1: ok",
+  "escena 2: ok",
+  "escena 3: ok",
+  "escena 4: ok",
+  "escena 5: ok",
+  "escena 6: ok",
+  "escena 7: ok",
+  "escena 8: ok",
+  "escena 9: ok",
+  "escena 10: ok",
+  "escena 11: ok",
+  "escena 12: ok",
+  "escena 13: ok",
+  "escena 14: ok"
+ ],
+ "escenas": [
+  {
+   "escena": 1,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true
+  },
+  {
+   "escena": 2,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": false,
+   "arreglo": "VinetaComic: 2 viñetas, golpe a la pared y el hallazgo"
+  },
+  {
+   "escena": 3,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true
+  },
+  {
+   "escena": 4,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true
+  },
+  {
+   "escena": 5,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true
+  },
+  {
+   "escena": 6,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true
+  },
+  {
+   "escena": 7,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true
+  },
+  {
+   "escena": 8,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true
+  },
+  {
+   "escena": 9,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": false,
+   "arreglo": "EscenaPersonajes con invasor y dos personas caminando hacia el túnel"
+  },
+  {
+   "escena": 10,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true,
+   "accion": false,
+   "arreglo": "MundoCorte con puerta: {nivel: 6} para que se vea rodar la puerta"
+  },
+  {
+   "escena": 11,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true
+  },
+  {
+   "escena": 12,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true
+  },
+  {
+   "escena": 13,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true
+  },
+  {
+   "escena": 14,
+   "muestra": true,
+   "sinAudio": true,
+   "nuevo": true
+  }
+ ],
+ "global": {
+  "gancho": true,
+  "promesa": true,
+  "ritmo": true,
+  "creible": true,
+  "variedad": true,
+  "cierre": true
+ },
+ "problemas": [
+  "Las acciones (tirar la pared, la invasión, cerrar la puerta) no se ven pasar."
+ ],
+ "leccion": ""
+}

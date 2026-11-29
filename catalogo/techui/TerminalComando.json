@@ -1,0 +1,32 @@
+{
+  "id": "TerminalComando",
+  "tipo": "techui",
+  "estilo": "techui",
+  "descripcion": "Terminal donde se escribe un comando letra por letra; luego salen respuestas en verde.",
+  "usarPara": "Instalar algo, \"un solo comando\", mostrar código o comandos.",
+  "props": {
+    "comando": "string, máx 60 caracteres",
+    "respuestas": "opcional, string[] de 1 a 3",
+    "titulo": "opcional, título de la ventana",
+    "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+    "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+  },
+  "ejemplo": {
+    "comando": "npm install mi-herramienta",
+    "respuestas": [
+      "instalado",
+      "listo para usar"
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "tecleo",
+      "frame": 8
+    },
+    {
+      "efecto": "ding",
+      "frame": 60
+    }
+  ],
+  "subtitulosY": 1330
+}

@@ -1,0 +1,39 @@
+{
+  "id": "AbanicoTarjetas",
+  "tipo": "techui",
+  "estilo": "techui",
+  "descripcion": "De 3 a 6 tarjetas con borde de neón que se reparten en abanico, cada una con ícono, título y estado.",
+  "usarPara": "Mostrar un conjunto: habilidades, herramientas, opciones, planes, funciones.",
+  "props": {
+    "tarjetas": "[{titulo: string corto (2-3 palabras), icono?, color?, estado?}] de 3 a 6",
+    "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+    "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+  },
+  "ejemplo": {
+    "tarjetas": [
+      {
+        "titulo": "lluvia de ideas",
+        "icono": "cerebro"
+      },
+      {
+        "titulo": "escribir planes",
+        "icono": "carpeta"
+      },
+      {
+        "titulo": "pruebas primero",
+        "icono": "check"
+      },
+      {
+        "titulo": "revisar código",
+        "icono": "codigo"
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh",
+      "frame": 4
+    }
+  ],
+  "subtitulosY": 1330
+}

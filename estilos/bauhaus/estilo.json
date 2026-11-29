@@ -1,0 +1,34 @@
+{
+  "id": "bauhaus",
+  "nombre": "Bauhaus",
+  "descripcion": "Formas geométricas (círculo, cuarto de círculo, triángulo, barras) en rojo, azul, amarillo y negro sobre papel crema; tipografía grande y seria.",
+  "subtitulos": "mayusculas",
+  "colorSubtitulos": "#d62828",
+  "transiciones": [
+    "barrido",
+    "deslizar",
+    "subir"
+  ],
+  "camaras": [
+    "fija",
+    "empuje"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.28,
+    "volumen": 0.45,
+    "sticker": "pop"
+  },
+  "propsPorDefecto": {
+    "look": "bauhaus"
+  },
+  "piezas": [
+    "Portada",
+    "Dato",
+    "Lista",
+    "TextoCinetico"
+  ],
+  "efectos": [
+    "grano"
+  ]
+}

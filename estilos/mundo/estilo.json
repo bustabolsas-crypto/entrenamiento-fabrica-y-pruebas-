@@ -1,0 +1,33 @@
+{
+  "id": "mundo",
+  "nombre": "Mundo ilustrado con cámara",
+  "descripcion": "Un mundo ilustrado enorme hecho con código que la cámara recorre: ciudades subterráneas, pueblos, cortes de la tierra. Historias de lugares y misterios.",
+  "subtitulos": "minimal",
+  "colorSubtitulos": "#f6b25a",
+  "transiciones": [
+    "corte",
+    "desenfoque",
+    "corte"
+  ],
+  "camaras": [
+    "fija"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.2,
+    "volumen": 0.45,
+    "sticker": "pop"
+  },
+  "piezas": [
+    "MundoCorte",
+    "EscenaPersonajes",
+    "TextoCinetico",
+    "Dato"
+  ],
+  "efectos": [
+    "polvo",
+    "niebla",
+    "grano",
+    "vineta"
+  ]
+}

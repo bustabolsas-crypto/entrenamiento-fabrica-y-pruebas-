@@ -1,0 +1,109 @@
+{
+  "titulo": "Language guard test",
+  "cuenta": "clips_mrbeast",
+  "idioma": "en",
+  "voz": "andrew",
+  "estilo": "noticias",
+  "escenas": [
+    {
+      "pieza": "Periodico",
+      "narracion": "*Breaking* news from a big newspaper.",
+      "props": {
+        "titular": "A spy?",
+        "bajada": "Officials suspect a businesswoman",
+        "etiqueta": "according to a newspaper"
+      }
+    },
+    {
+      "pieza": "FuenteNoticia",
+      "narracion": "Two outlets reported it with a date.",
+      "props": {
+        "fuentes": [
+          {
+            "medio": "Reuters",
+            "fecha": "NOV 19 2026"
+          },
+          {
+            "medio": "AP",
+            "fecha": "NOV 19 2026"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "ReciboAnimado",
+      "narracion": "This is what the plan costs every month.",
+      "props": {
+        "empresa": "wifi.net",
+        "concepto": "PREMIUM plan",
+        "detalle": "1000 megabit internet",
+        "total": 47,
+        "periodo": "/month"
+      }
+    },
+    {
+      "pieza": "QuePrefieres",
+      "narracion": "Would you rather have money or cars?",
+      "props": {
+        "opcion1": {
+          "texto": "One million dollars",
+          "icono": "dinero"
+        },
+        "opcion2": {
+          "texto": "Three supercars",
+          "icono": "coche"
+        },
+        "color": "verde",
+        "elegida": 2,
+        "elegidaEn": 2.2
+      }
+    },
+    {
+      "pieza": "FlechaCambio",
+      "narracion": "The interest rate went down a little.",
+      "props": {
+        "que": "Interest rate",
+        "antes": {
+          "valor": 7.25
+        },
+        "despues": {
+          "valor": 7
+        },
+        "sufijo": "%"
+      }
+    },
+    {
+      "pieza": "MockupWhatsApp",
+      "narracion": "And the bot answers in seconds.",
+      "props": {
+        "mensajes": [
+          {
+            "tipo": "cliente",
+            "texto": "Hi"
+          },
+          {
+            "tipo": "bot",
+            "texto": "Hi! How can I help?"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "CitaCuaderno",
+      "narracion": "Scientists wrote it down in a journal.",
+      "props": {
+        "cita": "A colony can move more dirt than an excavator in a year.",
+        "fuente": "Journal of Entomology",
+        "anio": 2019,
+        "resaltar": [
+          "excavator"
+        ]
+      }
+    },
+    {
+      "pieza": "FinalYT",
+      "narracion": "Thanks for watching, see you soon.",
+      "props": {}
+    }
+  ]
+}

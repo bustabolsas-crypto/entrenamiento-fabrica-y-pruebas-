@@ -1,0 +1,34 @@
+{
+  "id": "caricatura3d",
+  "nombre": "Caricatura 3D",
+  "descripcion": "3D que se ve dibujado: sombras planas, contorno negro, cámara que se desliza cerca. Animales, mascotas, historias de casa, 'un día en...', procesos paso a paso.",
+  "subtitulos": "karaoke",
+  "colorSubtitulos": "#facc15",
+  "transiciones": [
+    "corte",
+    "zoom",
+    "corte"
+  ],
+  "camaras": [
+    "fija"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.22,
+    "volumen": 0.45,
+    "sticker": "pop"
+  },
+  "efectos": [
+    "polvo"
+  ],
+  "propsPorDefecto": {
+    "acabado": "caricatura"
+  },
+  "piezas": [
+    "Mundo3D",
+    "TextoCinetico",
+    "Dato",
+    "EscenaPersonajes",
+    "QuePrefieres"
+  ]
+}

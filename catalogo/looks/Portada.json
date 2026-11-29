@@ -1,0 +1,23 @@
+{
+  "id": "Portada",
+  "tipo": "looks",
+  "estilo": "bauhaus|memphis|synthwave|cinetico",
+  "descripcion": "Título grande con subtítulo en el look del estilo.",
+  "usarPara": "Abrir el video, cambiar de tema, frases clave.",
+  "props": {
+    "titulo": "string, máx 26 caracteres",
+    "subtitulo": "opcional, máx 40",
+    "look": "opcional: bauhaus, memphis, synthwave u oscuro (normalmente lo pone el estilo)"
+  },
+  "ejemplo": {
+    "titulo": "Lo que nadie te dice",
+    "subtitulo": "sobre el dinero"
+  },
+  "sfx": [
+    {
+      "efecto": "impacto",
+      "frame": 2
+    }
+  ],
+  "subtitulosY": 1520
+}

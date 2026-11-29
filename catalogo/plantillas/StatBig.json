@@ -1,0 +1,23 @@
+{
+  "id": "StatBig",
+  "tipo": "plantilla",
+  "descripcion": "Número gigante que cuenta desde cero con brillo, y una línea de contexto.",
+  "usarPara": "Cifras sorprendentes, porcentajes, años, cantidades.",
+  "props": {
+    "numero": "number",
+    "prefijo": "string opcional (ej. \"$\")",
+    "sufijo": "string opcional (ej. \"%\", \"M\")",
+    "contexto": "string, máx 45 caracteres"
+  },
+  "ejemplo": {
+    "numero": 340,
+    "sufijo": "%",
+    "contexto": "más ventas en un año"
+  },
+  "sfx": [
+    {
+      "efecto": "pop",
+      "frame": 6
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "CodigoBloqueado",
+  "tipo": "techui",
+  "estilo": "techui",
+  "descripcion": "Ventana con código que se tacha con una X roja enorme y un sello.",
+  "usarPara": "Lo que NO hace algo, errores, prohibido, \"no arranca a escribir código\".",
+  "props": {
+    "lineas": "string[] de 3 a 6 líneas de código cortas",
+    "sello": "opcional, ej. BLOQUEADO, PROHIBIDO, ERROR",
+    "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+    "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+  },
+  "ejemplo": {
+    "lineas": [
+      "function cobrar(total) {",
+      "  if (total > 0)",
+      "    enviarRecibo(total);",
+      "}"
+    ],
+    "sello": "BLOQUEADO"
+  },
+  "sfx": [
+    {
+      "efecto": "error",
+      "frame": 18
+    },
+    {
+      "efecto": "sello",
+      "frame": 30
+    }
+  ],
+  "subtitulosY": 1330
+}

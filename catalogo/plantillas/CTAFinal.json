@@ -1,0 +1,22 @@
+{
+  "id": "CTAFinal",
+  "tipo": "plantilla",
+  "descripcion": "Cierre con logo, botón de llamada a la acción y teléfono.",
+  "usarPara": "Último segundo de videos de marca (cuentas con marca: true).",
+  "props": {
+    "mensajePrincipal": "string",
+    "cta": "string",
+    "telefono": "string"
+  },
+  "ejemplo": {
+    "mensajePrincipal": "Empieza en 7 días",
+    "cta": "Escríbenos por WhatsApp",
+    "telefono": "999 123 4567"
+  },
+  "sfx": [
+    {
+      "efecto": "exito",
+      "frame": 8
+    }
+  ]
+}

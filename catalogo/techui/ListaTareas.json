@@ -1,0 +1,36 @@
+{
+  "id": "ListaTareas",
+  "tipo": "techui",
+  "estilo": "techui",
+  "descripcion": "Ventana plan.md con tareas numeradas; cada una llena su barra y muestra su tiempo.",
+  "usarPara": "Planes por pasos, procesos, checklists, rutinas.",
+  "props": {
+    "tareas": "[{texto: string corto, tiempo?: string corto}] de 3 a 6",
+    "archivo": "opcional, nombre del archivo",
+    "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+    "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+  },
+  "ejemplo": {
+    "tareas": [
+      {
+        "texto": "Tarea 1",
+        "tiempo": "3 min"
+      },
+      {
+        "texto": "Tarea 2",
+        "tiempo": "2 min"
+      },
+      {
+        "texto": "Tarea 3",
+        "tiempo": "4 min"
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "click",
+      "frame": 10
+    }
+  ],
+  "subtitulosY": 1330
+}

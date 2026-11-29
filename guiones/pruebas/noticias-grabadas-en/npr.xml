@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>NPR</title>
+<item><title>Maple Falls opens new public library with 2 million books after 6 years of construction</title><link>https://www.npr.org/2026/11/27/test-maple-falls-library</link><pubDate>Fri, 27 Nov 2026 14:00:00 GMT</pubDate><description>The town of Maple Falls opened its new public library on Friday. The building has 2 million books on 12 floors and cost $85 million, paid for by a local bond approved in 2020. Construction took 6 years.</description></item>
+<item><title>TEST: Opinion: why libraries matter</title><link>https://www.npr.org/2026/11/27/test-opinion</link><pubDate>Fri, 27 Nov 2026 13:00:00 GMT</pubDate><description>Must not pass (excluded topic).</description></item>
+<item><title>TEST: link from another domain</title><link>https://example.com/test-story</link><pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate><description>Must not pass (domain).</description></item>
+</channel></rss>

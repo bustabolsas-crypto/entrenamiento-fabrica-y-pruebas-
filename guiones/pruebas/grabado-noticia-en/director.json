@@ -1,0 +1,73 @@
+{
+ "titulo": "Maple Falls opens a giant new library",
+ "descripcionPost": "Maple Falls opened its new public library: 2 million books on 12 floors.",
+ "hashtags": [
+  "news",
+  "library",
+  "books"
+ ],
+ "escenas": [
+  {
+   "pieza": "UltimaHora",
+   "narracion": "A small town just opened a library with *2 million* books.",
+   "props": {
+    "titular": "2 million books",
+    "seccion": "Opened",
+    "icono": "book",
+    "cinta": [
+     "Según NPR",
+     "Maple Falls"
+    ],
+    "tono": "ambar"
+   }
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "It has *12 floors* in Maple Falls.",
+   "props": {
+    "modo": "centro",
+    "items": [
+     {
+      "icono": "building",
+      "texto": "12 floors",
+      "efecto": "brilla"
+     }
+    ]
+   }
+  },
+  {
+   "pieza": "Periodico",
+   "narracion": "It cost *$85 million*, approved by voters in 2020.",
+   "props": {
+    "titular": "$85 million library",
+    "seccion": "Since 2020",
+    "etiqueta": "CBS News",
+    "sello": "Approved",
+    "tono": "ambar"
+   }
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Construction took *6 years*.",
+   "props": {
+    "modo": "centro",
+    "items": [
+     {
+      "icono": "crane",
+      "texto": "2020 → 2026",
+      "efecto": "brilla"
+     }
+    ]
+   }
+  },
+  {
+   "pieza": "TituloCapitulo",
+   "narracion": "*Follow* to understand the news every day.",
+   "props": {
+    "titulo": "+ news",
+    "subtitulo": "every day, with sources",
+    "tono": "verde"
+   }
+  }
+ ]
+}

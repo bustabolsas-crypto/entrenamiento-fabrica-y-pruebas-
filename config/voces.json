@@ -1,0 +1,257 @@
+{
+  "_nota": "Voces gratis de Edge. En config/cuentas.json pon el nombre corto (ej. \"jorge-grave\") en \"voces\". 'velocidad' y 'tono' cambian cómo suena la misma voz. Pruébalas todas con: npm run voces",
+  "dalia": {
+    "id": "es-MX-DaliaNeural",
+    "pais": "México",
+    "genero": "mujer",
+    "velocidad": "+5%",
+    "tono": "+0Hz",
+    "para": "general, datos, marcas"
+  },
+  "dalia-rapida": {
+    "id": "es-MX-DaliaNeural",
+    "pais": "México",
+    "genero": "mujer",
+    "velocidad": "+15%",
+    "tono": "+2Hz",
+    "para": "POV, cosas que pasan, energía"
+  },
+  "jorge": {
+    "id": "es-MX-JorgeNeural",
+    "pais": "México",
+    "genero": "hombre",
+    "velocidad": "+5%",
+    "tono": "+0Hz",
+    "para": "general, finanzas, tecnología"
+  },
+  "jorge-grave": {
+    "id": "es-MX-JorgeNeural",
+    "pais": "México",
+    "genero": "hombre",
+    "velocidad": "-6%",
+    "tono": "-8Hz",
+    "para": "terror, misterio, documental"
+  },
+  "jorge-rapido": {
+    "id": "es-MX-JorgeNeural",
+    "pais": "México",
+    "genero": "hombre",
+    "velocidad": "+15%",
+    "tono": "+0Hz",
+    "para": "listas rápidas, retos"
+  },
+  "paloma": {
+    "id": "es-US-PalomaNeural",
+    "pais": "Latino neutro (EE.UU.)",
+    "genero": "mujer",
+    "velocidad": "+5%",
+    "tono": "+0Hz",
+    "para": "noticias, explicaciones"
+  },
+  "alonso": {
+    "id": "es-US-AlonsoNeural",
+    "pais": "Latino neutro (EE.UU.)",
+    "genero": "hombre",
+    "velocidad": "+5%",
+    "tono": "+0Hz",
+    "para": "noticias, documental"
+  },
+  "alonso-narrador": {
+    "id": "es-US-AlonsoNeural",
+    "pais": "Latino neutro (EE.UU.)",
+    "genero": "hombre",
+    "velocidad": "-5%",
+    "tono": "-5Hz",
+    "para": "historias, qué pasaría si"
+  },
+  "salome": {
+    "id": "es-CO-SalomeNeural",
+    "pais": "Colombia",
+    "genero": "mujer",
+    "velocidad": "+5%",
+    "tono": "+0Hz",
+    "para": "belleza, hogar, productos"
+  },
+  "gonzalo": {
+    "id": "es-CO-GonzaloNeural",
+    "pais": "Colombia",
+    "genero": "hombre",
+    "velocidad": "+5%",
+    "tono": "+0Hz",
+    "para": "general"
+  },
+  "camila": {
+    "id": "es-PE-CamilaNeural",
+    "pais": "Perú",
+    "genero": "mujer",
+    "velocidad": "+5%",
+    "tono": "+0Hz",
+    "para": "escuela, tips"
+  },
+  "alex": {
+    "id": "es-PE-AlexNeural",
+    "pais": "Perú",
+    "genero": "hombre",
+    "velocidad": "+5%",
+    "tono": "+0Hz",
+    "para": "escuela, tips"
+  },
+  "paola": {
+    "id": "es-VE-PaolaNeural",
+    "pais": "Venezuela",
+    "genero": "mujer",
+    "velocidad": "+5%",
+    "tono": "+0Hz",
+    "para": "general"
+  },
+  "sebastian": {
+    "id": "es-VE-SebastianNeural",
+    "pais": "Venezuela",
+    "genero": "hombre",
+    "velocidad": "+5%",
+    "tono": "+0Hz",
+    "para": "general"
+  },
+  "tomas": {
+    "id": "es-AR-TomasNeural",
+    "pais": "Argentina",
+    "genero": "hombre",
+    "velocidad": "+5%",
+    "tono": "+0Hz",
+    "para": "personajes con acento"
+  },
+  "elena": {
+    "id": "es-AR-ElenaNeural",
+    "pais": "Argentina",
+    "genero": "mujer",
+    "velocidad": "+5%",
+    "tono": "+0Hz",
+    "para": "personajes con acento"
+  },
+  "alvaro": {
+    "id": "es-ES-AlvaroNeural",
+    "pais": "España",
+    "genero": "hombre",
+    "velocidad": "+5%",
+    "tono": "+0Hz",
+    "para": "personajes con acento"
+  },
+  "ximena": {
+    "id": "es-ES-XimenaNeural",
+    "pais": "España",
+    "genero": "mujer",
+    "velocidad": "+5%",
+    "tono": "+0Hz",
+    "para": "personajes con acento"
+  },
+  "nino": {
+    "id": "es-MX-DaliaNeural",
+    "pais": "México",
+    "genero": "niño (voz aguda)",
+    "velocidad": "+10%",
+    "tono": "+25Hz",
+    "para": "personajes niños, mascota"
+  },
+  "robot": {
+    "id": "es-US-AlonsoNeural",
+    "pais": "Latino",
+    "genero": "robot",
+    "velocidad": "-10%",
+    "tono": "-20Hz",
+    "para": "IA, robots, monstruos"
+  },
+  "andrew": {
+    "id": "en-US-AndrewMultilingualNeural",
+    "pais": "Multilingüe (suena muy natural, leve acento)",
+    "genero": "hombre",
+    "velocidad": "+0%",
+    "tono": "+0Hz",
+    "para": "probar: narrador cálido",
+    "paisEn": "US · natural, warm",
+    "generoEn": "man",
+    "paraEn": "narrator: facts, stories, explainers"
+  },
+  "ava": {
+    "id": "en-US-AvaMultilingualNeural",
+    "pais": "Multilingüe (suena muy natural, leve acento)",
+    "genero": "mujer",
+    "velocidad": "+0%",
+    "tono": "+0Hz",
+    "para": "probar: narradora cálida",
+    "paisEn": "US · natural, warm",
+    "generoEn": "woman",
+    "paraEn": "narrator: facts, stories, explainers"
+  },
+  "brian": {
+    "id": "en-US-BrianMultilingualNeural",
+    "pais": "Multilingüe",
+    "genero": "hombre",
+    "velocidad": "+0%",
+    "tono": "+0Hz",
+    "para": "probar: casual",
+    "paisEn": "US · casual",
+    "generoEn": "man",
+    "paraEn": "casual: everyday life, humor"
+  },
+  "emma": {
+    "id": "en-US-EmmaMultilingualNeural",
+    "pais": "Multilingüe",
+    "genero": "mujer",
+    "velocidad": "+0%",
+    "tono": "+0Hz",
+    "para": "probar: alegre",
+    "paisEn": "US · upbeat",
+    "generoEn": "woman",
+    "paraEn": "upbeat: brands, tips, lists"
+  },
+  "jorge-maestro": {
+    "id": "es-MX-JorgeNeural",
+    "velocidad": "-8%",
+    "tono": "+0Hz",
+    "nota": "Lecciones del curso: más lento (~150 palabras por minuto) para principiantes."
+  },
+  "guy": {
+    "id": "en-US-GuyNeural",
+    "pais": "EE. UU.",
+    "genero": "hombre",
+    "velocidad": "+0%",
+    "tono": "+0Hz",
+    "para": "noticias, documental (inglés)",
+    "paisEn": "US · newscaster",
+    "generoEn": "man",
+    "paraEn": "news, documentary"
+  },
+  "jenny": {
+    "id": "en-US-JennyNeural",
+    "pais": "EE. UU.",
+    "genero": "mujer",
+    "velocidad": "+0%",
+    "tono": "+0Hz",
+    "para": "general, amable (inglés)",
+    "paisEn": "US · friendly",
+    "generoEn": "woman",
+    "paraEn": "general, friendly"
+  },
+  "christopher": {
+    "id": "en-US-ChristopherNeural",
+    "pais": "EE. UU.",
+    "genero": "hombre",
+    "velocidad": "+0%",
+    "tono": "+0Hz",
+    "para": "voz grave, misterio (inglés)",
+    "paisEn": "US · deep",
+    "generoEn": "man",
+    "paraEn": "mystery, history, serious topics"
+  },
+  "aria": {
+    "id": "en-US-AriaNeural",
+    "pais": "EE. UU.",
+    "genero": "mujer",
+    "velocidad": "+0%",
+    "tono": "+0Hz",
+    "para": "explicaciones, positiva (inglés)",
+    "paisEn": "US · clear, positive",
+    "generoEn": "woman",
+    "paraEn": "explainers, how-tos"
+  }
+}

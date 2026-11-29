@@ -1,0 +1,31 @@
+{
+  "id": "CapituloYT",
+  "tipo": "clips",
+  "estilo": "clips",
+  "formatos": [
+    "vertical",
+    "horizontal"
+  ],
+  "descripcion": "Cortinilla de capítulo: número grande (#5 o \"Capítulo 2\") y título sobre una barra de color que barre la pantalla, con franjas que se mueven. Entra con golpe y sale deslizándose. Se adapta sola a horizontal (16:9) o vertical. Sin subtítulos encima: la cortinilla ya dice lo que dice la voz.",
+  "usarPara": "Separar capítulos en videos largos de YouTube (compilaciones \"Top 20\", mini documentales) o partes de una miniserie. Dura 1 a 2 s.",
+  "props": {
+    "numero": "opcional: número (se pone #) o texto como \"Capítulo 2\"",
+    "titulo": "opcional: nombre del momento, 2 a 4 palabras, sin repetir el número",
+    "subtitulo": "opcional, texto chico debajo",
+    "color": "opcional, color de la barra (#ffd400)",
+    "src": "opcional: el clip que viene (clips/…mp4), sale borroso de fondo",
+    "desde": "opcional: segundo del clip"
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh",
+      "frame": 0
+    }
+  ],
+  "ejemplo": {
+    "numero": 5,
+    "titulo": "El robo más rápido",
+    "subtitulo": "GTA RP"
+  },
+  "sinSubtitulos": true
+}

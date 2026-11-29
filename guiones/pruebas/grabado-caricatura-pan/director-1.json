@@ -1,0 +1,394 @@
+{
+ "titulo": "Por qué el pan tiene agujeritos",
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "¿Por qué el pan tiene *agujeritos* por dentro?",
+   "props": {
+    "look": "cartoon",
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "picos",
+      "bigote": true,
+      "ropa": "#e63946",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "sostiene": {
+       "icono": "pan partido",
+       "tamano": 150
+      },
+      "x": 0.5
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "ding",
+     "palabra": "agujeritos"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Dos panaderos hicieron pan: uno con *prisa*, y otro con calma.",
+   "enfocar": 1,
+   "props": {
+    "look": "cartoon",
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "picos",
+      "bigote": true,
+      "ropa": "#e63946",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "pose": "cruzados",
+      "expresion": "enojado",
+      "x": 0.27
+     },
+     {
+      "cuerpo": "palito",
+      "cabello": "chino",
+      "colorCabello": "#6b3e26",
+      "ropa": "#3a86ff",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "gorra": "#ffffff",
+      "pose": "saludar",
+      "expresion": "feliz",
+      "x": 0.73
+     }
+    ]
+   },
+   "stickers": [
+    {
+     "texto": "RIVALES",
+     "palabra": "prisa",
+     "x": 540,
+     "y": 320,
+     "color": "rojo"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "El de prisa metió la masa al horno *luego luego*.",
+   "props": {
+    "look": "cartoon",
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "picos",
+      "bigote": true,
+      "ropa": "#e63946",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "camina": "izq",
+      "expresion": "feliz",
+      "sostiene": {
+       "icono": "masa",
+       "tamano": 120
+      },
+      "x": 0.6
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "whoosh",
+     "palabra": "luego"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "El otro dejó *reposar* la masa y se fue a dormir.",
+   "props": {
+    "look": "cartoon",
+    "lugar": "noche",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "chino",
+      "colorCabello": "#6b3e26",
+      "ropa": "#3a86ff",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "gorra": "#ffffff",
+      "expresion": "dormido",
+      "x": 0.5
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "pop",
+     "palabra": "reposar"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Todo el pueblo se burló: ¡qué panadero tan *flojo*!",
+   "enfocar": 2,
+   "props": {
+    "look": "cartoon",
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "largo",
+      "colorCabello": "#9a9a9a",
+      "lentes": true,
+      "ropa": "#ffb4a2",
+      "mandil": "#ff8fab",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.2
+     },
+     {
+      "cuerpo": "palito",
+      "cabello": "calvo",
+      "bigote": "#ffffff",
+      "ropa": "#2a9d8f",
+      "pantalon": "#264653",
+      "corbata": "#e9c46a",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.5
+     },
+     {
+      "cuerpo": "palito",
+      "cabello": "chino",
+      "colorCabello": "#6b3e26",
+      "ropa": "#3a86ff",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "gorra": "#ffffff",
+      "expresion": "triste",
+      "x": 0.82
+     }
+    ],
+    "globo": {
+     "de": 0,
+     "texto": "¡Ni ha horneado!"
+    }
+   },
+   "sfx": [
+    {
+     "efecto": "boing",
+     "palabra": "flojo"
+    }
+   ]
+  },
+  {
+   "pieza": "Dato",
+   "narracion": "Pero en su masa había *miles de millones* de levaduras vivas.",
+   "props": {
+    "numero": 1000000000,
+    "texto": "levaduras vivas en la masa"
+   },
+   "sfx": [
+    {
+     "efecto": "caja-registradora",
+     "palabra": "millones"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Comían el azúcar de la harina y soltaban *burbujas* de gas.",
+   "props": {
+    "look": "cartoon",
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "chino",
+      "colorCabello": "#6b3e26",
+      "ropa": "#3a86ff",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "gorra": "#ffffff",
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "sostiene": {
+       "icono": "masa",
+       "tamano": 140,
+       "estado": "nuevo"
+      },
+      "x": 0.45
+     }
+    ]
+   },
+   "stickers": [
+    {
+     "texto": "BURBUJAS",
+     "palabra": "burbujas",
+     "x": 800,
+     "y": 380,
+     "color": "verde"
+    }
+   ],
+   "sfx": [
+    {
+     "efecto": "burbuja",
+     "palabra": "burbujas"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Al hornearlo, su pan salió *esponjado* y suavecito.",
+   "props": {
+    "look": "cartoon",
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "chino",
+      "colorCabello": "#6b3e26",
+      "ropa": "#3a86ff",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "gorra": "#ffffff",
+      "pose": "levantar",
+      "expresion": "feliz",
+      "sostiene": {
+       "icono": "pan",
+       "tamano": 140,
+       "estado": "nuevo"
+      },
+      "x": 0.4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "exito",
+     "palabra": "esponjado"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "El de prisa sacó un pan duro como *piedra*.",
+   "props": {
+    "look": "cartoon",
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "picos",
+      "bigote": true,
+      "ropa": "#e63946",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "pose": "sostener",
+      "expresion": "triste",
+      "sostiene": {
+       "icono": "pan",
+       "tamano": 120,
+       "estado": "viejo"
+      },
+      "x": 0.5
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "golpe",
+     "palabra": "piedra"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Esos agujeritos son las *burbujas* que dejó la levadura.",
+   "enfocar": 1,
+   "props": {
+    "look": "cartoon",
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "picos",
+      "bigote": true,
+      "ropa": "#e63946",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "expresion": "sorprendido",
+      "x": 0.25
+     },
+     {
+      "cuerpo": "palito",
+      "cabello": "chino",
+      "colorCabello": "#6b3e26",
+      "ropa": "#3a86ff",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "gorra": "#ffffff",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "sostiene": {
+       "icono": "pan partido",
+       "tamano": 150
+      },
+      "x": 0.68
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "ding",
+     "palabra": "burbujas"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "¿Tú ya lo sabías? *Síguenos* para más.",
+   "props": {
+    "look": "cartoon",
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "cuerpo": "palito",
+      "cabello": "picos",
+      "bigote": true,
+      "ropa": "#e63946",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "pose": "saludar",
+      "expresion": "feliz",
+      "x": 0.3
+     },
+     {
+      "cuerpo": "palito",
+      "cabello": "chino",
+      "colorCabello": "#6b3e26",
+      "ropa": "#3a86ff",
+      "pantalon": "#1d3557",
+      "mandil": "#ffffff",
+      "gorra": "#ffffff",
+      "pose": "celebrar",
+      "expresion": "feliz",
+      "x": 0.7
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "efecto": "pop",
+     "palabra": "síguenos"
+    }
+   ]
+  }
+ ]
+}

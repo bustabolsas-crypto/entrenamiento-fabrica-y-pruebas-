@@ -1,0 +1,38 @@
+{
+  "id": "Producto",
+  "tipo": "plantilla",
+  "estilo": "producto",
+  "descripcion": "Anuncio de un producto real con SU foto recortada (sin fondo). Modos: heroe (cae y rebota con sombra, nombre y sello), beneficios (flechas a partes de la foto con cada beneficio), detalle (acercamiento a un punto de la foto con etiqueta), comparar (SIN problema / CON producto), precio (precio de antes tachado, precio nuevo y botón).",
+  "usarPara": "Videos de anuncios de productos de tienda (Shopify). La foto sale de contenido/productos/<id>/ preparada con 'npm run producto'. Nunca inventar reseñas, testimonios ni cifras que no estén en producto.json.",
+  "props": {
+    "modo": "heroe | beneficios | detalle | comparar | precio",
+    "imagen": "ruta en public/, ej. productos/<id>/foto-1.png",
+    "nombre": "opcional: nombre del producto",
+    "frase": "opcional: frase corta arriba (heroe, detalle), máx 6 palabras",
+    "sello": "opcional (heroe): 'NUEVO', '2x1', '-30%'",
+    "beneficios": "opcional: beneficios: [{ texto (máx 5 palabras), x, y }] de 2 a 4; x,y de 0 a 1 = punto de la foto",
+    "punto": "opcional: detalle: { x, y } de 0 a 1",
+    "etiqueta": "opcional: detalle: texto corto",
+    "sin": "opcional: comparar: el problema, corto",
+    "con": "opcional: comparar: con el producto, corto",
+    "precio": "opcional: precio: '$349'",
+    "precioAntes": "opcional (precio): '$499'",
+    "cta": "opcional (precio): 'Link en el perfil'",
+    "fondo": "opcional: color de fondo",
+    "acento": "opcional: color de marca",
+    "proporcion": "opcional: ancho/alto de la foto (lo pone npm run producto)"
+  },
+  "sfx": [
+    {
+      "efecto": "pop",
+      "frame": 18
+    }
+  ],
+  "subtitulosY": 1500,
+  "ejemplo": {
+    "modo": "heroe",
+    "imagen": "productos/ejemplo/foto-1.png",
+    "frase": "Frío por 24 horas",
+    "sello": "NUEVO"
+  }
+}

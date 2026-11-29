@@ -1,0 +1,13 @@
+{
+  "id": "PhoneTilt",
+  "tipo": "plantilla",
+  "descripcion": "iPhone girando en 3D con una imagen en pantalla.",
+  "usarPara": "Mostrar una app o captura (requiere imagen en remotion-app/public).",
+  "props": {
+    "imagenUrl": "string, nombre de archivo en public/ o URL"
+  },
+  "ejemplo": {
+    "imagenUrl": "captura.png"
+  },
+  "subtitulosY": 1720
+}

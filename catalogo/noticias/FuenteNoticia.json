@@ -1,0 +1,38 @@
+{
+  "id": "FuenteNoticia",
+  "tipo": "noticias",
+  "estilo": "noticias",
+  "descripcion": "De dónde sale la noticia: tarjetas de 1 a 3 medios con su nombre, fecha y el dominio del link que se teclea, y un sello \"N MEDIOS · CON FECHA\". Solo texto, sin logos.",
+  "usarPara": "La escena de \"fuente y fecha\" de toda noticia (casi siempre la penúltima o la última). La fábrica pone sola los medios y links reales.",
+  "props": {
+    "fuentes": "[{medio: string, fecha: \"opcional\", link: \"opcional, el link real\"}] de 1 a 3",
+    "titulo": "opcional (default FUENTES)",
+    "sello": "opcional (default N MEDIOS · CON FECHA). \"CONFIRMADO\" solo si todos los medios dicen el mismo dato",
+    "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+  },
+  "ejemplo": {
+    "fuentes": [
+      {
+        "medio": "Euronews",
+        "fecha": "19 NOV 2026",
+        "link": "https://es.euronews.com/2026/11/19"
+      },
+      {
+        "medio": "CNN en Español",
+        "fecha": "19 NOV 2026",
+        "link": "https://cnnespanol.cnn.com/"
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "tecleo",
+      "frame": 8
+    },
+    {
+      "efecto": "sello",
+      "frame": 30
+    }
+  ],
+  "subtitulosY": 1480
+}

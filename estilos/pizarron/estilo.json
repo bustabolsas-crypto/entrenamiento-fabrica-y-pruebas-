@@ -1,0 +1,33 @@
+{
+  "id": "pizarron",
+  "nombre": "Pizarrón con mascota",
+  "descripcion": "Pizarrón verde con gis de colores sobre fondo morado; la mascota Chispa explica, señala y reacciona. Para escuela, matemáticas, ciencia, historia y tips.",
+  "subtitulos": "minimal",
+  "colorSubtitulos": "#ffe27a",
+  "transiciones": [
+    "corte",
+    "desenfoque",
+    "corte",
+    "zoom"
+  ],
+  "camaras": [
+    "fija",
+    "empuje"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.22,
+    "volumen": 0.4,
+    "sticker": "pop"
+  },
+  "piezas": [
+    "PizarronClase",
+    "MascotaHabla",
+    "Dato",
+    "Lista",
+    "TextoCinetico"
+  ],
+  "efectos": [
+    "polvo"
+  ]
+}

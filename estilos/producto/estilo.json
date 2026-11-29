@@ -1,0 +1,12 @@
+{
+  "id": "producto",
+  "nombre": "Anuncio de producto",
+  "descripcion": "Anuncios de tienda: la foto real del producto recortada sobre fondo limpio, beneficios con flechas, comparación y precio con botón.",
+  "subtitulos": "karaoke",
+  "colorSubtitulos": null,
+  "transiciones": ["deslizar", "zoom", "subir"],
+  "camaras": ["empuje", "flotar"],
+  "sfx": { "transicion": "whoosh-corto", "volumenTransicion": 0.3, "volumen": 0.45 },
+  "piezas": ["Producto", "HookTexto", "CTAFinal"],
+  "efectos": []
+}

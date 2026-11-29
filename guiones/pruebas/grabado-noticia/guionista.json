@@ -1,0 +1,33 @@
+{
+ "titulo": "El maletín nuclear de Putin, a la vista",
+ "promesa": "el maletín nuclear de Putin, captado",
+ "pago": "frases 1 a 3",
+ "descripcionPost": "CNN en Español reportó que captaron a un oficial militar llevando el maletín nuclear de Putin en la cumbre de la APEC.",
+ "hashtags": [
+  "noticias",
+  "putin",
+  "apec"
+ ],
+ "frases": [
+  {
+   "narracion": "Captaron el *maletín nuclear* de Putin.",
+   "muestra": "",
+   "fuente": 1
+  },
+  {
+   "narracion": "Lo llevaba un *oficial militar*.",
+   "muestra": "",
+   "fuente": 1
+  },
+  {
+   "narracion": "Pasó en la cumbre de la *APEC*.",
+   "muestra": "",
+   "fuente": 1
+  },
+  {
+   "narracion": "*Síguenos* para entender las noticias del día.",
+   "muestra": "",
+   "fuente": 0
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- rebanada de pan vista de frente: corteza dorada y miga con agujeritos (las burbujas de la levadura) -->
+  <path d="M18 112 L18 58 Q8 52 10 38 Q14 16 40 14 Q52 6 64 10 Q76 6 88 14 Q114 16 118 38 Q120 52 110 58 L110 112 Q110 120 102 120 L26 120 Q18 120 18 112 Z" fill="#c98a3d" stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M28 108 L28 56 Q20 50 21 40 Q24 26 42 24 Q53 17 64 20 Q75 17 86 24 Q104 26 107 40 Q108 50 100 56 L100 108 Q100 111 97 111 L31 111 Q28 111 28 108 Z" fill="#fbe7b5"/>
+  <g fill="#e2bd78">
+    <ellipse cx="44" cy="46" rx="7" ry="5"/><ellipse cx="70" cy="38" rx="5" ry="4"/><ellipse cx="86" cy="52" rx="8" ry="6"/>
+    <ellipse cx="56" cy="64" rx="6" ry="8"/><ellipse cx="40" cy="80" rx="5" ry="4"/><ellipse cx="78" cy="74" rx="7" ry="5"/>
+    <ellipse cx="60" cy="92" rx="8" ry="5"/><ellipse cx="88" cy="96" rx="5" ry="6"/><ellipse cx="42" cy="100" rx="4" ry="3"/>
+    <ellipse cx="72" cy="56" rx="3" ry="3"/><ellipse cx="94" cy="78" rx="3" ry="4"/><ellipse cx="48" cy="60" rx="3" ry="2"/>
+  </g>
+</svg>

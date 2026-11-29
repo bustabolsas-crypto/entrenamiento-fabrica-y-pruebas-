@@ -1,0 +1,6 @@
+{
+  "_nota": "Repo de entrenamiento: la 'compu' es GitHub Actions. Cuentas de prueba y cuántos videos hace cada una por corrida.",
+  "maquinas": {
+    "github": { "director": true, "pesado": true, "cuentas": {}, "vigilar": [] }
+  }
+}

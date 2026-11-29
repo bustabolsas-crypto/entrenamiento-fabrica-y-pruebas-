@@ -1,0 +1,25 @@
+{
+  "id": "Personaje",
+  "tipo": "noticias",
+  "estilo": "noticias",
+  "descripcion": "Silueta brillante de una persona (sin rostro ni foto) con tarjeta de nombre y cargo, o \"?\" si es un misterio.",
+  "usarPara": "Presentar a alguien de la historia sin usar su foto.",
+  "props": {
+    "nombre": "opcional",
+    "cargo": "opcional",
+    "misterio": "opcional boolean: signo de pregunta",
+    "titulo": "opcional",
+    "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+  },
+  "ejemplo": {
+    "nombre": "Una empresaria",
+    "misterio": true
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh-corto",
+      "frame": 0
+    }
+  ],
+  "subtitulosY": 1480
+}

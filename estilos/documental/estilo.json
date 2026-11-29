@@ -1,0 +1,39 @@
+{
+  "id": "documental",
+  "nombre": "Documental de ciencia",
+  "descripcion": "Libro de ciencia viejo: papel, tinta café, animales grabados en puntitos, cortes de tierra con túneles, mapas de explorador y citas en cuaderno. Naturaleza, animales, ciencia, historia.",
+  "subtitulos": "karaoke",
+  "colorSubtitulos": "#f2b05e",
+  "transiciones": [
+    "desenfoque",
+    "corte",
+    "desenfoque"
+  ],
+  "camaras": [
+    "empuje",
+    "fija",
+    "flotar"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.2,
+    "volumen": 0.45,
+    "sticker": "sello"
+  },
+  "efectos": [
+    "grano",
+    "vineta"
+  ],
+  "propsPorDefecto": {
+    "look": "documental"
+  },
+  "piezas": [
+    "FichaEspecie",
+    "CorteTierra",
+    "Recorrido",
+    "CitaCuaderno",
+    "Dato",
+    "TextoCinetico",
+    "Objetos"
+  ]
+}

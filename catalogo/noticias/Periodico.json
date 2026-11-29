@@ -1,0 +1,31 @@
+{
+  "id": "Periodico",
+  "tipo": "noticias",
+  "estilo": "noticias",
+  "descripcion": "Hoja de periódico que cae con titular grande; sello opcional.",
+  "usarPara": "Una noticia, una revelación, \"según un diario...\", escándalos.",
+  "props": {
+    "titular": "string, máx 30",
+    "seccion": "opcional, ej. EDICIÓN ESPECIAL",
+    "bajada": "opcional, máx 50",
+    "etiqueta": "opcional, ej. \"SEGÚN UN DIARIO DE EE. UU.\"",
+    "sello": "opcional",
+    "tono": "opcional: verde (bueno, sube), rojo (malo, baja), ambar (duda), azul (neutral)"
+  },
+  "ejemplo": {
+    "titular": "¿Una espía?",
+    "bajada": "Funcionarios sospechan de una empresaria",
+    "etiqueta": "según un diario"
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh",
+      "frame": 0
+    },
+    {
+      "efecto": "golpe",
+      "frame": 14
+    }
+  ],
+  "subtitulosY": 1480
+}

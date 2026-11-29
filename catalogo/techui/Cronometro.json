@@ -1,0 +1,28 @@
+{
+  "id": "Cronometro",
+  "tipo": "techui",
+  "estilo": "techui",
+  "descripcion": "Reloj digital que corre con rayos de luz, barra de avance por pasos y texto de acento opcional.",
+  "usarPara": "Tiempo trabajando, horas ahorradas, duración de algo, \"trabaja solo por horas\".",
+  "props": {
+    "hasta": "number, segundos finales",
+    "desde": "opcional, segundos iniciales",
+    "etiqueta": "opcional, texto arriba del reloj",
+    "pasos": "opcional, 3 a 8",
+    "textoAcento": "opcional, ej. \"¡solo!\"",
+    "acento": "opcional: ambar, coral, violeta, verde, azul, rosa, rojo o un hex",
+    "rotulo": "opcional: pastilla chiquita arriba, ej. \"app/proyecto · MIT\", máx 30 caracteres"
+  },
+  "ejemplo": {
+    "desde": 2477,
+    "hasta": 7632,
+    "textoAcento": "¡solo!"
+  },
+  "sfx": [
+    {
+      "efecto": "tecleo",
+      "frame": 0
+    }
+  ],
+  "subtitulosY": 1330
+}

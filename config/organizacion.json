@@ -1,0 +1,168 @@
+{
+  "_nota": "La pirámide. el dueño (dueño) → director general robot (npm run director) → un director por TÉCNICA (2D, 3D, 2D+3D, clips), cada uno con su equipo completo → RAMAS (las mismas para todas las técnicas: una miniserie o un video de producto puede ser 2D, 3D o mixto) → cuentas. La fábrica es la base que usan todos. Las cuentas se acomodan solas: su técnica sale de sus estilos (o de \"tecnica\" en la cuenta) y su rama de sus \"generos\"/\"objetivo\" (o de \"rama\"). Las lecciones suben: cada equipo aprende de sus errores, el director general las pule y las reparte a todos.",
+  "dueño": "Dueño",
+  "director_general": {
+    "nombre": "Director general (robot)",
+    "comando": "npm run director",
+    "hace": [
+      "Arma la torre de control con los reportes de todas las compus",
+      "Junta las lecciones de todos los equipos, pule las que se repiten y las reparte",
+      "Reparte el catálogo vivo de formatos y los temas calientes",
+      "Apaga los formatos que no pegaron",
+      "Deja su memo diario para el dueño"
+    ]
+  },
+  "base": {
+    "nombre": "Fábrica de videos",
+    "que_es": "Las herramientas que comparten todas las técnicas. No siempre se usan todas: se combinan según el video.",
+    "herramientas": [
+      "Animación 2D (22 estilos, personajes, plantillas de datos)",
+      "Cine 3D (Blender)",
+      "Clips (streams, campañas, canales de YouTube, gameplay)",
+      "Catálogo vivo de formatos + tendencias + temas calientes",
+      "Voz, subtítulos, música y efectos",
+      "Publicar (Postiz) y bandeja para publicar a mano"
+    ]
+  },
+  "tecnicas": [
+    {
+      "id": "2d",
+      "nombre": "Animación 2D",
+      "equipo": [
+        "guionista",
+        "director visual 2D",
+        "crítico",
+        "director automático (tomas y cámara)",
+        "revisor visual",
+        "publicador"
+      ]
+    },
+    {
+      "id": "3d",
+      "nombre": "Animación 3D",
+      "equipo": [
+        "guionista",
+        "director 3D (Blender: escenas, cámaras, físicas)",
+        "crítico",
+        "revisor visual",
+        "publicador"
+      ]
+    },
+    {
+      "id": "2d+3d",
+      "nombre": "2D + 3D",
+      "que_es": "El tema en 3D y la explicación en plantillas 2D, en el mismo video",
+      "equipo": [
+        "guionista",
+        "director 3D",
+        "director visual 2D",
+        "crítico",
+        "revisor visual",
+        "publicador"
+      ]
+    },
+    {
+      "id": "clips",
+      "nombre": "Clips",
+      "equipo": [
+        "buscador (streams, viewers, canales, campañas)",
+        "cortador con IA (momentos)",
+        "gancho y subtítulos",
+        "revisor",
+        "publicador y cobro"
+      ]
+    }
+  ],
+  "ramas": [
+    {
+      "id": "datos",
+      "nombre": "Datos y curiosidades",
+      "generos": [
+        "datos",
+        "listas",
+        "mente",
+        "tecnologia",
+        "finanzas"
+      ]
+    },
+    {
+      "id": "historias",
+      "nombre": "Historias, misterio y humor",
+      "generos": [
+        "historias",
+        "misterio",
+        "humor"
+      ]
+    },
+    {
+      "id": "noticias",
+      "nombre": "Noticias y explicados",
+      "generos": [
+        "noticias"
+      ],
+      "comando": "npm run noticias",
+      "cuentas": [
+        "noticias_del_dia"
+      ],
+      "que_es": "Noticias reales del día con plantillas 2D de datos (mapas, flechas, números, gráficas, titulares), sin personajes. Solo medios grandes con fecha y link; cada cifra tiene que estar en una fuente."
+    },
+    {
+      "id": "tutoriales",
+      "nombre": "Tutoriales y tips",
+      "generos": [
+        "tutoriales"
+      ]
+    },
+    {
+      "id": "recetas",
+      "nombre": "Recetas",
+      "generos": [
+        "recetas"
+      ]
+    },
+    {
+      "id": "gaming",
+      "nombre": "Videojuegos",
+      "generos": [
+        "gaming",
+        "clips"
+      ]
+    },
+    {
+      "id": "miniseries",
+      "nombre": "Miniseries",
+      "generos": [
+        "series"
+      ]
+    },
+    {
+      "id": "youtube_largo",
+      "nombre": "YouTube largo",
+      "generos": [
+        "youtube_largo"
+      ]
+    },
+    {
+      "id": "productos",
+      "nombre": "Productos (tiendas)",
+      "objetivo": "producto"
+    },
+    {
+      "id": "cursos",
+      "nombre": "Cursos",
+      "objetivo": "curso"
+    },
+    {
+      "id": "servicios",
+      "nombre": "Servicios",
+      "objetivo": "servicio"
+    }
+  ],
+  "destinos": {
+    "vistas": "Pagos de TikTok, YouTube e Instagram y campañas de clips (la plataforma de campañas, la otra plataforma)",
+    "producto": "Tiendas: dropshipping, TikTok Shop, Mercado Libre (por conseguir)",
+    "curso": "Cursos propios con su página (por conseguir)",
+    "servicio": "Servicios (por definir)"
+  },
+  "pausadas": []
+}

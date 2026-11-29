@@ -1,0 +1,28 @@
+{
+  "id": "basico",
+  "nombre": "Datos y marca",
+  "descripcion": "Tarjetas de datos, números grandes, recibos, barras y chats sobre fondos con degradado.",
+  "subtitulos": "karaoke",
+  "colorSubtitulos": null,
+  "transiciones": [
+    "deslizar",
+    "zoom",
+    "subir",
+    "destello",
+    "desenfoque"
+  ],
+  "camaras": [
+    "empuje",
+    "alejar",
+    "flotar"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.3,
+    "volumen": 0.45
+  },
+  "piezas": [],
+  "efectos": [
+    "polvo"
+  ]
+}

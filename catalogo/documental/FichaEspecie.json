@@ -1,0 +1,40 @@
+{
+  "id": "FichaEspecie",
+  "tipo": "documental",
+  "estilo": "documental",
+  "descripcion": "Lámina de libro de ciencia: el sujeto (animal, planta, objeto: cualquier ícono) grabado en puntitos sobre papel viejo, con nombre, nombre científico, flechas a sus partes que se dibujan cuando la voz las dice y barra de escala.",
+  "usarPara": "Presentar un animal, insecto, planta, órgano o invento y señalar sus partes. Datos de naturaleza y ciencia.",
+  "props": {
+    "icono": "nombre del ícono (hormiga, tiburon, pulpo, cerebro, cactus, ...)",
+    "nombre": "máx 22",
+    "cientifico": "opcional, nombre científico en latín",
+    "items": "opcional, partes señaladas: [{texto: máx 18, x: 0 a 1, y: 0 a 1 (punto sobre el dibujo), palabra?: aparece cuando la voz la dice}] de 0 a 5",
+    "medida": "opcional, ej. \"1 cm\", \"3 metros\"",
+    "lamina": "opcional, número de lámina"
+  },
+  "ejemplo": {
+    "icono": "hormiga",
+    "nombre": "Hormiga cortadora",
+    "cientifico": "Atta mexicana",
+    "items": [
+      {
+        "texto": "Mandíbulas",
+        "x": 0.8,
+        "y": 0.35
+      },
+      {
+        "texto": "Antenas",
+        "x": 0.7,
+        "y": 0.15
+      }
+    ],
+    "medida": "1 cm"
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh-corto",
+      "frame": 2
+    }
+  ],
+  "subtitulosY": 1500
+}

@@ -1,0 +1,11 @@
+edge-tts>=7.0.0
+numpy>=1.24
+scipy>=1.10
+kokoro-onnx>=0.4
+soundfile>=0.12
+# clips: bajar videos/clips de YouTube, Twitch y Kick; subtítulos; encuadre a la cara
+yt-dlp>=2025.1
+faster-whisper>=1.0
+opencv-python-headless>=4.8
+# voz de emergencia de hombre (mexicano) si Microsoft falla
+piper-tts>=1.2

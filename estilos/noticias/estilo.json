@@ -1,0 +1,53 @@
+{
+  "id": "noticias",
+  "nombre": "Periodismo de datos neón",
+  "descripcion": "Historias reales por capítulos con datos: fondo oscuro con cuadrícula, neón verde (sube) o rojo (baja), periódicos, gráficas, siluetas, sellos. Para noticias, finanzas, empresas, datos.",
+  "subtitulos": "mayusculas",
+  "colorSubtitulos": "#4ade80",
+  "transiciones": [
+    "corte",
+    "zoom",
+    "corte",
+    "corte",
+    "subir"
+  ],
+  "camaras": [
+    "empuje",
+    "alejar",
+    "empuje",
+    "flotar"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.25,
+    "volumen": 0.45,
+    "sticker": "sello"
+  },
+  "piezas": [
+    "TituloCapitulo",
+    "EdificioSilueta",
+    "Periodico",
+    "GraficaLinea",
+    "BarrasNeon",
+    "ReporteLupa",
+    "Medidor",
+    "CifraNeon",
+    "Personaje",
+    "Declaracion",
+    "UltimaHora",
+    "MapaNoticia",
+    "FlechaCambio",
+    "LineaTiempo",
+    "FuenteNoticia"
+  ],
+  "colorSubtitulosPorTono": {
+    "verde": "#4ade80",
+    "rojo": "#fb4d6d",
+    "ambar": "#fbbf24",
+    "azul": "#60a5fa"
+  },
+  "efectos": [
+    "grano",
+    "vineta"
+  ]
+}

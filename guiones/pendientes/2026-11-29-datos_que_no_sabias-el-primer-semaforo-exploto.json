@@ -1,0 +1,207 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "kurzgesagt",
+  "titulo": "El primer semáforo explotó",
+  "descripcionPost": "El primer semáforo de la historia explotó. Te lo explico en menos de un minuto.",
+  "hashtags": [
+    "datoscuriosos",
+    "historia",
+    "semaforo",
+    "sabiasque"
+  ],
+  "gancho": "El primer semáforo de la historia explotó",
+  "formato": "origen_de",
+  "escenas": [
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "El primer semáforo de la historia *explotó*.",
+      "props": {
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "piel": "clara",
+            "cabello": "corto",
+            "ropa": "#264653",
+            "pose": "sorpresa",
+            "expresion": "asustado"
+          }
+        ]
+      },
+      "camara": "empuje",
+      "sfx": [
+        {
+          "efecto": "explosion",
+          "palabra": "explotó"
+        }
+      ]
+    },
+    {
+      "pieza": "VinetaComic",
+      "narracion": "Fue en *Londres*, en mil ochocientos sesenta y ocho, junto al Parlamento.",
+      "props": {
+        "vinetas": [
+          {
+            "texto": "Londres, 1868",
+            "color": "#6d6875"
+          },
+          {
+            "texto": "Afuera del Parlamento",
+            "color": "#b5838d"
+          }
+        ]
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Lo movía un *policía* a mano, con palancas.",
+      "props": {
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "piel": "media",
+            "cabello": "corto",
+            "ropa": "#1d3557",
+            "pose": "senalar",
+            "expresion": "neutral",
+            "gorra": "#1d3557"
+          }
+        ]
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "TextoCinetico",
+      "narracion": "En la noche usaba luces de *gas*.",
+      "props": {
+        "frase": "Luz de gas",
+        "claves": [
+          "gas"
+        ]
+      },
+      "camara": "flotar"
+    },
+    {
+      "pieza": "VinetaComic",
+      "narracion": "En mil ochocientos sesenta y nueve, una fuga de gas lo hizo *estallar*.",
+      "props": {
+        "vinetas": [
+          {
+            "texto": "Fuga de gas",
+            "color": "#ffb703"
+          },
+          {
+            "onomatopeya": "¡BUM!",
+            "texto": "Policía herido",
+            "color": "#d62828"
+          }
+        ]
+      },
+      "camara": "empuje",
+      "sfx": [
+        {
+          "efecto": "explosion",
+          "palabra": "estallar"
+        }
+      ]
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Por eso tardaron *décadas* en volver a intentarlo.",
+      "props": {
+        "texto": "Mejor esperamos...",
+        "pose": "pensar",
+        "expresion": "preocupado"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "El primer semáforo eléctrico llegó hasta *mil novecientos catorce*.",
+      "props": {
+        "numero": 1914,
+        "texto": "Cleveland, Estados Unidos"
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "VinetaComic",
+      "narracion": "¿Y por qué el *rojo* es para parar?",
+      "props": {
+        "vinetas": [
+          {
+            "texto": "Señales de tren",
+            "color": "#e63946"
+          },
+          {
+            "texto": "Alto total",
+            "onomatopeya": "¡ALTO!",
+            "color": "#2a9d8f"
+          }
+        ]
+      },
+      "camara": "flotar"
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Venía de los trenes: el rojo se ve desde *más lejos*.",
+      "props": {
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "piel": "oscura",
+            "cabello": "calvo",
+            "ropa": "#e63946",
+            "pose": "senalar",
+            "expresion": "feliz"
+          }
+        ]
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Y el amarillo se agregó después, para *avisar* antes del alto.",
+      "props": {
+        "texto": "Aviso: ¡ya viene!",
+        "pose": "senalar",
+        "expresion": "emocionado"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Hoy hay millones, y ninguno usa gas, *por suerte*.",
+      "props": {
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "piel": "clara",
+            "cabello": "coleta",
+            "ropa": "#2a9d8f",
+            "pose": "celebrar",
+            "expresion": "riendo"
+          }
+        ]
+      },
+      "camara": "paneo-izq",
+      "sfx": [
+        {
+          "efecto": "caja-registradora",
+          "palabra": "millones"
+        }
+      ]
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Sigue para *más datos* así.",
+      "props": {
+        "texto": "¡Nos vemos en el próximo!",
+        "pose": "saludar",
+        "expresion": "feliz"
+      },
+      "camara": "flotar"
+    }
+  ],
+  "_colaPrivada": "cola/datos_que_no_sabias/2026-11-29-datos_que_no_sabias-el-primer-semaforo-exploto.json"
+}

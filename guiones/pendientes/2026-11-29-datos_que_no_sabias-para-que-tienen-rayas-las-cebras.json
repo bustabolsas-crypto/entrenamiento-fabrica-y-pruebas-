@@ -1,0 +1,186 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "pizarron",
+  "titulo": "Para qué tienen rayas las cebras",
+  "descripcionPost": "¿Para qué le sirven las rayas a una cebra?. Te lo explico en menos de un minuto.",
+  "hashtags": [
+    "datoscuriosos",
+    "animales",
+    "cebras",
+    "sabiasque"
+  ],
+  "gancho": "¿Para qué le sirven las rayas a una cebra?",
+  "formato": "preguntas_ninos",
+  "escenas": [
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "¿Para qué le sirven las *rayas* a una cebra?",
+      "props": {
+        "texto": "¿Moda africana?",
+        "pose": "pensar",
+        "expresion": "sorprendido"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "Por años se creyó que era para *esconderse* de leones.",
+      "props": {
+        "etiqueta": "Idea vieja",
+        "lineas": [
+          {
+            "texto": "camuflaje",
+            "color": "rosa"
+          }
+        ],
+        "encerrar": 0,
+        "mascota": {
+          "pose": "senalar",
+          "expresion": "feliz"
+        }
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Pero un león ve a una cebra *perfecto*. No funciona.",
+      "props": {
+        "texto": "¡Te estoy viendo!",
+        "pose": "senalar",
+        "expresion": "preocupado"
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "En dos mil diecinueve, científicos probaron algo *raro*.",
+      "props": {
+        "etiqueta": "El experimento",
+        "titulo": "Mantas a rayas",
+        "mascota": {
+          "pose": "senalar",
+          "expresion": "feliz"
+        },
+        "superficie": "cuaderno"
+      },
+      "camara": "flotar"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "Pusieron mantas a rayas a *caballos* y contaron moscas.",
+      "props": {
+        "etiqueta": "Prueba",
+        "lineas": [
+          {
+            "texto": "caballo liso",
+            "color": "blanco"
+          },
+          {
+            "texto": "caballo con rayas",
+            "color": "amarillo"
+          }
+        ],
+        "mascota": {
+          "pose": "pensar",
+          "expresion": "pensando"
+        }
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "A los de rayas se les posaron *muchas menos* moscas.",
+      "props": {
+        "numero": 4,
+        "texto": "de cada 5 moscas fallaban",
+        "prefijo": "x"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Las moscas *se confunden* con las rayas al aterrizar.",
+      "props": {
+        "texto": "¡Ay, me mareo!",
+        "pose": "senalar",
+        "expresion": "emocionado"
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "TextoCinetico",
+      "narracion": "No frenan a tiempo y *rebotan*.",
+      "props": {
+        "frase": "Aterrizaje fallido",
+        "claves": [
+          "fallido"
+        ]
+      },
+      "camara": "flotar",
+      "sfx": [
+        {
+          "efecto": "reloj",
+          "palabra": "tiempo"
+        }
+      ]
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "Y eso importa: esas moscas pican y *contagian enfermedades*.",
+      "props": {
+        "etiqueta": "Por qué importa",
+        "lineas": [
+          {
+            "texto": "menos piquetes",
+            "color": "verde"
+          },
+          {
+            "texto": "menos enfermedades",
+            "color": "verde"
+          }
+        ],
+        "encerrar": 1,
+        "mascota": {
+          "pose": "senalar",
+          "expresion": "feliz"
+        }
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "Lista",
+      "narracion": "Las rayas también *podrían* ayudar con dos cosas más.",
+      "props": {
+        "titulo": "Otras teorías",
+        "items": [
+          "Refrescarse con el aire",
+          "Reconocerse entre ellas",
+          "Ninguna está probada"
+        ]
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "TextoCinetico",
+      "narracion": "Pero la de las moscas es la que más *pruebas* tiene.",
+      "props": {
+        "frase": "Moscas cero, cebras uno",
+        "claves": [
+          "cebras"
+        ]
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Sigue para *más datos* así.",
+      "props": {
+        "texto": "¡Nos vemos en el próximo!",
+        "pose": "saludar",
+        "expresion": "feliz"
+      },
+      "camara": "flotar"
+    }
+  ],
+  "_colaPrivada": "cola/datos_que_no_sabias/2026-11-29-datos_que_no_sabias-para-que-tienen-rayas-las-cebras.json"
+}

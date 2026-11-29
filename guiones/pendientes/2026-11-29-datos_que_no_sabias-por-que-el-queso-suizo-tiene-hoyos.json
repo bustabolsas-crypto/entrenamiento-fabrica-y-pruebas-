@@ -1,0 +1,178 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "pizarron",
+  "titulo": "Por qué el queso suizo tiene hoyos",
+  "descripcionPost": "El queso suizo tiene hoyos por unos bichitos. Te lo explico en menos de un minuto.",
+  "hashtags": [
+    "datoscuriosos",
+    "queso",
+    "ciencia",
+    "sabiasque"
+  ],
+  "gancho": "El queso suizo tiene hoyos por unos bichitos",
+  "formato": "origen_de",
+  "escenas": [
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "¿Quién le hace los *hoyos* al queso suizo?",
+      "props": {
+        "texto": "¿Un ratón? 🧀",
+        "pose": "pensar",
+        "expresion": "sorprendido"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "Nadie con cuchillo: los hacen unas *bacterias* diminutas.",
+      "props": {
+        "etiqueta": "El culpable",
+        "titulo": "Bacterias",
+        "mascota": {
+          "pose": "senalar",
+          "expresion": "sorprendido"
+        }
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "Mientras el queso madura, ellas se comen el *ácido láctico*.",
+      "props": {
+        "etiqueta": "Su comida",
+        "lineas": [
+          {
+            "texto": "ácido láctico",
+            "color": "amarillo"
+          }
+        ],
+        "encerrar": 0,
+        "mascota": {
+          "pose": "senalar",
+          "expresion": "feliz"
+        },
+        "superficie": "cuaderno"
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Y al comer, sueltan un gas: *dióxido de carbono*.",
+      "props": {
+        "texto": "¡Burp de bacteria!",
+        "pose": "celebrar",
+        "expresion": "emocionado"
+      },
+      "camara": "flotar"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "El gas queda *atrapado* en la masa y forma burbujas.",
+      "props": {
+        "etiqueta": "Atrapado",
+        "lineas": [
+          {
+            "texto": "gas → burbuja",
+            "color": "azul"
+          },
+          {
+            "texto": "burbuja → hoyo",
+            "color": "azul"
+          }
+        ],
+        "mascota": {
+          "pose": "pensar",
+          "expresion": "pensando"
+        }
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "TextoCinetico",
+      "narracion": "Como el pan cuando se *infla* en el horno.",
+      "props": {
+        "frase": "Igual que el pan",
+        "claves": [
+          "pan"
+        ]
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "Lista",
+      "narracion": "El queso se endurece y la burbuja se queda como *hoyo*.",
+      "props": {
+        "titulo": "Paso a paso",
+        "items": [
+          "Sale el gas",
+          "Se endurece",
+          "Queda el ojo"
+        ]
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Algunos hoyos llegan a medir *tres centímetros*.",
+      "props": {
+        "texto": "¡Hoyotes!",
+        "pose": "celebrar",
+        "expresion": "emocionado"
+      },
+      "camara": "flotar"
+    },
+    {
+      "pieza": "TextoCinetico",
+      "narracion": "Pero hace años, los quesos empezaron a salir *sin hoyos*.",
+      "props": {
+        "frase": "Misterio: quesos lisos",
+        "claves": [
+          "lisos"
+        ]
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "Científicos suizos descubrieron por qué: faltaba *heno*.",
+      "props": {
+        "etiqueta": "2015, Suiza",
+        "titulo": "Polvito de heno",
+        "lineas": [
+          {
+            "texto": "leche muy limpia",
+            "color": "rosa"
+          }
+        ],
+        "mascota": {
+          "pose": "senalar",
+          "expresion": "feliz"
+        },
+        "superficie": "pantalla"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "TextoCinetico",
+      "narracion": "Las partículas de heno ayudaban a que se *formaran* las burbujas.",
+      "props": {
+        "frase": "Heno: semilla de burbuja",
+        "claves": [
+          "Heno"
+        ]
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Sigue para *más datos* así.",
+      "props": {
+        "texto": "¡Nos vemos en el próximo!",
+        "pose": "saludar",
+        "expresion": "feliz"
+      },
+      "camara": "flotar"
+    }
+  ],
+  "_colaPrivada": "cola/datos_que_no_sabias/2026-11-29-datos_que_no_sabias-por-que-el-queso-suizo-tiene-hoyos.json"
+}

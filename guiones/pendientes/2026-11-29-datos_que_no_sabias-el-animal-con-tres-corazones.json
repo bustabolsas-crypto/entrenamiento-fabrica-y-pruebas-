@@ -1,0 +1,196 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "pizarron",
+  "titulo": "El animal con tres corazones",
+  "descripcionPost": "Este animal tiene tres corazones y sangre azul. Te lo explico en menos de un minuto.",
+  "hashtags": [
+    "datoscuriosos",
+    "pulpo",
+    "animales",
+    "sabiasque"
+  ],
+  "gancho": "Este animal tiene tres corazones y sangre azul",
+  "formato": "preguntas_ninos",
+  "escenas": [
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Este animal tiene *tres corazones* y sangre azul.",
+      "props": {
+        "texto": "¡Tres! 💙",
+        "pose": "celebrar",
+        "expresion": "emocionado"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "Hablamos del *pulpo*.",
+      "props": {
+        "etiqueta": "El protagonista",
+        "titulo": "Pulpo",
+        "mascota": {
+          "pose": "senalar",
+          "expresion": "feliz"
+        },
+        "superficie": "pantalla"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "Dos corazones mandan sangre a sus *branquias*, para respirar.",
+      "props": {
+        "etiqueta": "Corazones 1 y 2",
+        "lineas": [
+          {
+            "texto": "→ branquias",
+            "color": "azul"
+          }
+        ],
+        "mascota": {
+          "pose": "senalar",
+          "expresion": "feliz"
+        }
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "El tercero la manda a *todo el cuerpo*.",
+      "props": {
+        "etiqueta": "Corazón 3",
+        "lineas": [
+          {
+            "texto": "→ todo el cuerpo",
+            "color": "amarillo"
+          }
+        ],
+        "encerrar": 0,
+        "mascota": {
+          "pose": "senalar",
+          "expresion": "feliz"
+        },
+        "superficie": "cuaderno"
+      },
+      "camara": "flotar"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "¿Y lo de la sangre *azul*?",
+      "props": {
+        "texto": "¿Azul, en serio?",
+        "pose": "pensar",
+        "expresion": "sorprendido"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "TextoCinetico",
+      "narracion": "Nuestra sangre usa *hierro*: por eso es roja.",
+      "props": {
+        "frase": "Hierro = rojo",
+        "claves": [
+          "Hierro"
+        ]
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "La del pulpo usa *cobre*, y el cobre la pinta de azul.",
+      "props": {
+        "etiqueta": "Su secreto",
+        "lineas": [
+          {
+            "texto": "cobre = azul",
+            "color": "azul"
+          }
+        ],
+        "encerrar": 0,
+        "mascota": {
+          "pose": "senalar",
+          "expresion": "emocionado"
+        }
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "Lista",
+      "narracion": "El cobre le ayuda a vivir en agua *fría*",
+      "props": {
+        "titulo": "Su hogar",
+        "items": [
+          "Agua helada",
+          "Poco oxígeno",
+          "El cobre aguanta"
+        ]
+      },
+      "sfx": [],
+      "stickers": [],
+      "camara": "flotar"
+    },
+    {
+      "narracion": "y con poco *oxígeno*.",
+      "_toma": "B",
+      "pieza": "Lista",
+      "props": {
+        "titulo": "Su hogar",
+        "items": [
+          "Agua helada",
+          "Poco oxígeno",
+          "El cobre aguanta"
+        ]
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Dato raro: cuando nada, el corazón del cuerpo *se detiene*.",
+      "props": {
+        "texto": "¡Prefiere caminar!",
+        "pose": "pensar",
+        "expresion": "preocupado"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "Lista",
+      "narracion": "Por eso un pulpo puede hacer cosas muy *listas*.",
+      "props": {
+        "titulo": "Pulpo genio",
+        "items": [
+          "Abrir frascos",
+          "Cambiar de color",
+          "Escapar de acuarios"
+        ]
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "Y además tiene unos *quinientos millones* de neuronas.",
+      "props": {
+        "numero": 500,
+        "texto": "la mayoría en sus brazos"
+      },
+      "camara": "flotar",
+      "sfx": [
+        {
+          "efecto": "caja-registradora",
+          "palabra": "millones"
+        }
+      ]
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Sigue para *más datos* así.",
+      "props": {
+        "texto": "¡Nos vemos en el próximo!",
+        "pose": "saludar",
+        "expresion": "feliz"
+      },
+      "camara": "empuje"
+    }
+  ],
+  "_colaPrivada": "cola/datos_que_no_sabias/2026-11-29-datos_que_no_sabias-el-animal-con-tres-corazones.json"
+}

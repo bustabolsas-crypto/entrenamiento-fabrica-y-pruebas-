@@ -81,6 +81,7 @@ const main = async () => {
   log(`Cola: ${cola.length} guion(es)`);
 
   const resumen = { listos: [], enEspera: [], fallidos: [] };
+  const detalle = []; // guion → resultado (para que otro programa sepa qué video salió de qué guion)
   for (const [i, archivo] of cola.entries()) {
     log(`(${i + 1}/${cola.length}) ${path.basename(archivo)}`);
     try {
@@ -94,24 +95,30 @@ const main = async () => {
       if (r.estado === 'listo') {
         mover(archivo, RUTAS.guiones.completados);
         resumen.listos.push(r.salida);
+        detalle.push({ guion: path.basename(archivo), estado: 'listo', salida: path.relative(RUTAS.raiz, r.salida) });
       } else if (r.estado === 'en-espera') {
         // si venía de la cola de Claude, regresa a espera/ en la rama para que Claude haga lo que falta (todo junto)
         try { const g = JSON.parse(fs.readFileSync(archivo, 'utf8')); if (g._cola) (await import('./cola-guiones.js')).mandarAEspera(archivo, r.faltantes); } catch { /* sin internet: queda local */ }
         mover(archivo, RUTAS.guiones.enEspera);
         resumen.enEspera.push(`${path.basename(archivo)} → necesita: ${r.faltantes.map((f) => f.id).join(', ')}`);
+        detalle.push({ guion: path.basename(archivo), estado: 'en-espera', faltantes: r.faltantes.map((f) => f.id) });
       } else {
         mover(archivo, RUTAS.guiones.fallidos);
         fs.writeFileSync(path.join(RUTAS.guiones.fallidos, path.basename(archivo) + '.error.txt'), r.errores.join('\n'));
         resumen.fallidos.push(`${path.basename(archivo)}: ${r.errores[0]}`);
+        detalle.push({ guion: path.basename(archivo), estado: 'fallido', error: r.errores.join(' | ').slice(0, 500) });
       }
     } catch (e) {
       mover(archivo, RUTAS.guiones.fallidos);
       fs.writeFileSync(path.join(RUTAS.guiones.fallidos, path.basename(archivo) + '.error.txt'), String(e.stack || e));
       resumen.fallidos.push(`${path.basename(archivo)}: ${e.message}`);
+      detalle.push({ guion: path.basename(archivo), estado: 'fallido', error: String(e.message).slice(0, 500) });
       log(`  ✗ ${e.message}`);
     }
   }
 
+  fs.mkdirSync(RUTAS.output, { recursive: true });
+  fs.writeFileSync(path.join(RUTAS.output, 'resumen-render.json'), JSON.stringify(detalle, null, 2) + '\n');
   const min = ((Date.now() - inicio) / 60000).toFixed(1);
   console.log(`\n════════ RESUMEN (${min} min) ════════`);
   console.log(`✓ Videos listos: ${resumen.listos.length}`);

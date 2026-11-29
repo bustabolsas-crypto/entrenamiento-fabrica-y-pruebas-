@@ -1,0 +1,71 @@
+name: Renderizar la cola
+
+# Cuando llegan guiones nuevos a guiones/pendientes/ (los escribe Claude en el repo original), se hacen los videos:
+# varias máquinas, cada video con voz y con las revisiones automáticas de la fábrica. Lo que sale se guarda 1 día
+# como artifact "listo-..." y el repo original lo recoge solo (los buenos a su bandeja, los errores a sus lecciones).
+on:
+  push:
+    branches: [main]
+    paths: ["guiones/pendientes/**"]
+  workflow_dispatch:
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      partes: ${{ steps.p.outputs.partes }}
+      total: ${{ steps.p.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          N=$(ls guiones/pendientes/*.json 2>/dev/null | wc -l)
+          P=$(( N < 15 ? N : 15 ))
+          echo "total=$P" >> "$GITHUB_OUTPUT"
+          if [ "$P" -eq 0 ]; then echo 'partes=[]' >> "$GITHUB_OUTPUT"; else echo "partes=$(seq -s, 1 $P | sed 's/^/[/;s/$/]/')" >> "$GITHUB_OUTPUT"; fi
+          echo "$N guiones en $P máquinas"
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.total != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ${{ fromJSON(needs.plan.outputs.partes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-color-emoji tesseract-ocr
+      - uses: actions/cache@v4
+        with:
+          path: remotion-app/public/musica
+          key: musica-${{ hashFiles('herramientas/generar-musica.py') }}
+      - run: npm run musica
+      - name: Hacer los videos (parte ${{ matrix.parte }} de ${{ needs.plan.outputs.total }})
+        env:
+          COLA_GUIONES: "0"
+        run: |
+          set -o pipefail
+          mkdir -p output
+          node fabrica/fabrica.js --solo-render --parte ${{ matrix.parte }}/${{ needs.plan.outputs.total }} --hilos 4 2>&1 | tee output/registro.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: listo-${{ github.run_id }}-${{ matrix.parte }}
+          path: |
+            output/**/*.mp4
+            output/resumen-render.json
+            output/registro.txt
+            guiones/completados/
+            guiones/fallidos/
+            guiones/en-espera/
+            piezas-faltantes/
+          retention-days: 1
+          if-no-files-found: warn

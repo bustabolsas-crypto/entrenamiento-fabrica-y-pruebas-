@@ -1,0 +1,73 @@
+name: Producción de videos
+
+# La agencia escribe guiones NUEVOS con IA (Gemini) y hace el video con revisión visual, una máquina por video.
+# Son videos para publicar de verdad: se bajan de los artifacts de la corrida (duran 14 días).
+# Necesita el secreto GEMINI_API_KEY (Settings → Secrets and variables → Actions). Sin él, no hace nada.
+on:
+  workflow_dispatch:
+    inputs:
+      cuentas:
+        description: "Cuentas de prueba (separadas por coma)"
+        default: "prueba_datos_que_no_sabias,prueba_cosas_que_pasan,prueba_miedo_nocturno,prueba_recetas_rapidas"
+      cantidad:
+        description: "Videos por cuenta"
+        default: "3"
+  schedule:
+    - cron: "41 10 * * *" # todos los días, 4:41 am de México
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      trabajos: ${{ steps.p.outputs.trabajos }}
+      hay_llave: ${{ steps.p.outputs.hay_llave }}
+    steps:
+      - id: p
+        env:
+          LLAVE: ${{ secrets.GEMINI_API_KEY }}
+          CUENTAS: ${{ github.event.inputs.cuentas || 'prueba_datos_que_no_sabias,prueba_cosas_que_pasan,prueba_miedo_nocturno,prueba_recetas_rapidas' }}
+          CANTIDAD: ${{ github.event.inputs.cantidad || '3' }}
+        run: |
+          if [ -z "$LLAVE" ]; then echo "hay_llave=no" >> "$GITHUB_OUTPUT"; echo "::warning::Falta el secreto GEMINI_API_KEY: no se hacen videos."; echo 'trabajos=[]' >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "hay_llave=si" >> "$GITHUB_OUTPUT"
+          T=$(echo "$CUENTAS" | tr ',' '\n' | sed 's/ //g' | while read c; do for i in $(seq 1 $CANTIDAD); do echo "{\"cuenta\":\"$c\",\"n\":$i}"; done; done | jq -s -c .)
+          echo "trabajos=$T" >> "$GITHUB_OUTPUT"
+
+  video:
+    needs: plan
+    if: needs.plan.outputs.hay_llave == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        t: ${{ fromJSON(needs.plan.outputs.trabajos) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-color-emoji
+      - uses: actions/cache@v4
+        with:
+          path: remotion-app/public/musica
+          key: musica-${{ hashFiles('herramientas/generar-musica.py') }}
+      - run: npm run musica
+      - name: Agencia → guion → video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npm run agencia -- --cuenta ${{ matrix.t.cuenta }} --producir
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.t.cuenta }}-${{ matrix.t.n }}
+          path: |
+            output/
+            guiones/pendientes/
+            piezas-faltantes/
+          retention-days: 14
+          if-no-files-found: warn

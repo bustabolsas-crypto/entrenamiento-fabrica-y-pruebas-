@@ -1,0 +1,230 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "documental",
+  "titulo": "Así de pequeña es la Tierra",
+  "descripcionPost": "Si crees que el Sol es enorme, espera a ver lo que hay allá afuera.",
+  "hashtags": [
+    "datoscuriosos",
+    "espacio",
+    "universo",
+    "sabiasque"
+  ],
+  "gancho": "Así de pequeña es la Tierra junto a la estrella más grande",
+  "formato": "escala",
+  "escenas": [
+    {
+      "pieza": "Objetos",
+      "narracion": "Esto es *la Tierra*. Ahora mira lo que hay junto a ella.",
+      "props": {
+        "items": [
+          {
+            "icono": "tierra",
+            "texto": "Tu casa"
+          }
+        ],
+        "modo": "centro"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "FichaEspecie",
+      "narracion": "Mide unos *doce mil kilómetros* de lado a lado.",
+      "props": {
+        "icono": "tierra",
+        "nombre": "Planeta Tierra",
+        "cientifico": "Tercer planeta",
+        "lamina": 1,
+        "medida": "12,742 km",
+        "items": [
+          {
+            "texto": "Océanos",
+            "x": 0.3,
+            "y": 0.45,
+            "palabra": "kilómetros"
+          },
+          {
+            "texto": "Atmósfera",
+            "x": 0.78,
+            "y": 0.2,
+            "palabra": "lado"
+          }
+        ]
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Junto al *Sol*, la Tierra se ve como una canica.",
+      "props": {
+        "items": [
+          {
+            "icono": "tierra",
+            "texto": "Tierra"
+          },
+          {
+            "icono": "sol",
+            "texto": "Sol",
+            "efecto": "crece"
+          }
+        ],
+        "modo": "versus"
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "En su ancho caben *ciento nueve* Tierras.",
+      "props": {
+        "numero": 109,
+        "texto": "de punta a punta"
+      },
+      "camara": "flotar"
+    },
+    {
+      "pieza": "FichaEspecie",
+      "narracion": "Y por dentro le cabrían como *un millón trescientas mil*.",
+      "props": {
+        "icono": "sol",
+        "nombre": "El Sol",
+        "cientifico": "Enana amarilla",
+        "lamina": 3,
+        "medida": "1.3 mill. Tierras",
+        "items": [
+          {
+            "texto": "Núcleo",
+            "x": 0.5,
+            "y": 0.5,
+            "palabra": "dentro"
+          },
+          {
+            "texto": "Manchas",
+            "x": 0.75,
+            "y": 0.3,
+            "palabra": "millón"
+          }
+        ]
+      },
+      "camara": "empuje",
+      "sfx": [
+        {
+          "efecto": "caja-registradora",
+          "palabra": "millón"
+        }
+      ]
+    },
+    {
+      "pieza": "Recorrido",
+      "narracion": "Viajemos a la constelación del *Escudo*, a casi diez mil años luz.",
+      "props": {
+        "titulo": "Rumbo a UY Scuti",
+        "viajero": {
+          "icono": "cohete"
+        },
+        "distancia": "~9,500 años luz",
+        "items": [
+          {
+            "texto": "Sol",
+            "x": 0.2,
+            "y": 0.8,
+            "palabra": "Viajemos"
+          },
+          {
+            "texto": "Vía Láctea",
+            "x": 0.5,
+            "y": 0.45,
+            "palabra": "constelación"
+          },
+          {
+            "texto": "UY Scuti",
+            "x": 0.8,
+            "y": 0.12,
+            "palabra": "Escudo"
+          }
+        ]
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "FichaEspecie",
+      "narracion": "Ahí está *UY Scuti*, una de las estrellas más grandes conocidas.",
+      "props": {
+        "icono": "estrella",
+        "nombre": "UY Scuti",
+        "cientifico": "Supergigante roja",
+        "lamina": 2,
+        "medida": "~1,700 soles",
+        "items": [
+          {
+            "texto": "Gas frío",
+            "x": 0.25,
+            "y": 0.35,
+            "palabra": "estrellas"
+          },
+          {
+            "texto": "Núcleo",
+            "x": 0.6,
+            "y": 0.55,
+            "palabra": "conocidas"
+          }
+        ]
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "Es unas *mil setecientas* veces más ancha que el Sol.",
+      "props": {
+        "numero": 1700,
+        "prefijo": "x",
+        "texto": "el ancho del Sol"
+      },
+      "camara": "flotar"
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Si estuviera en lugar del Sol, se tragaría hasta *Júpiter*.",
+      "props": {
+        "items": [
+          {
+            "icono": "estrella",
+            "texto": "UY Scuti",
+            "efecto": "crece"
+          },
+          {
+            "icono": "jupiter",
+            "texto": "Júpiter",
+            "tachado": true
+          }
+        ],
+        "modo": "versus"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "TextoCinetico",
+      "narracion": "Y la Tierra, a su lado, sería *un granito de arena*.",
+      "props": {
+        "frase": "Más chica que un grano",
+        "claves": [
+          "grano"
+        ]
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Sigue para *más datos* así.",
+      "props": {
+        "items": [
+          {
+            "icono": "cohete",
+            "texto": "Próximo viaje"
+          }
+        ],
+        "modo": "centro"
+      },
+      "camara": "paneo-izq"
+    }
+  ],
+  "_colaPrivada": "cola/datos_que_no_sabias/2026-11-29-datos_que_no_sabias-asi-de-pequena-es-la-tierra.json"
+}

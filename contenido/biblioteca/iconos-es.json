@@ -297,5 +297,11 @@
   "pan-por-dentro": "pan-partido",
   "masa-de-pan": "masa",
   "tomate": "tomato",
-  "jitomate": "tomato"
+  "jitomate": "tomato",
+  "jupiter": "planet",
+  "júpiter": "planet",
+  "marte": "planet",
+  "venus": "planet",
+  "neptuno": "planet",
+  "saturno": "ringed-planet"
 }

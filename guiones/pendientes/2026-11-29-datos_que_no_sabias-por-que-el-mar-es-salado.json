@@ -1,0 +1,221 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "kurzgesagt",
+  "titulo": "Por qué el mar es salado",
+  "descripcionPost": "¿Por qué el mar es salado y los ríos no?. Te lo explico en menos de un minuto.",
+  "hashtags": [
+    "datoscuriosos",
+    "mar",
+    "ciencia",
+    "sabiasque"
+  ],
+  "gancho": "¿Por qué el mar es salado y los ríos no?",
+  "formato": "preguntas_ninos",
+  "escenas": [
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "¿Por qué el mar es salado y los *ríos* no?",
+      "props": {
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "piel": "clara",
+            "cabello": "largo",
+            "ropa": "#4cc9f0",
+            "pose": "senalar",
+            "expresion": "confundido"
+          }
+        ]
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "TextoCinetico",
+      "narracion": "La sal viene de las *rocas*.",
+      "props": {
+        "frase": "Todo empieza en la roca",
+        "claves": [
+          "roca"
+        ]
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "VinetaComic",
+      "narracion": "La lluvia cae sobre las montañas y *desgasta* las rocas.",
+      "props": {
+        "vinetas": [
+          {
+            "texto": "Lluvia",
+            "onomatopeya": "¡PLIC!",
+            "color": "#4361ee"
+          },
+          {
+            "texto": "Roca que se gasta",
+            "color": "#8d6e63"
+          }
+        ]
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Así arrastra minerales, como la *sal*, hasta los ríos.",
+      "props": {
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "piel": "morena",
+            "cabello": "corto",
+            "ropa": "#2a9d8f",
+            "pose": "sostener",
+            "expresion": "feliz",
+            "sostiene": {
+              "icono": "sal",
+              "tamano": 100
+            }
+          }
+        ]
+      },
+      "camara": "flotar"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Los ríos llevan tan poquita que *no se nota* al probar.",
+      "props": {
+        "texto": "Casi nada de sal",
+        "pose": "senalar",
+        "expresion": "feliz"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "VinetaComic",
+      "narracion": "Pero todos los ríos terminan en el *mar*.",
+      "props": {
+        "vinetas": [
+          {
+            "texto": "Río",
+            "color": "#48cae4"
+          },
+          {
+            "texto": "Mar",
+            "color": "#023e8a"
+          }
+        ]
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "TextoCinetico",
+      "narracion": "Y el Sol *evapora* el agua, pero la sal se queda.",
+      "props": {
+        "frase": "El agua se va, la sal no",
+        "claves": [
+          "sal"
+        ]
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Como cuando *hierves* agua con sal",
+      "props": {
+        "texto": "Como en tu cocina",
+        "pose": "senalar",
+        "expresion": "emocionado"
+      },
+      "sfx": [],
+      "stickers": [],
+      "camara": "flotar"
+    },
+    {
+      "narracion": "y queda *costra* en la olla.",
+      "_toma": "B",
+      "pieza": "MascotaHabla",
+      "props": {
+        "texto": "Como en tu cocina",
+        "pose": "senalar",
+        "expresion": "emocionado"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "Así, en *millones* de años,",
+      "props": {
+        "numero": 35,
+        "texto": "un puñito por botella"
+      },
+      "sfx": [
+        {
+          "efecto": "caja-registradora",
+          "palabra": "millones"
+        }
+      ],
+      "stickers": [],
+      "camara": "alejar"
+    },
+    {
+      "narracion": "el mar acumuló *treinta y cinco* gramos por litro.",
+      "_toma": "B",
+      "pieza": "Dato",
+      "props": {
+        "numero": 35,
+        "texto": "un puñito por botella"
+      },
+      "camara": "paneo-izq"
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Si secaras todo el mar, la sal cubriría la tierra con *metros* de altura.",
+      "props": {
+        "personajes": [
+          {
+            "cuerpo": "palito",
+            "piel": "media",
+            "cabello": "picos",
+            "ropa": "#ef476f",
+            "pose": "sorpresa",
+            "expresion": "sorprendido"
+          }
+        ]
+      },
+      "camara": "flotar"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Y el *Mar Muerto* es diez veces más salado:",
+      "props": {
+        "texto": "¡Flotas sin nadar!",
+        "pose": "celebrar",
+        "expresion": "emocionado"
+      },
+      "sfx": [],
+      "stickers": [],
+      "camara": "empuje"
+    },
+    {
+      "narracion": "ahí *flotas* solito.",
+      "_toma": "B",
+      "pieza": "MascotaHabla",
+      "props": {
+        "texto": "¡Flotas sin nadar!",
+        "pose": "celebrar",
+        "expresion": "emocionado"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Sigue para *más datos* así.",
+      "props": {
+        "texto": "¡Nos vemos en el próximo!",
+        "pose": "saludar",
+        "expresion": "feliz"
+      },
+      "camara": "paneo-izq"
+    }
+  ],
+  "_colaPrivada": "cola/datos_que_no_sabias/2026-11-29-datos_que_no_sabias-por-que-el-mar-es-salado.json"
+}

@@ -303,5 +303,7 @@
   "marte": "planet",
   "venus": "planet",
   "neptuno": "planet",
-  "saturno": "ringed-planet"
+  "saturno": "ringed-planet",
+  "sal": "salt",
+  "salero": "salt"
 }

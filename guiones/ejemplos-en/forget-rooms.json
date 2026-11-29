@@ -1,5 +1,5 @@
 {
-  "cuenta": "my_stories",
+  "cuenta": "prueba_general",
   "estilo": "cartoon",
   "titulo": "Why you forget what you walked into a room for",
   "descripcionPost": "You're not scatterbrained: it's the door 🚪🧠",
@@ -30,7 +30,7 @@
             "expresion": "confundido",
             "piensa": {
               "icono": "key",
-              "revienta": 1.0
+              "revienta": 1
             },
             "x": 0.4
           }

@@ -1,5 +1,5 @@
 {
-  "cuenta": "cosas_que_pasan",
+  "cuenta": "prueba_cosas_que_pasan",
   "estilo": "cartoon",
   "titulo": "Por qué olvidas a qué entraste a un cuarto",
   "descripcionPost": "No es que estés distraído: es la puerta 🚪🧠",
@@ -31,7 +31,7 @@
             "expresion": "confundido",
             "piensa": {
               "icono": "key",
-              "revienta": 1.0
+              "revienta": 1
             },
             "x": 0.4
           }

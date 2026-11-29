@@ -1,19 +1,235 @@
 {
-  "cuenta": "somos_digitaliza",
+  "cuenta": "prueba_general",
   "estilo": "techui",
   "titulo": "El complemento que hace que tu IA planee antes de programar",
   "descripcionPost": "Un complemento gratis que obliga a tu IA a pensar antes de escribir código.",
-  "hashtags": ["ia", "programacion", "productividad"],
+  "hashtags": [
+    "ia",
+    "programacion",
+    "productividad"
+  ],
   "escenas": [
-    { "pieza": "VentanaApp", "narracion": "Este proyecto ya pasa las *trescientas mil* estrellas.", "props": { "titulo": "planeador", "url": "github.com/ejemplo/planeador", "contador": { "desde": 280000, "hasta": 312485, "etiqueta": "estrellas · planeador" }, "rotulo": "ejemplo/planeador · MIT" } },
-    { "pieza": "BarrasDuelo", "narracion": "La herramienta oficial tiene *la mitad*.", "props": { "titulo": "Estrellas en GitHub", "barras": [ { "nombre": "Planeador", "valor": 312485, "icono": "estrella" }, { "nombre": "Oficial", "valor": 155340, "color": "coral", "icono": "estrella" } ] }, "stickers": [ { "texto": "½ la mitad", "palabra": "mitad", "x": 760, "y": 1010, "rotacion": -8, "color": "coral", "variante": "contorno" } ] },
-    { "pieza": "TarjetaTitulo", "narracion": "Se llama *Planeador*, un complemento para tu IA.", "props": { "titulo": "Planeador", "subtitulo": "complemento para tu IA", "icono": "rayo", "etiquetaEsquina": "skills/", "etiquetasOrbe": ["pregunta", "planea"] } },
-    { "pieza": "CodigoBloqueado", "narracion": "No arranca a *escribir código* a lo loco.", "props": { "lineas": ["function cobrar(total) {", "  if (total > 0)", "    enviarRecibo(total);", "}"], "sello": "BLOQUEADO", "acento": "rojo" } },
-    { "pieza": "ListaTareas", "narracion": "Primero divide todo en *tareas cortas*, de dos a cinco minutos.", "props": { "tareas": [ { "texto": "Tarea 1", "tiempo": "3 min" }, { "texto": "Tarea 2", "tiempo": "2 min" }, { "texto": "Tarea 3", "tiempo": "5 min" }, { "texto": "Tarea 4", "tiempo": "4 min" } ], "rotulo": "skills/escribir-planes" } },
-    { "pieza": "OrbitaAgentes", "narracion": "Y lanza *un agente por tarea*, que revisa todo al terminar.", "props": { "satelites": [ { "etiqueta": "agente · tarea 1" }, { "etiqueta": "agente · tarea 2" }, { "etiqueta": "agente · tarea 3" }, { "etiqueta": "agente · tarea 4" } ], "textoAcento": "un agente por tarea", "checks": true, "rotulo": "skills/agentes" }, "stickers": [ { "texto": "Revisión ✓", "palabra": "revisa", "x": 540, "y": 1190, "rotacion": -5, "color": "verde", "variante": "contorno" } ] },
-    { "pieza": "Cronometro", "narracion": "Así puede trabajar *dos horas solo*, sin salirse del plan.", "props": { "desde": 2477, "hasta": 7632, "textoAcento": "¡solo!", "acento": "ambar" }, "stickers": [ { "texto": "Sin salirse del plan", "palabra": "plan", "x": 540, "y": 1110, "rotacion": -5, "color": "ambar", "variante": "contorno", "tamano": 44 } ] },
-    { "pieza": "AbanicoTarjetas", "narracion": "Son *quince habilidades* y se activan solas.", "props": { "tarjetas": [ { "titulo": "lluvia de ideas", "icono": "cerebro" }, { "titulo": "escribir planes", "icono": "carpeta" }, { "titulo": "pruebas primero", "icono": "check" }, { "titulo": "depurar", "icono": "codigo" }, { "titulo": "revisar código", "icono": "robot" } ], "rotulo": "15 skills · se activan solas" } },
-    { "pieza": "TerminalComando", "narracion": "Es gratis y se instala con *un solo comando*.", "props": { "titulo": "Terminal", "comando": "/plugin install planeador", "respuestas": ["instalado desde el marketplace", "15 skills activas"] }, "stickers": [ { "texto": "1 comando", "palabra": "comando", "x": 760, "y": 1060, "rotacion": -6, "color": "verde" } ] },
-    { "pieza": "PolaroidCierre", "narracion": "Comenta *PLAN* y te paso el enlace.", "props": { "texto": "Planeador · 15 skills", "cta": "comenta PLAN", "esquina": "★ 312 mil", "usuario": "@somos_digitaliza", "nodos": ["ideas", "planes", "pruebas", "depurar", "revisión"] } }
+    {
+      "pieza": "VentanaApp",
+      "narracion": "Este proyecto ya pasa las *trescientas mil* estrellas.",
+      "props": {
+        "titulo": "planeador",
+        "url": "github.com/ejemplo/planeador",
+        "contador": {
+          "desde": 280000,
+          "hasta": 312485,
+          "etiqueta": "estrellas · planeador"
+        },
+        "rotulo": "ejemplo/planeador · MIT"
+      }
+    },
+    {
+      "pieza": "BarrasDuelo",
+      "narracion": "La herramienta oficial tiene *la mitad*.",
+      "props": {
+        "titulo": "Estrellas en GitHub",
+        "barras": [
+          {
+            "nombre": "Planeador",
+            "valor": 312485,
+            "icono": "estrella"
+          },
+          {
+            "nombre": "Oficial",
+            "valor": 155340,
+            "color": "coral",
+            "icono": "estrella"
+          }
+        ]
+      },
+      "stickers": [
+        {
+          "texto": "½ la mitad",
+          "palabra": "mitad",
+          "x": 760,
+          "y": 1010,
+          "rotacion": -8,
+          "color": "coral",
+          "variante": "contorno"
+        }
+      ]
+    },
+    {
+      "pieza": "TarjetaTitulo",
+      "narracion": "Se llama *Planeador*, un complemento para tu IA.",
+      "props": {
+        "titulo": "Planeador",
+        "subtitulo": "complemento para tu IA",
+        "icono": "rayo",
+        "etiquetaEsquina": "skills/",
+        "etiquetasOrbe": [
+          "pregunta",
+          "planea"
+        ]
+      }
+    },
+    {
+      "pieza": "CodigoBloqueado",
+      "narracion": "No arranca a *escribir código* a lo loco.",
+      "props": {
+        "lineas": [
+          "function cobrar(total) {",
+          "  if (total > 0)",
+          "    enviarRecibo(total);",
+          "}"
+        ],
+        "sello": "BLOQUEADO",
+        "acento": "rojo"
+      }
+    },
+    {
+      "pieza": "ListaTareas",
+      "narracion": "Primero divide todo en *tareas cortas*, de dos a cinco minutos.",
+      "props": {
+        "tareas": [
+          {
+            "texto": "Tarea 1",
+            "tiempo": "3 min"
+          },
+          {
+            "texto": "Tarea 2",
+            "tiempo": "2 min"
+          },
+          {
+            "texto": "Tarea 3",
+            "tiempo": "5 min"
+          },
+          {
+            "texto": "Tarea 4",
+            "tiempo": "4 min"
+          }
+        ],
+        "rotulo": "skills/escribir-planes"
+      }
+    },
+    {
+      "pieza": "OrbitaAgentes",
+      "narracion": "Y lanza *un agente por tarea*, que revisa todo al terminar.",
+      "props": {
+        "satelites": [
+          {
+            "etiqueta": "agente · tarea 1"
+          },
+          {
+            "etiqueta": "agente · tarea 2"
+          },
+          {
+            "etiqueta": "agente · tarea 3"
+          },
+          {
+            "etiqueta": "agente · tarea 4"
+          }
+        ],
+        "textoAcento": "un agente por tarea",
+        "checks": true,
+        "rotulo": "skills/agentes"
+      },
+      "stickers": [
+        {
+          "texto": "Revisión ✓",
+          "palabra": "revisa",
+          "x": 540,
+          "y": 1190,
+          "rotacion": -5,
+          "color": "verde",
+          "variante": "contorno"
+        }
+      ]
+    },
+    {
+      "pieza": "Cronometro",
+      "narracion": "Así puede trabajar *dos horas solo*, sin salirse del plan.",
+      "props": {
+        "desde": 2477,
+        "hasta": 7632,
+        "textoAcento": "¡solo!",
+        "acento": "ambar"
+      },
+      "stickers": [
+        {
+          "texto": "Sin salirse del plan",
+          "palabra": "plan",
+          "x": 540,
+          "y": 1110,
+          "rotacion": -5,
+          "color": "ambar",
+          "variante": "contorno",
+          "tamano": 44
+        }
+      ]
+    },
+    {
+      "pieza": "AbanicoTarjetas",
+      "narracion": "Son *quince habilidades* y se activan solas.",
+      "props": {
+        "tarjetas": [
+          {
+            "titulo": "lluvia de ideas",
+            "icono": "cerebro"
+          },
+          {
+            "titulo": "escribir planes",
+            "icono": "carpeta"
+          },
+          {
+            "titulo": "pruebas primero",
+            "icono": "check"
+          },
+          {
+            "titulo": "depurar",
+            "icono": "codigo"
+          },
+          {
+            "titulo": "revisar código",
+            "icono": "robot"
+          }
+        ],
+        "rotulo": "15 skills · se activan solas"
+      }
+    },
+    {
+      "pieza": "TerminalComando",
+      "narracion": "Es gratis y se instala con *un solo comando*.",
+      "props": {
+        "titulo": "Terminal",
+        "comando": "/plugin install planeador",
+        "respuestas": [
+          "instalado desde el marketplace",
+          "15 skills activas"
+        ]
+      },
+      "stickers": [
+        {
+          "texto": "1 comando",
+          "palabra": "comando",
+          "x": 760,
+          "y": 1060,
+          "rotacion": -6,
+          "color": "verde"
+        }
+      ]
+    },
+    {
+      "pieza": "PolaroidCierre",
+      "narracion": "Comenta *PLAN* y te paso el enlace.",
+      "props": {
+        "texto": "Planeador · 15 skills",
+        "cta": "comenta PLAN",
+        "esquina": "★ 312 mil",
+        "usuario": "@somos_digitaliza",
+        "nodos": [
+          "ideas",
+          "planes",
+          "pruebas",
+          "depurar",
+          "revisión"
+        ]
+      }
+    }
   ]
 }

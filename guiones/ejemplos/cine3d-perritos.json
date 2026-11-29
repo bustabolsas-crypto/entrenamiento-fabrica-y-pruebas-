@@ -1,5 +1,5 @@
 {
-  "cuenta": "datos_que_no_sabias",
+  "cuenta": "prueba_datos_que_no_sabias",
   "estilo": "cine3d",
   "titulo": "Por qué la caja de los cachorros tiene un palo",
   "escenas": [
@@ -41,7 +41,7 @@
               -0.6,
               0.24
             ],
-            "t": 0.0,
+            "t": 0,
             "tam": 1.2
           }
         ],
@@ -128,7 +128,7 @@
             "anim": "quieto",
             "acciones": [
               {
-                "en": 1.0,
+                "en": 1,
                 "anim": "acostado"
               }
             ],
@@ -182,7 +182,7 @@
           "tipo": "detalle",
           "foco": "c2",
           "angulo": 15,
-          "distancia": 1.0,
+          "distancia": 1,
           "altura": 0.9
         },
         "actores": [

@@ -575,6 +575,50 @@
         "QuePrefieres",
         "ClipJuego"
       ]
+    },
+    "prueba_general": {
+      "handle": "@datos.que.no.sabias",
+      "plataformas": [
+        "tiktok",
+        "instagram",
+        "youtube"
+      ],
+      "nicho": "Cuenta de prueba general (marcas y productos de ejemplo).",
+      "audiencia": "Público general curioso, 16 a 40 años.",
+      "tono": "Curioso, narrativa estilo documental, ritmo rápido.",
+      "voces": [
+        "dalia",
+        "jorge",
+        "alonso",
+        "paloma"
+      ],
+      "musica": [
+        "misterio",
+        "documental",
+        "lofi",
+        "cinematica"
+      ],
+      "videosPorDia": 6,
+      "marca": false,
+      "reglas": [],
+      "estilos": {
+        "kurzgesagt": 2,
+        "pizarron": 2,
+        "lowpoly3d": 2,
+        "vectorial": 1,
+        "mundo": 1,
+        "cinetico": 1,
+        "vangogh": 1,
+        "psicodelico": 1,
+        "documental": 2
+      },
+      "duracion": "corto",
+      "generos": [
+        "datos",
+        "listas",
+        "mente"
+      ],
+      "activa": true
     }
   }
 }

@@ -1,14 +1,105 @@
 {
-  "cuenta": "datos_que_no_sabias",
+  "cuenta": "prueba_datos_que_no_sabias",
   "estilo": "kurzgesagt",
   "titulo": "La megaciudad bajo tierra: Derinkuyu",
   "escenas": [
-    { "pieza": "TextoCinetico", "narracion": "Crees que las grandes ciudades del pasado siempre se construían hacia el cielo, pero estás muy *equivocado*.", "props": { "frase": "Las grandes civilizaciones no siempre construían hacia arriba", "claves": ["civilizaciones", "hacia", "arriba"] } },
-    { "pieza": "EscenaPersonajes", "narracion": "En mil novecientos sesenta y tres, un habitante de Turquía derribó una pared en su sótano y encontró un *pasadizo secreto*.", "props": { "titulo": "EL HALLAZGO DE 1963", "personajes": [{ "pose": "saludar", "expresion": "sorprendido" }], "globo": { "de": 0, "texto": "Hay un túnel detrás del muro..." } } },
-    { "pieza": "Dato", "narracion": "Acababa de descubrir Derinkuyu, un colosal complejo subterráneo tallado a mano con *ochenta y cinco* metros de profundidad.", "props": { "numero": 85, "sufijo": " metros", "texto": "Profundidad máxima alcanzada" } },
-    { "pieza": "Dato", "narracion": "La ciudad contaba con dieciocho niveles subterráneos capaces de albergar a *veinte mil* personas.", "props": { "numero": 20000, "texto": "Habitantes refugiados bajo tierra" } },
-    { "pieza": "Objetos", "narracion": "No era un simple refugio: tenía establos, bodegas de vino, pozos de agua y canales de *ventilación* perfectos.", "props": { "titulo": "Infraestructura oculta", "modo": "cuadricula", "items": [{ "icono": "vaca", "texto": "Ganado" }, { "icono": "vino", "texto": "Bodegas" }, { "icono": "escuela", "texto": "Escuelas" }, { "icono": "abanico", "texto": "Ventilación" }] } },
-    { "pieza": "EscenaPersonajes", "narracion": "En caso de invasión, sellaban las entradas con enormes *puertas de piedra* rodantes que solo se abrían desde adentro.", "props": { "titulo": "DEFENSA IMPENETRABLE", "personajes": [{ "pose": "normal" }, { "pose": "normal", "cabello": "chino" }] } },
-    { "pieza": "TextoCinetico", "narracion": "Y lo más impresionante es que todavía hay túneles que *nadie* ha explorado. ¿Te atreverías a bajar?", "props": { "frase": "Todavía hay túneles que nadie ha explorado", "claves": ["nadie"] } }
+    {
+      "pieza": "TextoCinetico",
+      "narracion": "Crees que las grandes ciudades del pasado siempre se construían hacia el cielo, pero estás muy *equivocado*.",
+      "props": {
+        "frase": "Las grandes civilizaciones no siempre construían hacia arriba",
+        "claves": [
+          "civilizaciones",
+          "hacia",
+          "arriba"
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "En mil novecientos sesenta y tres, un habitante de Turquía derribó una pared en su sótano y encontró un *pasadizo secreto*.",
+      "props": {
+        "titulo": "EL HALLAZGO DE 1963",
+        "personajes": [
+          {
+            "pose": "saludar",
+            "expresion": "sorprendido"
+          }
+        ],
+        "globo": {
+          "de": 0,
+          "texto": "Hay un túnel detrás del muro..."
+        }
+      }
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "Acababa de descubrir Derinkuyu, un colosal complejo subterráneo tallado a mano con *ochenta y cinco* metros de profundidad.",
+      "props": {
+        "numero": 85,
+        "sufijo": " metros",
+        "texto": "Profundidad máxima alcanzada"
+      }
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "La ciudad contaba con dieciocho niveles subterráneos capaces de albergar a *veinte mil* personas.",
+      "props": {
+        "numero": 20000,
+        "texto": "Habitantes refugiados bajo tierra"
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "No era un simple refugio: tenía establos, bodegas de vino, pozos de agua y canales de *ventilación* perfectos.",
+      "props": {
+        "titulo": "Infraestructura oculta",
+        "modo": "cuadricula",
+        "items": [
+          {
+            "icono": "vaca",
+            "texto": "Ganado"
+          },
+          {
+            "icono": "vino",
+            "texto": "Bodegas"
+          },
+          {
+            "icono": "escuela",
+            "texto": "Escuelas"
+          },
+          {
+            "icono": "abanico",
+            "texto": "Ventilación"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "En caso de invasión, sellaban las entradas con enormes *puertas de piedra* rodantes que solo se abrían desde adentro.",
+      "props": {
+        "titulo": "DEFENSA IMPENETRABLE",
+        "personajes": [
+          {
+            "pose": "normal"
+          },
+          {
+            "pose": "normal",
+            "cabello": "chino"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "TextoCinetico",
+      "narracion": "Y lo más impresionante es que todavía hay túneles que *nadie* ha explorado. ¿Te atreverías a bajar?",
+      "props": {
+        "frase": "Todavía hay túneles que nadie ha explorado",
+        "claves": [
+          "nadie"
+        ]
+      }
+    }
   ]
 }

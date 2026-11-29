@@ -1,12 +1,114 @@
 {
-  "cuenta": "datos_que_no_sabias",
+  "cuenta": "prueba_datos_que_no_sabias",
   "estilo": "pizarron",
   "titulo": "Prueba de superficies y efectos",
   "escenas": [
-    { "pieza": "PizarronClase", "narracion": "En el pizarrón, con *polvo de gis*.", "props": { "etiqueta": "Pizarrón", "titulo": "Polvo de gis", "lineas": [ { "texto": "efecto: polvo", "color": "amarillo" } ] } },
-    { "pieza": "PizarronClase", "narracion": "En una pantalla, con *glitch* y destello.", "props": { "superficie": "pantalla", "etiqueta": "Pantalla", "titulo": "Glitch y destello", "lineas": [ { "texto": "efecto: glitch", "color": "azul" }, { "texto": "efecto: destello", "color": "rosa" } ], "encerrar": 0, "mascota": { "pose": "senalar", "expresion": "sorprendido" } }, "efectos": ["glitch", "destello", "grano"] },
-    { "pieza": "PizarronClase", "narracion": "En una pared, *bajo la lluvia*.", "props": { "superficie": "pared", "etiqueta": "Pared", "titulo": "Lluvia", "lineas": [ { "texto": "efecto: lluvia + parpadeo" } ], "mascota": { "pose": "pensar", "expresion": "preocupado" } }, "efectos": ["lluvia", "parpadeo", "vineta"] },
-    { "pieza": "PizarronClase", "narracion": "Y en un cuaderno, con *nieve* cayendo.", "props": { "superficie": "cuaderno", "etiqueta": "Cuaderno", "titulo": "Nieve", "lineas": [ { "texto": "efecto: nieve", "color": "azul" }, { "texto": "99 × 98 = 9,702", "color": "rosa" } ], "subrayar": 1, "mascota": { "pose": "celebrar", "expresion": "emocionado" } }, "efectos": ["nieve"] },
-    { "pieza": "MascotaHabla", "narracion": "Y hasta *chispas y burbujas*.", "props": { "texto": "¡Chispas, burbujas y rayos de luz!", "pose": "celebrar", "expresion": "emocionado" }, "efectos": ["brasas", "burbujas", "rayos"] }
+    {
+      "pieza": "PizarronClase",
+      "narracion": "En el pizarrón, con *polvo de gis*.",
+      "props": {
+        "etiqueta": "Pizarrón",
+        "titulo": "Polvo de gis",
+        "lineas": [
+          {
+            "texto": "efecto: polvo",
+            "color": "amarillo"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "En una pantalla, con *glitch* y destello.",
+      "props": {
+        "superficie": "pantalla",
+        "etiqueta": "Pantalla",
+        "titulo": "Glitch y destello",
+        "lineas": [
+          {
+            "texto": "efecto: glitch",
+            "color": "azul"
+          },
+          {
+            "texto": "efecto: destello",
+            "color": "rosa"
+          }
+        ],
+        "encerrar": 0,
+        "mascota": {
+          "pose": "senalar",
+          "expresion": "sorprendido"
+        }
+      },
+      "efectos": [
+        "glitch",
+        "destello",
+        "grano"
+      ]
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "En una pared, *bajo la lluvia*.",
+      "props": {
+        "superficie": "pared",
+        "etiqueta": "Pared",
+        "titulo": "Lluvia",
+        "lineas": [
+          {
+            "texto": "efecto: lluvia + parpadeo"
+          }
+        ],
+        "mascota": {
+          "pose": "pensar",
+          "expresion": "preocupado"
+        }
+      },
+      "efectos": [
+        "lluvia",
+        "parpadeo",
+        "vineta"
+      ]
+    },
+    {
+      "pieza": "PizarronClase",
+      "narracion": "Y en un cuaderno, con *nieve* cayendo.",
+      "props": {
+        "superficie": "cuaderno",
+        "etiqueta": "Cuaderno",
+        "titulo": "Nieve",
+        "lineas": [
+          {
+            "texto": "efecto: nieve",
+            "color": "azul"
+          },
+          {
+            "texto": "99 × 98 = 9,702",
+            "color": "rosa"
+          }
+        ],
+        "subrayar": 1,
+        "mascota": {
+          "pose": "celebrar",
+          "expresion": "emocionado"
+        }
+      },
+      "efectos": [
+        "nieve"
+      ]
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Y hasta *chispas y burbujas*.",
+      "props": {
+        "texto": "¡Chispas, burbujas y rayos de luz!",
+        "pose": "celebrar",
+        "expresion": "emocionado"
+      },
+      "efectos": [
+        "brasas",
+        "burbujas",
+        "rayos"
+      ]
+    }
   ]
 }

@@ -1,52 +1,185 @@
 {
-  "cuenta": "datos_que_no_sabias",
+  "cuenta": "prueba_datos_que_no_sabias",
   "titulo": "Prueba de la biblioteca",
   "escenas": [
     {
       "pieza": "Objetos",
       "narracion": "Tu *cerebro* gasta la quinta parte de tu energía.",
-      "props": { "modo": "centro", "titulo": "Tu cerebro", "items": [{ "icono": "cerebro", "texto": "20% de energía" }] },
-      "stickers": [{ "texto": "¡Diario!", "icono": "rayo", "palabra": "energía", "x": 760, "y": 1250, "color": "amarillo" }]
+      "props": {
+        "modo": "centro",
+        "titulo": "Tu cerebro",
+        "items": [
+          {
+            "icono": "cerebro",
+            "texto": "20% de energía"
+          }
+        ]
+      },
+      "stickers": [
+        {
+          "texto": "¡Diario!",
+          "icono": "rayo",
+          "palabra": "energía",
+          "x": 760,
+          "y": 1250,
+          "color": "amarillo"
+        }
+      ]
     },
     {
       "pieza": "Objetos",
       "narracion": "¿Qué llena más: una *pizza* o una *hamburguesa*?",
-      "props": { "modo": "versus", "items": [{ "icono": "pizza", "texto": "Pizza", "palabra": "pizza" }, { "icono": "hamburguesa", "texto": "Hamburguesa", "palabra": "hamburguesa" }] }
+      "props": {
+        "modo": "versus",
+        "items": [
+          {
+            "icono": "pizza",
+            "texto": "Pizza",
+            "palabra": "pizza"
+          },
+          {
+            "icono": "hamburguesa",
+            "texto": "Hamburguesa",
+            "palabra": "hamburguesa"
+          }
+        ]
+      }
     },
     {
       "pieza": "Objetos",
       "narracion": "Si te dieran un peso por cada vez que *parpadeas*, serías rico.",
-      "props": { "modo": "lluvia", "titulo": "15,000 al día", "cantidad": 30, "items": [{ "icono": "billetes" }, { "icono": "moneda" }, { "icono": "dinero" }] }
+      "props": {
+        "modo": "lluvia",
+        "titulo": "15,000 al día",
+        "cantidad": 30,
+        "items": [
+          {
+            "icono": "billetes"
+          },
+          {
+            "icono": "moneda"
+          },
+          {
+            "icono": "dinero"
+          }
+        ]
+      }
     },
     {
       "pieza": "Objetos",
       "narracion": "Antes de dormir: nada de *celular* ni *café*. Mejor un *libro* y *agua*.",
-      "props": { "modo": "cuadricula", "titulo": "Antes de dormir", "items": [
-        { "icono": "celular", "tachado": true, "palabra": "celular" },
-        { "icono": "cafe", "tachado": true, "palabra": "café" },
-        { "icono": "libro", "palabra": "libro" },
-        { "icono": "agua", "palabra": "agua" } ] }
+      "props": {
+        "modo": "cuadricula",
+        "titulo": "Antes de dormir",
+        "items": [
+          {
+            "icono": "celular",
+            "tachado": true,
+            "palabra": "celular"
+          },
+          {
+            "icono": "cafe",
+            "tachado": true,
+            "palabra": "café"
+          },
+          {
+            "icono": "libro",
+            "palabra": "libro"
+          },
+          {
+            "icono": "agua",
+            "palabra": "agua"
+          }
+        ]
+      }
     },
     {
       "pieza": "Objetos",
       "narracion": "Todo en el sistema solar gira alrededor del *Sol*.",
-      "props": { "modo": "orbita", "items": [{ "icono": "sol" }, { "icono": "tierra" }, { "icono": "luna" }, { "icono": "planeta" }, { "icono": "cohete" }, { "icono": "estrella" }] }
+      "props": {
+        "modo": "orbita",
+        "items": [
+          {
+            "icono": "sol"
+          },
+          {
+            "icono": "tierra"
+          },
+          {
+            "icono": "luna"
+          },
+          {
+            "icono": "planeta"
+          },
+          {
+            "icono": "cohete"
+          },
+          {
+            "icono": "estrella"
+          }
+        ]
+      }
     },
     {
       "pieza": "EscenaPersonajes",
       "narracion": "¿En serio? *No sabía* eso.",
-      "props": { "look": "vectorial", "personajes": [
-        { "tipo": "peep", "pose": "senalar", "expresion": "explicando", "cabello": "Afro", "x": 0.3 },
-        { "tipo": "peep", "pose": "brazosCruzados", "expresion": "sorprendido", "cabello": "LongCurly", "lentes": "GlassRound", "x": 0.72 } ],
-        "globo": { "de": 1, "texto": "¿En serio?" } }
+      "props": {
+        "look": "vectorial",
+        "personajes": [
+          {
+            "tipo": "peep",
+            "pose": "senalar",
+            "expresion": "explicando",
+            "cabello": "Afro",
+            "x": 0.3
+          },
+          {
+            "tipo": "peep",
+            "pose": "brazosCruzados",
+            "expresion": "sorprendido",
+            "cabello": "LongCurly",
+            "lentes": "GlassRound",
+            "x": 0.72
+          }
+        ],
+        "globo": {
+          "de": 1,
+          "texto": "¿En serio?"
+        }
+      }
     },
     {
       "pieza": "Objetos",
       "narracion": "Así reacciona la gente: *feliz*, *sorprendida* o *enojada*.",
-      "props": { "modo": "fila", "items": [
-        { "avatar": { "semilla": "Ana", "expresion": "feliz" }, "texto": "Feliz", "palabra": "feliz" },
-        { "avatar": { "semilla": "Luis", "expresion": "sorprendido" }, "texto": "Sorprendido", "palabra": "sorprendida" },
-        { "avatar": { "semilla": "Sofi", "expresion": "enojado" }, "texto": "Enojado", "palabra": "enojada" } ] }
+      "props": {
+        "modo": "fila",
+        "items": [
+          {
+            "avatar": {
+              "semilla": "Ana",
+              "expresion": "feliz"
+            },
+            "texto": "Feliz",
+            "palabra": "feliz"
+          },
+          {
+            "avatar": {
+              "semilla": "Luis",
+              "expresion": "sorprendido"
+            },
+            "texto": "Sorprendido",
+            "palabra": "sorprendida"
+          },
+          {
+            "avatar": {
+              "semilla": "Sofi",
+              "expresion": "enojado"
+            },
+            "texto": "Enojado",
+            "palabra": "enojada"
+          }
+        ]
+      }
     }
   ]
 }

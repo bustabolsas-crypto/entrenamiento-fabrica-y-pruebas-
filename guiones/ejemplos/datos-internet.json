@@ -1,14 +1,77 @@
 {
-  "cuenta": "datos_que_no_sabias",
+  "cuenta": "prueba_datos_que_no_sabias",
   "titulo": "Lo que de verdad pagas por tu internet",
   "descripcionPost": "Tu internet de 1000 megas casi nunca llega a 1000. Esto es lo que de verdad pagas.",
-  "hashtags": ["datoscuriosos", "internet", "sabiasque"],
+  "hashtags": [
+    "datoscuriosos",
+    "internet",
+    "sabiasque"
+  ],
   "escenas": [
-    { "pieza": "HookTexto", "narracion": "Estás pagando por algo que casi nunca recibes.", "props": { "textoPrincipal": "Te están cobrando de más", "textoSecundario": "y casi nadie lo nota" } },
-    { "pieza": "ReciboAnimado", "narracion": "Contratas el plan premium de mil megas por cuarenta y siete dólares al mes.", "props": { "empresa": "wifi.net", "concepto": "Plan PREMIUM", "detalle": "Internet 1000 megas", "total": 47, "periodo": "/mes" } },
-    { "pieza": "BarrasComparacion", "narracion": "Pero en la hora pico, la velocidad real puede caer a menos de la mitad.", "props": { "titulo": "Megas en hora pico", "barras": [ { "nombre": "Prometido", "valor": 1000 }, { "nombre": "Real", "valor": 420 } ] } },
-    { "pieza": "StatBig", "narracion": "Y por wifi, tu celular casi nunca pasa de trescientos megas.", "props": { "numero": 300, "sufijo": " Mb", "contexto": "lo que llega a tu celular por wifi" } },
-    { "pieza": "ListaNumerada", "narracion": "Antes de cambiar de plan, revisa tres cosas.", "props": { "titulo": "Antes de pagar más", "items": ["Conecta por cable y mide", "Mueve el router al centro", "Usa la banda de 5 GHz"] } },
-    { "pieza": "HookTexto", "narracion": "Sigue para más datos así.", "props": { "textoPrincipal": "Sigue para más", "textoSecundario": "datos que no sabías" } }
+    {
+      "pieza": "HookTexto",
+      "narracion": "Estás pagando por algo que casi nunca recibes.",
+      "props": {
+        "textoPrincipal": "Te están cobrando de más",
+        "textoSecundario": "y casi nadie lo nota"
+      }
+    },
+    {
+      "pieza": "ReciboAnimado",
+      "narracion": "Contratas el plan premium de mil megas por cuarenta y siete dólares al mes.",
+      "props": {
+        "empresa": "wifi.net",
+        "concepto": "Plan PREMIUM",
+        "detalle": "Internet 1000 megas",
+        "total": 47,
+        "periodo": "/mes"
+      }
+    },
+    {
+      "pieza": "BarrasComparacion",
+      "narracion": "Pero en la hora pico, la velocidad real puede caer a menos de la mitad.",
+      "props": {
+        "titulo": "Megas en hora pico",
+        "barras": [
+          {
+            "nombre": "Prometido",
+            "valor": 1000
+          },
+          {
+            "nombre": "Real",
+            "valor": 420
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "StatBig",
+      "narracion": "Y por wifi, tu celular casi nunca pasa de trescientos megas.",
+      "props": {
+        "numero": 300,
+        "sufijo": " Mb",
+        "contexto": "lo que llega a tu celular por wifi"
+      }
+    },
+    {
+      "pieza": "ListaNumerada",
+      "narracion": "Antes de cambiar de plan, revisa tres cosas.",
+      "props": {
+        "titulo": "Antes de pagar más",
+        "items": [
+          "Conecta por cable y mide",
+          "Mueve el router al centro",
+          "Usa la banda de 5 GHz"
+        ]
+      }
+    },
+    {
+      "pieza": "HookTexto",
+      "narracion": "Sigue para más datos así.",
+      "props": {
+        "textoPrincipal": "Sigue para más",
+        "textoSecundario": "datos que no sabías"
+      }
+    }
   ]
 }

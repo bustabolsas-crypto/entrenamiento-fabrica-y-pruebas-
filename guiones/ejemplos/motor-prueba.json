@@ -1,12 +1,74 @@
 {
-  "cuenta": "datos_que_no_sabias",
+  "cuenta": "prueba_datos_que_no_sabias",
   "titulo": "Prueba del motor común",
   "estiloSubtitulos": "editorial",
   "escenas": [
-    { "pieza": "HookTexto", "narracion": "Estás pagando por algo que *casi nunca* recibes.", "props": { "textoPrincipal": "Te cobran de más", "textoSecundario": "y casi nadie lo nota" } },
-    { "pieza": "ReciboAnimado", "narracion": "Contratas el plan de *mil megas* por cuarenta y siete dólares.", "props": { "empresa": "wifi.net", "concepto": "Plan PREMIUM", "detalle": "Internet 1000 megas", "total": 47, "periodo": "/mes", "sello": "PAGADO" }, "sfx": [{ "efecto": "sello", "en": 2.0 }] },
-    { "pieza": "BarrasComparacion", "narracion": "Pero en hora pico la velocidad *se desploma*.", "props": { "titulo": "Megas en hora pico", "barras": [ { "nombre": "Prometido", "valor": 1000 }, { "nombre": "Real", "valor": 420 } ] }, "sfx": [{ "efecto": "golpe", "palabra": "desploma" }], "camara": "paneo-der" },
-    { "pieza": "StatBig", "narracion": "Por wifi, tu celular casi nunca pasa de *trescientos*.", "props": { "numero": 300, "sufijo": " Mb", "contexto": "lo que llega a tu celular" } },
-    { "pieza": "HookTexto", "narracion": "Sigue para *más datos* así.", "props": { "textoPrincipal": "Sigue para más" }, "transicion": "destello" }
+    {
+      "pieza": "HookTexto",
+      "narracion": "Estás pagando por algo que *casi nunca* recibes.",
+      "props": {
+        "textoPrincipal": "Te cobran de más",
+        "textoSecundario": "y casi nadie lo nota"
+      }
+    },
+    {
+      "pieza": "ReciboAnimado",
+      "narracion": "Contratas el plan de *mil megas* por cuarenta y siete dólares.",
+      "props": {
+        "empresa": "wifi.net",
+        "concepto": "Plan PREMIUM",
+        "detalle": "Internet 1000 megas",
+        "total": 47,
+        "periodo": "/mes",
+        "sello": "PAGADO"
+      },
+      "sfx": [
+        {
+          "efecto": "sello",
+          "en": 2
+        }
+      ]
+    },
+    {
+      "pieza": "BarrasComparacion",
+      "narracion": "Pero en hora pico la velocidad *se desploma*.",
+      "props": {
+        "titulo": "Megas en hora pico",
+        "barras": [
+          {
+            "nombre": "Prometido",
+            "valor": 1000
+          },
+          {
+            "nombre": "Real",
+            "valor": 420
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "efecto": "golpe",
+          "palabra": "desploma"
+        }
+      ],
+      "camara": "paneo-der"
+    },
+    {
+      "pieza": "StatBig",
+      "narracion": "Por wifi, tu celular casi nunca pasa de *trescientos*.",
+      "props": {
+        "numero": 300,
+        "sufijo": " Mb",
+        "contexto": "lo que llega a tu celular"
+      }
+    },
+    {
+      "pieza": "HookTexto",
+      "narracion": "Sigue para *más datos* así.",
+      "props": {
+        "textoPrincipal": "Sigue para más"
+      },
+      "transicion": "destello"
+    }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "cuenta": "cosas_que_pasan",
+  "cuenta": "prueba_cosas_que_pasan",
   "estilo": "cartoon",
   "titulo": "Por qué los tubos largos van en zigzag",
   "escenas": [
@@ -9,10 +9,24 @@
       "props": {
         "titulo": "Visto desde arriba",
         "camino": "horizontal",
-        "lejos": { "icono": "factory" },
+        "lejos": {
+          "icono": "factory"
+        },
         "lineas": [
-          { "forma": "recta", "color": "#3b82f6", "etiqueta": "Recto", "nodos": true, "dibujar": 0.2 },
-          { "forma": "zigzag", "color": "#f59e0b", "etiqueta": "Zigzag", "nodos": true, "dibujar": 1.0 }
+          {
+            "forma": "recta",
+            "color": "#3b82f6",
+            "etiqueta": "Recto",
+            "nodos": true,
+            "dibujar": 0.2
+          },
+          {
+            "forma": "zigzag",
+            "color": "#f59e0b",
+            "etiqueta": "Zigzag",
+            "nodos": true,
+            "dibujar": 1
+          }
         ]
       }
     },
@@ -21,31 +35,111 @@
       "narracion": "Llega el calor del mediodía y el metal *empieza a estirarse*.",
       "props": {
         "camino": "horizontal",
-        "lejos": { "icono": "factory" },
+        "lejos": {
+          "icono": "factory"
+        },
         "lineas": [
-          { "forma": "recta", "color": "#3b82f6", "etiqueta": "Recto", "nodos": true, "dibujar": false },
-          { "forma": "zigzag", "color": "#f59e0b", "etiqueta": "Zigzag", "nodos": true, "dibujar": false }
+          {
+            "forma": "recta",
+            "color": "#3b82f6",
+            "etiqueta": "Recto",
+            "nodos": true,
+            "dibujar": false
+          },
+          {
+            "forma": "zigzag",
+            "color": "#f59e0b",
+            "etiqueta": "Zigzag",
+            "nodos": true,
+            "dibujar": false
+          }
         ],
-        "deformar": { "linea": [0, 1], "en": 1.4, "tipo": "calor" },
-        "insignias": [{ "texto": "CALIENTE", "en": 0.5, "x": 0.5, "y": 0.16, "color": "#ff6b1a" }]
+        "deformar": {
+          "linea": [
+            0,
+            1
+          ],
+          "en": 1.4,
+          "tipo": "calor"
+        },
+        "insignias": [
+          {
+            "texto": "CALIENTE",
+            "en": 0.5,
+            "x": 0.5,
+            "y": 0.16,
+            "color": "#ff6b1a"
+          }
+        ]
       },
-      "sfx": [{ "efecto": "crujido-puerta", "en": 1.4 }, { "efecto": "burbuja", "en": 0.5 }]
+      "sfx": [
+        {
+          "efecto": "crujido-puerta",
+          "en": 1.4
+        },
+        {
+          "efecto": "burbuja",
+          "en": 0.5
+        }
+      ]
     },
     {
       "pieza": "DiagramaCenital",
       "narracion": "El recto se tuerce, pero el zigzag *se encoge y aguanta*.",
       "props": {
         "lineas": [
-          { "forma": "recta", "color": "#3b82f6", "nodos": true, "dibujar": false },
-          { "forma": "zigzag", "color": "#f59e0b", "nodos": true, "dibujar": false }
+          {
+            "forma": "recta",
+            "color": "#3b82f6",
+            "nodos": true,
+            "dibujar": false
+          },
+          {
+            "forma": "zigzag",
+            "color": "#f59e0b",
+            "nodos": true,
+            "dibujar": false
+          }
         ],
-        "deformar": { "linea": [0, 1], "en": 0.2, "tipo": "calor" },
+        "deformar": {
+          "linea": [
+            0,
+            1
+          ],
+          "en": 0.2,
+          "tipo": "calor"
+        },
         "insignias": [
-          { "texto": "SE DOBLA", "en": 1.0, "x": 0.3, "y": 0.18, "color": "#ef4444" },
-          { "texto": "AGUANTA", "en": 1.8, "x": 0.7, "y": 0.18, "color": "#22c55e" }
+          {
+            "texto": "SE DOBLA",
+            "en": 1,
+            "x": 0.3,
+            "y": 0.18,
+            "color": "#ef4444"
+          },
+          {
+            "texto": "AGUANTA",
+            "en": 1.8,
+            "x": 0.7,
+            "y": 0.18,
+            "color": "#22c55e"
+          }
         ]
       },
-      "sfx": [{ "efecto": "crujido-puerta", "en": 0.2 }, { "efecto": "burbuja", "en": 1.0 }, { "efecto": "burbuja", "en": 1.8 }]
+      "sfx": [
+        {
+          "efecto": "crujido-puerta",
+          "en": 0.2
+        },
+        {
+          "efecto": "burbuja",
+          "en": 1
+        },
+        {
+          "efecto": "burbuja",
+          "en": 1.8
+        }
+      ]
     }
   ]
 }

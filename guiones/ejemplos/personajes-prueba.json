@@ -1,14 +1,147 @@
 {
-  "cuenta": "cosas_que_pasan",
+  "cuenta": "prueba_cosas_que_pasan",
   "estilo": "cartoon",
   "titulo": "Qué pasaría si mañana tuvieras 200 de IQ",
   "escenas": [
-    { "pieza": "EscenaPersonajes", "narracion": "¿Qué pasaría si mañana despertaras con *doscientos de IQ*?", "props": { "titulo": "200 de IQ", "personajes": [ { "cabello": "picos", "colorCabello": "#3b2416", "ropa": "#ef4444", "pose": "sorpresa", "expresion": "sorprendido" } ] } },
-    { "pieza": "EscenaPersonajes", "narracion": "Saldrías a la calle y todo te parecería *lentísimo*.", "props": { "personajes": [ { "cabello": "picos", "colorCabello": "#3b2416", "ropa": "#ef4444", "camina": "der", "expresion": "neutral" } ] } },
-    { "pieza": "EscenaPersonajes", "narracion": "Tus amigos te hablarían y tú *ya sabrías* lo que van a decir.", "props": { "personajes": [ { "cabello": "picos", "colorCabello": "#3b2416", "ropa": "#ef4444", "pose": "cruzados", "expresion": "neutral" }, { "cabello": "coleta", "colorCabello": "#a0522d", "ropa": "#22c55e", "piel": "clara", "pose": "saludar", "expresion": "feliz" } ], "globo": { "de": 1, "texto": "¡Hola! ¿Vamos por tacos?" } }, "look": "cartoon" },
-    { "pieza": "EscenaPersonajes", "narracion": "Pero *nadie* entendería tus chistes.", "props": { "look": "vectorial", "personajes": [ { "cabello": "picos", "colorCabello": "#3b2416", "ropa": "#ef4444", "pose": "normal", "expresion": "triste" } ], "titulo": "Nadie te entiende" } },
-    { "pieza": "VinetaComic", "narracion": "En la escuela pasarías *de todo* en un día.", "props": { "vinetas": [ { "texto": "Lunes, 8 a. m.", "personajes": [ { "cabello": "picos", "colorCabello": "#3b2416", "ropa": "#ef4444", "expresion": "feliz" } ], "globo": "Ya terminé el examen." }, { "personajes": [ { "cabello": "calvo", "ropa": "#6b7280", "lentes": true, "pose": "sorpresa", "expresion": "sorprendido" } ], "onomatopeya": "¿¡QUÉ!?" } ] } },
-    { "pieza": "EscenaPersonajes", "narracion": "Y por las noches *mirarías las estrellas* pensando en todo.", "props": { "look": "kurzgesagt", "personajes": [ { "cabello": "picos", "colorCabello": "#3b2416", "ropa": "#ef4444", "pose": "pensar", "expresion": "neutral" } ] } },
-    { "pieza": "EscenaPersonajes", "narracion": "¿Tú lo aceptarías? *Te leo* en los comentarios.", "props": { "personajes": [ { "cabello": "picos", "colorCabello": "#3b2416", "ropa": "#ef4444", "pose": "celebrar", "expresion": "feliz" } ], "titulo": "¿Lo aceptarías?" } }
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "¿Qué pasaría si mañana despertaras con *doscientos de IQ*?",
+      "props": {
+        "titulo": "200 de IQ",
+        "personajes": [
+          {
+            "cabello": "picos",
+            "colorCabello": "#3b2416",
+            "ropa": "#ef4444",
+            "pose": "sorpresa",
+            "expresion": "sorprendido"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Saldrías a la calle y todo te parecería *lentísimo*.",
+      "props": {
+        "personajes": [
+          {
+            "cabello": "picos",
+            "colorCabello": "#3b2416",
+            "ropa": "#ef4444",
+            "camina": "der",
+            "expresion": "neutral"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Tus amigos te hablarían y tú *ya sabrías* lo que van a decir.",
+      "props": {
+        "personajes": [
+          {
+            "cabello": "picos",
+            "colorCabello": "#3b2416",
+            "ropa": "#ef4444",
+            "pose": "cruzados",
+            "expresion": "neutral"
+          },
+          {
+            "cabello": "coleta",
+            "colorCabello": "#a0522d",
+            "ropa": "#22c55e",
+            "piel": "clara",
+            "pose": "saludar",
+            "expresion": "feliz"
+          }
+        ],
+        "globo": {
+          "de": 1,
+          "texto": "¡Hola! ¿Vamos por tacos?"
+        }
+      },
+      "look": "cartoon"
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Pero *nadie* entendería tus chistes.",
+      "props": {
+        "look": "vectorial",
+        "personajes": [
+          {
+            "cabello": "picos",
+            "colorCabello": "#3b2416",
+            "ropa": "#ef4444",
+            "pose": "normal",
+            "expresion": "triste"
+          }
+        ],
+        "titulo": "Nadie te entiende"
+      }
+    },
+    {
+      "pieza": "VinetaComic",
+      "narracion": "En la escuela pasarías *de todo* en un día.",
+      "props": {
+        "vinetas": [
+          {
+            "texto": "Lunes, 8 a. m.",
+            "personajes": [
+              {
+                "cabello": "picos",
+                "colorCabello": "#3b2416",
+                "ropa": "#ef4444",
+                "expresion": "feliz"
+              }
+            ],
+            "globo": "Ya terminé el examen."
+          },
+          {
+            "personajes": [
+              {
+                "cabello": "calvo",
+                "ropa": "#6b7280",
+                "lentes": true,
+                "pose": "sorpresa",
+                "expresion": "sorprendido"
+              }
+            ],
+            "onomatopeya": "¿¡QUÉ!?"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Y por las noches *mirarías las estrellas* pensando en todo.",
+      "props": {
+        "look": "kurzgesagt",
+        "personajes": [
+          {
+            "cabello": "picos",
+            "colorCabello": "#3b2416",
+            "ropa": "#ef4444",
+            "pose": "pensar",
+            "expresion": "neutral"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "¿Tú lo aceptarías? *Te leo* en los comentarios.",
+      "props": {
+        "personajes": [
+          {
+            "cabello": "picos",
+            "colorCabello": "#3b2416",
+            "ropa": "#ef4444",
+            "pose": "celebrar",
+            "expresion": "feliz"
+          }
+        ],
+        "titulo": "¿Lo aceptarías?"
+      }
+    }
   ]
 }

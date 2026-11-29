@@ -1,2310 +1,2310 @@
 {
- "cuenta": "que_pasaria_si",
- "estilo": "monitos",
- "orientacion": "horizontal",
- "subtitulos": false,
- "titulo": "¿Qué pasaría si fueras el único con dinero?",
- "descripcion": "Despiertas y eres la única persona del mundo con dinero. ¿Te harías rico… o el dinero dejaría de servir? Un día a la vez, del lunes al domingo.",
- "hashtags": [
-  "quepasariasi",
-  "dinero",
-  "economia"
- ],
- "escenas": [
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "¿Qué pasaría si despertaras siendo la *única* persona con dinero?",
-   "props": {
-    "fondo": "calle",
-    "plano": "abierto",
-    "titulo": {
-     "arriba": "Lunes a domingo",
-     "texto": "Solo tú tienes dinero",
-     "icono": "dinero",
-     "color": "#ffd23f"
+  "cuenta": "prueba_que_pasaria_si",
+  "estilo": "monitos",
+  "orientacion": "horizontal",
+  "subtitulos": false,
+  "titulo": "¿Qué pasaría si fueras el único con dinero?",
+  "descripcion": "Despiertas y eres la única persona del mundo con dinero. ¿Te harías rico… o el dinero dejaría de servir? Un día a la vez, del lunes al domingo.",
+  "hashtags": [
+    "quepasariasi",
+    "dinero",
+    "economia"
+  ],
+  "escenas": [
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "¿Qué pasaría si despertaras siendo la *única* persona con dinero?",
+      "props": {
+        "fondo": "calle",
+        "plano": "abierto",
+        "titulo": {
+          "arriba": "Lunes a domingo",
+          "texto": "Solo tú tienes dinero",
+          "icono": "dinero",
+          "color": "#ffd23f"
+        },
+        "multitud": 6,
+        "personajes": [
+          {
+            "x": 0.5,
+            "pose": "celebrar",
+            "expresion": "riendo",
+            "ropa": "#f2b632",
+            "escala": 1.15
+          }
+        ],
+        "multitudCara": "confundido"
+      }
     },
-    "multitud": 6,
-    "personajes": [
-     {
-      "x": 0.5,
-      "pose": "celebrar",
-      "expresion": "riendo",
-      "ropa": "#f2b632",
-      "escala": 1.15
-     }
-    ],
-    "multitudCara": "confundido"
-   }
-  },
-  {
-   "pieza": "CapituloYT",
-   "narracion": "Te cuento qué pasa, día por día. Empieza el lunes.",
-   "transicion": "corte",
-   "duracionMinima": 1.8,
-   "props": {
-    "numero": "Lunes",
-    "titulo": "Solo tú tienes dinero"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Tu cartera sigue llena. Y todos los demás… *sin un peso*.",
-   "props": {
-    "fondo": "recamara",
-    "plano": "cerca",
-    "etiqueta": "Lunes · 7:00 AM",
-    "personajes": [
-     {
-      "x": 0.38,
-      "pose": "levantar",
-      "expresion": "feliz",
-      "ropa": "#f2b632",
-      "sostiene": {
-       "icono": "billete",
-       "tamano": 120
+    {
+      "pieza": "CapituloYT",
+      "narracion": "Te cuento qué pasa, día por día. Empieza el lunes.",
+      "transicion": "corte",
+      "duracionMinima": 1.8,
+      "props": {
+        "numero": "Lunes",
+        "titulo": "Solo tú tienes dinero"
       }
-     }
-    ],
-    "letrero": {
-     "texto": "Solo tú",
-     "en": 0.5
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Nadie entiende qué pasó. Los cajeros no dan nada y las tarjetas no pasan.",
-   "props": {
-    "fondo": "calle",
-    "plano": "medio",
-    "etiqueta": "Lunes · Calle",
-    "personajes": [
-     {
-      "x": 0.32,
-      "pose": "brazos",
-      "expresion": "confundido",
-      "ropa": "#3fb6a8",
-      "chongo": true,
-      "sostiene": {
-       "icono": "tarjeta",
-       "tamano": 100
-      }
-     },
-     {
-      "x": 0.52,
-      "pose": "pensar",
-      "expresion": "preocupado",
-      "ropa": "#9b6bd3"
-     }
-    ],
-    "lista": [
-     {
-      "texto": "Cajeros"
-     },
-     {
-      "texto": "Tarjetas"
-     },
-     {
-      "texto": "Alcancías"
-     }
-    ],
-    "marcas": [
-     {
-      "texto": "Rechazada",
-      "x": 0.3,
-      "y": 0.32,
-      "en": 0.3
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Revisas tu cuenta del banco: todo sigue ahí. *Hasta el último peso*.",
-   "props": {
-    "fondo": "recamara",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.4,
-      "pose": "telefono",
-      "expresion": "sorprendido"
-     }
-    ],
-    "letrero": {
-     "texto": "Todo sigue ahí",
-     "en": 0.4
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Prendes la tele. En todos los canales dicen lo mismo: el dinero del mundo *desapareció*.",
-   "props": {
-    "fondo": "sala",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.35,
-      "pose": "brazos",
-      "expresion": "sorprendido"
-     }
-    ],
-    "titulo": {
-     "texto": "Última hora",
-     "icono": "tele",
-     "color": "#ff4fa3"
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Menos el tuyo. Y nadie sabe por qué.",
-   "props": {
-    "fondo": "sala",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "normal",
-      "expresion": "nervioso"
-     }
-    ],
-    "letrero": {
-     "texto": "Menos el tuyo",
-     "en": 0.2
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "En la calle la gente está *rarísima*. Unos se ríen, otros lloran.",
-   "props": {
-    "fondo": "calle",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.15,
-      "pose": "normal",
-      "expresion": "confundido",
-      "escala": 1.1
-     }
-    ],
-    "multitud": 7
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "El señor de los tamales ya no cobra. Solo los *cambia*: un tamal por un huevo.",
-   "props": {
-    "fondo": "calle",
-    "plano": "medio",
-    "personajes": [
-     {
-      "x": 0.38,
-      "ropa": "#f07f3c",
-      "pose": "levantar",
-      "expresion": "feliz",
-      "hablando": true,
-      "sostiene": {
-       "icono": "huevo",
-       "tamano": 90
-      },
-      "nombre": "Don Chuy"
-     },
-     {
-      "ropa": "#f2b632",
-      "x": 0.68,
-      "pose": "pensar",
-      "expresion": "confundido"
-     }
-    ],
-    "letrero": {
-     "texto": "Trueque",
-     "en": 0.5
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Vas a la fonda de *doña Lupe*. Hoy nadie le ha pagado ni un taco.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "medio",
-    "etiqueta": "Lunes · Fonda",
-    "personajes": [
-     {
-      "x": 0.62,
-      "pose": "cruzados",
-      "expresion": "triste",
-      "ropa": "#58b85c",
-      "chongo": true,
-      "nombre": "Doña Lupe"
-     },
-     {
-      "x": 0.3,
-      "pose": "normal",
-      "expresion": "neutral",
-      "ropa": "#f2b632",
-      "camina": "der"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Sacas un billete de *cien pesos*… y casi brinca de gusto.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "x": 0.3,
-      "pose": "levantar",
-      "expresion": "feliz",
-      "ropa": "#f2b632",
-      "sostiene": {
-       "icono": "billete",
-       "tamano": 120
-      }
-     },
-     {
-      "x": 0.72,
-      "pose": "celebrar",
-      "expresion": "riendo",
-      "ropa": "#58b85c",
-      "chongo": true
-     }
-    ],
-    "titulo": {
-     "texto": "$100",
-     "color": "#5ef08a"
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Te da desayuno, comida y cena *gratis* toda la semana. Por un solo billete.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "medio",
-    "personajes": [
-     {
-      "x": 0.3,
-      "pose": "jarras",
-      "expresion": "riendo",
-      "ropa": "#f2b632"
-     },
-     {
-      "x": 0.66,
-      "pose": "senalar",
-      "expresion": "feliz",
-      "ropa": "#58b85c",
-      "chongo": true,
-      "hablando": true
-     }
-    ],
-    "lista": [
-     {
-      "texto": "Desayuno",
-      "marca": "si"
-     },
-     {
-      "texto": "Comida",
-      "marca": "si"
-     },
-     {
-      "texto": "Cena",
-      "marca": "si"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Y ahí lo entiendes: con tu dinero, *todo* es baratísimo.",
-   "props": {
-    "fondo": "calle-tarde",
-    "plano": "abierto",
-    "titulo": {
-     "texto": "Todo baratísimo",
-     "icono": "etiqueta",
-     "color": "#45e0d0"
     },
-    "personajes": [
-     {
-      "x": 0.5,
-      "pose": "celebrar",
-      "expresion": "riendo",
-      "ropa": "#f2b632",
-      "escala": 1.15
-     }
-    ],
-    "marcas": [
-     {
-      "texto": "$1",
-      "x": 0.2,
-      "y": 0.42
-     },
-     {
-      "texto": "$2",
-      "x": 0.42,
-      "y": 0.36
-     },
-     {
-      "texto": "$1",
-      "x": 0.68,
-      "y": 0.4
-     },
-     {
-      "texto": "$3",
-      "x": 0.86,
-      "y": 0.35
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Para festejar, invitas a cenar a *toda la colonia*. Te cuesta diez pesos.",
-   "props": {
-    "fondo": "fonda-noche",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.5,
-      "pose": "celebrar",
-      "expresion": "riendo",
-      "escala": 1.1
-     }
-    ],
-    "multitud": 8,
-    "titulo": {
-     "texto": "Cena para todos · $10",
-     "icono": "taco",
-     "color": "#5ef08a"
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Tu cartera sigue llena. Y todos los demás… *sin un peso*.",
+      "props": {
+        "fondo": "recamara",
+        "plano": "cerca",
+        "etiqueta": "Lunes · 7:00 AM",
+        "personajes": [
+          {
+            "x": 0.38,
+            "pose": "levantar",
+            "expresion": "feliz",
+            "ropa": "#f2b632",
+            "sostiene": {
+              "icono": "billete",
+              "tamano": 120
+            }
+          }
+        ],
+        "letrero": {
+          "texto": "Solo tú",
+          "en": 0.5
+        }
+      }
     },
-    "hora": "noche"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Todos te aplauden. Te dicen *patrón*. Te sientes famoso.",
-   "props": {
-    "fondo": "fonda-noche",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.4,
-      "pose": "jarras",
-      "expresion": "riendo"
-     },
-     {
-      "ropa": "#5b8def",
-      "gorra": "#f07f3c",
-      "x": 0.68,
-      "pose": "celebrar",
-      "expresion": "riendo",
-      "nombre": "Iván"
-     }
-    ],
-    "letrero": {
-     "texto": "¡Patrón!",
-     "en": 0.4
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Nadie entiende qué pasó. Los cajeros no dan nada y las tarjetas no pasan.",
+      "props": {
+        "fondo": "calle",
+        "plano": "medio",
+        "etiqueta": "Lunes · Calle",
+        "personajes": [
+          {
+            "x": 0.32,
+            "pose": "brazos",
+            "expresion": "confundido",
+            "ropa": "#3fb6a8",
+            "chongo": true,
+            "sostiene": {
+              "icono": "tarjeta",
+              "tamano": 100
+            }
+          },
+          {
+            "x": 0.52,
+            "pose": "pensar",
+            "expresion": "preocupado",
+            "ropa": "#9b6bd3"
+          }
+        ],
+        "lista": [
+          {
+            "texto": "Cajeros"
+          },
+          {
+            "texto": "Tarjetas"
+          },
+          {
+            "texto": "Alcancías"
+          }
+        ],
+        "marcas": [
+          {
+            "texto": "Rechazada",
+            "x": 0.3,
+            "y": 0.32,
+            "en": 0.3
+          }
+        ]
+      }
     },
-    "hora": "noche"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Pero esa noche… alguien llega a tu casa.",
-   "props": {
-    "fondo": "sala-noche",
-    "plano": "medio",
-    "etiqueta": "Lunes · Noche",
-    "hora": "noche",
-    "personajes": [
-     {
-      "x": 0.42,
-      "pose": "normal",
-      "expresion": "nervioso",
-      "ropa": "#f2b632"
-     }
-    ],
-    "letrero": {
-     "texto": "Toc toc",
-     "en": 0.4
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Es *tu jefe*. Quiere que le prestes para pagarle a toda la oficina.",
-   "props": {
-    "fondo": "sala-noche",
-    "plano": "medio",
-    "hora": "noche",
-    "personajes": [
-     {
-      "x": 0.3,
-      "pose": "brazos",
-      "expresion": "sorprendido",
-      "ropa": "#f2b632"
-     },
-     {
-      "x": 0.66,
-      "pose": "senalar",
-      "expresion": "nervioso",
-      "vestido": "traje",
-      "corbata": "#e85d75",
-      "hablando": true,
-      "nombre": "Tu jefe",
-      "camina": "izq"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Si le prestas, tu dinero ya no sería *solo tuyo*. Y si no… mañana nadie trabaja.",
-   "props": {
-    "fondo": "sala-noche",
-    "plano": "cerca",
-    "hora": "noche",
-    "personajes": [
-     {
-      "x": 0.4,
-      "pose": "pensar",
-      "expresion": "preocupado",
-      "ropa": "#f2b632"
-     }
-    ],
-    "letrero": {
-     "texto": "¿Le prestas?",
-     "en": 0.25
-    }
-   }
-  },
-  {
-   "pieza": "CapituloYT",
-   "narracion": "Llega el martes.",
-   "transicion": "corte",
-   "duracionMinima": 1.8,
-   "props": {
-    "numero": "Martes",
-    "titulo": "Rebajas"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Martes en la mañana. Afuera de tu casa hay una *fila*.",
-   "props": {
-    "fondo": "calle",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.15,
-      "pose": "brazos",
-      "expresion": "sorprendido",
-      "escala": 1.1
-     }
-    ],
-    "multitud": 8,
-    "etiqueta": "Martes · 8:00 AM"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Todos quieren venderte algo. Lo que sea, con tal de tener *un billete*.",
-   "props": {
-    "fondo": "calle",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.25,
-      "expresion": "confundido"
-     },
-     {
-      "ropa": "#5b8def",
-      "gorra": "#f07f3c",
-      "x": 0.55,
-      "pose": "senalar",
-      "expresion": "riendo",
-      "hablando": true,
-      "nombre": "Iván"
-     }
-    ],
-    "lista": [
-     {
-      "texto": "Su coche"
-     },
-     {
-      "texto": "Su casa"
-     },
-     {
-      "texto": "Su perro"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Iván te ofrece su coche… por *cincuenta pesos*.",
-   "props": {
-    "fondo": "calle",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#5b8def",
-      "gorra": "#f07f3c",
-      "x": 0.42,
-      "pose": "levantar",
-      "expresion": "nervioso",
-      "hablando": true,
-      "sostiene": {
-       "icono": "carro",
-       "tamano": 130
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Revisas tu cuenta del banco: todo sigue ahí. *Hasta el último peso*.",
+      "props": {
+        "fondo": "recamara",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.4,
+            "pose": "telefono",
+            "expresion": "sorprendido"
+          }
+        ],
+        "letrero": {
+          "texto": "Todo sigue ahí",
+          "en": 0.4
+        }
       }
-     }
-    ],
-    "letrero": {
-     "texto": "$50",
-     "en": 0.4
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Y no es el único. La panadería, la tienda, la fonda… *todos* bajan sus precios.",
-   "props": {
-    "fondo": "calle-tarde",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.5,
-      "pose": "jarras",
-      "expresion": "riendo",
-      "escala": 1.1
-     }
-    ],
-    "marcas": [
-     {
-      "texto": "-90%",
-      "x": 0.18,
-      "y": 0.42
-     },
-     {
-      "texto": "-95%",
-      "x": 0.4,
-      "y": 0.36
-     },
-     {
-      "texto": "-99%",
-      "x": 0.7,
-      "y": 0.4
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Al mediodía ya eres dueño de *la calle entera*. Te costó cuatrocientos pesos.",
-   "props": {
-    "fondo": "calle",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.5,
-      "pose": "celebrar",
-      "expresion": "riendo",
-      "escala": 1.1
-     }
-    ],
-    "titulo": {
-     "texto": "La calle entera · $400",
-     "icono": "casa",
-     "color": "#ffd23f"
     },
-    "marcas": [
-     {
-      "texto": "Vendido",
-      "x": 0.14,
-      "y": 0.4
-     },
-     {
-      "texto": "Vendido",
-      "x": 0.36,
-      "y": 0.34
-     },
-     {
-      "texto": "Vendido",
-      "x": 0.6,
-      "y": 0.4
-     },
-     {
-      "texto": "Vendido",
-      "x": 0.84,
-      "y": 0.35
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Te preguntan por qué tú sí tienes dinero. Inventas que ganaste la lotería.",
-   "props": {
-    "fondo": "calle",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.35,
-      "pose": "brazos",
-      "expresion": "nervioso",
-      "hablando": true
-     },
-     {
-      "ropa": "#5b8def",
-      "gorra": "#f07f3c",
-      "x": 0.65,
-      "pose": "cruzados",
-      "expresion": "confundido"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Nadie te cree. Pero a nadie le importa: solo quieren *tus billetes*.",
-   "props": {
-    "fondo": "calle",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#5b8def",
-      "gorra": "#f07f3c",
-      "x": 0.42,
-      "pose": "senalar",
-      "expresion": "riendo",
-      "hablando": true
-     }
-    ],
-    "letrero": {
-     "texto": "Tus billetes",
-     "en": 0.4
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Compras la tienda de la esquina con *un billete de veinte*.",
-   "props": {
-    "fondo": "calle-tarde",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.4,
-      "pose": "levantar",
-      "expresion": "feliz",
-      "sostiene": {
-       "icono": "billete",
-       "tamano": 110
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Prendes la tele. En todos los canales dicen lo mismo: el dinero del mundo *desapareció*.",
+      "props": {
+        "fondo": "sala",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.35,
+            "pose": "brazos",
+            "expresion": "sorprendido"
+          }
+        ],
+        "titulo": {
+          "texto": "Última hora",
+          "icono": "tele",
+          "color": "#ff4fa3"
+        }
       }
-     }
-    ],
-    "titulo": {
-     "texto": "Tienda · $20",
-     "icono": "tienda",
-     "color": "#5ef08a"
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "La panadería, por *treinta*. Y te regalan el pan de la semana.",
-   "props": {
-    "fondo": "calle-tarde",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.4,
-      "pose": "levantar",
-      "expresion": "riendo",
-      "sostiene": {
-       "icono": "pan",
-       "tamano": 110
-      }
-     }
-    ],
-    "titulo": {
-     "texto": "Panadería · $30",
-     "icono": "pan",
-     "color": "#5ef08a"
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Tu mamá te llama: \"¿Es cierto que compraste la calle?\"",
-   "props": {
-    "fondo": "sala",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "telefono",
-      "expresion": "riendo",
-      "hablando": true
-     }
-    ],
-    "letrero": {
-     "texto": "¿Es cierto?",
-     "en": 0.3
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "En la tarde te llama alguien del *banco*. Quieren que les prestes a ellos.",
-   "props": {
-    "fondo": "sala",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "telefono",
-      "expresion": "sorprendido"
-     }
-    ],
-    "titulo": {
-     "texto": "El banco",
-     "icono": "banco",
-     "color": "#45e0d0"
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "El banco, pidiéndote prestado *a ti*. Te ríes y les cuelgas.",
-   "props": {
-    "fondo": "sala",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "telefono",
-      "expresion": "riendo"
-     }
-    ],
-    "letrero": {
-     "texto": "A ti",
-     "en": 0.3
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Te sientes *el rey del mundo*.",
-   "props": {
-    "fondo": "calle",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "cruzados",
-      "expresion": "feliz"
-     }
-    ],
-    "letrero": {
-     "texto": "Rey del mundo",
-     "en": 0.3
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Pero en la noche pasa algo que no esperabas.",
-   "props": {
-    "fondo": "calle-noche",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.45,
-      "pose": "normal",
-      "expresion": "preocupado"
-     }
-    ],
-    "etiqueta": "Martes · Noche",
-    "hora": "noche"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Doña Lupe usa *tu billete* para pagarle al que le vende las tortillas.",
-   "props": {
-    "fondo": "fonda-noche",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#58b85c",
-      "chongo": true,
-      "x": 0.35,
-      "pose": "levantar",
-      "expresion": "feliz",
-      "sostiene": {
-       "icono": "billete",
-       "tamano": 110
-      }
-     },
-     {
-      "x": 0.68,
-      "ropa": "#f07f3c",
-      "pose": "brazos",
-      "expresion": "sorprendido",
-      "nombre": "El tortillero"
-     }
-    ],
-    "hora": "noche"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Y el tortillero se lo da a su hermana. Y ella, al de la gasolina.",
-   "props": {
-    "fondo": "calle-noche",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "x": 0.25,
-      "ropa": "#f07f3c",
-      "pose": "senalar",
-      "camina": "der"
-     },
-     {
-      "x": 0.55,
-      "ropa": "#e85d75",
-      "chongo": true,
-      "pose": "levantar",
-      "expresion": "feliz"
-     },
-     {
-      "x": 0.8,
-      "ropa": "#9b6bd3",
-      "pose": "brazos",
-      "expresion": "sorprendido"
-     }
-    ],
-    "hora": "noche"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Tu dinero ya no es *solo tuyo*. Ahora anda dando vueltas.",
-   "props": {
-    "fondo": "calle-noche",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.4,
-      "pose": "pensar",
-      "expresion": "confundido"
-     }
-    ],
-    "letrero": {
-     "texto": "Da vueltas",
-     "en": 0.3
     },
-    "hora": "noche"
-   }
-  },
-  {
-   "pieza": "CapituloYT",
-   "narracion": "Llega el miércoles.",
-   "transicion": "corte",
-   "duracionMinima": 1.8,
-   "props": {
-    "numero": "Miércoles",
-    "titulo": "Todo sube"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Miércoles. Vas por tu desayuno gratis a la fonda.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.3,
-      "camina": "der",
-      "expresion": "feliz"
-     },
-     {
-      "ropa": "#58b85c",
-      "chongo": true,
-      "x": 0.68,
-      "pose": "cruzados",
-      "expresion": "enojado"
-     }
-    ],
-    "etiqueta": "Miércoles · Fonda"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Pero doña Lupe ya no te quiere fiar. Ahora el desayuno cuesta *veinte pesos*.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#58b85c",
-      "chongo": true,
-      "x": 0.55,
-      "pose": "senalar",
-      "expresion": "enojado",
-      "hablando": true
-     }
-    ],
-    "titulo": {
-     "texto": "Desayuno · $20",
-     "color": "#ff6fb5"
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Ayer costaba *uno*. ¿Qué pasó?",
-   "props": {
-    "fondo": "fonda",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "brazos",
-      "expresion": "sorprendido"
-     }
-    ],
-    "letrero": {
-     "texto": "Ayer: $1",
-     "en": 0.2
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Pasó que ya hay más billetes dando vueltas… y la misma cantidad de comida.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.3,
-      "pose": "pensar",
-      "expresion": "preocupado"
-     },
-     {
-      "ropa": "#58b85c",
-      "chongo": true,
-      "x": 0.66,
-      "pose": "jarras",
-      "expresion": "neutral"
-     }
-    ],
-    "lista": [
-     {
-      "texto": "Más billetes",
-      "marca": "si"
-     },
-     {
-      "texto": "Más comida"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Cuando hay más dinero pero no más cosas, las cosas *suben de precio*.",
-   "props": {
-    "fondo": "calle-tarde",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.5,
-      "pose": "brazos",
-      "expresion": "confundido",
-      "escala": 1.1
-     }
-    ],
-    "titulo": {
-     "texto": "Inflación",
-     "icono": "grafica",
-     "color": "#ff6fb5"
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "En la tienda que compraste ayer, los precios también subieron.",
-   "props": {
-    "fondo": "calle",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.45,
-      "pose": "brazos",
-      "expresion": "confundido"
-     }
-    ],
-    "marcas": [
-     {
-      "texto": "$5",
-      "x": 0.2,
-      "y": 0.42
-     },
-     {
-      "texto": "$12",
-      "x": 0.45,
-      "y": 0.36
-     },
-     {
-      "texto": "$30",
-      "x": 0.75,
-      "y": 0.4
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Tus empleados te piden *aumento*. Dicen que ya no les alcanza.",
-   "props": {
-    "fondo": "calle",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#5b8def",
-      "gorra": "#f07f3c",
-      "x": 0.6,
-      "pose": "senalar",
-      "expresion": "enojado",
-      "hablando": true
-     },
-     {
-      "ropa": "#f2b632",
-      "x": 0.3,
-      "pose": "brazos",
-      "expresion": "sorprendido"
-     }
-    ],
-    "lista": [
-     {
-      "texto": "Aumento",
-      "marca": "si"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Doña Lupe ya sube el precio dos veces al día: mañana y tarde.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#58b85c",
-      "chongo": true,
-      "x": 0.55,
-      "pose": "senalar",
-      "expresion": "neutral",
-      "hablando": true
-     }
-    ],
-    "lista": [
-     {
-      "texto": "Mañana: $20",
-      "marca": "si"
-     },
-     {
-      "texto": "Tarde: $35",
-      "marca": "si"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Y la gente empieza a gastar rápido, antes de que todo cueste *más*.",
-   "props": {
-    "fondo": "calle",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.15,
-      "pose": "brazos",
-      "expresion": "confundido",
-      "escala": 1.1
-     }
-    ],
-    "multitud": 8,
-    "letrero": {
-     "texto": "¡Rápido!",
-     "en": 0.4
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Les subes el sueldo. Y al día siguiente… todo vuelve a *subir*.",
-   "props": {
-    "fondo": "calle-tarde",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "pensar",
-      "expresion": "preocupado"
-     }
-    ],
-    "letrero": {
-     "texto": "Otra vez",
-     "en": 0.4
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Tu montaña de billetes se está haciendo *chiquita*. Sin que gastes nada.",
-   "props": {
-    "fondo": "sala",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.4,
-      "pose": "levantar",
-      "expresion": "triste",
-      "sostiene": {
-       "icono": "dinero",
-       "tamano": 100
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Menos el tuyo. Y nadie sabe por qué.",
+      "props": {
+        "fondo": "sala",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "normal",
+            "expresion": "nervioso"
+          }
+        ],
+        "letrero": {
+          "texto": "Menos el tuyo",
+          "en": 0.2
+        }
       }
-     }
-    ],
-    "letrero": {
-     "texto": "Más chiquita",
-     "en": 0.4
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "A eso le dicen *inflación*. Y acaba de empezar.",
-   "props": {
-    "fondo": "calle-tarde",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "normal",
-      "expresion": "nervioso"
-     }
-    ],
-    "letrero": {
-     "texto": "Apenas empieza",
-     "en": 0.3
-    }
-   }
-  },
-  {
-   "pieza": "CapituloYT",
-   "narracion": "Pero… ¿esto es posible?",
-   "transicion": "corte",
-   "duracionMinima": 1.8,
-   "props": {
-    "numero": "¿Es posible?",
-    "titulo": "Piedras y panes"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "¿Esto podría pasar de verdad? Más de lo que crees.",
-   "props": {
-    "fondo": "sala",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "pensar",
-      "expresion": "confundido"
-     }
-    ],
-    "etiqueta": "¿Es posible?"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "En la isla de *Yap*, en el Pacífico, el dinero eran piedras gigantes con hoyo.",
-   "props": {
-    "fondo": "parque",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.5,
-      "pose": "senalar",
-      "expresion": "sorprendido",
-      "escala": 1.1
-     }
-    ],
-    "titulo": {
-     "texto": "Isla de Yap",
-     "icono": "isla",
-     "color": "#45e0d0"
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Algunas pesaban hasta *cuatro toneladas*. Nadie las movía; todos sabían de quién eran.",
-   "props": {
-    "fondo": "parque",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.35,
-      "pose": "brazos",
-      "expresion": "sorprendido"
-     }
-    ],
-    "lista": [
-     {
-      "texto": "Hasta 4 toneladas",
-      "marca": "si"
-     },
-     {
-      "texto": "Nadie las movía",
-      "marca": "si"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Valían porque *todos estaban de acuerdo* en que valían. Igual que tus billetes.",
-   "props": {
-    "fondo": "parque-tarde",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "levantar",
-      "expresion": "feliz",
-      "sostiene": {
-       "icono": "billete",
-       "tamano": 120
-      }
-     }
-    ],
-    "letrero": {
-     "texto": "Es un acuerdo",
-     "en": 0.35
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Y cuando ese acuerdo se rompe… pasa lo de *Alemania en 1923*.",
-   "props": {
-    "fondo": "calle-noche",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.5,
-      "pose": "normal",
-      "expresion": "preocupado",
-      "escala": 1.1
-     }
-    ],
-    "titulo": {
-     "texto": "Alemania · 1923",
-     "icono": "calendario",
-     "color": "#ff6fb5"
     },
-    "hora": "noche"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Un pan que a finales de 1922 costaba unos *160 marcos*…",
-   "props": {
-    "fondo": "fonda-noche",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.4,
-      "pose": "levantar",
-      "expresion": "neutral",
-      "sostiene": {
-       "icono": "pan",
-       "tamano": 110
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "En la calle la gente está *rarísima*. Unos se ríen, otros lloran.",
+      "props": {
+        "fondo": "calle",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.15,
+            "pose": "normal",
+            "expresion": "confundido",
+            "escala": 1.1
+          }
+        ],
+        "multitud": 7
       }
-     }
-    ],
-    "titulo": {
-     "texto": "160 marcos",
-     "color": "#5ef08a"
     },
-    "hora": "noche"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "…a finales de 1923 costaba *200 mil millones*.",
-   "props": {
-    "fondo": "fonda-noche",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "brazos",
-      "expresion": "sorprendido"
-     }
-    ],
-    "titulo": {
-     "texto": "200,000,000,000 marcos",
-     "color": "#ff4fa3"
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "El señor de los tamales ya no cobra. Solo los *cambia*: un tamal por un huevo.",
+      "props": {
+        "fondo": "calle",
+        "plano": "medio",
+        "personajes": [
+          {
+            "x": 0.38,
+            "ropa": "#f07f3c",
+            "pose": "levantar",
+            "expresion": "feliz",
+            "hablando": true,
+            "sostiene": {
+              "icono": "huevo",
+              "tamano": 90
+            },
+            "nombre": "Don Chuy"
+          },
+          {
+            "ropa": "#f2b632",
+            "x": 0.68,
+            "pose": "pensar",
+            "expresion": "confundido"
+          }
+        ],
+        "letrero": {
+          "texto": "Trueque",
+          "en": 0.5
+        }
+      }
     },
-    "hora": "noche"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Así que sí: el dinero solo sirve mientras *otros lo acepten*.",
-   "props": {
-    "fondo": "sala",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "cruzados",
-      "expresion": "neutral"
-     }
-    ],
-    "letrero": {
-     "texto": "Si otros lo aceptan",
-     "en": 0.3
-    }
-   }
-  },
-  {
-   "pieza": "CapituloYT",
-   "narracion": "Llega el jueves.",
-   "transicion": "corte",
-   "duracionMinima": 1.8,
-   "props": {
-    "numero": "Jueves",
-    "titulo": "Tiendas vacías"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Jueves. Eres dueño de toda la calle… y *nadie* quiere trabajar.",
-   "props": {
-    "fondo": "calle",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.5,
-      "pose": "brazos",
-      "expresion": "preocupado",
-      "escala": 1.1
-     }
-    ],
-    "etiqueta": "Jueves",
-    "marcas": [
-     {
-      "texto": "Cerrado",
-      "x": 0.2,
-      "y": 0.42,
-      "color": "#ff4fa3"
-     },
-     {
-      "texto": "Cerrado",
-      "x": 0.45,
-      "y": 0.36,
-      "color": "#ff4fa3"
-     },
-     {
-      "texto": "Cerrado",
-      "x": 0.75,
-      "y": 0.4,
-      "color": "#ff4fa3"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "¿Para qué? Con lo que les pagaste, ya tienen para vivir *meses*.",
-   "props": {
-    "fondo": "calle",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#5b8def",
-      "gorra": "#f07f3c",
-      "x": 0.35,
-      "pose": "cruzados",
-      "expresion": "riendo",
-      "hablando": true
-     },
-     {
-      "x": 0.62,
-      "ropa": "#e85d75",
-      "chongo": true,
-      "pose": "jarras",
-      "expresion": "feliz"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "La panadería no abre. La fonda no abre. Tú tienes tiendas… *vacías*.",
-   "props": {
-    "fondo": "calle-tarde",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.45,
-      "pose": "normal",
-      "expresion": "triste"
-     }
-    ],
-    "lista": [
-     {
-      "texto": "Panadería"
-     },
-     {
-      "texto": "Fonda"
-     },
-     {
-      "texto": "Tienda"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Intentas abrir la panadería tú solo. No sabes hacer pan.",
-   "props": {
-    "fondo": "cocina",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.4,
-      "pose": "brazos",
-      "expresion": "confundido"
-     }
-    ],
-    "etiqueta": "Jueves · Panadería"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Se te quema todo. Y la cocina se llena de *humo*.",
-   "props": {
-    "fondo": "cocina",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "normal",
-      "expresion": "nervioso"
-     }
-    ],
-    "letrero": {
-     "texto": "¡Humo!",
-     "en": 0.3
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Le pagas a alguien para que te enseñe. Te pide *diez mil pesos* por una hora.",
-   "props": {
-    "fondo": "cocina",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.3,
-      "pose": "brazos",
-      "expresion": "sorprendido"
-     },
-     {
-      "x": 0.66,
-      "ropa": "#e85d75",
-      "chongo": true,
-      "pose": "jarras",
-      "expresion": "feliz",
-      "hablando": true,
-      "nombre": "La panadera"
-     }
-    ],
-    "titulo": {
-     "texto": "1 hora · $10,000",
-     "color": "#ff6fb5"
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Hace una semana, eso era el sueldo de *dos meses*.",
-   "props": {
-    "fondo": "cocina",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "pensar",
-      "expresion": "preocupado"
-     }
-    ],
-    "letrero": {
-     "texto": "Dos meses",
-     "en": 0.3
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Y te das cuenta de algo: una tienda sin gente que trabaje… *no vale nada*.",
-   "props": {
-    "fondo": "calle-tarde",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "pensar",
-      "expresion": "preocupado"
-     }
-    ],
-    "letrero": {
-     "texto": "No vale nada",
-     "en": 0.35
-    }
-   }
-  },
-  {
-   "pieza": "CapituloYT",
-   "narracion": "Llega el viernes.",
-   "transicion": "corte",
-   "duracionMinima": 1.8,
-   "props": {
-    "numero": "Viernes",
-    "titulo": "La subasta"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Viernes. Tienes hambre. Y por primera vez, el que *pide* eres tú.",
-   "props": {
-    "fondo": "calle",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "brazos",
-      "expresion": "triste"
-     }
-    ],
-    "etiqueta": "Viernes"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Llevas una mochila llena de billetes. Ya ni la cierras.",
-   "props": {
-    "fondo": "calle",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.4,
-      "pose": "normal",
-      "expresion": "triste",
-      "sostiene": {
-       "icono": "mochila",
-       "tamano": 110
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Vas a la fonda de *doña Lupe*. Hoy nadie le ha pagado ni un taco.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "medio",
+        "etiqueta": "Lunes · Fonda",
+        "personajes": [
+          {
+            "x": 0.62,
+            "pose": "cruzados",
+            "expresion": "triste",
+            "ropa": "#58b85c",
+            "chongo": true,
+            "nombre": "Doña Lupe"
+          },
+          {
+            "x": 0.3,
+            "pose": "normal",
+            "expresion": "neutral",
+            "ropa": "#f2b632",
+            "camina": "der"
+          }
+        ]
       }
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Los niños juegan con tus billetes como si fueran *papelitos*.",
-   "props": {
-    "fondo": "parque",
-    "plano": "medio",
-    "personajes": [
-     {
-      "x": 0.35,
-      "ropa": "#5b8def",
-      "escala": 0.7,
-      "pose": "celebrar",
-      "expresion": "riendo"
-     },
-     {
-      "x": 0.6,
-      "ropa": "#e85d75",
-      "chongo": true,
-      "escala": 0.7,
-      "pose": "celebrar",
-      "expresion": "riendo"
-     }
-    ],
-    "letrero": {
-     "texto": "Papelitos",
-     "en": 0.4
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Ves a tu jefe del lunes. Ahora él está *feliz*.",
-   "props": {
-    "fondo": "calle",
-    "plano": "medio",
-    "personajes": [
-     {
-      "vestido": "traje",
-      "corbata": "#e85d75",
-      "x": 0.6,
-      "pose": "jarras",
-      "expresion": "riendo"
-     },
-     {
-      "ropa": "#f2b632",
-      "x": 0.3,
-      "pose": "normal",
-      "expresion": "confundido"
-     }
-    ],
-    "etiqueta": "Viernes · Calle"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Ya no tiene dinero. Pero tiene un *huerto* lleno de jitomates.",
-   "props": {
-    "fondo": "parque",
-    "plano": "medio",
-    "personajes": [
-     {
-      "vestido": "traje",
-      "corbata": "#e85d75",
-      "x": 0.45,
-      "pose": "levantar",
-      "expresion": "riendo",
-      "hablando": true,
-      "sostiene": {
-       "icono": "jitomate",
-       "tamano": 100
-      }
-     }
-    ],
-    "letrero": {
-     "texto": "Un huerto",
-     "en": 0.4
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Y todos le quieren cambiar algo por jitomates. *Él* es el rico ahora.",
-   "props": {
-    "fondo": "parque",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "vestido": "traje",
-      "corbata": "#e85d75",
-      "x": 0.5,
-      "pose": "celebrar",
-      "expresion": "riendo",
-      "escala": 1.1
-     }
-    ],
-    "multitud": 6,
-    "titulo": {
-     "texto": "El nuevo rico",
-     "icono": "jitomate",
-     "color": "#ff6fb5"
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Iván organiza una subasta: el que dé más, se lleva el *último pan* del pueblo.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "ropa": "#5b8def",
-      "gorra": "#f07f3c",
-      "x": 0.5,
-      "pose": "levantar",
-      "expresion": "riendo",
-      "hablando": true,
-      "nombre": "Iván",
-      "sostiene": {
-       "icono": "pan",
-       "tamano": 120
-      }
-     }
-    ],
-    "multitud": 7,
-    "titulo": {
-     "texto": "Subasta",
-     "icono": "martillo",
-     "color": "#ffd23f"
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Tú ofreces *mil pesos*. Alguien dos mil. Otro, cinco mil.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.3,
-      "pose": "levantar",
-      "expresion": "nervioso"
-     },
-     {
-      "x": 0.65,
-      "ropa": "#9b6bd3",
-      "pose": "levantar",
-      "expresion": "riendo"
-     }
-    ],
-    "lista": [
-     {
-      "texto": "$1,000",
-      "marca": "si"
-     },
-     {
-      "texto": "$2,000",
-      "marca": "si"
-     },
-     {
-      "texto": "$5,000",
-      "marca": "si"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Los billetes que tú regalaste… ahora *compiten contra ti*.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "brazos",
-      "expresion": "enojado"
-     }
-    ],
-    "letrero": {
-     "texto": "Contra ti",
-     "en": 0.35
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Al final, el pan se lo lleva *doña Lupe*. Con tu billete de cien del lunes.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#58b85c",
-      "chongo": true,
-      "x": 0.6,
-      "pose": "celebrar",
-      "expresion": "riendo"
-     },
-     {
-      "ropa": "#f2b632",
-      "x": 0.3,
-      "pose": "normal",
-      "expresion": "triste"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "CapituloYT",
-   "narracion": "Llega el sábado.",
-   "transicion": "corte",
-   "duracionMinima": 1.8,
-   "props": {
-    "numero": "Sábado",
-    "titulo": "Regalarlo todo"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Sábado. Tienes una idea loca: *regalar* todo tu dinero.",
-   "props": {
-    "fondo": "sala",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "senalar",
-      "expresion": "feliz"
-     }
-    ],
-    "etiqueta": "Sábado"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Pones una mesa en la calle y repartes billetes a quien pase.",
-   "props": {
-    "fondo": "calle-tarde",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.5,
-      "pose": "levantar",
-      "expresion": "riendo",
-      "escala": 1.1,
-      "sostiene": {
-       "icono": "dinero",
-       "tamano": 110
-      }
-     }
-    ],
-    "multitud": 8,
-    "titulo": {
-     "texto": "Gratis",
-     "icono": "regalo",
-     "color": "#5ef08a"
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Pero ya nadie se emociona. Todos tienen billetes. Y *nadie* tiene pan.",
-   "props": {
-    "fondo": "calle-tarde",
-    "plano": "medio",
-    "personajes": [
-     {
-      "x": 0.3,
-      "ropa": "#e85d75",
-      "chongo": true,
-      "pose": "brazos",
-      "expresion": "triste"
-     },
-     {
-      "ropa": "#5b8def",
-      "gorra": "#f07f3c",
-      "x": 0.6,
-      "pose": "cruzados",
-      "expresion": "enojado"
-     }
-    ],
-    "lista": [
-     {
-      "texto": "Billetes",
-      "marca": "si"
-     },
-     {
-      "texto": "Pan"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Alguien usa tus billetes para *prender el anafre*.",
-   "props": {
-    "fondo": "calle-noche",
-    "plano": "medio",
-    "personajes": [
-     {
-      "x": 0.45,
-      "ropa": "#f07f3c",
-      "pose": "levantar",
-      "expresion": "neutral",
-      "sostiene": {
-       "icono": "fuego",
-       "tamano": 100
-      }
-     }
-    ],
-    "letrero": {
-     "texto": "Para el fuego",
-     "en": 0.4
     },
-    "hora": "noche"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Te sientas en la banqueta y piensas en el lunes. *Todo parecía tan fácil*.",
-   "props": {
-    "fondo": "calle-noche",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "pensar",
-      "expresion": "triste"
-     }
-    ],
-    "letrero": {
-     "texto": "Tan fácil",
-     "en": 0.35
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Sacas un billete de *cien pesos*… y casi brinca de gusto.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "x": 0.3,
+            "pose": "levantar",
+            "expresion": "feliz",
+            "ropa": "#f2b632",
+            "sostiene": {
+              "icono": "billete",
+              "tamano": 120
+            }
+          },
+          {
+            "x": 0.72,
+            "pose": "celebrar",
+            "expresion": "riendo",
+            "ropa": "#58b85c",
+            "chongo": true
+          }
+        ],
+        "titulo": {
+          "texto": "$100",
+          "color": "#5ef08a"
+        }
+      }
     },
-    "hora": "noche"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Tu montaña de billetes ya no sirve ni para comprar *un chicle*.",
-   "props": {
-    "fondo": "sala-noche",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "brazos",
-      "expresion": "triste",
-      "sostiene": {
-       "icono": "dinero",
-       "tamano": 100
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Te da desayuno, comida y cena *gratis* toda la semana. Por un solo billete.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "medio",
+        "personajes": [
+          {
+            "x": 0.3,
+            "pose": "jarras",
+            "expresion": "riendo",
+            "ropa": "#f2b632"
+          },
+          {
+            "x": 0.66,
+            "pose": "senalar",
+            "expresion": "feliz",
+            "ropa": "#58b85c",
+            "chongo": true,
+            "hablando": true
+          }
+        ],
+        "lista": [
+          {
+            "texto": "Desayuno",
+            "marca": "si"
+          },
+          {
+            "texto": "Comida",
+            "marca": "si"
+          },
+          {
+            "texto": "Cena",
+            "marca": "si"
+          }
+        ]
       }
-     }
-    ],
-    "letrero": {
-     "texto": "Ni un chicle",
-     "en": 0.4
     },
-    "hora": "noche"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "El problema nunca fue el dinero. Era que *nadie hacía nada*.",
-   "props": {
-    "fondo": "calle-tarde",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "pensar",
-      "expresion": "preocupado"
-     }
-    ],
-    "letrero": {
-     "texto": "Nadie hacía nada",
-     "en": 0.35
-    }
-   }
-  },
-  {
-   "pieza": "CapituloYT",
-   "narracion": "Llega el domingo.",
-   "transicion": "corte",
-   "duracionMinima": 1.8,
-   "props": {
-    "numero": "Domingo",
-    "titulo": "Manos a la obra"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Domingo. Doña Lupe abre otra vez la fonda. Y te pide *ayuda*.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#58b85c",
-      "chongo": true,
-      "x": 0.62,
-      "pose": "senalar",
-      "expresion": "feliz",
-      "hablando": true
-     },
-     {
-      "ropa": "#f2b632",
-      "x": 0.3,
-      "pose": "normal",
-      "expresion": "sorprendido"
-     }
-    ],
-    "etiqueta": "Domingo"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Tú pelas papas. Iván trae tortillas. El jefe lava platos.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.3,
-      "pose": "normal",
-      "expresion": "feliz"
-     },
-     {
-      "ropa": "#5b8def",
-      "gorra": "#f07f3c",
-      "x": 0.52,
-      "pose": "levantar",
-      "expresion": "riendo",
-      "sostiene": {
-       "icono": "taco",
-       "tamano": 100
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Y ahí lo entiendes: con tu dinero, *todo* es baratísimo.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "abierto",
+        "titulo": {
+          "texto": "Todo baratísimo",
+          "icono": "etiqueta",
+          "color": "#45e0d0"
+        },
+        "personajes": [
+          {
+            "x": 0.5,
+            "pose": "celebrar",
+            "expresion": "riendo",
+            "ropa": "#f2b632",
+            "escala": 1.15
+          }
+        ],
+        "marcas": [
+          {
+            "texto": "$1",
+            "x": 0.2,
+            "y": 0.42
+          },
+          {
+            "texto": "$2",
+            "x": 0.42,
+            "y": 0.36
+          },
+          {
+            "texto": "$1",
+            "x": 0.68,
+            "y": 0.4
+          },
+          {
+            "texto": "$3",
+            "x": 0.86,
+            "y": 0.35
+          }
+        ]
       }
-     },
-     {
-      "vestido": "traje",
-      "corbata": "#e85d75",
-      "x": 0.74,
-      "pose": "cruzados",
-      "expresion": "neutral"
-     }
-    ],
-    "lista": [
-     {
-      "texto": "Papas",
-      "marca": "si"
-     },
-     {
-      "texto": "Tortillas",
-      "marca": "si"
-     },
-     {
-      "texto": "Platos",
-      "marca": "si"
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Y por primera vez en la semana, *todos comen*.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.3,
-      "pose": "celebrar",
-      "expresion": "riendo"
-     },
-     {
-      "ropa": "#58b85c",
-      "chongo": true,
-      "x": 0.52,
-      "pose": "celebrar",
-      "expresion": "riendo"
-     },
-     {
-      "ropa": "#5b8def",
-      "gorra": "#f07f3c",
-      "x": 0.74,
-      "pose": "celebrar",
-      "expresion": "riendo"
-     }
-    ],
-    "multitud": 5
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Al terminar, doña Lupe te da un plato y no te cobra.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#58b85c",
-      "chongo": true,
-      "x": 0.5,
-      "pose": "levantar",
-      "expresion": "feliz",
-      "sostiene": {
-       "icono": "taco",
-       "tamano": 110
-      }
-     }
-    ],
-    "letrero": {
-     "texto": "Gratis",
-     "en": 0.4
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "No porque tengas dinero. Porque *ayudaste*.",
-   "props": {
-    "fondo": "fonda",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "normal",
-      "expresion": "feliz"
-     }
-    ],
-    "letrero": {
-     "texto": "Ayudaste",
-     "en": 0.3
-    }
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Ese día lo entiendes: el dinero es solo un papel que todos *acordamos* respetar.",
-   "props": {
-    "fondo": "calle-tarde",
-    "plano": "medio",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "levantar",
-      "expresion": "neutral",
-      "sostiene": {
-       "icono": "billete",
-       "tamano": 110
-      }
-     }
-    ]
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Ser el único con dinero no te hizo rico. Te hizo *el único*.",
-   "props": {
-    "fondo": "sala-noche",
-    "plano": "cerca",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.42,
-      "pose": "normal",
-      "expresion": "neutral"
-     }
-    ],
-    "letrero": {
-     "texto": "El único",
-     "en": 0.4
     },
-    "hora": "noche"
-   }
-  },
-  {
-   "pieza": "EscenaMonitos",
-   "narracion": "Lo que de verdad vale es lo que la gente *hace*. El dinero solo lo cuenta.",
-   "props": {
-    "fondo": "calle-tarde",
-    "plano": "abierto",
-    "personajes": [
-     {
-      "ropa": "#f2b632",
-      "x": 0.5,
-      "pose": "jarras",
-      "expresion": "feliz",
-      "escala": 1.1
-     }
-    ],
-    "titulo": {
-     "texto": "Lo que sí vale",
-     "icono": "corazon",
-     "color": "#45e0d0"
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Para festejar, invitas a cenar a *toda la colonia*. Te cuesta diez pesos.",
+      "props": {
+        "fondo": "fonda-noche",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.5,
+            "pose": "celebrar",
+            "expresion": "riendo",
+            "escala": 1.1
+          }
+        ],
+        "multitud": 8,
+        "titulo": {
+          "texto": "Cena para todos · $10",
+          "icono": "taco",
+          "color": "#5ef08a"
+        },
+        "hora": "noche"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Todos te aplauden. Te dicen *patrón*. Te sientes famoso.",
+      "props": {
+        "fondo": "fonda-noche",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.4,
+            "pose": "jarras",
+            "expresion": "riendo"
+          },
+          {
+            "ropa": "#5b8def",
+            "gorra": "#f07f3c",
+            "x": 0.68,
+            "pose": "celebrar",
+            "expresion": "riendo",
+            "nombre": "Iván"
+          }
+        ],
+        "letrero": {
+          "texto": "¡Patrón!",
+          "en": 0.4
+        },
+        "hora": "noche"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Pero esa noche… alguien llega a tu casa.",
+      "props": {
+        "fondo": "sala-noche",
+        "plano": "medio",
+        "etiqueta": "Lunes · Noche",
+        "hora": "noche",
+        "personajes": [
+          {
+            "x": 0.42,
+            "pose": "normal",
+            "expresion": "nervioso",
+            "ropa": "#f2b632"
+          }
+        ],
+        "letrero": {
+          "texto": "Toc toc",
+          "en": 0.4
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Es *tu jefe*. Quiere que le prestes para pagarle a toda la oficina.",
+      "props": {
+        "fondo": "sala-noche",
+        "plano": "medio",
+        "hora": "noche",
+        "personajes": [
+          {
+            "x": 0.3,
+            "pose": "brazos",
+            "expresion": "sorprendido",
+            "ropa": "#f2b632"
+          },
+          {
+            "x": 0.66,
+            "pose": "senalar",
+            "expresion": "nervioso",
+            "vestido": "traje",
+            "corbata": "#e85d75",
+            "hablando": true,
+            "nombre": "Tu jefe",
+            "camina": "izq"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Si le prestas, tu dinero ya no sería *solo tuyo*. Y si no… mañana nadie trabaja.",
+      "props": {
+        "fondo": "sala-noche",
+        "plano": "cerca",
+        "hora": "noche",
+        "personajes": [
+          {
+            "x": 0.4,
+            "pose": "pensar",
+            "expresion": "preocupado",
+            "ropa": "#f2b632"
+          }
+        ],
+        "letrero": {
+          "texto": "¿Le prestas?",
+          "en": 0.25
+        }
+      }
+    },
+    {
+      "pieza": "CapituloYT",
+      "narracion": "Llega el martes.",
+      "transicion": "corte",
+      "duracionMinima": 1.8,
+      "props": {
+        "numero": "Martes",
+        "titulo": "Rebajas"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Martes en la mañana. Afuera de tu casa hay una *fila*.",
+      "props": {
+        "fondo": "calle",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.15,
+            "pose": "brazos",
+            "expresion": "sorprendido",
+            "escala": 1.1
+          }
+        ],
+        "multitud": 8,
+        "etiqueta": "Martes · 8:00 AM"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Todos quieren venderte algo. Lo que sea, con tal de tener *un billete*.",
+      "props": {
+        "fondo": "calle",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.25,
+            "expresion": "confundido"
+          },
+          {
+            "ropa": "#5b8def",
+            "gorra": "#f07f3c",
+            "x": 0.55,
+            "pose": "senalar",
+            "expresion": "riendo",
+            "hablando": true,
+            "nombre": "Iván"
+          }
+        ],
+        "lista": [
+          {
+            "texto": "Su coche"
+          },
+          {
+            "texto": "Su casa"
+          },
+          {
+            "texto": "Su perro"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Iván te ofrece su coche… por *cincuenta pesos*.",
+      "props": {
+        "fondo": "calle",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#5b8def",
+            "gorra": "#f07f3c",
+            "x": 0.42,
+            "pose": "levantar",
+            "expresion": "nervioso",
+            "hablando": true,
+            "sostiene": {
+              "icono": "carro",
+              "tamano": 130
+            }
+          }
+        ],
+        "letrero": {
+          "texto": "$50",
+          "en": 0.4
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Y no es el único. La panadería, la tienda, la fonda… *todos* bajan sus precios.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.5,
+            "pose": "jarras",
+            "expresion": "riendo",
+            "escala": 1.1
+          }
+        ],
+        "marcas": [
+          {
+            "texto": "-90%",
+            "x": 0.18,
+            "y": 0.42
+          },
+          {
+            "texto": "-95%",
+            "x": 0.4,
+            "y": 0.36
+          },
+          {
+            "texto": "-99%",
+            "x": 0.7,
+            "y": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Al mediodía ya eres dueño de *la calle entera*. Te costó cuatrocientos pesos.",
+      "props": {
+        "fondo": "calle",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.5,
+            "pose": "celebrar",
+            "expresion": "riendo",
+            "escala": 1.1
+          }
+        ],
+        "titulo": {
+          "texto": "La calle entera · $400",
+          "icono": "casa",
+          "color": "#ffd23f"
+        },
+        "marcas": [
+          {
+            "texto": "Vendido",
+            "x": 0.14,
+            "y": 0.4
+          },
+          {
+            "texto": "Vendido",
+            "x": 0.36,
+            "y": 0.34
+          },
+          {
+            "texto": "Vendido",
+            "x": 0.6,
+            "y": 0.4
+          },
+          {
+            "texto": "Vendido",
+            "x": 0.84,
+            "y": 0.35
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Te preguntan por qué tú sí tienes dinero. Inventas que ganaste la lotería.",
+      "props": {
+        "fondo": "calle",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.35,
+            "pose": "brazos",
+            "expresion": "nervioso",
+            "hablando": true
+          },
+          {
+            "ropa": "#5b8def",
+            "gorra": "#f07f3c",
+            "x": 0.65,
+            "pose": "cruzados",
+            "expresion": "confundido"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Nadie te cree. Pero a nadie le importa: solo quieren *tus billetes*.",
+      "props": {
+        "fondo": "calle",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#5b8def",
+            "gorra": "#f07f3c",
+            "x": 0.42,
+            "pose": "senalar",
+            "expresion": "riendo",
+            "hablando": true
+          }
+        ],
+        "letrero": {
+          "texto": "Tus billetes",
+          "en": 0.4
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Compras la tienda de la esquina con *un billete de veinte*.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.4,
+            "pose": "levantar",
+            "expresion": "feliz",
+            "sostiene": {
+              "icono": "billete",
+              "tamano": 110
+            }
+          }
+        ],
+        "titulo": {
+          "texto": "Tienda · $20",
+          "icono": "tienda",
+          "color": "#5ef08a"
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "La panadería, por *treinta*. Y te regalan el pan de la semana.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.4,
+            "pose": "levantar",
+            "expresion": "riendo",
+            "sostiene": {
+              "icono": "pan",
+              "tamano": 110
+            }
+          }
+        ],
+        "titulo": {
+          "texto": "Panadería · $30",
+          "icono": "pan",
+          "color": "#5ef08a"
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Tu mamá te llama: \"¿Es cierto que compraste la calle?\"",
+      "props": {
+        "fondo": "sala",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "telefono",
+            "expresion": "riendo",
+            "hablando": true
+          }
+        ],
+        "letrero": {
+          "texto": "¿Es cierto?",
+          "en": 0.3
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "En la tarde te llama alguien del *banco*. Quieren que les prestes a ellos.",
+      "props": {
+        "fondo": "sala",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "telefono",
+            "expresion": "sorprendido"
+          }
+        ],
+        "titulo": {
+          "texto": "El banco",
+          "icono": "banco",
+          "color": "#45e0d0"
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "El banco, pidiéndote prestado *a ti*. Te ríes y les cuelgas.",
+      "props": {
+        "fondo": "sala",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "telefono",
+            "expresion": "riendo"
+          }
+        ],
+        "letrero": {
+          "texto": "A ti",
+          "en": 0.3
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Te sientes *el rey del mundo*.",
+      "props": {
+        "fondo": "calle",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "cruzados",
+            "expresion": "feliz"
+          }
+        ],
+        "letrero": {
+          "texto": "Rey del mundo",
+          "en": 0.3
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Pero en la noche pasa algo que no esperabas.",
+      "props": {
+        "fondo": "calle-noche",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.45,
+            "pose": "normal",
+            "expresion": "preocupado"
+          }
+        ],
+        "etiqueta": "Martes · Noche",
+        "hora": "noche"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Doña Lupe usa *tu billete* para pagarle al que le vende las tortillas.",
+      "props": {
+        "fondo": "fonda-noche",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#58b85c",
+            "chongo": true,
+            "x": 0.35,
+            "pose": "levantar",
+            "expresion": "feliz",
+            "sostiene": {
+              "icono": "billete",
+              "tamano": 110
+            }
+          },
+          {
+            "x": 0.68,
+            "ropa": "#f07f3c",
+            "pose": "brazos",
+            "expresion": "sorprendido",
+            "nombre": "El tortillero"
+          }
+        ],
+        "hora": "noche"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Y el tortillero se lo da a su hermana. Y ella, al de la gasolina.",
+      "props": {
+        "fondo": "calle-noche",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "x": 0.25,
+            "ropa": "#f07f3c",
+            "pose": "senalar",
+            "camina": "der"
+          },
+          {
+            "x": 0.55,
+            "ropa": "#e85d75",
+            "chongo": true,
+            "pose": "levantar",
+            "expresion": "feliz"
+          },
+          {
+            "x": 0.8,
+            "ropa": "#9b6bd3",
+            "pose": "brazos",
+            "expresion": "sorprendido"
+          }
+        ],
+        "hora": "noche"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Tu dinero ya no es *solo tuyo*. Ahora anda dando vueltas.",
+      "props": {
+        "fondo": "calle-noche",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.4,
+            "pose": "pensar",
+            "expresion": "confundido"
+          }
+        ],
+        "letrero": {
+          "texto": "Da vueltas",
+          "en": 0.3
+        },
+        "hora": "noche"
+      }
+    },
+    {
+      "pieza": "CapituloYT",
+      "narracion": "Llega el miércoles.",
+      "transicion": "corte",
+      "duracionMinima": 1.8,
+      "props": {
+        "numero": "Miércoles",
+        "titulo": "Todo sube"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Miércoles. Vas por tu desayuno gratis a la fonda.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.3,
+            "camina": "der",
+            "expresion": "feliz"
+          },
+          {
+            "ropa": "#58b85c",
+            "chongo": true,
+            "x": 0.68,
+            "pose": "cruzados",
+            "expresion": "enojado"
+          }
+        ],
+        "etiqueta": "Miércoles · Fonda"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Pero doña Lupe ya no te quiere fiar. Ahora el desayuno cuesta *veinte pesos*.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#58b85c",
+            "chongo": true,
+            "x": 0.55,
+            "pose": "senalar",
+            "expresion": "enojado",
+            "hablando": true
+          }
+        ],
+        "titulo": {
+          "texto": "Desayuno · $20",
+          "color": "#ff6fb5"
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Ayer costaba *uno*. ¿Qué pasó?",
+      "props": {
+        "fondo": "fonda",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "brazos",
+            "expresion": "sorprendido"
+          }
+        ],
+        "letrero": {
+          "texto": "Ayer: $1",
+          "en": 0.2
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Pasó que ya hay más billetes dando vueltas… y la misma cantidad de comida.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.3,
+            "pose": "pensar",
+            "expresion": "preocupado"
+          },
+          {
+            "ropa": "#58b85c",
+            "chongo": true,
+            "x": 0.66,
+            "pose": "jarras",
+            "expresion": "neutral"
+          }
+        ],
+        "lista": [
+          {
+            "texto": "Más billetes",
+            "marca": "si"
+          },
+          {
+            "texto": "Más comida"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Cuando hay más dinero pero no más cosas, las cosas *suben de precio*.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.5,
+            "pose": "brazos",
+            "expresion": "confundido",
+            "escala": 1.1
+          }
+        ],
+        "titulo": {
+          "texto": "Inflación",
+          "icono": "grafica",
+          "color": "#ff6fb5"
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "En la tienda que compraste ayer, los precios también subieron.",
+      "props": {
+        "fondo": "calle",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.45,
+            "pose": "brazos",
+            "expresion": "confundido"
+          }
+        ],
+        "marcas": [
+          {
+            "texto": "$5",
+            "x": 0.2,
+            "y": 0.42
+          },
+          {
+            "texto": "$12",
+            "x": 0.45,
+            "y": 0.36
+          },
+          {
+            "texto": "$30",
+            "x": 0.75,
+            "y": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Tus empleados te piden *aumento*. Dicen que ya no les alcanza.",
+      "props": {
+        "fondo": "calle",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#5b8def",
+            "gorra": "#f07f3c",
+            "x": 0.6,
+            "pose": "senalar",
+            "expresion": "enojado",
+            "hablando": true
+          },
+          {
+            "ropa": "#f2b632",
+            "x": 0.3,
+            "pose": "brazos",
+            "expresion": "sorprendido"
+          }
+        ],
+        "lista": [
+          {
+            "texto": "Aumento",
+            "marca": "si"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Doña Lupe ya sube el precio dos veces al día: mañana y tarde.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#58b85c",
+            "chongo": true,
+            "x": 0.55,
+            "pose": "senalar",
+            "expresion": "neutral",
+            "hablando": true
+          }
+        ],
+        "lista": [
+          {
+            "texto": "Mañana: $20",
+            "marca": "si"
+          },
+          {
+            "texto": "Tarde: $35",
+            "marca": "si"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Y la gente empieza a gastar rápido, antes de que todo cueste *más*.",
+      "props": {
+        "fondo": "calle",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.15,
+            "pose": "brazos",
+            "expresion": "confundido",
+            "escala": 1.1
+          }
+        ],
+        "multitud": 8,
+        "letrero": {
+          "texto": "¡Rápido!",
+          "en": 0.4
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Les subes el sueldo. Y al día siguiente… todo vuelve a *subir*.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "pensar",
+            "expresion": "preocupado"
+          }
+        ],
+        "letrero": {
+          "texto": "Otra vez",
+          "en": 0.4
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Tu montaña de billetes se está haciendo *chiquita*. Sin que gastes nada.",
+      "props": {
+        "fondo": "sala",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.4,
+            "pose": "levantar",
+            "expresion": "triste",
+            "sostiene": {
+              "icono": "dinero",
+              "tamano": 100
+            }
+          }
+        ],
+        "letrero": {
+          "texto": "Más chiquita",
+          "en": 0.4
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "A eso le dicen *inflación*. Y acaba de empezar.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "normal",
+            "expresion": "nervioso"
+          }
+        ],
+        "letrero": {
+          "texto": "Apenas empieza",
+          "en": 0.3
+        }
+      }
+    },
+    {
+      "pieza": "CapituloYT",
+      "narracion": "Pero… ¿esto es posible?",
+      "transicion": "corte",
+      "duracionMinima": 1.8,
+      "props": {
+        "numero": "¿Es posible?",
+        "titulo": "Piedras y panes"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "¿Esto podría pasar de verdad? Más de lo que crees.",
+      "props": {
+        "fondo": "sala",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "pensar",
+            "expresion": "confundido"
+          }
+        ],
+        "etiqueta": "¿Es posible?"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "En la isla de *Yap*, en el Pacífico, el dinero eran piedras gigantes con hoyo.",
+      "props": {
+        "fondo": "parque",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.5,
+            "pose": "senalar",
+            "expresion": "sorprendido",
+            "escala": 1.1
+          }
+        ],
+        "titulo": {
+          "texto": "Isla de Yap",
+          "icono": "isla",
+          "color": "#45e0d0"
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Algunas pesaban hasta *cuatro toneladas*. Nadie las movía; todos sabían de quién eran.",
+      "props": {
+        "fondo": "parque",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.35,
+            "pose": "brazos",
+            "expresion": "sorprendido"
+          }
+        ],
+        "lista": [
+          {
+            "texto": "Hasta 4 toneladas",
+            "marca": "si"
+          },
+          {
+            "texto": "Nadie las movía",
+            "marca": "si"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Valían porque *todos estaban de acuerdo* en que valían. Igual que tus billetes.",
+      "props": {
+        "fondo": "parque-tarde",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "levantar",
+            "expresion": "feliz",
+            "sostiene": {
+              "icono": "billete",
+              "tamano": 120
+            }
+          }
+        ],
+        "letrero": {
+          "texto": "Es un acuerdo",
+          "en": 0.35
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Y cuando ese acuerdo se rompe… pasa lo de *Alemania en 1923*.",
+      "props": {
+        "fondo": "calle-noche",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.5,
+            "pose": "normal",
+            "expresion": "preocupado",
+            "escala": 1.1
+          }
+        ],
+        "titulo": {
+          "texto": "Alemania · 1923",
+          "icono": "calendario",
+          "color": "#ff6fb5"
+        },
+        "hora": "noche"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Un pan que a finales de 1922 costaba unos *160 marcos*…",
+      "props": {
+        "fondo": "fonda-noche",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.4,
+            "pose": "levantar",
+            "expresion": "neutral",
+            "sostiene": {
+              "icono": "pan",
+              "tamano": 110
+            }
+          }
+        ],
+        "titulo": {
+          "texto": "160 marcos",
+          "color": "#5ef08a"
+        },
+        "hora": "noche"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "…a finales de 1923 costaba *200 mil millones*.",
+      "props": {
+        "fondo": "fonda-noche",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "brazos",
+            "expresion": "sorprendido"
+          }
+        ],
+        "titulo": {
+          "texto": "200,000,000,000 marcos",
+          "color": "#ff4fa3"
+        },
+        "hora": "noche"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Así que sí: el dinero solo sirve mientras *otros lo acepten*.",
+      "props": {
+        "fondo": "sala",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "cruzados",
+            "expresion": "neutral"
+          }
+        ],
+        "letrero": {
+          "texto": "Si otros lo aceptan",
+          "en": 0.3
+        }
+      }
+    },
+    {
+      "pieza": "CapituloYT",
+      "narracion": "Llega el jueves.",
+      "transicion": "corte",
+      "duracionMinima": 1.8,
+      "props": {
+        "numero": "Jueves",
+        "titulo": "Tiendas vacías"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Jueves. Eres dueño de toda la calle… y *nadie* quiere trabajar.",
+      "props": {
+        "fondo": "calle",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.5,
+            "pose": "brazos",
+            "expresion": "preocupado",
+            "escala": 1.1
+          }
+        ],
+        "etiqueta": "Jueves",
+        "marcas": [
+          {
+            "texto": "Cerrado",
+            "x": 0.2,
+            "y": 0.42,
+            "color": "#ff4fa3"
+          },
+          {
+            "texto": "Cerrado",
+            "x": 0.45,
+            "y": 0.36,
+            "color": "#ff4fa3"
+          },
+          {
+            "texto": "Cerrado",
+            "x": 0.75,
+            "y": 0.4,
+            "color": "#ff4fa3"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "¿Para qué? Con lo que les pagaste, ya tienen para vivir *meses*.",
+      "props": {
+        "fondo": "calle",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#5b8def",
+            "gorra": "#f07f3c",
+            "x": 0.35,
+            "pose": "cruzados",
+            "expresion": "riendo",
+            "hablando": true
+          },
+          {
+            "x": 0.62,
+            "ropa": "#e85d75",
+            "chongo": true,
+            "pose": "jarras",
+            "expresion": "feliz"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "La panadería no abre. La fonda no abre. Tú tienes tiendas… *vacías*.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.45,
+            "pose": "normal",
+            "expresion": "triste"
+          }
+        ],
+        "lista": [
+          {
+            "texto": "Panadería"
+          },
+          {
+            "texto": "Fonda"
+          },
+          {
+            "texto": "Tienda"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Intentas abrir la panadería tú solo. No sabes hacer pan.",
+      "props": {
+        "fondo": "cocina",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.4,
+            "pose": "brazos",
+            "expresion": "confundido"
+          }
+        ],
+        "etiqueta": "Jueves · Panadería"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Se te quema todo. Y la cocina se llena de *humo*.",
+      "props": {
+        "fondo": "cocina",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "normal",
+            "expresion": "nervioso"
+          }
+        ],
+        "letrero": {
+          "texto": "¡Humo!",
+          "en": 0.3
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Le pagas a alguien para que te enseñe. Te pide *diez mil pesos* por una hora.",
+      "props": {
+        "fondo": "cocina",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.3,
+            "pose": "brazos",
+            "expresion": "sorprendido"
+          },
+          {
+            "x": 0.66,
+            "ropa": "#e85d75",
+            "chongo": true,
+            "pose": "jarras",
+            "expresion": "feliz",
+            "hablando": true,
+            "nombre": "La panadera"
+          }
+        ],
+        "titulo": {
+          "texto": "1 hora · $10,000",
+          "color": "#ff6fb5"
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Hace una semana, eso era el sueldo de *dos meses*.",
+      "props": {
+        "fondo": "cocina",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "pensar",
+            "expresion": "preocupado"
+          }
+        ],
+        "letrero": {
+          "texto": "Dos meses",
+          "en": 0.3
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Y te das cuenta de algo: una tienda sin gente que trabaje… *no vale nada*.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "pensar",
+            "expresion": "preocupado"
+          }
+        ],
+        "letrero": {
+          "texto": "No vale nada",
+          "en": 0.35
+        }
+      }
+    },
+    {
+      "pieza": "CapituloYT",
+      "narracion": "Llega el viernes.",
+      "transicion": "corte",
+      "duracionMinima": 1.8,
+      "props": {
+        "numero": "Viernes",
+        "titulo": "La subasta"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Viernes. Tienes hambre. Y por primera vez, el que *pide* eres tú.",
+      "props": {
+        "fondo": "calle",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "brazos",
+            "expresion": "triste"
+          }
+        ],
+        "etiqueta": "Viernes"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Llevas una mochila llena de billetes. Ya ni la cierras.",
+      "props": {
+        "fondo": "calle",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.4,
+            "pose": "normal",
+            "expresion": "triste",
+            "sostiene": {
+              "icono": "mochila",
+              "tamano": 110
+            }
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Los niños juegan con tus billetes como si fueran *papelitos*.",
+      "props": {
+        "fondo": "parque",
+        "plano": "medio",
+        "personajes": [
+          {
+            "x": 0.35,
+            "ropa": "#5b8def",
+            "escala": 0.7,
+            "pose": "celebrar",
+            "expresion": "riendo"
+          },
+          {
+            "x": 0.6,
+            "ropa": "#e85d75",
+            "chongo": true,
+            "escala": 0.7,
+            "pose": "celebrar",
+            "expresion": "riendo"
+          }
+        ],
+        "letrero": {
+          "texto": "Papelitos",
+          "en": 0.4
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Ves a tu jefe del lunes. Ahora él está *feliz*.",
+      "props": {
+        "fondo": "calle",
+        "plano": "medio",
+        "personajes": [
+          {
+            "vestido": "traje",
+            "corbata": "#e85d75",
+            "x": 0.6,
+            "pose": "jarras",
+            "expresion": "riendo"
+          },
+          {
+            "ropa": "#f2b632",
+            "x": 0.3,
+            "pose": "normal",
+            "expresion": "confundido"
+          }
+        ],
+        "etiqueta": "Viernes · Calle"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Ya no tiene dinero. Pero tiene un *huerto* lleno de jitomates.",
+      "props": {
+        "fondo": "parque",
+        "plano": "medio",
+        "personajes": [
+          {
+            "vestido": "traje",
+            "corbata": "#e85d75",
+            "x": 0.45,
+            "pose": "levantar",
+            "expresion": "riendo",
+            "hablando": true,
+            "sostiene": {
+              "icono": "jitomate",
+              "tamano": 100
+            }
+          }
+        ],
+        "letrero": {
+          "texto": "Un huerto",
+          "en": 0.4
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Y todos le quieren cambiar algo por jitomates. *Él* es el rico ahora.",
+      "props": {
+        "fondo": "parque",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "vestido": "traje",
+            "corbata": "#e85d75",
+            "x": 0.5,
+            "pose": "celebrar",
+            "expresion": "riendo",
+            "escala": 1.1
+          }
+        ],
+        "multitud": 6,
+        "titulo": {
+          "texto": "El nuevo rico",
+          "icono": "jitomate",
+          "color": "#ff6fb5"
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Iván organiza una subasta: el que dé más, se lleva el *último pan* del pueblo.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "ropa": "#5b8def",
+            "gorra": "#f07f3c",
+            "x": 0.5,
+            "pose": "levantar",
+            "expresion": "riendo",
+            "hablando": true,
+            "nombre": "Iván",
+            "sostiene": {
+              "icono": "pan",
+              "tamano": 120
+            }
+          }
+        ],
+        "multitud": 7,
+        "titulo": {
+          "texto": "Subasta",
+          "icono": "martillo",
+          "color": "#ffd23f"
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Tú ofreces *mil pesos*. Alguien dos mil. Otro, cinco mil.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.3,
+            "pose": "levantar",
+            "expresion": "nervioso"
+          },
+          {
+            "x": 0.65,
+            "ropa": "#9b6bd3",
+            "pose": "levantar",
+            "expresion": "riendo"
+          }
+        ],
+        "lista": [
+          {
+            "texto": "$1,000",
+            "marca": "si"
+          },
+          {
+            "texto": "$2,000",
+            "marca": "si"
+          },
+          {
+            "texto": "$5,000",
+            "marca": "si"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Los billetes que tú regalaste… ahora *compiten contra ti*.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "brazos",
+            "expresion": "enojado"
+          }
+        ],
+        "letrero": {
+          "texto": "Contra ti",
+          "en": 0.35
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Al final, el pan se lo lleva *doña Lupe*. Con tu billete de cien del lunes.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#58b85c",
+            "chongo": true,
+            "x": 0.6,
+            "pose": "celebrar",
+            "expresion": "riendo"
+          },
+          {
+            "ropa": "#f2b632",
+            "x": 0.3,
+            "pose": "normal",
+            "expresion": "triste"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "CapituloYT",
+      "narracion": "Llega el sábado.",
+      "transicion": "corte",
+      "duracionMinima": 1.8,
+      "props": {
+        "numero": "Sábado",
+        "titulo": "Regalarlo todo"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Sábado. Tienes una idea loca: *regalar* todo tu dinero.",
+      "props": {
+        "fondo": "sala",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "senalar",
+            "expresion": "feliz"
+          }
+        ],
+        "etiqueta": "Sábado"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Pones una mesa en la calle y repartes billetes a quien pase.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.5,
+            "pose": "levantar",
+            "expresion": "riendo",
+            "escala": 1.1,
+            "sostiene": {
+              "icono": "dinero",
+              "tamano": 110
+            }
+          }
+        ],
+        "multitud": 8,
+        "titulo": {
+          "texto": "Gratis",
+          "icono": "regalo",
+          "color": "#5ef08a"
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Pero ya nadie se emociona. Todos tienen billetes. Y *nadie* tiene pan.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "medio",
+        "personajes": [
+          {
+            "x": 0.3,
+            "ropa": "#e85d75",
+            "chongo": true,
+            "pose": "brazos",
+            "expresion": "triste"
+          },
+          {
+            "ropa": "#5b8def",
+            "gorra": "#f07f3c",
+            "x": 0.6,
+            "pose": "cruzados",
+            "expresion": "enojado"
+          }
+        ],
+        "lista": [
+          {
+            "texto": "Billetes",
+            "marca": "si"
+          },
+          {
+            "texto": "Pan"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Alguien usa tus billetes para *prender el anafre*.",
+      "props": {
+        "fondo": "calle-noche",
+        "plano": "medio",
+        "personajes": [
+          {
+            "x": 0.45,
+            "ropa": "#f07f3c",
+            "pose": "levantar",
+            "expresion": "neutral",
+            "sostiene": {
+              "icono": "fuego",
+              "tamano": 100
+            }
+          }
+        ],
+        "letrero": {
+          "texto": "Para el fuego",
+          "en": 0.4
+        },
+        "hora": "noche"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Te sientas en la banqueta y piensas en el lunes. *Todo parecía tan fácil*.",
+      "props": {
+        "fondo": "calle-noche",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "pensar",
+            "expresion": "triste"
+          }
+        ],
+        "letrero": {
+          "texto": "Tan fácil",
+          "en": 0.35
+        },
+        "hora": "noche"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Tu montaña de billetes ya no sirve ni para comprar *un chicle*.",
+      "props": {
+        "fondo": "sala-noche",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "brazos",
+            "expresion": "triste",
+            "sostiene": {
+              "icono": "dinero",
+              "tamano": 100
+            }
+          }
+        ],
+        "letrero": {
+          "texto": "Ni un chicle",
+          "en": 0.4
+        },
+        "hora": "noche"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "El problema nunca fue el dinero. Era que *nadie hacía nada*.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "pensar",
+            "expresion": "preocupado"
+          }
+        ],
+        "letrero": {
+          "texto": "Nadie hacía nada",
+          "en": 0.35
+        }
+      }
+    },
+    {
+      "pieza": "CapituloYT",
+      "narracion": "Llega el domingo.",
+      "transicion": "corte",
+      "duracionMinima": 1.8,
+      "props": {
+        "numero": "Domingo",
+        "titulo": "Manos a la obra"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Domingo. Doña Lupe abre otra vez la fonda. Y te pide *ayuda*.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#58b85c",
+            "chongo": true,
+            "x": 0.62,
+            "pose": "senalar",
+            "expresion": "feliz",
+            "hablando": true
+          },
+          {
+            "ropa": "#f2b632",
+            "x": 0.3,
+            "pose": "normal",
+            "expresion": "sorprendido"
+          }
+        ],
+        "etiqueta": "Domingo"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Tú pelas papas. Iván trae tortillas. El jefe lava platos.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.3,
+            "pose": "normal",
+            "expresion": "feliz"
+          },
+          {
+            "ropa": "#5b8def",
+            "gorra": "#f07f3c",
+            "x": 0.52,
+            "pose": "levantar",
+            "expresion": "riendo",
+            "sostiene": {
+              "icono": "taco",
+              "tamano": 100
+            }
+          },
+          {
+            "vestido": "traje",
+            "corbata": "#e85d75",
+            "x": 0.74,
+            "pose": "cruzados",
+            "expresion": "neutral"
+          }
+        ],
+        "lista": [
+          {
+            "texto": "Papas",
+            "marca": "si"
+          },
+          {
+            "texto": "Tortillas",
+            "marca": "si"
+          },
+          {
+            "texto": "Platos",
+            "marca": "si"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Y por primera vez en la semana, *todos comen*.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.3,
+            "pose": "celebrar",
+            "expresion": "riendo"
+          },
+          {
+            "ropa": "#58b85c",
+            "chongo": true,
+            "x": 0.52,
+            "pose": "celebrar",
+            "expresion": "riendo"
+          },
+          {
+            "ropa": "#5b8def",
+            "gorra": "#f07f3c",
+            "x": 0.74,
+            "pose": "celebrar",
+            "expresion": "riendo"
+          }
+        ],
+        "multitud": 5
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Al terminar, doña Lupe te da un plato y no te cobra.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#58b85c",
+            "chongo": true,
+            "x": 0.5,
+            "pose": "levantar",
+            "expresion": "feliz",
+            "sostiene": {
+              "icono": "taco",
+              "tamano": 110
+            }
+          }
+        ],
+        "letrero": {
+          "texto": "Gratis",
+          "en": 0.4
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "No porque tengas dinero. Porque *ayudaste*.",
+      "props": {
+        "fondo": "fonda",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "normal",
+            "expresion": "feliz"
+          }
+        ],
+        "letrero": {
+          "texto": "Ayudaste",
+          "en": 0.3
+        }
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Ese día lo entiendes: el dinero es solo un papel que todos *acordamos* respetar.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "medio",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "levantar",
+            "expresion": "neutral",
+            "sostiene": {
+              "icono": "billete",
+              "tamano": 110
+            }
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Ser el único con dinero no te hizo rico. Te hizo *el único*.",
+      "props": {
+        "fondo": "sala-noche",
+        "plano": "cerca",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.42,
+            "pose": "normal",
+            "expresion": "neutral"
+          }
+        ],
+        "letrero": {
+          "texto": "El único",
+          "en": 0.4
+        },
+        "hora": "noche"
+      }
+    },
+    {
+      "pieza": "EscenaMonitos",
+      "narracion": "Lo que de verdad vale es lo que la gente *hace*. El dinero solo lo cuenta.",
+      "props": {
+        "fondo": "calle-tarde",
+        "plano": "abierto",
+        "personajes": [
+          {
+            "ropa": "#f2b632",
+            "x": 0.5,
+            "pose": "jarras",
+            "expresion": "feliz",
+            "escala": 1.1
+          }
+        ],
+        "titulo": {
+          "texto": "Lo que sí vale",
+          "icono": "corazon",
+          "color": "#45e0d0"
+        }
+      }
+    },
+    {
+      "pieza": "FinalYT",
+      "narracion": "¿Tú qué harías con todo el dinero? Te leo en los comentarios.",
+      "duracionMinima": 10,
+      "props": {
+        "pregunta": "¿Qué harías con todo el dinero del mundo?"
+      }
     }
-   }
-  },
-  {
-   "pieza": "FinalYT",
-   "narracion": "¿Tú qué harías con todo el dinero? Te leo en los comentarios.",
-   "duracionMinima": 10,
-   "props": {
-    "pregunta": "¿Qué harías con todo el dinero del mundo?"
-   }
-  }
- ],
- "fuentes": [
-  "Banco de la República (Colombia), 'La historia del dinero contada desde las islas Yap': piedras rai de hasta 4 toneladas",
-  "Wikipedia, 'Hyperinflation in the Weimar Republic': pan de ~160 marcos (fin de 1922) a 200 mil millones (fin de 1923)"
- ]
+  ],
+  "fuentes": [
+    "Banco de la República (Colombia), 'La historia del dinero contada desde las islas Yap': piedras rai de hasta 4 toneladas",
+    "Wikipedia, 'Hyperinflation in the Weimar Republic': pan de ~160 marcos (fin de 1922) a 200 mil millones (fin de 1923)"
+  ]
 }

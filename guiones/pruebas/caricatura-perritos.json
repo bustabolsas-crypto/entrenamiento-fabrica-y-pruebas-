@@ -1,5 +1,5 @@
 {
-  "cuenta": "datos_que_no_sabias",
+  "cuenta": "prueba_datos_que_no_sabias",
   "estilo": "lowpoly3d",
   "titulo": "La caja de los perritos",
   "escenas": [
@@ -33,7 +33,7 @@
           {
             "modelo": "shiba",
             "alto": 0.42,
-            "x": 0.0,
+            "x": 0,
             "z": 0.51,
             "mira": -170,
             "anim": "comer",
@@ -162,7 +162,7 @@
             "alto": 1.5,
             "x": 0,
             "z": 0.3,
-            "hastaX": 3.0,
+            "hastaX": 3,
             "hastaZ": 2.2,
             "anim": "caminar",
             "color": "#b5652f",

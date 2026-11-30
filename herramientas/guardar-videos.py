@@ -83,6 +83,8 @@ print(f"📦 {len(lista)} artifact(s) en el público")
 base = pathlib.Path("tmp-artifacts")
 total = borrados = 0
 por_revisar = []  # (artifact, [(tag, nombre, tamaño)])
+usados_nuevos = set()   # guiones de la cola del privado que ya se hicieron (salieran bien o no)
+aprendido_nuevo = []    # los que fallaron, para que Claude los arregle
 for a in lista:
     nombre_a = a["name"]
     d = base / str(a["id"])
@@ -109,8 +111,13 @@ for a in lista:
             except Exception:
                 g = {}
             cuenta = str(g.get("cuenta") or "sin-cuenta").removeprefix("prueba_")
+            if g.get("_colaPrivada"):
+                usados_nuevos.add(g["_colaPrivada"])
             if r.get("estado") != "listo":
                 print(f"  ✗ no salió: {cuenta}: {r.get('guion')} ({r.get('estado')})")
+                aprendido_nuevo.append({"fecha": time.strftime("%Y-%m-%d"), "cuenta": cuenta, "guion": r.get("guion"),
+                                        "cola": g.get("_colaPrivada"), "estado": r.get("estado"),
+                                        "error": r.get("error"), "faltantes": r.get("faltantes")})
                 continue
             mp4 = d / r.get("salida", "")
             if not mp4.is_file():
@@ -141,6 +148,48 @@ for a in lista:
             continue
     if pendientes:
         por_revisar.append((a, pendientes))
+
+def anotar_en_privado():
+    """Marca los guiones hechos en usados/github.json y los errores en aprendido/entrenamiento.json (rama "guiones" del privado),
+    para que la próxima copia al público no los mande otra vez."""
+    if not usados_nuevos and not aprendido_nuevo:
+        return True
+    url = os.environ.get("PRIV_GIT_URL") or f"https://x-access-token:{TOK_PRIV}@github.com/{PRIV}.git"
+    run = lambda *a, cwd=None: subprocess.run(list(a), cwd=cwd, check=True, capture_output=True, text=True)
+    carpeta = pathlib.Path("privado-guiones")
+    for intento in (1, 2):
+        try:
+            if carpeta.exists():
+                subprocess.run(["rm", "-rf", str(carpeta)], check=True)
+            run("git", "clone", "-q", "--depth", "1", "--branch", "guiones", url, str(carpeta))
+            def leer(ruta, defecto):
+                try:
+                    return json.loads((carpeta / ruta).read_text())
+                except Exception:
+                    return defecto
+            usados = leer("usados/github.json", [])
+            usados += [u for u in sorted(usados_nuevos) if u not in usados]
+            aprendido = (leer("aprendido/entrenamiento.json", []) + aprendido_nuevo)[-300:]
+            for ruta, datos in (("usados/github.json", usados), ("aprendido/entrenamiento.json", aprendido)):
+                (carpeta / ruta).parent.mkdir(parents=True, exist_ok=True)
+                (carpeta / ruta).write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n")
+            run("git", "add", "-A", cwd=carpeta)
+            if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=carpeta).returncode == 0:
+                return True
+            run("git", "-c", "user.name=guardar-videos", "-c", "user.email=noreply@github.com", "commit", "-q", "-m",
+                f"entrenamiento: {len(usados_nuevos)} guion(es) hechos, {len(aprendido_nuevo)} con error", cwd=carpeta)
+            run("git", "push", "-q", "origin", "HEAD:guiones", cwd=carpeta)
+            print(f"\n📝 Anotado en el privado: {len(usados_nuevos)} guion(es) hechos, {len(aprendido_nuevo)} con error")
+            return True
+        except subprocess.CalledProcessError:
+            print(f"⚠ No pude anotar en la rama guiones (intento {intento})")
+    print("::warning::No se anotaron los guiones hechos; los videos de la cola se quedan en el público para la siguiente vuelta")
+    return False
+
+
+anotado = anotar_en_privado()
+if not anotado:
+    por_revisar = [(a, p) for a, p in por_revisar if not a["name"].startswith("listo-")]
 
 # Doble revisión antes de borrar
 if BORRAR and por_revisar:

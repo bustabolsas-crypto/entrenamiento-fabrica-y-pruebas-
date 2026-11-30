@@ -619,6 +619,30 @@
         "mente"
       ],
       "activa": true
+    },
+    "curso": {
+      "handle": "(curso)",
+      "plataformas": [],
+      "nicho": "Lecciones de los cursos (no se publica en redes).",
+      "audiencia": "Alumnos que empiezan desde cero.",
+      "tono": "Claro, paciente y cercano.",
+      "voces": [
+        "jorge-maestro"
+      ],
+      "musica": [
+        "lofi"
+      ],
+      "cta": "",
+      "videosPorDia": 0,
+      "estilos": {
+        "curso": 1
+      },
+      "duracion": "largo",
+      "idioma": "es",
+      "generos": [
+        "cursos"
+      ],
+      "activa": false
     }
   }
 }

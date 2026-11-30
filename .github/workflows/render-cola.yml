@@ -1,7 +1,7 @@
 name: Renderizar la cola
 
 # Cuando llegan guiones nuevos a guiones/pendientes/ (los escribe Claude en el repo original), se hacen los videos:
-# varias máquinas, cada video con voz y con las revisiones automáticas de la fábrica. Lo que sale se guarda 1 día
+# varias máquinas, cada video con voz y con las revisiones automáticas de la fábrica. Lo que sale se guarda 3 días
 # como artifact "listo-..." y el repo original lo recoge solo (los buenos a su bandeja, los errores a sus lecciones).
 on:
   push:
@@ -67,5 +67,5 @@ jobs:
             guiones/fallidos/
             guiones/en-espera/
             piezas-faltantes/
-          retention-days: 1
+          retention-days: 3
           if-no-files-found: warn

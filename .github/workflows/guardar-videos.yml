@@ -1,0 +1,32 @@
+name: Guardar videos en el privado
+
+# Pasa los videos buenos del público a Releases del repo privado (bandeja y cursos).
+# Corre AQUÍ (gratis), así que no gasta minutos del privado. Necesita el secreto BANDEJA_TOKEN.
+on:
+  schedule:
+    - cron: "47 */2 * * *"
+  workflow_run:
+    workflows: ["Renderizar la cola", "Lección extra"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: guardar-videos
+  cancel-in-progress: false
+
+jobs:
+  guardar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guardar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BANDEJA_TOKEN: ${{ secrets.BANDEJA_TOKEN }}
+          PRIVADO: bustabolsas-crypto/proyectos-video-v2
+        run: python3 herramientas/guardar-videos.py

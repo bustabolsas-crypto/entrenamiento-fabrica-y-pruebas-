@@ -28,8 +28,10 @@ jobs:
       - name: Hacer la lección (si Microsoft corta, se intenta 3 veces)
         run: |
           for i in 1 2 3; do node fabrica/producir.js guiones/curso-extra/*.json --hilos 4 && break; echo "Intento $i falló, espero 2 min"; sleep 120; done
+          find output -name "*.mp4" | grep -q . || { echo "::error::No salió el video de la lección"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: leccion-1-4-ask-claude-for-the-script
           path: output/**/*.mp4
           retention-days: 7
+          if-no-files-found: error

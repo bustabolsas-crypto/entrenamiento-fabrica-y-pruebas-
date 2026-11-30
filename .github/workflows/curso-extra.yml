@@ -1,0 +1,35 @@
+name: Lección extra
+
+# Una sola vez: la lección que no alcanzó a salir en el repo original. El MP4 queda como artifact 7 días.
+on:
+  push:
+    branches: [main]
+    paths: ["guiones/curso-extra/**"]
+  workflow_dispatch:
+
+jobs:
+  leccion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-color-emoji
+      - uses: actions/cache@v4
+        with:
+          path: remotion-app/public/musica
+          key: musica-${{ hashFiles('herramientas/generar-musica.py') }}
+      - run: npm run musica
+      - name: Hacer la lección (si Microsoft corta, se intenta 3 veces)
+        run: |
+          for i in 1 2 3; do node fabrica/producir.js guiones/curso-extra/*.json --hilos 4 && break; echo "Intento $i falló, espero 2 min"; sleep 120; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leccion-1-4-ask-claude-for-the-script
+          path: output/**/*.mp4
+          retention-days: 7

@@ -1,0 +1,196 @@
+{
+  "cuenta": "curso",
+  "estilo": "curso",
+  "orientacion": "horizontal",
+  "subtitulos": false,
+  "pausa": 0.7,
+  "volumenMusica": 0.05,
+  "vozCache": "curso/voces",
+  "sinRespaldo": true,
+  "idioma": "en",
+  "voz": "andrew",
+  "titulo": "Lesson 1.4: Ask Claude for the script",
+  "descripcion": "Ask Claude for the script",
+  "escenas": [
+    {
+      "pieza": "Diapositiva",
+      "narracion": "You know what a script looks like and how to change it. Now comes the good part: having Claude write it for you. You bring the idea, and it writes, checks and shows you how it looks. This is how you'll work every day.",
+      "transicion": "desvanecer",
+      "props": {
+        "leccion": "1.4",
+        "curso": "Video Factory",
+        "avance": [
+          0,
+          0.113
+        ],
+        "tipo": "portada",
+        "titulo": "Ask **Claude** for the script",
+        "puntos": [
+          "You bring the idea; Claude writes it, checks it and shows you how it looks."
+        ]
+      }
+    },
+    {
+      "pieza": "Pantalla",
+      "narracion": "Go into the kit folder and type claude. Always inside that folder, because that's where its instruction notebook is, CLAUDE dot M D. Thanks to that file, Claude already knows where the pieces are, how a script is written, that every video is in English, and that it has to check before rendering.",
+      "transicion": "desvanecer",
+      "props": {
+        "leccion": "1.4",
+        "curso": "Video Factory",
+        "avance": [
+          0.113,
+          0.248
+        ],
+        "seccion": "Step 1 of 3",
+        "modo": "terminal",
+        "titulo": "Open Claude **in the kit**",
+        "lineas": [
+          "$ cd Documents/video-factory-kit",
+          "$ claude",
+          "● I read CLAUDE.md: I know how to use the kit."
+        ],
+        "marcas": [
+          {
+            "buscar": "$ claude",
+            "texto": "Always **inside** the kit folder"
+          },
+          {
+            "buscar": "I read CLAUDE.md",
+            "texto": "That's why it already **knows** the factory"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Pantalla",
+      "narracion": "Now the request. Use the golden rule: what, what for, and how you'll know it's done. Forty-second script for my stories, about why we yawn, cartoon style. And at the end, the most important part: check it and show me the frame sheet. That way it never hands you anything unchecked. Claude writes the script, runs it through the rules, makes the sheet, and asks you. Now it's your turn: open the sheet and look at it calmly.",
+      "transicion": "desvanecer",
+      "props": {
+        "leccion": "1.4",
+        "curso": "Video Factory",
+        "avance": [
+          0.248,
+          0.448
+        ],
+        "seccion": "Step 2 of 3",
+        "modo": "terminal",
+        "titulo": "The **full** request",
+        "ventana": "Claude Code — video-factory-kit",
+        "lineas": [
+          "» 40 s script for my_stories about why we yawn. Cartoon style. Check it and show me the frame sheet.",
+          "● I wrote guiones/pendientes/why-we-yawn.json (11 scenes, ~42 s).",
+          "● check-script: 91/100, approved.",
+          "● Sheet: output/revision/why-we-yawn.png",
+          "● Take a look and tell me what to change, or if I should render it."
+        ],
+        "marcas": [
+          {
+            "buscar": "Check it and show me",
+            "texto": "Ask for the **check and the sheet** in the same request"
+          },
+          {
+            "buscar": "Take a look and tell me",
+            "texto": "Now **you** decide"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Pantalla",
+      "narracion": "If you don't like something, say it by scene number, because on the sheet each row is a scene. In scene three the character should look surprised, and scene seven is too long, split it in two. Claude changes it and makes you a new sheet. Repeat until you like it. And only then, tell it: perfect, render it.",
+      "transicion": "desvanecer",
+      "props": {
+        "leccion": "1.4",
+        "curso": "Video Factory",
+        "avance": [
+          0.448,
+          0.598
+        ],
+        "seccion": "Step 3 of 3",
+        "modo": "terminal",
+        "titulo": "Ask for changes **by scene number**",
+        "ventana": "Claude Code — video-factory-kit",
+        "lineas": [
+          "» in scene 3 the character should look surprised, and scene 7 is too long: split it in two",
+          "● Done. Scene 3: surprised face now. Scene 7 split into 7 and 8.",
+          "● New sheet: output/revision/why-we-yawn.png",
+          "» perfect, render it"
+        ],
+        "marcas": [
+          {
+            "buscar": "in scene 3",
+            "texto": "Say the scene **number**: zero confusion"
+          },
+          {
+            "buscar": "render it",
+            "texto": "Only when **you like it**"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Diapositiva",
+      "narracion": "Here's your template. Script of so many seconds, for this account, about this topic. This style. Hook under twelve words. Check it and show me the frame sheet. It's in the course manual: copy it and only change what's in brackets. With this, you can already make a video a day.",
+      "transicion": "desvanecer",
+      "props": {
+        "leccion": "1.4",
+        "curso": "Video Factory",
+        "avance": [
+          0.598,
+          0.729
+        ],
+        "tipo": "normal",
+        "titulo": "Your request **template**",
+        "puntos": [
+          "**[seconds]** script for **[account]** about **[topic]**.",
+          "**[style]** style. Hook under 12 words.",
+          "Check it and **show me the frame sheet**."
+        ],
+        "nota": "It's in the manual: copy it and only change what's in brackets."
+      }
+    },
+    {
+      "pieza": "Diapositiva",
+      "narracion": "That wraps up phase one. You installed the kit, made your first video, you understand what a script looks like inside, you can edit it by hand, and you know how to ask Claude for one. A lot of people stop here. Not you: in the next phase you'll learn what makes people stick around to the end of your videos.",
+      "transicion": "desvanecer",
+      "props": {
+        "leccion": "1.4",
+        "curso": "Video Factory",
+        "avance": [
+          0.729,
+          0.885
+        ],
+        "tipo": "normal",
+        "titulo": "You finished **Phase 1**!",
+        "puntos": [
+          "You installed the kit and made your first video.",
+          "You understand a script and can edit it by hand.",
+          "You ask Claude for scripts and fix them by talking."
+        ],
+        "imagen": "curso/en/estilos.jpg"
+      }
+    },
+    {
+      "pieza": "Diapositiva",
+      "narracion": "Recap. Open Claude inside the kit. Ask for what you want, what it's for, and to check it and show you the sheet. Ask for changes by scene number. And only when you like it, render it. See you in phase two: scripts that hook.",
+      "transicion": "desvanecer",
+      "props": {
+        "leccion": "1.4",
+        "curso": "Video Factory",
+        "avance": [
+          0.885,
+          1
+        ],
+        "tipo": "cierre",
+        "titulo": "What you __learned__",
+        "puntos": [
+          "Open Claude **inside the kit**.",
+          "Ask: **what + what for + check it + show me the sheet**.",
+          "Changes **by scene number**.",
+          "\"Render it\" only when **you like it**."
+        ],
+        "siguiente": "Find what already works"
+      }
+    }
+  ]
+}

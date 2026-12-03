@@ -1,0 +1,144 @@
+name: Cursos de respaldo
+
+# Si al privado se le acaban los minutos, aquí (gratis) se terminan las lecciones que falten.
+# Cada 3 horas revisa los cursos de curso/listos.json del privado. Un curso se hace aquí solo si le faltan lecciones
+# Y el privado lleva 6 horas sin subir nada de ese curso (o nunca lo empezó). El contenido del curso NO se guarda
+# en este repo: se baja del privado al momento, se renderiza y los MP4 se suben directo al release del privado.
+# Necesita el secreto BANDEJA_TOKEN (Contents: Read and write en el privado).
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: "Curso a hacer aquí ya, aunque el privado esté activo (vacío = revisar todos)"
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cursos-respaldo
+  cancel-in-progress: false
+
+env:
+  PRIVADO: bustabolsas-crypto/proyectos-video-v2
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      trabajos: ${{ steps.p.outputs.trabajos }}
+      hay: ${{ steps.p.outputs.hay }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PRIVADO }}
+          token: ${{ secrets.BANDEJA_TOKEN }}
+          sparse-checkout: |
+            curso
+      - name: Qué cursos faltan y si el privado se detuvo
+        id: p
+        env:
+          GH_TOKEN: ${{ secrets.BANDEJA_TOKEN }}
+          FORZAR: ${{ github.event.inputs.forzar }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, glob, subprocess, unicodedata, math, datetime
+          def slug(s):
+              s = unicodedata.normalize('NFD', s.lower())
+              s = ''.join(c for c in s if not unicodedata.combining(c))
+              return re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', s))[:50]
+          listos = json.load(open('curso/listos.json')) if os.path.exists('curso/listos.json') else []
+          forzar = os.environ.get('FORZAR', '').strip()
+          if forzar: listos = [forzar]
+          esperadas = {}
+          for f in glob.glob('curso/**/*.md', recursive=True):
+              t = open(f, encoding='utf8').read()
+              m = re.match(r'^---\n([\s\S]*?)\n---\n', t)
+              if not m: continue
+              meta = dict(re.findall(r'^(\w+):\s*(.*)$', m.group(1), re.M))
+              if 'leccion' not in meta or 'curso' not in meta: continue
+              esperadas.setdefault(slug(meta['curso']), set()).add(f"leccion-{meta['leccion'].replace('.', '-')}-{slug(meta['titulo'])}.mp4")
+          ahora = datetime.datetime.now(datetime.timezone.utc)
+          trabajos = []
+          for c in listos:
+              tag = f'curso-{c}'
+              r = subprocess.run(['gh', 'api', f"repos/{os.environ['PRIVADO']}/releases/tags/{tag}"], capture_output=True, text=True)
+              if r.returncode == 0:
+                  d = json.loads(r.stdout)
+                  hechas = {a['name'] for a in d['assets']}
+                  # "trabajando.txt" lo sube el privado al arrancar cada corrida: si es reciente, el privado está activo
+                  fechas = [d['created_at']] + [a.get('updated_at') or a.get('created_at') for a in d['assets']]
+                  ultima = max(datetime.datetime.fromisoformat(x.replace('Z', '+00:00')) for x in fechas if x)
+                  quieto = (ahora - ultima).total_seconds() > 6 * 3600
+              else:
+                  hechas, quieto = set(), True
+              faltan = sorted(esperadas.get(c, set()) - hechas)
+              print(f'{c}: {len(esperadas.get(c, set()))} lecciones, faltan {len(faltan)}, privado {"detenido" if quieto else "activo"}')
+              if faltan and (quieto or forzar):
+                  n = min(8, max(1, math.ceil(len(faltan) / 3)))
+                  trabajos += [{'curso': c, 'parte': i + 1, 'partes': n} for i in range(n)]
+          trabajos = trabajos[:16]
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as o:
+              o.write(f'trabajos={json.dumps(trabajos)}\n')
+              o.write(f'hay={"si" if trabajos else "no"}\n')
+          print(f'→ {len(trabajos)} máquina(s) a trabajar aquí')
+          PY
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.hay == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        trabajo: ${{ fromJSON(needs.plan.outputs.trabajos) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PRIVADO }}
+          token: ${{ secrets.BANDEJA_TOKEN }}
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci > /dev/null
+      - run: pip install -q -r requirements.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
+      - uses: actions/cache@v4
+        with:
+          path: remotion-app/public/musica
+          key: musica-${{ hashFiles('herramientas/generar-musica.py') }}
+      - run: npm run musica > /dev/null
+      - uses: actions/cache@v4
+        with:
+          path: curso/voces
+          key: voces-respaldo-${{ matrix.trabajo.curso }}-${{ matrix.trabajo.parte }}-${{ github.run_id }}
+          restore-keys: |
+            voces-respaldo-${{ matrix.trabajo.curso }}-${{ matrix.trabajo.parte }}-
+            voces-respaldo-${{ matrix.trabajo.curso }}-
+      - name: Hacer las lecciones que faltan (parte ${{ matrix.trabajo.parte }} de ${{ matrix.trabajo.partes }})
+        env:
+          GH_TOKEN: ${{ secrets.BANDEJA_TOKEN }}
+        run: |
+          gh api "repos/$PRIVADO/releases/tags/curso-${{ matrix.trabajo.curso }}" --jq '.assets[].name' > hechas.txt 2>/dev/null || true
+          # el registro completo no se imprime (es contenido del curso): solo el resumen
+          node herramientas/armar-curso.js --producir --curso=${{ matrix.trabajo.curso }} \
+            --parte=${{ matrix.trabajo.parte }}/${{ matrix.trabajo.partes }} --hechas=hechas.txt --hilos 4 > registro.txt 2>&1 || true
+          grep -E "^(📋|✓|❌|🔁)" registro.txt || tail -5 registro.txt
+      - name: Subir los MP4 al release del privado
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.BANDEJA_TOKEN }}
+        run: |
+          shopt -s nullglob
+          f=(output/cursos/*/*.mp4)
+          if [ ${#f[@]} -eq 0 ]; then echo "No salió ningún video en esta parte"; exit 0; fi
+          TAG="curso-${{ matrix.trabajo.curso }}"
+          gh api "repos/$PRIVADO/releases/tags/$TAG" >/dev/null 2>&1 || gh release create "$TAG" -R "$PRIVADO" --prerelease \
+            --title "Videos: ${{ matrix.trabajo.curso }}" --notes "Lecciones del curso. Bájalas y súbelas a YouTube como no listadas."
+          gh release upload "$TAG" "${f[@]}" --clobber -R "$PRIVADO"
+          echo "✓ ${#f[@]} lecciones subidas al privado"

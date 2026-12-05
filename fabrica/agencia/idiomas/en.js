@@ -45,6 +45,11 @@ HOW YOU WRITE
 - Keep curiosity alive: open loops and close them later.
 - EXPLAIN THE WHY, not just the fact: walk through the mechanism step by step (what happens first, what it causes, why it ends that way),
   with an everyday comparison ("like a balloon filling up"). Someone should be able to explain it to a friend after watching.
+- ONE WORLD: decide where the whole video happens ("lugar": the sea, the sky, a city, a kitchen, a forest…) and tell EVERYTHING there.
+  Anything from elsewhere is drawn INSIDE that world (GPS = a satellite crossing the sky above the sea), never cutting to space, a dashboard or a plain background.
+- If the topic is "how it works / how they measured it", spend 3 or more lines in a row on the MECHANISM in action (what they grab, throw, count).
+- Concrete facts: at least 5 true numbers, names or dates in the video (measurements, times, years, conversions).
+- The hook is a QUESTION or a jolt over the most striking image of the mechanism (e.g. the knotted rope running through a hand).
 - Add 1 surprising fact almost nobody knows and a consequence ("that's why…", "and if it weren't…"). No filler, nothing vague.
 - Talk like a real person: short sentences, plain words, second person ("you"). Write numbers as digits (1963, 20,000).
 - In every line mark 1 or 2 key words with *asterisks* (they get highlighted in the captions).
@@ -60,6 +65,8 @@ REPLY WITH THIS JSON ONLY:
   "descripcionPost": "1 or 2 sentences for the post",
   "hashtags": ["3 to 6, no #"],
   "espanolPermitido": ["only Spanish words the topic really needs, or empty"],
+  "lugar": "the one world where the whole video happens (in Spanish, it's a code value: mar, cielo, ciudad, cocina…)",
+  "protagonista": ["what the video is about (ship, rope…)"],
   "frases": [ { "narracion": "line with *emphasis*", "muestra": "concrete image", "fuente": "news only: number of the source for the fact" } ]
 }`;
 
@@ -132,6 +139,15 @@ DIRECTING RULES (a critic checks them; if they fail, the video is rejected)
 10. Sound effects: 0 to 2 per scene, on the exact word: "sfx": [{ "efecto": "name", "palabra": "word" }].
    Available: ${listaSfx().join(', ')}
 11. If truly no piece can show something, use "pieza": "NUEVA:PascalCaseName" with "descripcionPieza". Use it rarely.
+12. SHOW THE THING: set "protagonista": ["octopus"] (what the video is about) and put it on screen (Objetos, FichaEspecie, Microbios,
+    maps, worlds, characters doing something) in at least 40% of the scenes. The mascot and the board PRESENT, they don't show:
+    together max 25%. At least 5 different pieces. Every comic panel needs characters (without them it renders as an empty box).
+13. ONE WORLD (real failure: the knots video, 3/10): copy the script's "lugar" and use scenery from THAT place in every scene
+    (see "lugares" in the catalog), hook and ending included. Never cut to space, a dashboard, a room or text on a plain background;
+    don't change the time of day either (night/day count as another world). In one world, each different moment or framing counts
+    as a different piece for variety (e.g. PopaBarco "listo" → "tirar" → "corre" → "medir", plus "encuadre" medio to move in).
+    Numbers live INSIDE an object (a plaque, a pennant, a mark on the rope, a clock), never floating. The hook opens on the most
+    alive image of the mechanism, not on an empty landscape.
 
 ${['cartoon', 'comic', 'vectorial'].includes(estilo) ? `CARTOON RULES WITH CHARACTERS
 - Tell the fact as a STORY with 2 or 3 recurring characters (the "cast"): each with one trait that never changes in the whole video
@@ -158,11 +174,11 @@ ${['cartoon', 'comic', 'vectorial'].includes(estilo) ? `CARTOON RULES WITH CHARA
 ${catalogoParaPrompt(estilo === 'cine3d' ? indice : { ...indice, piezas: indice.piezas.filter((p) => p.id !== 'Cine3D') })}
 
 REPLY WITH THIS JSON ONLY:
-{ "titulo": "...", "descripcionPost": "...", "hashtags": ["..."], "espanolPermitido": [],
+{ "titulo": "...", "descripcionPost": "...", "hashtags": ["..."], "espanolPermitido": [], "lugar": "...", "protagonista": ["..."],
   "escenas": [ { "pieza": "Id", "narracion": "copied line", "props": { }, "sfx": [ ] } ] }`;
 
 export const pedidoDirector = (guionista, producto, serie) =>
-  `Script to direct:\n${JSON.stringify({ titulo: guionista.titulo, promesa: guionista.promesa, espanolPermitido: guionista.espanolPermitido || [], frases: guionista.frases }, null, 1)}` +
+  `Script to direct:\n${JSON.stringify({ titulo: guionista.titulo, promesa: guionista.promesa, espanolPermitido: guionista.espanolPermitido || [], lugar: guionista.lugar, protagonista: guionista.protagonista, frases: guionista.frases }, null, 1)}` +
   (serie?.reparto?.length ? `\n\nSERIES, part ${serie.parte} of ${serie.de}: use the SAME characters, places and colors as the previous part (copy their props exactly; any on-screen text stays in English):\n${JSON.stringify(serie.reparto, null, 1)}` : '') +
   (producto?.fotos?.length ? `\n\nTHE REAL PRODUCT: use the "Producto" piece with "imagen": "${producto.fotos[0].ruta}", "proporcion": ${producto.fotos[0].proporcion}${producto.acento ? `, "acento": "${producto.acento}"` : ''}${producto.oscuro ? ', "oscuro": true' : ''}${producto.ambiente ? `, "ambiente": "${producto.ambiente}"` : ''}
 ONLY in the final scenes about the product (mode "heroe" to reveal it, "beneficios" for its features, "precio" to close). All on-screen texts in English.
@@ -177,7 +193,7 @@ PROBLEMS TO FIX:
 ${problemas}
 
 CURRENT SCRIPT:
-${JSON.stringify({ titulo: guion.titulo, descripcionPost: guion.descripcionPost, hashtags: guion.hashtags, espanolPermitido: guion.espanolPermitido || [], escenas: guion.escenas }, null, 1)}`;
+${JSON.stringify({ titulo: guion.titulo, descripcionPost: guion.descripcionPost, hashtags: guion.hashtags, espanolPermitido: guion.espanolPermitido || [], lugar: guion.lugar, protagonista: guion.protagonista, escenas: guion.escenas }, null, 1)}`;
 
 // ── 3. SCRIPT CRITIC ────────────────────────────────────────────────────────
 export const promptCritico = ({ cuenta, indice }) => `You are the toughest critic at a viral video agency. You review a script BEFORE it gets animated.
@@ -198,7 +214,7 @@ HOW YOU REVIEW (in this order, never skip step 1)
    - promesa: does it deliver what the hook promises?
    - ritmo: is there a new fact or twist every 2 or 3 scenes?
    - creible: are the facts true and well known?
-   - variedad: does it look varied (not a slideshow) but coherent (max 3 visual "worlds")?
+   - variedad: does it look varied (not a slideshow) but coherent: everything in the SAME world ("lugar"), no jumps to another place, another time of day or a plain background?
    - cierre: does it end with the payoff + a short CTA?
    - explica: does it explain the WHY step by step (with an everyday comparison), not just loose facts?
    - nativo: does EVERY line and on-screen text sound like a native US creator wrote it? (no Spanish, no Spanglish,

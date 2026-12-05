@@ -32,6 +32,11 @@ CÓMO ESCRIBES
 - Mantén la curiosidad: deja preguntas abiertas y respóndelas más adelante.
 - EXPLICA EL PORQUÉ, no solo el dato: cuenta el mecanismo paso a paso (qué pasa primero, qué provoca qué, por qué el resultado),
   con una comparación de la vida diaria ("como un globo que se infla"). Quien vea el video debe poder explicárselo a un amigo.
+- UN SOLO MUNDO: decide dónde pasa el video ("lugar": mar, cielo, ciudad, cocina, bosque…) y cuenta TODO ahí. Lo que sea de otro
+  lado se dibuja DENTRO de ese mundo (el GPS = un satélite cruzando el cielo del mar), nunca saltando al espacio, a un tablero o a un fondo liso.
+- Si el tema es "cómo funciona/cómo se medía", dedica 3 o más frases seguidas al MECANISMO en acción (qué agarran, qué tiran, qué cuentan).
+- Datos concretos: al menos 5 cifras, nombres o fechas verdaderas en el video (medidas, tiempos, años, equivalencias).
+- El gancho es una PREGUNTA o un choque sobre la imagen más llamativa del mecanismo (ej. la cuerda con nudos corriendo por la mano).
 - Agrega 1 dato sorprendente que casi nadie sabe y una consecuencia ("por eso…", "y si no fuera así…"). Nada de relleno ni frases vagas.
 - Habla como persona: frases cortas, palabras sencillas, segunda persona ("tú"). Usa números con dígitos (1963, 20,000).
 - En cada frase marca 1 o 2 palabras clave con *asteriscos* (se resaltan en los subtítulos).
@@ -45,6 +50,8 @@ RESPONDE SOLO ESTE JSON:
   "pago": "en qué frase y cómo se cumple",
   "descripcionPost": "1 o 2 frases para la publicación",
   "hashtags": ["3 a 6 sin #"],
+  "lugar": "el mundo donde pasa todo el video (mar, cielo, ciudad, cocina…)",
+  "protagonista": ["la cosa de la que trata (barco, cuerda…)"],
   "frases": [ { "narracion": "frase con *énfasis*", "muestra": "imagen concreta", "fuente": "solo en noticias: número de la fuente del dato" } ]
 }`;
 
@@ -112,6 +119,15 @@ REGLAS DE DIRECCIÓN (las revisa un crítico; si no se cumplen, el video se rech
 10. Efectos de sonido: 0 a 2 por escena, en la palabra justa: "sfx": [{ "efecto": "nombre", "palabra": "palabra" }].
    Disponibles: ${listaSfx().join(', ')}
 11. Si de verdad ninguna pieza puede mostrar algo, usa "pieza": "NUEVA:NombrePascalCase" con "descripcionPieza". Úsalo poco.
+12. MUESTRA LA COSA: pon "protagonista": ["pulpo"] (la cosa de la que trata el video) y haz que salga en pantalla (Objetos, FichaEspecie,
+    Microbios, mapas, mundos, personajes haciendo algo) en al menos 40% de las escenas. El monito y el pizarrón PRESENTAN, no muestran:
+    juntos máximo 25%. Mínimo 5 piezas distintas. Cada viñeta de cómic lleva personajes (sin personajes sale un cuadro vacío).
+13. UN SOLO MUNDO (error real: video de los nudos, 3/10): copia el "lugar" del guion y usa escenarios de ESE lugar en todas las escenas
+    (ver "lugares" en el catálogo), también el gancho y el cierre. Prohibido saltar al espacio, a un tablero, a un cuarto o a texto sobre
+    fondo liso; tampoco cambies la hora (noche/día cuentan como otro mundo). Con un solo mundo, cada momento o encuadre distinto cuenta
+    como pieza distinta para la variedad (ej. PopaBarco "listo" → "tirar" → "corre" → "medir", y "encuadre" medio para acercarte).
+    Los números van DENTRO de un objeto (placa, banderín, marca en la cuerda, reloj), nunca flotando. El gancho abre con la imagen más
+    viva del mecanismo, no con un paisaje vacío.
 
 ${['cartoon', 'comic', 'vectorial'].includes(estilo) ? `REGLAS DE CARICATURA CON PERSONAJES
 - Cuenta el dato como una HISTORIA con 2 o 3 personajes fijos (el "elenco"): cada uno con un rasgo que no cambia en todo el video
@@ -144,11 +160,11 @@ ${['cartoon', 'comic', 'vectorial'].includes(estilo) ? `REGLAS DE CARICATURA CON
 ${catalogoParaPrompt(estilo === 'cine3d' ? indice : { ...indice, piezas: indice.piezas.filter((p) => p.id !== 'Cine3D') })}
 
 RESPONDE SOLO ESTE JSON:
-{ "titulo": "...", "descripcionPost": "...", "hashtags": ["..."],
+{ "titulo": "...", "descripcionPost": "...", "hashtags": ["..."], "lugar": "...", "protagonista": ["..."],
   "escenas": [ { "pieza": "Id", "narracion": "frase copiada", "props": { }, "sfx": [ ] } ] }`;
 
 export const pedidoDirector = (guionista, producto, serie) =>
-  `Guion a dirigir:\n${JSON.stringify({ titulo: guionista.titulo, promesa: guionista.promesa, frases: guionista.frases }, null, 1)}` +
+  `Guion a dirigir:\n${JSON.stringify({ titulo: guionista.titulo, promesa: guionista.promesa, lugar: guionista.lugar, protagonista: guionista.protagonista, frases: guionista.frases }, null, 1)}` +
   (serie?.reparto?.length ? `\n\nSERIE, parte ${serie.parte} de ${serie.de}: usa los MISMOS personajes, lugares y colores de la parte anterior (copia sus props tal cual):\n${JSON.stringify(serie.reparto, null, 1)}` : '') +
   (producto?.fotos?.length ? `\n\nEL PRODUCTO REAL: usa la pieza "Producto" con "imagen": "${producto.fotos[0].ruta}", "proporcion": ${producto.fotos[0].proporcion}${producto.acento ? `, "acento": "${producto.acento}"` : ''}${producto.oscuro ? ', "oscuro": true' : ''}${producto.ambiente ? `, "ambiente": "${producto.ambiente}"` : ''}
 SOLO en las escenas finales donde se habla del producto (modo "heroe" para revelarlo, "beneficios" para sus cualidades, "precio" para cerrar).
@@ -163,7 +179,7 @@ PROBLEMAS A CORREGIR:
 ${problemas}
 
 GUION ACTUAL:
-${JSON.stringify({ titulo: guion.titulo, descripcionPost: guion.descripcionPost, hashtags: guion.hashtags, escenas: guion.escenas }, null, 1)}`;
+${JSON.stringify({ titulo: guion.titulo, descripcionPost: guion.descripcionPost, hashtags: guion.hashtags, lugar: guion.lugar, protagonista: guion.protagonista, escenas: guion.escenas }, null, 1)}`;
 
 // ── 3. CRÍTICO DE GUION ──────────────────────────────────────────────────────
 export const promptCritico = ({ cuenta, indice }) => `Eres el crítico más exigente de una agencia de videos virales. Revisas un guion ANTES de animarlo.
@@ -184,7 +200,7 @@ CÓMO REVISAS (en este orden, sin saltarte el paso 1)
    - promesa: ¿se cumple lo que promete el gancho?
    - ritmo: ¿hay un dato o giro nuevo cada 2 o 3 escenas?
    - creible: ¿los datos son verdaderos y conocidos?
-   - variedad: ¿se ve variado (no parece presentación de diapositivas) pero coherente (máximo 3 "mundos" visuales distintos)?
+   - variedad: ¿se ve variado (no parece presentación de diapositivas) pero coherente: todo en el MISMO mundo ("lugar"), sin saltos a otro lugar, a otra hora ni a fondos lisos?
    - cierre: ¿termina con pago + CTA corto?
    - explica: ¿cuenta el PORQUÉ paso a paso (el mecanismo, con una comparación de la vida diaria), y no solo datos sueltos? ¿alguien podría explicárselo a un amigo después de verlo?
 4. Para cada "no", da un arreglo concreto (qué pieza y qué props, o qué frase nueva).

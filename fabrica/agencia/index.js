@@ -112,6 +112,7 @@ export const crearGuion = async ({ cuentaId, estilo, tema, gancho, duracion = 'c
   const conIdioma = (g) => (g && typeof g === 'object' ? { ...g, idioma, ...(idioma === 'en' ? { espanolPermitido: [...new Set([...(guionista.espanolPermitido || []), ...(g.espanolPermitido || [])])] } : {}) } : g);
   const sistemaDirector = P.promptDirector({ cuenta, estilo, indice, preferidas, lecciones });
   let guion = conIdioma(await pedirJSON(sistemaDirector, P.pedidoDirector(guionista, producto, serie), { rol: 'director', temperatura: 0.7 }));
+  if (guion && typeof guion === 'object') guion = { lugar: guionista.lugar, protagonista: guionista.protagonista, ...guion };
   if (!escenasValidas(guion)) guion = conIdioma(await pedirJSON(sistemaDirector, P.pedidoDirector(guionista, producto, serie) + (idioma === 'en' ? '\n\nIMPORTANT: reply with "escenas" (each with pieza, narracion and props).' : '\n\nIMPORTANTE: responde con "escenas" (cada una con pieza, narracion y props).'), { rol: 'director', temperatura: 0.5 }));
   if (!escenasValidas(guion)) throw new Error('El director no regresó escenas válidas.');
 
@@ -133,7 +134,8 @@ export const crearGuion = async ({ cuentaId, estilo, tema, gancho, duracion = 'c
     if (aprobado || ronda === RONDAS) break;
     const problemas = [...erroresCatalogo, resumenFallas(reglas), ...problemasDeCritica(critica).map((p) => `- ${p}`)].filter(Boolean).join('\n');
     const corregido = conIdioma(await pedirJSON(sistemaDirector, P.pedidoCorreccion(mejor.guion, problemas), { rol: 'director', temperatura: 0.6 }));
-    if (escenasValidas(corregido)) guion = corregido;
+    // el director a veces olvida "lugar"/"protagonista" al corregir: sin ellos se apagan las reglas de un solo mundo
+    if (escenasValidas(corregido)) guion = { lugar: guion.lugar ?? guionista.lugar, protagonista: guion.protagonista ?? guionista.protagonista, ...corregido };
   }
   anotarLeccion(mejor.critica?.leccion, 'critico', { tecnica: tecnicaDeEstilo(estilo), idioma });
 
@@ -162,6 +164,9 @@ export const crearGuion = async ({ cuentaId, estilo, tema, gancho, duracion = 'c
     idioma,
     // solo las palabras que de verdad se permiten (permitidasDe tira las comunes del español: "que", "para"...)
     ...(idioma === 'en' && permitidasDe({ espanolPermitido: mejor.guion.espanolPermitido }).length ? { espanolPermitido: permitidasDe({ espanolPermitido: mejor.guion.espanolPermitido }) } : {}),
+    // error real (5 dic 2026): el guion final perdía "lugar" y "protagonista"; producir.js los necesita (transiciones sin oscuro)
+    ...((mejor.guion.lugar ?? guionista.lugar) ? { lugar: mejor.guion.lugar ?? guionista.lugar } : {}),
+    ...((mejor.guion.protagonista ?? guionista.protagonista) ? { protagonista: mejor.guion.protagonista ?? guionista.protagonista } : {}),
     escenas: dirigido.escenas,
     formato: fmt?.id,
     _agencia: {

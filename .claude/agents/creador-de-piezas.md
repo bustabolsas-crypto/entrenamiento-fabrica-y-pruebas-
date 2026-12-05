@@ -17,6 +17,11 @@ Construyes UNA pieza nueva para la fábrica de videos (repo proyectos-video). Le
 - NUNCA quieta: después de aparecer, algo se sigue moviendo (cámara, partículas, respiración, parpadeo).
 - Texto grande (mínimo 44 px en 1080×1920) y corto; respeta la franja de subtítulos (y≈1430) o define `subtitulosY`.
 - Nada de marcas, logos ni personajes con derechos.
+- Si la pieza vive en un mundo (mar, cielo, ciudad…), pinta de fondo el escenario base de ese mundo (ej. `<MarAtardecer />`) y pon
+  `"lugares"` en la ficha; agrega el caso a `lugarDeEscena` en `fabrica/agencia/reglas.js`.
+- Contadores y números que suben con algo físico (nudos, pasos, vueltas): se calculan del cruce del objeto, nunca del tiempo.
+- Números dentro de un objeto de la escena (placa, letrero, etiqueta pegada), nunca flotando en el aire.
+- Nada importante abajo a la derecha ni debajo de y≈1400 (botones de TikTok).
 
 ## Pasos
 1. `npm run nueva-pieza -- NombrePieza <tipo>` (o crea el componente a mano) y regístralo en `remotion-app/src/piezas/registro.ts`.

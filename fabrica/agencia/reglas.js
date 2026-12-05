@@ -204,6 +204,11 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
     for (const r of rotas.slice(0, 4)) falla('lugar-roto', T(`La escena se sale del mundo del video (${r.l === 'liso' ? 'fondo liso de solo texto' : r.l} en vez de "${guion.lugar}"). Cuéntalo dentro del mismo lugar: otra toma, un objeto o un número dentro de la escena.`, `The scene leaves the video's world (${r.l === 'liso' ? 'plain text background' : r.l} instead of "${guion.lugar}"). Tell it inside the same place: another shot, an object or a number inside the scene.`), r.i + 1, rotas.length > 1);
   }
 
+  // 4e-ter. Números flotando en el mar vacío (error real, nudos v1): en un mundo, los números van dentro de objetos
+  escenas.forEach((e, i) => {
+    if (guion.lugar && e.pieza === 'MarAtardecer' && (e.props?.etiquetas || []).length) falla('numero-flotando', T('Números flotando sobre el mar: ponlos dentro de un objeto (banderín, placa de PopaBarco, marca en la cuerda, reloj).', 'Numbers floating over the sea: put them inside an object (pennant, PopaBarco plaque, rope mark, clock).'), i + 1, false);
+  });
+
   // 4f. Viñetas sin personajes = cuadros de color vacíos (error real 2 dic 2026: "Coche negro al sol" salió como un cuadro gris)
   escenas.forEach((e, i) => {
     if (e.pieza === 'VinetaComic' && (e.props?.vinetas || []).some((v) => !(v?.personajes || []).length)) falla('vineta-vacia', T('Una viñeta no tiene personajes: sale como un cuadro de color vacío. Cada viñeta necesita al menos una persona haciendo algo; para mostrar objetos usa Objetos.', 'A comic panel has no characters: it renders as an empty color box. Every panel needs at least one person doing something; to show objects use Objetos.'), i + 1);

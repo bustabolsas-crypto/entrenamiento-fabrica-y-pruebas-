@@ -1,0 +1,31 @@
+{
+  "id": "PopaBarco",
+  "tipo": "escenarios",
+  "estilo": "cualquiera",
+  "descripcion": "La popa del barco vista desde cubierta, mirando la estela, en el mismo mar del atardecer. Muestra el MECANISMO: carrete con cuerda sobre la borda, mano que la sostiene, tabla que se tira al agua y salpica, nudos que pasan por la mano y se cuentan en una placa de latón, reloj de arena sobre la borda con su número grabado.",
+  "usarPara": "Cómo se medía o se hacía algo a bordo: corredera y nudos, sondear la profundidad, pescar con cuerda. Varios momentos seguidos cuentan la acción paso a paso sin salir del mundo del mar.",
+  "lugares": [
+    "mar"
+  ],
+  "props": {
+    "momento": "listo (tabla sobre la borda) | tirar (la tabla vuela y cae al agua) | corre (la cuerda corre y cuenta nudos) | medir (marca entre dos nudos, reloj iluminado y resultado)",
+    "nudos": "opcional, 'corre': cuántos nudos pasan por la mano (1 a 9)",
+    "unidad": "opcional, máx 8: texto bajo el número al terminar de contar, ej. \"nudos\"",
+    "reloj": "opcional: true, false o {texto: máx 5, ej. \"28 s\"} grabado en la base del reloj",
+    "marca": "opcional, 'medir', máx 6: distancia entre dos nudos, ej. \"14 m\"",
+    "resultado": "opcional, 'medir', máx 8: lo que dice la placa al final, ej. \"1 nudo\"",
+    "hora": "opcional: atardecer | noche | dia (igual que el resto del video)"
+  },
+  "ejemplo": {
+    "momento": "corre",
+    "nudos": 5,
+    "unidad": "nudos",
+    "reloj": {
+      "texto": "28 s"
+    }
+  },
+  "sfx": [
+    "olas"
+  ],
+  "subtitulosY": 1430
+}

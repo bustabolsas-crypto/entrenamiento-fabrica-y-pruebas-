@@ -4,6 +4,7 @@
  * Todo sale de useCurrentFrame(). */
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { MarAtardecer } from './MarAtardecer';
 
 type Props = {
   duracionFrames?: number;
@@ -11,31 +12,37 @@ type Props = {
   nudos?: number; // cuántos nudos pasan en la escena (por defecto 5)
   unidad?: string; // texto junto al último número, ej. "nudos"
   reloj?: boolean;
+  marca?: string; // distancia marcada entre dos nudos, sobre la cuerda (ej. "14 m")
   piel?: string;
 };
 
-export const ManoCuerda: React.FC<Props> = ({ duracionFrames = 150, nudos = 5, unidad = '', reloj = true, piel = '#e0a77a' }) => {
+export const ManoCuerda: React.FC<Props> = ({ duracionFrames = 150, nudos = 5, unidad = '', reloj = true, marca, piel = '#e0a77a' }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const k = (W / 1080) * 1.7; // primer plano: todo grande
   const kTexto = W / 1080;
   const cuerdaY = H * 0.5;
   const sep = W * 0.42; // distancia entre nudos
-  const recorrido = interpolate(f, [6, duracionFrames - 10], [0, nudos * sep], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const manoX = W * 0.36; // donde está la mano: ahí se "cuenta" el nudo
-  const contados = Math.min(nudos, Math.floor((recorrido + W * 0.3) / sep));
-  const ultimoCruce = contados > 0 ? (contados * sep - W * 0.3) : 0;
-  const fCruce = interpolate(ultimoCruce, [0, nudos * sep], [6, duracionFrames - 10]);
+  // velocidad constante: el nudo i pasa por la mano en tiempos[i]; el número sube JUSTO cuando cruza
+  const t0 = duracionFrames * 0.16, t1 = duracionFrames * 0.84;
+  const dt = nudos > 1 ? (t1 - t0) / (nudos - 1) : t1 - t0;
+  const vel = sep / dt;
+  const x0 = W * 0.72; // donde está el nudo 0 cuando recorrido = 0
+  const recorrido = (x0 - manoX) + (f - t0) * vel; // en t0 el nudo 0 llega a la mano
+  const tiempos = Array.from({ length: nudos }, (_, i) => t0 + i * dt);
+  const contados = tiempos.filter((t) => f >= t).length;
+  const fCruce = contados > 0 ? tiempos[contados - 1] : 0;
   const brinco = contados > 0 ? spring({ frame: f - fCruce, fps, config: { damping: 8, stiffness: 140 } }) : 0;
   const tiron = Math.sin(f / 4) * 3 * k;
   const p = interpolate(f, [0, duracionFrames], [0, 1]);
 
   return (
     <AbsoluteFill style={{ overflow: 'hidden' }}>
-      {/* fondo: atardecer desenfocado */}
-      <AbsoluteFill style={{ background: 'linear-gradient(180deg, #3a1d52 0%, #a8436a 38%, #f0904b 52%, #6b2f63 60%, #24123a 100%)', filter: 'blur(2px)' }} />
-      <div style={{ position: 'absolute', left: W * 0.55 - 220 * k, top: H * 0.5 - 220 * k, width: 440 * k, height: 440 * k, borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(255,230,160,0.9) 0%, rgba(255,170,80,0.35) 40%, transparent 70%)', filter: 'blur(10px)' }} />
+      {/* fondo: el MISMO mar del video, desenfocado (primer plano) */}
+      <AbsoluteFill style={{ filter: 'blur(5px)', transform: 'scale(1.06)' }}>
+        <MarAtardecer duracionFrames={duracionFrames} horizonte={0.56} />
+      </AbsoluteFill>
       {/* barandal de madera abajo */}
       <div style={{ position: 'absolute', left: 0, top: H * 0.66, width: W, height: 40 * kTexto, background: 'linear-gradient(180deg,#6b4524,#3c2412)' }} />
       {Array.from({ length: 7 }).map((_, i) => (
@@ -56,14 +63,28 @@ export const ManoCuerda: React.FC<Props> = ({ duracionFrames = 150, nudos = 5, u
         <g transform={`translate(0 ${tiron})`}>
           <rect x={-20} y={cuerdaY - 23 * k} width={W + 40} height={46 * k} fill="url(#trenza)" />
           <rect x={-20} y={cuerdaY - 23 * k} width={W + 40} height={46 * k} fill="url(#sombraCuerda)" />
-          {Array.from({ length: nudos + 2 }).map((_, i) => {
-            const x = W * 1.0 + i * sep - recorrido - W * 0.28;
+          {Array.from({ length: nudos + 3 }).map((_, i) => {
+            const x = x0 + i * sep - recorrido;
             if (x < -100 || x > W + 100) return null;
             return (
               <g key={i}>
                 <ellipse cx={x} cy={cuerdaY} rx={40 * k} ry={44 * k} fill="#a87a42" />
                 <ellipse cx={x} cy={cuerdaY} rx={40 * k} ry={44 * k} fill="url(#sombraCuerda)" />
                 <path d={`M${x - 26 * k} ${cuerdaY - 30 * k} Q${x} ${cuerdaY} ${x + 26 * k} ${cuerdaY + 30 * k}`} stroke="#6f4c22" strokeWidth={8 * k} fill="none" />
+              </g>
+            );
+          })}
+          {/* distancia marcada entre dos nudos, se mueve con la cuerda */}
+          {marca && Array.from({ length: nudos + 2 }).map((_, i) => {
+            const a = x0 + i * sep - recorrido, b = a + sep;
+            if (!(a <= W * 0.66 && b > W * 0.66)) return null; // solo el tramo que está delante de la mano
+            const y = cuerdaY - 80 * k;
+            const cx = Math.min(W * 0.8, Math.max(W * 0.6, (a + b) / 2)); // la etiqueta siempre dentro de la pantalla
+            return (
+              <g key={`m${i}`}>
+                <path d={`M${a} ${cuerdaY - 46 * k} L${a} ${y} L${b} ${y} L${b} ${cuerdaY - 46 * k}`} stroke="#ffe3a3" strokeWidth={4 * kTexto} fill="none" />
+                <rect x={cx - 80 * kTexto} y={y - 58 * kTexto} width={160 * kTexto} height={64 * kTexto} rx={14 * kTexto} fill="#2a160a" stroke="#ffd27a" strokeWidth={3 * kTexto} />
+                <text x={cx} y={y - 12 * kTexto} textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight={900} fontSize={44 * kTexto} fill="#ffe3a3">{marca}</text>
               </g>
             );
           })}
@@ -85,17 +106,19 @@ export const ManoCuerda: React.FC<Props> = ({ duracionFrames = 150, nudos = 5, u
           <path d={`M${-40 * k} ${-60 * k} Q${-10 * k} ${-110 * k} ${60 * k} ${-70 * k}`} stroke="url(#pielG)" strokeWidth={42 * k} strokeLinecap="round" fill="none" />
         </g>
       </svg>
-      {/* contador de nudos */}
+      {/* contador: placa de latón pegada a la mano, sube cuando un nudo cruza */}
       {contados > 0 && (
-        <div style={{ position: 'absolute', left: W * 0.5, top: H * 0.24, transform: `translate(-50%,-50%) scale(${0.7 + 0.3 * brinco})`,
-          fontFamily: 'Inter, system-ui, sans-serif', color: '#ffe3a3', fontWeight: 900, fontSize: 180 * kTexto, textShadow: '0 0 40px rgba(255,180,80,0.8)', whiteSpace: 'nowrap' }}>
-          {contados}
-          {unidad && contados === nudos && <span style={{ fontSize: 70 * kTexto, marginLeft: 14 * kTexto }}>{unidad}</span>}
+        <div style={{ position: 'absolute', left: manoX + 40 * k, top: cuerdaY - 200 * k, transform: `translate(-50%,-50%) scale(${0.75 + 0.25 * brinco})`,
+          minWidth: 170 * kTexto, padding: `${8 * kTexto}px ${30 * kTexto}px`, borderRadius: 26 * kTexto, textAlign: 'center',
+          background: 'linear-gradient(180deg,#f6d58a,#a97a2c)', border: `${4 * kTexto}px solid #6b4a14`, boxShadow: `0 0 ${40 * kTexto}px rgba(255,190,80,0.6)`,
+          fontFamily: 'Inter, system-ui, sans-serif', color: '#3a2406', fontWeight: 900, whiteSpace: 'nowrap' }}>
+          <div style={{ fontSize: 120 * kTexto, lineHeight: 1.05 }}>{contados}</div>
+          {unidad && contados === nudos && <div style={{ fontSize: 40 * kTexto, marginTop: -4 * kTexto }}>{unidad}</div>}
         </div>
       )}
       {/* reloj de arena chico */}
       {reloj && (
-        <svg width={140 * kTexto * 1.4} height={220 * kTexto * 1.4} viewBox="0 0 140 220" style={{ position: 'absolute', right: 60 * kTexto, top: H * 0.8 }}>
+        <svg width={140 * kTexto * 1.4} height={220 * kTexto * 1.4} viewBox="0 0 140 220" style={{ position: 'absolute', left: W * 0.66, top: H * 0.66 - 220 * kTexto * 1.4 }}>
           <rect x="10" y="4" width="120" height="16" rx="5" fill="#7a4b22" />
           <rect x="10" y="200" width="120" height="16" rx="5" fill="#7a4b22" />
           <path d="M28 20 L112 20 Q112 70 74 104 L74 116 Q112 150 112 200 L28 200 Q28 150 66 116 L66 104 Q28 70 28 20 Z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.5)" strokeWidth="2" />

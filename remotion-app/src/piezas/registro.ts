@@ -91,6 +91,7 @@ import { RelojArena } from '../escenarios/RelojArena';
 import { PlanetaTierra } from '../escenarios/PlanetaTierra';
 import { Velocimetro } from '../escenarios/Velocimetro';
 import { ManoCuerda } from '../escenarios/ManoCuerda';
+import { PopaBarco } from '../escenarios/PopaBarco';
 import { CitaCuaderno } from '../estilos/documental/CitaCuaderno';
 // Diagramas vistos desde arriba (caricatura plana)
 import { DiagramaCenital } from '../estilos/diagramas/DiagramaCenital';
@@ -169,6 +170,7 @@ export const PIEZAS: Record<string, ComponentType<any>> = {
   PlanetaTierra,
   Velocimetro,
   ManoCuerda,
+  PopaBarco,
   CitaCuaderno,
   DiagramaCenital,
   Microbios,

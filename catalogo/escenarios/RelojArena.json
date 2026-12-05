@@ -7,9 +7,18 @@
   "props": {
     "segundos": "opcional: número; muestra un contador de 0 a ese número mientras cae la arena",
     "etiqueta": "opcional, máx 14: texto chico bajo el contador, ej. \"segundos\"",
-    "lugar": "opcional: camarote | oscuro (por defecto camarote)"
+    "lugar": "opcional: camarote | oscuro | cubierta (sobre la borda con el mar del atardecer detrás; el número va grabado en una placa en la tapa del reloj)"
   },
-  "ejemplo": { "segundos": 28, "etiqueta": "segundos" },
-  "sfx": ["tic"],
-  "subtitulosY": 1430
+  "ejemplo": {
+    "segundos": 28,
+    "etiqueta": "segundos"
+  },
+  "sfx": [
+    "tic"
+  ],
+  "subtitulosY": 1430,
+  "lugares": [
+    "camarote",
+    "mar"
+  ]
 }

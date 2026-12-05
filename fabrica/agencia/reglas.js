@@ -15,9 +15,30 @@ export const PALABRAS_POR_SEGUNDO = 2.7; // voz de Edge a +5%
 export const PIEZAS_TEXTO = new Set(['TextoCinetico', 'Dato', 'HookTexto', 'StatBig', 'CifraNeon', 'TarjetaTitulo', 'TituloCapitulo', 'Declaracion', 'Portada', 'Lista', 'QuoteEditorial', 'ListaNumerada']);
 // Piezas con movimiento propio (cámara 3D, cosas que se dibujan o recorren): aguantan tomas más largas
 export const TOMAS_POR_CAMARA = new Set(['Mundo3D', 'MundoIso', 'Recorrido', 'Cine3D']);
-export const PIEZAS_DINAMICAS = new Set(['DiagramaCenital', 'Cine3D', 'Mundo3D', 'MundoCorte', 'MundoIso', 'CorteTierra', 'Recorrido', 'QuePrefieres', 'CitaCuaderno', 'PizarronClase', 'TerminalComando', 'GraficaLinea', 'BarrasDuelo', 'OrbitaAgentes', 'VentanaApp', 'Objetos', 'EscenaPersonajes', 'FichaEspecie', 'MockupWhatsApp', 'NotificationStack', 'ReciboAnimado', 'VinetaComic', 'Microbios', 'MapaNoticia', 'FlechaCambio', 'LineaTiempo', 'UltimaHora', 'EscenaMonitos', 'FinalYT', 'Producto']);
+export const PIEZAS_DINAMICAS = new Set(['PopaBarco', 'ManoCuerda', 'DiagramaCenital', 'Cine3D', 'Mundo3D', 'MundoCorte', 'MundoIso', 'CorteTierra', 'Recorrido', 'QuePrefieres', 'CitaCuaderno', 'PizarronClase', 'TerminalComando', 'GraficaLinea', 'BarrasDuelo', 'OrbitaAgentes', 'VentanaApp', 'Objetos', 'EscenaPersonajes', 'FichaEspecie', 'MockupWhatsApp', 'NotificationStack', 'ReciboAnimado', 'VinetaComic', 'Microbios', 'MapaNoticia', 'FlechaCambio', 'LineaTiempo', 'UltimaHora', 'EscenaMonitos', 'FinalYT', 'Producto']);
 // Piezas que MUESTRAN cosas (lugares, objetos, personajes): al menos la mitad del video debería ser de estas
-export const PIEZAS_VISUALES = new Set(['MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', ...PIEZAS_DINAMICAS, 'EdificioSilueta', 'Periodico', 'Personaje', 'ReporteLupa', 'MascotaHabla', 'PhoneTilt', 'PolaroidCierre', 'AbanicoTarjetas', 'Testimonio', 'FuenteNoticia']);
+export const PIEZAS_VISUALES = new Set(['PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', ...PIEZAS_DINAMICAS, 'EdificioSilueta', 'Periodico', 'Personaje', 'ReporteLupa', 'MascotaHabla', 'PhoneTilt', 'PolaroidCierre', 'AbanicoTarjetas', 'Testimonio', 'FuenteNoticia']);
+
+// En qué mundo vive cada escenario (debe cuadrar con "lugares" de su ficha en catalogo/). Las piezas de solo texto
+// son "fondo liso": fuera de cualquier mundo. Error real (5 dic 2026, video de los nudos, 3/10): el mundo se rompía 6 veces
+// (espacio, tablero negro, cuarto, noche, día y negro) mientras la referencia pasa todo en el mismo mar.
+export const lugarDeEscena = (e) => {
+  if (PIEZAS_TEXTO.has(e.pieza)) return 'liso';
+  const p = e.props || {};
+  if (['MarAtardecer', 'PopaBarco'].includes(e.pieza)) return (p.hora && p.hora !== 'atardecer') ? `mar-${p.hora}` : 'mar';
+  if (e.pieza === 'ManoCuerda') return 'mar';
+  if (e.pieza === 'RelojArena') return p.lugar === 'cubierta' ? 'mar' : (p.lugar || 'camarote');
+  if (e.pieza === 'PlanetaTierra') return 'espacio';
+  if (e.pieza === 'Velocimetro') return 'tablero';
+  return null; // pieza sin mundo conocido: no se juzga
+};
+// Toma de un escenario del mundo: cada momento/uso es otra imagen (popa tirando la tabla ≠ popa contando nudos)
+const tomaMundo = (e) => {
+  const p = e.props || {};
+  if (e.pieza === 'PopaBarco') return `PopaBarco (${p.momento ?? 'corre'})`;
+  if (e.pieza === 'MarAtardecer') return `MarAtardecer (${p.titulo ? 'titulo' : p.satelite ? 'satelite' : p.bandera ? 'bandera' : 'abierto'})`;
+  return null;
+};
 
 // Escenas con poco movimiento propio: más de 2 seguidas = "valle quieto" donde la gente se va
 export const esQuieta = (e) => PIEZAS_TEXTO.has(e.pieza) || (e.pieza === 'Objetos' && (e.props?.modo ?? 'centro') === 'centro' && !(e.props?.items || []).some((it) => it?.efecto)) ||
@@ -39,7 +60,7 @@ export const LIMITES = {
 // El monito y el pizarrón PRESENTAN (hablan, escriben): no cuentan como "mostrar la cosa"
 export const PIEZAS_PRESENTADOR = new Set(['MascotaHabla', 'PizarronClase']);
 // Piezas que ENSEÑAN la cosa de la que se habla (objeto, animal, lugar, gente haciendo algo)
-export const PIEZAS_MUESTRAN = new Set(['MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', 'Objetos', 'FichaEspecie', 'Microbios', 'CorteTierra', 'Recorrido', 'DiagramaCenital', 'MundoCorte',
+export const PIEZAS_MUESTRAN = new Set(['PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', 'Objetos', 'FichaEspecie', 'Microbios', 'CorteTierra', 'Recorrido', 'DiagramaCenital', 'MundoCorte',
   'MundoIso', 'Mundo3D', 'Cine3D', 'EscenaPersonajes', 'VinetaComic', 'MapaNoticia', 'Producto', 'QuePrefieres', 'EscenaMonitos', 'PhoneTilt',
   'MockupWhatsApp', 'EdificioSilueta', 'ClipJuego']);
 
@@ -124,7 +145,7 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
   const tomaPersonajes = (e) => e.pieza === 'EscenaPersonajes' && e.props?.lugar ? `${e.pieza} (${e.props.lugar}${e.props.plano === 'abierto' ? ' abierto' : ''}${e.encuadre?.tipo ? ` ${e.encuadre.tipo}` : ''})` : null;
   // En anuncios de producto cada modo (heroe, beneficios, precio...) es otra toma
   const tomaProducto = (e) => (e.pieza === 'Producto' ? `Producto (${e.props?.modo ?? 'heroe'})` : null);
-  const ids = escenas.map((e) => tomaProducto(e) ?? (TOMAS_POR_CAMARA.has(e.pieza) && camaraDe(e.props?.camara) ? `${e.pieza} (${camaraDe(e.props.camara)})` : tomaPersonajes(e) ?? (e.encuadre?.tipo ? `${e.pieza} (${e.encuadre.tipo})` : e.pieza)));
+  const ids = escenas.map((e) => tomaMundo(e) ?? tomaProducto(e) ?? (TOMAS_POR_CAMARA.has(e.pieza) && camaraDe(e.props?.camara) ? `${e.pieza} (${camaraDe(e.props.camara)})` : tomaPersonajes(e) ?? (e.encuadre?.tipo ? `${e.pieza} (${e.encuadre.tipo})` : e.pieza)));
   const distintas = new Set(ids).size;
   const monitos = escenas.filter((e) => e.pieza === 'EscenaMonitos').length > escenas.length / 2; // video largo de monitos: la variedad la dan fondo, plano y personajes
   if (!monitos && distintas < Math.min(LIMITES.minPiezasDistintas + 1, Math.ceil(escenas.length / 2.5))) falla('poca-variedad', T(`Solo usa ${distintas} piezas distintas en ${escenas.length} escenas.`, `It only uses ${distintas} different pieces in ${escenas.length} scenes.`));
@@ -164,7 +185,9 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
     if (pctMuestra < LIMITES.minPorcentajeMuestra) falla('no-muestra', T(`Solo ${Math.round(pctMuestra * 100)}% de las escenas MUESTRAN la cosa de la que se habla (mínimo ${LIMITES.minPorcentajeMuestra * 100}%). El monito, el pizarrón, las listas y los números no cuentan: usa Objetos, FichaEspecie, Microbios, mapas, mundos o personajes haciendo algo.`, `Only ${Math.round(pctMuestra * 100)}% of the scenes SHOW the thing being talked about (min ${LIMITES.minPorcentajeMuestra * 100}%). The mascot, the board, lists and numbers don't count: use Objetos, FichaEspecie, Microbios, maps, worlds or characters doing something.`));
     const pctPresentador = escenas.filter((e) => PIEZAS_PRESENTADOR.has(e.pieza)).length / escenas.length;
     if (pctPresentador > LIMITES.maxPorcentajePresentador) falla('mucho-presentador', T(`${Math.round(pctPresentador * 100)}% de las escenas son el monito o el pizarrón (máximo ${LIMITES.maxPorcentajePresentador * 100}%). Se ve como el mismo video de siempre.`, `${Math.round(pctPresentador * 100)}% of the scenes are the mascot or the board (max ${LIMITES.maxPorcentajePresentador * 100}%). It looks like the same video as always.`));
-    const tipos = new Set(escenas.map((e) => e.pieza)).size;
+    // con un solo mundo (guion.lugar) la variedad la dan las tomas, no las piezas: cambiar de pieza rompería el mundo
+    const enMundo = guion.lugar && escenas.some((e) => lugarDeEscena(e) === guion.lugar);
+    const tipos = enMundo ? new Set(ids).size : new Set(escenas.map((e) => e.pieza)).size;
     if (!monitos && tipos < LIMITES.minPiezasCorto) falla('poca-variedad', T(`Solo usa ${tipos} piezas distintas (mínimo ${LIMITES.minPiezasCorto}). Cada video debe verse distinto al anterior.`, `It only uses ${tipos} different pieces (min ${LIMITES.minPiezasCorto}). Each video should look different from the last.`));
     // el protagonista (pulpo, teclado, Tierra…) tiene que aparecer: guion.protagonista = ['pulpo'] o se busca en el título
     const prot = (guion.protagonista || []).map((p) => String(p).toLowerCase());
@@ -172,6 +195,13 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
       const sale = escenas.some((e) => JSON.stringify(e.props || {}).toLowerCase().match(new RegExp(prot.map((p) => p.replace(/[^a-z0-9ñáéíóú ]/g, '')).join('|'))));
       if (!sale) falla('sin-protagonista', T(`Nunca se ve el protagonista (${prot.join(', ')}). Ponlo en pantalla (ícono en Objetos o FichaEspecie).`, `The main subject (${prot.join(', ')}) never appears. Put it on screen (icon in Objetos or FichaEspecie).`));
     } else falla('sin-protagonista', T('Falta "protagonista" en el guion: la cosa de la que trata el video (ej. ["pulpo"]), para revisar que salga en pantalla.', 'Missing "protagonista" in the script: what the video is about (e.g. ["octopus"]), to check it appears on screen.'), undefined, false);
+  }
+
+  // 4e-bis. UN SOLO MUNDO: si el guion dice dónde pasa ("lugar") y hay escenarios de ese lugar, ninguna escena se sale
+  // (espacio, tablero negro, cuarto, otra hora, fondo liso). Los satélites/GPS se dibujan en el cielo del mismo mundo.
+  if (guion.lugar && escenas.some((e) => lugarDeEscena(e) === guion.lugar)) {
+    const rotas = escenas.map((e, i) => ({ i, l: lugarDeEscena(e) })).filter((x) => x.l && x.l !== guion.lugar);
+    for (const r of rotas.slice(0, 4)) falla('lugar-roto', T(`La escena se sale del mundo del video (${r.l === 'liso' ? 'fondo liso de solo texto' : r.l} en vez de "${guion.lugar}"). Cuéntalo dentro del mismo lugar: otra toma, un objeto o un número dentro de la escena.`, `The scene leaves the video's world (${r.l === 'liso' ? 'plain text background' : r.l} instead of "${guion.lugar}"). Tell it inside the same place: another shot, an object or a number inside the scene.`), r.i + 1, rotas.length > 1);
   }
 
   // 4f. Viñetas sin personajes = cuadros de color vacíos (error real 2 dic 2026: "Coche negro al sol" salió como un cuadro gris)

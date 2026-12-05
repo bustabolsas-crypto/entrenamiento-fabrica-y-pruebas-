@@ -13,6 +13,9 @@ type Props = {
   hora?: 'atardecer' | 'noche' | 'dia';
   barco?: boolean | { desde?: number; hasta?: number; y?: number; escala?: number };
   etiquetas?: Etiqueta[];
+  satelite?: boolean; // satélite que cruza el cielo y le manda señal al barco (GPS) — el espacio DENTRO del mundo
+  bandera?: string; // texto pintado en un banderín largo que ondea desde el mástil (números dentro de un objeto)
+  titulo?: { texto: string; claves?: string[]; y?: number }; // título que brilla en el cielo (gancho o cierre sin fondo negro)
 };
 
 // pseudoaleatorio con semilla (mismo resultado en cada cuadro)
@@ -26,6 +29,44 @@ const PALETAS = {
   noche: { cielo: ['#05060f', '#0d1330', '#1b2350', '#2d3366', '#3b3f75'], agua: ['#1a1f45', '#10142f', '#05060f'], sol: '#e8edff', halo: '#8fa2ff' },
   dia: { cielo: ['#3d7bd9', '#62a0e8', '#8cc2f2', '#bfe0f7', '#e6f4fb'], agua: ['#2f7bbf', '#1f5c95', '#123a63'], sol: '#fffbe6', halo: '#fff0a8' },
 };
+
+// Banderín largo que ondea desde la punta del mástil hacia atrás (a la derecha, el barco avanza a la izquierda), con texto pintado
+const Banderin: React.FC<{ texto: string; f: number; escala: number }> = ({ texto, f, escala }) => {
+  const largo = Math.max(220, texto.length * 19 + 50); // en unidades del barco
+  const alto = 46;
+  const N = 24;
+  const onda = (t: number) => Math.sin(f / 5 - t * 7) * 9 * t;
+  const pts = (signo: number) => Array.from({ length: N + 1 }, (_, i) => { const t = i / N; return [t * largo, onda(t) + signo * (alto / 2) * (1 - t * 0.35)]; });
+  const d = 'M' + [...pts(-1), ...pts(1).reverse()].map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L') + ' Z';
+  const linea = 'M' + Array.from({ length: N + 1 }, (_, i) => { const t = i / N; return `${(t * largo).toFixed(1)} ${(onda(t) + 10).toFixed(1)}`; }).join(' L');
+  return (
+    <svg width={(largo + 20) * escala} height={(alto + 50) * escala} viewBox={`-10 ${-alto / 2 - 25} ${largo + 20} ${alto + 50}`} style={{ position: 'absolute', left: -10 * escala, top: (-alto / 2 - 25) * escala, overflow: 'visible' }}>
+      <path d={d} fill="#b8322f" stroke="#7a1c1a" strokeWidth={2} />
+      <path id="bandTxt" d={linea} fill="none" />
+      <text fontFamily="Inter, system-ui, sans-serif" fontWeight={900} fontSize={30} fill="#fff3d6" letterSpacing={1}>
+        <textPath href="#bandTxt" startOffset="48%" textAnchor="middle">{texto}</textPath>
+      </text>
+    </svg>
+  );
+};
+
+// Satélite chiquito con paneles solares y luz que parpadea
+const Satelite: React.FC<{ f: number; k: number }> = ({ f, k }) => (
+  <svg width={220 * k} height={110 * k} viewBox="-110 -55 220 110" style={{ overflow: 'visible' }}>
+    <g transform={`rotate(${-12 + Math.sin(f / 30) * 4})`}>
+      {[-1, 1].map((l) => (
+        <g key={l}>
+          <rect x={l < 0 ? -100 : 30} y={-18} width={70} height={36} fill="#1f3c7a" stroke="#9ab6ff" strokeWidth={2} />
+          {[1, 2, 3].map((c) => <line key={c} x1={(l < 0 ? -100 : 30) + c * 17.5} y1={-18} x2={(l < 0 ? -100 : 30) + c * 17.5} y2={18} stroke="#9ab6ff" strokeWidth={1} />)}
+        </g>
+      ))}
+      <rect x={-30} y={-6} width={60} height={12} fill="#888" />
+      <rect x={-22} y={-24} width={44} height={48} rx={6} fill="#e7c36a" stroke="#8a6a1e" strokeWidth={2} />
+      <path d="M0 24 L0 40 M-12 48 Q0 34 12 48" stroke="#ddd" strokeWidth={3} fill="none" />
+      <circle cx={0} cy={-30} r={5} fill="#ff5a4f" opacity={Math.sin(f / 4) > 0 ? 1 : 0.2} />
+    </g>
+  </svg>
+);
 
 const Barco: React.FC<{ escala: number }> = ({ escala }) => (
   <svg width={260 * escala} height={300 * escala} viewBox="0 0 260 300" style={{ overflow: 'visible' }}>
@@ -59,7 +100,7 @@ const Barco: React.FC<{ escala: number }> = ({ escala }) => (
   </svg>
 );
 
-export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte = 0.52, hora = 'atardecer', barco, etiquetas = [] }) => {
+export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte = 0.52, hora = 'atardecer', barco, etiquetas = [], satelite, bandera, titulo }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const P = PALETAS[hora] ?? PALETAS.atardecer;
@@ -74,6 +115,12 @@ export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte 
   const bEsc = (b?.escala ?? 1.8) * (W / 1080);
   const bY = hy + (b?.y ?? 0.06) * H;
   const balanceo = Math.sin(f / 14) * 2;
+  const k = W / 1080;
+  // satélite: cruza el cielo de izquierda a derecha y manda pulsos al barco
+  const satX = interpolate(f, [0, duracionFrames], [W * 0.12, W * 0.78]);
+  const satY = H * 0.13 + Math.sin(f / 40) * 10 * k;
+  const blancoX = b ? bx : W * 0.5;
+  const blancoY = b ? bY - 250 * bEsc : hy;
 
   return (
     <AbsoluteFill style={{ overflow: 'hidden' }}>
@@ -121,12 +168,41 @@ export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte 
           return <rect key={`o${i}`} x={x} y={y} width={largo} height={1.5 + t * 2.5} rx={2} fill="#ffffff" opacity={0.12 + 0.18 * t} />;
         })}
       </svg>
+      {/* satélite (GPS) con su señal al barco */}
+      {satelite && (
+        <>
+          <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
+            <line x1={satX} y1={satY} x2={blancoX} y2={blancoY} stroke="#9fd0ff" strokeWidth={2 * k} strokeDasharray={`${10 * k} ${14 * k}`} opacity={0.45} />
+            {[0, 1, 2].map((i) => {
+              const t = ((f / 40 + i / 3) % 1);
+              return <circle key={i} cx={satX + (blancoX - satX) * t} cy={satY + (blancoY - satY) * t} r={(8 + 10 * t) * k} fill="none" stroke="#bfe3ff" strokeWidth={3 * k} opacity={1 - t} />;
+            })}
+          </svg>
+          <div style={{ position: 'absolute', left: satX - 110 * k * 1.6, top: satY - 55 * k * 1.6 }}><Satelite f={f} k={k * 1.6} /></div>
+        </>
+      )}
       {/* barco */}
       {b && (
         <div style={{ position: 'absolute', left: bx - 130 * bEsc, top: bY - 280 * bEsc, transform: `rotate(${balanceo}deg)`, transformOrigin: '50% 95%' }}>
           <Barco escala={bEsc} />
+          {bandera && (
+            <div style={{ position: 'absolute', left: 99 * bEsc, top: 22 * bEsc }}>
+              <Banderin texto={bandera} f={f} escala={Math.min(bEsc, 1.5 * k)} />
+            </div>
+          )}
           <div style={{ position: 'absolute', left: 0, right: 0, top: 285 * bEsc, height: 40 * bEsc, opacity: 0.35,
             background: `radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%)` }} />
+        </div>
+      )}
+      {/* título que brilla en el cielo: palabras una por una, las claves en dorado */}
+      {titulo?.texto && (
+        <div style={{ position: 'absolute', left: W * 0.08, right: W * 0.08, top: (titulo.y ?? 0.2) * H, textAlign: 'center', fontFamily: 'Inter, system-ui, sans-serif',
+          fontWeight: 900, fontSize: 92 * k, lineHeight: 1.08, color: '#fff6e0', textShadow: '0 0 40px rgba(255,170,80,0.7), 0 4px 18px rgba(30,10,40,0.6)' }}>
+          {titulo.texto.split(/\s+/).map((w, i) => {
+            const s2 = spring({ frame: f - 6 - i * 5, fps, config: { damping: 14 } });
+            const clave = (titulo.claves || []).some((c) => w.toLowerCase().replace(/[^a-záéíóúñü0-9]/g, '') === c.toLowerCase());
+            return <span key={i} style={{ display: 'inline-block', marginRight: '0.25em', opacity: s2, transform: `translateY(${(1 - s2) * 30}px)`, color: clave ? '#ffc861' : undefined }}>{w}</span>;
+          })}
         </div>
       )}
       {/* etiquetas dentro de la escena (números como "47 ft") */}

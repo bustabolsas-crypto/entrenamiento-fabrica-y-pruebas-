@@ -11,6 +11,13 @@
     "titulo": "opcional, máx 24",
     "color": "opcional: color del arco"
   },
-  "ejemplo": { "valor": 16, "maximo": 140, "unidad": "MPH" },
-  "subtitulosY": 1430
+  "ejemplo": {
+    "valor": 16,
+    "maximo": 140,
+    "unidad": "MPH"
+  },
+  "subtitulosY": 1430,
+  "lugares": [
+    "tablero"
+  ]
 }

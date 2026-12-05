@@ -3,13 +3,14 @@
  * Opcional: contador encima ("28 s") que avanza junto con la arena. Todo sale de useCurrentFrame(). */
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { MarAtardecer } from './MarAtardecer';
 
 type Props = {
   duracionFrames?: number;
   cuenta?: string;
   segundos?: number; // si viene, muestra un contador de 0 a ese número mientras cae la arena
   etiqueta?: string; // texto chico debajo del contador, ej. "segundos"
-  lugar?: 'camarote' | 'oscuro';
+  lugar?: 'camarote' | 'oscuro' | 'cubierta'; // 'cubierta': sobre la borda, con el mismo mar del atardecer detrás
 };
 
 const azar = (i: number) => {
@@ -28,7 +29,7 @@ export const RelojArena: React.FC<Props> = ({ duracionFrames = 120, segundos, et
   // medidas del reloj (en un lienzo de 600 x 900, escalado)
   const RW = 600, RH = 900;
   const esc = Math.min((W * 0.62) / RW, (H * 0.5) / RH);
-  const cx = W / 2, cy = H * 0.5;
+  const cx = W / 2, cy = lugar === 'cubierta' ? H * 0.72 - 380 * esc : H * 0.5; // en cubierta la base se apoya en la borda
 
   // arena: arriba se vacía, abajo se llena
   const arribaNivel = 1 - p; // 1 lleno → 0 vacío
@@ -44,9 +45,19 @@ export const RelojArena: React.FC<Props> = ({ duracionFrames = 120, segundos, et
           ))}
         </AbsoluteFill>
       )}
+      {/* cubierta: el mar del video detrás (desenfocado) y la borda de madera donde se apoya el reloj */}
+      {lugar === 'cubierta' && (
+        <>
+          <AbsoluteFill style={{ filter: 'blur(4px)', transform: 'scale(1.05)' }}>
+            <MarAtardecer duracionFrames={duracionFrames} horizonte={0.5} />
+          </AbsoluteFill>
+          <div style={{ position: 'absolute', left: 0, top: H * 0.72, width: W, height: H * 0.28, background: 'linear-gradient(180deg,#6b4524 0%,#3c2412 12%,#24150a 100%)' }} />
+          <div style={{ position: 'absolute', left: 0, top: H * 0.72, width: W, height: 8 * k, background: '#c08a52', opacity: 0.7 }} />
+        </>
+      )}
       {/* luz de la lámpara */}
       <div style={{ position: 'absolute', left: W * 0.78 - 500 * k, top: H * 0.12 - 500 * k, width: 1000 * k, height: 1000 * k, borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(255,190,90,0.45) 0%, rgba(255,160,60,0.15) 35%, transparent 65%)', opacity: parpadeo }} />
+        background: 'radial-gradient(circle, rgba(255,190,90,0.45) 0%, rgba(255,160,60,0.15) 35%, transparent 65%)', opacity: lugar === 'cubierta' ? 0 : parpadeo }} />
       {lugar === 'camarote' && (
         <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
           {/* lámpara colgante */}
@@ -100,7 +111,19 @@ export const RelojArena: React.FC<Props> = ({ duracionFrames = 120, segundos, et
         <path d="M180 160 Q190 280 270 380" stroke="rgba(255,255,255,0.5)" strokeWidth="8" fill="none" strokeLinecap="round" />
       </svg>
       {/* contador */}
-      {segundos != null && (
+      {segundos != null && lugar === 'cubierta' && (() => {
+        const topReloj = cy - (RH * esc) / 2; // borde de arriba del reloj
+        const capY = topReloj + 100 * esc; // centro de la tapa de arriba (y 70-130 del lienzo)
+        return (
+          <div style={{ position: 'absolute', left: cx, top: capY, transform: `translate(-50%,-50%) scale(${0.85 + 0.15 * entra})`, opacity: entra,
+            padding: `${4 * k}px ${34 * k}px`, borderRadius: 16 * k, background: 'linear-gradient(180deg,#f6d58a,#a97a2c)', border: `${4 * k}px solid #6b4a14`,
+            boxShadow: `0 0 ${30 * k}px rgba(255,190,80,0.55)`, fontFamily: 'Inter, system-ui, sans-serif', color: '#3a2406', fontWeight: 900, whiteSpace: 'nowrap', display: 'flex', alignItems: 'baseline', gap: 10 * k }}>
+            <span style={{ fontSize: 96 * k, lineHeight: 1.05 }}>{Math.round(p * segundos)}</span>
+            {etiqueta && <span style={{ fontSize: 40 * k }}>{etiqueta}</span>}
+          </div>
+        );
+      })()}
+      {segundos != null && lugar !== 'cubierta' && (
         <div style={{ position: 'absolute', left: 0, right: 0, top: H * 0.15, textAlign: 'center', fontFamily: 'Inter, system-ui, sans-serif',
           color: '#ffe3a3', textShadow: '0 0 30px rgba(255,180,80,0.6)', opacity: entra }}>
           <div style={{ fontSize: 150 * k, fontWeight: 900, lineHeight: 1 }}>{Math.round(p * segundos)}</div>

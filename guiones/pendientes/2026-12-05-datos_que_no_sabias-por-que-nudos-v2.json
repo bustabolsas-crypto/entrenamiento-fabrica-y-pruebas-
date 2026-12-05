@@ -1,0 +1,148 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "kurzgesagt",
+  "titulo": "¿Por qué los barcos miden su velocidad en nudos?",
+  "protagonista": [
+    "barco",
+    "nudo",
+    "cuerda"
+  ],
+  "lugar": "mar",
+  "descripcionPost": "La velocidad de los barcos se mide con una cuerda, un reloj de arena y nudos de verdad. Fuente: NOAA y Royal Museums Greenwich.",
+  "hashtags": [
+    "datoscuriosos",
+    "barcos",
+    "historia",
+    "sabiasque",
+    "nudos"
+  ],
+  "gancho": "Los barcos miden su velocidad en nudos, y es literal",
+  "escenas": [
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Los barcos miden su velocidad en *nudos*. Y es literal.",
+      "props": {
+        "barco": {
+          "desde": 1.15,
+          "hasta": 0.58
+        }
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Hoy un *satélite* le dice al barco qué tan rápido va.",
+      "props": {
+        "barco": {
+          "desde": 0.75,
+          "hasta": 0.5
+        },
+        "satelite": true
+      }
+    },
+    {
+      "pieza": "PopaBarco",
+      "narracion": "Pero hace cuatrocientos años solo tenían una *tabla* y una cuerda.",
+      "props": {
+        "momento": "listo",
+        "reloj": false
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "PopaBarco",
+      "narracion": "La tiraban al *agua* y se quedaba atrás.",
+      "props": {
+        "momento": "tirar",
+        "reloj": false
+      }
+    },
+    {
+      "pieza": "ManoCuerda",
+      "narracion": "La cuerda tenía un *nudo* cada catorce metros.",
+      "props": {
+        "nudos": 2,
+        "reloj": false,
+        "marca": "14 m"
+      }
+    },
+    {
+      "pieza": "RelojArena",
+      "narracion": "Y volteaban un reloj de arena de *veintiocho* segundos.",
+      "props": {
+        "lugar": "cubierta",
+        "segundos": 28,
+        "etiqueta": "s"
+      }
+    },
+    {
+      "pieza": "PopaBarco",
+      "narracion": "Contaban los nudos que se iban: uno, dos, tres, cuatro… *cinco nudos*.",
+      "props": {
+        "momento": "corre",
+        "nudos": 5,
+        "unidad": "nudos",
+        "reloj": {
+          "texto": "28 s"
+        }
+      }
+    },
+    {
+      "pieza": "PopaBarco",
+      "narracion": "Catorce metros cada veintiocho segundos es *una milla náutica* por hora.",
+      "props": {
+        "momento": "medir",
+        "marca": "14 m",
+        "reloj": {
+          "texto": "28 s"
+        },
+        "resultado": "1 nudo"
+      }
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Un nudo son casi *dos* kilómetros por hora.",
+      "props": {
+        "barco": {
+          "desde": 0.45,
+          "hasta": 0.33,
+          "escala": 2.2
+        },
+        "bandera": "1 nudo = 1.85 km/h"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Ya no hay cuerda, pero seguimos diciendo *nudos*.",
+      "props": {
+        "barco": {
+          "desde": 0.55,
+          "hasta": 0.3,
+          "escala": 1.4
+        },
+        "satelite": true
+      }
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Sigue para más datos así.",
+      "props": {
+        "barco": {
+          "desde": 0.45,
+          "hasta": 0.36,
+          "escala": 1.0
+        },
+        "titulo": {
+          "texto": "Una cuerda, un reloj y el mar",
+          "claves": [
+            "cuerda",
+            "reloj",
+            "mar"
+          ],
+          "y": 0.16
+        }
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "generado": "2026-11-28T05:58:15.071Z",
+  "generado": "2026-12-05T07:28:17.220Z",
   "piezas": [
     {
       "tipo": "cine",
@@ -461,7 +461,8 @@
         "codigo": "opcional: comandos (una línea cada uno; # comentario)",
         "imagen": "opcional: ruta en public/",
         "nota": "opcional: aviso importante",
-        "siguiente": "opcional: título de la lección que sigue (solo cierre)"
+        "siguiente": "opcional: título de la lección que sigue (solo cierre)",
+        "grafica": "opcional: { tipo: \"barras\" | \"linea\", datos: [{ etiqueta, valor, texto }], titulo } (en el .md: \"grafica: barras | 1 año=1,100; 5 años=1,611\")"
       },
       "sfx": [],
       "ejemplo": {
@@ -766,6 +767,164 @@
       "subtitulosY": 1500
     },
     {
+      "tipo": "escenarios",
+      "id": "ManoCuerda",
+      "estilo": "cualquiera",
+      "descripcion": "Primer plano de una mano de marinero con la cuerda trenzada que corre entre sus dedos a velocidad constante; cada nudo que CRUZA la mano suma 1 en una placa de latón pegada a la mano. Fondo: el mismo mar del atardecer desenfocado. Marca opcional de distancia entre nudos sobre la cuerda.",
+      "usarPara": "Contar cosas que pasan una por una (nudos, vueltas, intentos), medir con cuerda, historias de barcos y marineros.",
+      "props": {
+        "nudos": "opcional: cuántos nudos pasan (1 a 9, por defecto 5)",
+        "unidad": "opcional, máx 8: texto junto al último número, ej. \"nudos\"",
+        "reloj": "opcional: false para quitar el reloj de arena",
+        "piel": "opcional: color de piel de la mano",
+        "marca": "opcional, máx 6: distancia marcada sobre la cuerda entre dos nudos, ej. \"14 m\""
+      },
+      "ejemplo": {
+        "nudos": 5,
+        "unidad": "nudos"
+      },
+      "subtitulosY": 1430,
+      "lugares": [
+        "mar"
+      ]
+    },
+    {
+      "tipo": "escenarios",
+      "id": "MarAtardecer",
+      "estilo": "cualquiera",
+      "descripcion": "El mar con luz de verdad: cielo degradado, sol con halo que respira, reflejo que titila, olas y estrellas. Barco de vela opcional que cruza con balanceo; banderín con texto pintado; satélite que cruza el cielo y le manda señal al barco; título que brilla en el cielo para gancho o cierre (nada de fondo negro).",
+      "usarPara": "Todo lo que pase en el mar o la costa. Es el MUNDO del video: úsalo con \"lugar\": \"mar\" y regresa a él (también para el GPS/satélites y para el cierre). No cambies de hora a mitad del video: noche o día cuentan como otro mundo.",
+      "props": {
+        "hora": "opcional: atardecer | noche | dia (por defecto atardecer)",
+        "horizonte": "opcional: 0 a 1, altura del mar (por defecto 0.52)",
+        "barco": "opcional: true o {desde: 0 a 1.2, hasta: 0 a 1, y: alto bajo el horizonte, escala}",
+        "etiquetas": "opcional, EVITAR: números flotando en el mar se ven vacíos; mejor bandera, PopaBarco (placa, marca en la cuerda) o RelojArena",
+        "satelite": "opcional: true → satélite que cruza el cielo con señal al barco (GPS, sin salir al espacio)",
+        "bandera": "opcional, máx 22: texto pintado en un banderín que ondea desde el mástil (números dentro de un objeto); necesita barco",
+        "titulo": "opcional: {texto: máx 7 palabras, claves?: [palabras en dorado], y?: 0 a 1} título que brilla en el cielo (cierre o gancho)"
+      },
+      "ejemplo": {
+        "hora": "atardecer",
+        "barco": {
+          "desde": 1.1,
+          "hasta": 0.6
+        },
+        "etiquetas": [
+          {
+            "texto": "47",
+            "sub": "ft",
+            "y": 0.62
+          }
+        ]
+      },
+      "sfx": [
+        "olas"
+      ],
+      "subtitulosY": 1430,
+      "lugares": [
+        "mar"
+      ]
+    },
+    {
+      "tipo": "escenarios",
+      "id": "PlanetaTierra",
+      "estilo": "cualquiera",
+      "descripcion": "La Tierra en el espacio girando de verdad: continentes y nubes que se mueven, atmósfera que brilla, lado de noche, estrellas y satélites en órbita. Puede acercarse durante la escena.",
+      "usarPara": "En todo el mundo, GPS y satélites, población mundial, distancias, clima, 'desde el espacio', escala del planeta.",
+      "props": {
+        "satelites": "opcional: 0 a 6 (por defecto 3)",
+        "acercar": "opcional: true para que la cámara se acerque",
+        "etiqueta": "opcional, máx 16: número o dato arriba del planeta, ej. \"8,000 millones\""
+      },
+      "ejemplo": {
+        "satelites": 3,
+        "acercar": true,
+        "etiqueta": "24 satélites GPS"
+      },
+      "subtitulosY": 1430,
+      "lugares": [
+        "espacio"
+      ]
+    },
+    {
+      "tipo": "escenarios",
+      "id": "PopaBarco",
+      "estilo": "cualquiera",
+      "descripcion": "La popa del barco vista desde cubierta, mirando la estela, en el mismo mar del atardecer. Muestra el MECANISMO: carrete con cuerda sobre la borda, mano que la sostiene, tabla que se tira al agua y salpica, nudos que pasan por la mano y se cuentan en una placa de latón, reloj de arena sobre la borda con su número grabado.",
+      "usarPara": "Cómo se medía o se hacía algo a bordo: corredera y nudos, sondear la profundidad, pescar con cuerda. Varios momentos seguidos cuentan la acción paso a paso sin salir del mundo del mar.",
+      "lugares": [
+        "mar"
+      ],
+      "props": {
+        "momento": "listo (tabla sobre la borda) | tirar (la tabla vuela y cae al agua) | corre (la cuerda corre y cuenta nudos) | medir (marca entre dos nudos, reloj iluminado y resultado)",
+        "nudos": "opcional, 'corre': cuántos nudos pasan por la mano (1 a 9)",
+        "unidad": "opcional, máx 8: texto bajo el número al terminar de contar, ej. \"nudos\"",
+        "reloj": "opcional: true, false o {texto: máx 5, ej. \"28 s\"} grabado en la base del reloj",
+        "marca": "opcional, 'medir', máx 6: distancia entre dos nudos, ej. \"14 m\"",
+        "resultado": "opcional, 'medir', máx 8: lo que dice la placa al final, ej. \"1 nudo\"",
+        "hora": "opcional: atardecer | noche | dia (igual que el resto del video)"
+      },
+      "ejemplo": {
+        "momento": "corre",
+        "nudos": 5,
+        "unidad": "nudos",
+        "reloj": {
+          "texto": "28 s"
+        }
+      },
+      "sfx": [
+        "olas"
+      ],
+      "subtitulosY": 1430
+    },
+    {
+      "tipo": "escenarios",
+      "id": "RelojArena",
+      "estilo": "cualquiera",
+      "descripcion": "Reloj de arena grande en un camarote de barco: lámpara cálida que parpadea, pared de madera, mesa y mapa viejo. La arena cae de verdad durante la escena. Contador opcional que avanza con la arena.",
+      "usarPara": "Medir tiempo, cuenta regresiva, 'esperar X segundos', historia de la navegación, paciencia, plazos.",
+      "props": {
+        "segundos": "opcional: número; muestra un contador de 0 a ese número mientras cae la arena",
+        "etiqueta": "opcional, máx 14: texto chico bajo el contador, ej. \"segundos\"",
+        "lugar": "opcional: camarote | oscuro | cubierta (sobre la borda con el mar del atardecer detrás; el número va grabado en una placa en la tapa del reloj)"
+      },
+      "ejemplo": {
+        "segundos": 28,
+        "etiqueta": "segundos"
+      },
+      "sfx": [
+        "tic"
+      ],
+      "subtitulosY": 1430,
+      "lugares": [
+        "camarote",
+        "mar"
+      ]
+    },
+    {
+      "tipo": "escenarios",
+      "id": "Velocimetro",
+      "estilo": "cualquiera",
+      "descripcion": "Tablero redondo con aguja que sube con resorte hasta un valor, arco que brilla, número grande y unidad (ej. 16 MPH).",
+      "usarPara": "Velocidad, temperatura, presión, porcentaje, cualquier medida que suba hasta un número.",
+      "props": {
+        "valor": "número al que sube la aguja",
+        "maximo": "opcional: tope del tablero (por defecto 140)",
+        "unidad": "opcional, máx 8: ej. \"km/h\", \"°C\", \"MPH\"",
+        "titulo": "opcional, máx 24",
+        "color": "opcional: color del arco"
+      },
+      "ejemplo": {
+        "valor": 16,
+        "maximo": 140,
+        "unidad": "MPH"
+      },
+      "subtitulosY": 1430,
+      "lugares": [
+        "tablero"
+      ]
+    },
+    {
       "tipo": "historias",
       "id": "QuePrefieres",
       "estilo": "lowpoly3d",
@@ -1003,7 +1162,7 @@
           "frame": 6
         }
       ],
-      "subtitulosY": 1560
+      "subtitulosY": 1470
     },
     {
       "tipo": "noticias",

@@ -9,6 +9,13 @@
     "acercar": "opcional: true para que la cámara se acerque",
     "etiqueta": "opcional, máx 16: número o dato arriba del planeta, ej. \"8,000 millones\""
   },
-  "ejemplo": { "satelites": 3, "acercar": true, "etiqueta": "24 satélites GPS" },
-  "subtitulosY": 1430
+  "ejemplo": {
+    "satelites": 3,
+    "acercar": true,
+    "etiqueta": "24 satélites GPS"
+  },
+  "subtitulosY": 1430,
+  "lugares": [
+    "espacio"
+  ]
 }

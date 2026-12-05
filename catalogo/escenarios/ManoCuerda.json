@@ -2,14 +2,21 @@
   "id": "ManoCuerda",
   "tipo": "escenarios",
   "estilo": "cualquiera",
-  "descripcion": "Primer plano de una mano de marinero que sostiene una cuerda trenzada que corre entre sus dedos; pasan nudos y se cuentan con un número grande que brinca. Fondo de atardecer desenfocado, barandal de madera y reloj de arena chico opcional.",
+  "descripcion": "Primer plano de una mano de marinero con la cuerda trenzada que corre entre sus dedos a velocidad constante; cada nudo que CRUZA la mano suma 1 en una placa de latón pegada a la mano. Fondo: el mismo mar del atardecer desenfocado. Marca opcional de distancia entre nudos sobre la cuerda.",
   "usarPara": "Contar cosas que pasan una por una (nudos, vueltas, intentos), medir con cuerda, historias de barcos y marineros.",
   "props": {
     "nudos": "opcional: cuántos nudos pasan (1 a 9, por defecto 5)",
     "unidad": "opcional, máx 8: texto junto al último número, ej. \"nudos\"",
     "reloj": "opcional: false para quitar el reloj de arena",
-    "piel": "opcional: color de piel de la mano"
+    "piel": "opcional: color de piel de la mano",
+    "marca": "opcional, máx 6: distancia marcada sobre la cuerda entre dos nudos, ej. \"14 m\""
   },
-  "ejemplo": { "nudos": 5, "unidad": "nudos" },
-  "subtitulosY": 1430
+  "ejemplo": {
+    "nudos": 5,
+    "unidad": "nudos"
+  },
+  "subtitulosY": 1430,
+  "lugares": [
+    "mar"
+  ]
 }

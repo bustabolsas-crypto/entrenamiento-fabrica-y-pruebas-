@@ -2,15 +2,36 @@
   "id": "MarAtardecer",
   "tipo": "escenarios",
   "estilo": "cualquiera",
-  "descripcion": "El mar con luz de verdad: cielo degradado, sol con halo que respira, reflejo que titila en el agua, olas que se mueven y estrellas arriba. Barco de vela opcional que cruza con balanceo. Números dentro de la escena (ej. \"47 ft\") en vez de pantallas negras.",
-  "usarPara": "Todo lo que pase en el mar o la costa: barcos, navegación, animales marinos, viajes, historias de exploradores. Úsalo como el MUNDO del video y regresa a él varias veces.",
+  "descripcion": "El mar con luz de verdad: cielo degradado, sol con halo que respira, reflejo que titila, olas y estrellas. Barco de vela opcional que cruza con balanceo; banderín con texto pintado; satélite que cruza el cielo y le manda señal al barco; título que brilla en el cielo para gancho o cierre (nada de fondo negro).",
+  "usarPara": "Todo lo que pase en el mar o la costa. Es el MUNDO del video: úsalo con \"lugar\": \"mar\" y regresa a él (también para el GPS/satélites y para el cierre). No cambies de hora a mitad del video: noche o día cuentan como otro mundo.",
   "props": {
     "hora": "opcional: atardecer | noche | dia (por defecto atardecer)",
     "horizonte": "opcional: 0 a 1, altura del mar (por defecto 0.52)",
     "barco": "opcional: true o {desde: 0 a 1.2, hasta: 0 a 1, y: alto bajo el horizonte, escala}",
-    "etiquetas": "opcional: [{texto: máx 10, sub?: máx 8, x?: 0 a 1, y?: 0 a 1 (evita 0.68-0.80, ahí van los subtítulos), desde?: 0 a 1}] números o datos dentro de la escena"
+    "etiquetas": "opcional, EVITAR: números flotando en el mar se ven vacíos; mejor bandera, PopaBarco (placa, marca en la cuerda) o RelojArena",
+    "satelite": "opcional: true → satélite que cruza el cielo con señal al barco (GPS, sin salir al espacio)",
+    "bandera": "opcional, máx 22: texto pintado en un banderín que ondea desde el mástil (números dentro de un objeto); necesita barco",
+    "titulo": "opcional: {texto: máx 7 palabras, claves?: [palabras en dorado], y?: 0 a 1} título que brilla en el cielo (cierre o gancho)"
   },
-  "ejemplo": { "hora": "atardecer", "barco": { "desde": 1.1, "hasta": 0.6 }, "etiquetas": [ { "texto": "47", "sub": "ft", "y": 0.62 } ] },
-  "sfx": ["olas"],
-  "subtitulosY": 1430
+  "ejemplo": {
+    "hora": "atardecer",
+    "barco": {
+      "desde": 1.1,
+      "hasta": 0.6
+    },
+    "etiquetas": [
+      {
+        "texto": "47",
+        "sub": "ft",
+        "y": 0.62
+      }
+    ]
+  },
+  "sfx": [
+    "olas"
+  ],
+  "subtitulosY": 1430,
+  "lugares": [
+    "mar"
+  ]
 }

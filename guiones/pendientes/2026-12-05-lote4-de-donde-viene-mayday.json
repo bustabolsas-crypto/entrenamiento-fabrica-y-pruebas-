@@ -33,11 +33,11 @@
         "pantalla": "MAYO ✗",
         "veces": 1
       },
-      "camara": "fija",
+      "camara": "empuje",
       "encuadre": {
         "tipo": "medio",
-        "x": 380,
-        "y": 1000
+        "x": 420,
+        "y": 960
       }
     },
     {
@@ -45,9 +45,12 @@
       "narracion": "Viene del francés *m'aidez*: ayúdenme.",
       "props": {
         "pantalla": "M'AIDEZ",
-        "veces": 1
+        "veces": 1,
+        "banderas": [
+          "fr"
+        ]
       },
-      "camara": "empuje"
+      "camara": "fija"
     },
     {
       "pieza": "RadioBarco",
@@ -55,25 +58,30 @@
       "props": {
         "pantalla": "1923",
         "veces": 1,
-        "placa": "Londres"
-      },
-      "camara": "fija",
-      "encuadre": {
-        "tipo": "medio",
-        "x": 380,
-        "y": 1000
-      }
-    },
-    {
-      "pieza": "MarAtardecer",
-      "narracion": "Buscaba una palabra que entendieran *ingleses* y franceses.",
-      "props": {
-        "barco": {
-          "desde": 0.8,
-          "hasta": 0.5
-        }
+        "placa": "Londres",
+        "banderas": [
+          "uk"
+        ]
       },
       "camara": "alejar"
+    },
+    {
+      "pieza": "RadioBarco",
+      "narracion": "Buscaba una palabra que entendieran *ingleses* y franceses.",
+      "props": {
+        "pantalla": "MAYDAY",
+        "veces": 1,
+        "banderas": [
+          "uk",
+          "fr"
+        ]
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 420,
+        "y": 960
+      }
     },
     {
       "pieza": "RadioBarco",
@@ -82,19 +90,17 @@
         "pantalla": "MAYDAY",
         "veces": 3
       },
-      "camara": "empuje"
+      "camara": "fija"
     },
     {
-      "pieza": "MarAtardecer",
+      "pieza": "RadioBarco",
       "narracion": "Hoy la usan *barcos* y aviones en todo el mundo.",
       "props": {
-        "barco": {
-          "desde": 0.6,
-          "hasta": 0.45,
-          "escala": 2.2
-        }
+        "pantalla": "MAYDAY",
+        "veces": 1,
+        "avion": true
       },
-      "camara": "fija"
+      "camara": "alejar"
     },
     {
       "pieza": "MarAtardecer",

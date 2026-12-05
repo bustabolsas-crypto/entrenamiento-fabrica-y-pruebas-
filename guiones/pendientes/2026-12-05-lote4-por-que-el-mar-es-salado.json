@@ -27,7 +27,7 @@
       "encuadre": {
         "tipo": "medio",
         "x": 260,
-        "y": 700
+        "y": 450
       }
     },
     {
@@ -48,18 +48,14 @@
       "encuadre": {
         "tipo": "medio",
         "x": 560,
-        "y": 950
+        "y": 650
       }
     },
     {
-      "pieza": "MarAtardecer",
+      "pieza": "CorteMar",
       "narracion": "El mar no tiene *salida*: su agua solo se va al cielo.",
       "props": {
-        "barco": {
-          "desde": 0.85,
-          "hasta": 0.55,
-          "escala": 0.7
-        }
+        "momento": "evapora"
       },
       "camara": "alejar"
     },
@@ -69,7 +65,12 @@
       "props": {
         "momento": "evapora"
       },
-      "camara": "fija"
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 820,
+        "y": 950
+      }
     },
     {
       "pieza": "CorteMar",
@@ -78,24 +79,15 @@
         "momento": "evapora",
         "texto": "35 g por litro"
       },
-      "camara": "empuje",
-      "encuadre": {
-        "tipo": "medio",
-        "x": 800,
-        "y": 1250
-      }
+      "camara": "fija"
     },
     {
-      "pieza": "MarAtardecer",
+      "pieza": "CorteMar",
       "narracion": "Así, poco a poco, durante *millones* de años.",
       "props": {
-        "barco": {
-          "desde": 0.7,
-          "hasta": 0.5,
-          "escala": 2.4
-        }
+        "momento": "siglos"
       },
-      "camara": "alejar"
+      "camara": "fija"
     },
     {
       "pieza": "CorteMar",
@@ -110,11 +102,6 @@
       "pieza": "MarAtardecer",
       "narracion": "Sigue para más datos del *mar*.",
       "props": {
-        "barco": {
-          "desde": 0.5,
-          "hasta": 0.38,
-          "escala": 1.4
-        },
         "titulo": {
           "texto": "Sal de las rocas",
           "claves": [

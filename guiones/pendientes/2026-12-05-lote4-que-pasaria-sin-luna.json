@@ -36,9 +36,12 @@
       "narracion": "La Luna está a *384,000* kilómetros, pero jala el mar.",
       "props": {
         "hora": "noche",
-        "luna": true
+        "luna": true,
+        "jalon": {
+          "texto": "384,000 km"
+        }
       },
-      "camara": "alejar"
+      "camara": "fija"
     },
     {
       "pieza": "MuelleMarea",
@@ -52,12 +55,12 @@
     },
     {
       "pieza": "MarAtardecer",
-      "narracion": "Ahora imagina que *desaparece*.",
+      "narracion": "Ahora imagina que *desaparece*: las noches serían mucho más oscuras.",
       "props": {
         "hora": "noche",
         "luna": "se-va"
       },
-      "camara": "empuje"
+      "camara": "alejar"
     },
     {
       "pieza": "MuelleMarea",
@@ -70,44 +73,25 @@
       "camara": "fija"
     },
     {
-      "pieza": "MarAtardecer",
-      "narracion": "Y las noches serían *mucho más oscuras*.",
+      "pieza": "MuelleMarea",
+      "narracion": "Y muchos animales que se guían con su *luz* y sus mareas se perderían.",
       "props": {
         "hora": "noche",
         "luna": false,
-        "barco": {
-          "desde": 0.75,
-          "hasta": 0.5,
-          "escala": 1.2
-        }
+        "marea": "tercio",
+        "animales": true
       },
-      "camara": "alejar"
-    },
-    {
-      "pieza": "MuelleMarea",
-      "narracion": "Muchos animales del mar se guían con su *luz* y sus mareas.",
-      "props": {
-        "hora": "noche",
-        "luna": true,
-        "marea": "normal"
-      },
-      "camara": "empuje",
-      "encuadre": {
-        "tipo": "medio",
-        "x": 540,
-        "y": 900
-      }
+      "camara": "fija"
     },
     {
       "pieza": "MarAtardecer",
-      "narracion": "Y ojo: cada año se aleja *3.8 centímetros*.",
+      "narracion": "Y ojo: hoy se aleja *3.8 centímetros* cada año.",
       "props": {
         "hora": "noche",
         "luna": true,
-        "barco": {
-          "desde": 0.6,
-          "hasta": 0.45,
-          "escala": 2.2
+        "jalon": {
+          "texto": "+3.8 cm al año",
+          "aleja": true
         }
       },
       "camara": "fija"
@@ -118,11 +102,6 @@
       "props": {
         "hora": "noche",
         "luna": false,
-        "barco": {
-          "desde": 0.5,
-          "hasta": 0.38,
-          "escala": 1.4
-        },
         "titulo": {
           "texto": "El mar sin Luna",
           "claves": [

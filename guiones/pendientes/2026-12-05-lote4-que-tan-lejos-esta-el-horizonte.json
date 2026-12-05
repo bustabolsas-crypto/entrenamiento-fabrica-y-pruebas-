@@ -22,30 +22,29 @@
       "pieza": "CurvaHorizonte",
       "narracion": "¿Qué tan *lejos* está la línea del horizonte?",
       "props": {
-        "observador": "playa"
+        "observador": "playa",
+        "tramo": "todo"
       },
-      "camara": "empuje"
+      "camara": "fija"
     },
     {
-      "pieza": "MarAtardecer",
+      "pieza": "CurvaHorizonte",
       "narracion": "Parece el fin del mundo, pero está a unos *5 kilómetros*.",
       "props": {
-        "barco": {
-          "desde": 0.7,
-          "hasta": 0.45,
-          "escala": 0.8
-        }
+        "observador": "playa",
+        "distancia": "≈ 5 km",
+        "tramo": "acerca"
       },
-      "camara": "alejar"
+      "camara": "fija"
     },
     {
       "pieza": "CurvaHorizonte",
       "narracion": "La Tierra es *curva* y el mar se esconde detrás.",
       "props": {
         "observador": "playa",
-        "barco": false
+        "tramo": "acerca"
       },
-      "camara": "fija"
+      "camara": "alejar"
     },
     {
       "pieza": "CurvaHorizonte",
@@ -53,42 +52,35 @@
       "props": {
         "observador": "playa",
         "distancia": "4.7 km",
-        "barco": false
+        "alturaTexto": "1.70 m",
+        "tramo": "acerca"
       },
-      "camara": "empuje",
-      "encuadre": {
-        "tipo": "medio",
-        "x": 700,
-        "y": 1000
-      }
+      "camara": "fija"
     },
     {
       "pieza": "CurvaHorizonte",
       "narracion": "Por eso al alejarse primero desaparece el *casco*…",
       "props": {
-        "observador": "playa"
+        "observador": "playa",
+        "tramo": "casco"
       },
-      "camara": "fija",
-      "encuadre": {
-        "tipo": "medio",
-        "x": 700,
-        "y": 1000
-      }
+      "camara": "fija"
     },
     {
       "pieza": "CurvaHorizonte",
       "narracion": "…y al final las *velas*.",
       "props": {
-        "observador": "playa"
+        "observador": "playa",
+        "tramo": "velas"
       },
-      "camara": "empuje"
+      "camara": "fija"
     },
     {
       "pieza": "CurvaHorizonte",
       "narracion": "Por eso los faros y los vigías van *arriba*.",
       "props": {
         "observador": "alto",
-        "barco": false
+        "tramo": "acerca"
       },
       "camara": "alejar"
     },
@@ -98,14 +90,10 @@
       "props": {
         "observador": "alto",
         "distancia": "36 km",
-        "barco": false
+        "alturaTexto": "100 m",
+        "tramo": "acerca"
       },
-      "camara": "fija",
-      "encuadre": {
-        "tipo": "medio",
-        "x": 600,
-        "y": 1000
-      }
+      "camara": "fija"
     },
     {
       "pieza": "MarAtardecer",

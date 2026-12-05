@@ -54,7 +54,7 @@ export const PopaBarco: React.FC<Props> = ({ duracionFrames = 120, momento = 'co
     const dt = nudos > 1 ? (t1 - t0) / (nudos - 1) : t1 - t0;
     const vel = sep / dt;
     for (let i = 0; i < nudos; i++) tiempos.push(t0 + i * dt);
-    recorrido = (f - t0) * vel; // en t0 el nudo 0 está justo en la mano
+    recorrido = (f - t0) * vel - 58 * k; // en t0 el nudo 0 TOCA los dedos (orilla izquierda de la mano): ahí se cuenta
     contados = tiempos.filter((t) => f >= t).length;
     fUltimo = contados > 0 ? tiempos[contados - 1] : -999;
   } else if (momento === 'medir') {
@@ -67,7 +67,7 @@ export const PopaBarco: React.FC<Props> = ({ duracionFrames = 120, momento = 'co
   if (momento === 'corre') {
     for (let i = 0; i < nudos + 2; i++) {
       const x = manoX + recorrido - i * sep; // el nudo i llega a la mano cuando recorrido = i*sep
-      if (x > carreteX + carreteR * 0.4 && x < manoX + 4 * k) nudosBorda.push(x);
+      if (x > carreteX + carreteR * 0.4 && x < manoX + 60 * k) nudosBorda.push(x);
     }
   } else if (momento === 'medir') {
     const x0 = manoX - 50 * k + (recorrido % (W * 0.02));
@@ -230,8 +230,8 @@ export const PopaBarco: React.FC<Props> = ({ duracionFrames = 120, momento = 'co
         )}
 
         {/* mano que sostiene la cuerda en la borda (la manga baja hacia la cubierta) */}
-        <g transform={`translate(${manoX} ${manoY}) scale(1.35)`}>
-          <path d={`M${-30 * k} ${30 * k} L${60 * k} ${20 * k} L${250 * k} ${250 * k} L${120 * k} ${300 * k} Z`} fill="url(#pbManga)" />
+        <g transform={`translate(${manoX} ${manoY}) scale(${1.35 * (1 - 0.06 * Math.max(0, 1 - Math.abs(f - fUltimo) / 5))})`}>
+          <path d={`M${-34 * k} ${30 * k} L${62 * k} ${22 * k} L${70 * k} ${600 * k} L${-70 * k} ${600 * k} Z`} fill="url(#pbManga)" />
           <rect x={-34 * k} y={10 * k} width={100 * k} height={34 * k} rx={10 * k} fill="#eeeeee" transform={`rotate(-8)`} />
           <ellipse cx={20 * k} cy={-4 * k} rx={58 * k} ry={40 * k} fill="url(#pbPiel)" />
           {[0, 1, 2, 3].map((i) => (
@@ -260,8 +260,8 @@ export const PopaBarco: React.FC<Props> = ({ duracionFrames = 120, momento = 'co
                 fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.55)" strokeWidth={2.5 * k} />
               {relojTexto && (
                 <>
-                  <rect x={RW / 2 - 56 * k} y={RH - 41 * k} width={112 * k} height={36 * k} rx={6 * k} fill="url(#pbLaton)" stroke="#6b4a14" strokeWidth={2 * k} />
-                  <text x={RW / 2} y={RH - 13 * k} textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight={900} fontSize={28 * k} fill="#3a2406">{relojTexto}</text>
+                  <rect x={RW / 2 - 78 * k} y={RH - 50 * k} width={156 * k} height={52 * k} rx={6 * k} fill="url(#pbLaton)" stroke="#6b4a14" strokeWidth={2 * k} />
+                  <text x={RW / 2} y={RH - 11 * k} textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight={900} fontSize={40 * k} fill="#3a2406">{relojTexto}</text>
                 </>
               )}
             </g>
@@ -275,7 +275,7 @@ export const PopaBarco: React.FC<Props> = ({ duracionFrames = 120, momento = 'co
         const termina = momento === 'corre' && contados === nudos && unidad;
         const esc = sResultado > 0 ? sResultado : 0.75 + 0.25 * brinco;
         return (
-          <div style={{ position: 'absolute', left: manoX, top: bordaY - 250 * k, transform: `translate(-50%,-50%) scale(${esc})`,
+          <div style={{ position: 'absolute', left: sResultado > 0 ? manoX - 50 * k : manoX, top: bordaY - 250 * k, transform: `translate(-50%,-50%) scale(${esc})`,
             minWidth: 170 * k, padding: `${10 * k}px ${30 * k}px`, borderRadius: 26 * k, textAlign: 'center',
             background: 'linear-gradient(180deg,#f6d58a,#a97a2c)', border: `${4 * k}px solid #6b4a14`, boxShadow: `0 0 ${40 * k}px rgba(255,190,80,0.6), inset 0 ${4 * k}px 0 rgba(255,255,255,0.4)`,
             fontFamily: 'Inter, system-ui, sans-serif', color: '#3a2406', fontWeight: 900, whiteSpace: 'nowrap' }}>

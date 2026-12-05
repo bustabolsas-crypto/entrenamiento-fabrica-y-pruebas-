@@ -1,5 +1,5 @@
 {
-  "cuenta": "prueba_datos_que_no_sabias",
+  "cuenta": "datos_que_no_sabias",
   "estilo": "kurzgesagt",
   "titulo": "¿Por qué los barcos miden su velocidad en nudos?",
   "protagonista": [
@@ -16,29 +16,39 @@
     "sabiasque",
     "nudos"
   ],
-  "gancho": "Los barcos miden su velocidad en nudos, y es literal",
+  "gancho": "¿Por qué los barcos miden su velocidad en nudos?",
   "escenas": [
     {
-      "pieza": "MarAtardecer",
-      "narracion": "Los barcos miden su velocidad en *nudos*. Y es literal.",
+      "pieza": "ManoCuerda",
+      "narracion": "¿Por qué los barcos miden su velocidad en *nudos*?",
       "props": {
-        "barco": {
-          "desde": 1.15,
-          "hasta": 0.58
-        }
+        "nudos": 3,
+        "reloj": false
       },
       "camara": "empuje"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Porque antes la medían con *nudos* de verdad.",
+      "props": {
+        "barco": {
+          "desde": 0.72,
+          "hasta": 0.52
+        }
+      },
+      "camara": "fija"
     },
     {
       "pieza": "MarAtardecer",
       "narracion": "Hoy un *satélite* le dice al barco qué tan rápido va.",
       "props": {
         "barco": {
-          "desde": 0.75,
-          "hasta": 0.5
+          "desde": 0.52,
+          "hasta": 0.42
         },
         "satelite": true
-      }
+      },
+      "camara": "alejar"
     },
     {
       "pieza": "PopaBarco",
@@ -47,7 +57,7 @@
         "momento": "listo",
         "reloj": false
       },
-      "camara": "empuje"
+      "camara": "fija"
     },
     {
       "pieza": "PopaBarco",
@@ -55,7 +65,8 @@
       "props": {
         "momento": "tirar",
         "reloj": false
-      }
+      },
+      "camara": "empuje"
     },
     {
       "pieza": "ManoCuerda",
@@ -64,7 +75,8 @@
         "nudos": 2,
         "reloj": false,
         "marca": "14 m"
-      }
+      },
+      "camara": "fija"
     },
     {
       "pieza": "RelojArena",
@@ -73,7 +85,8 @@
         "lugar": "cubierta",
         "segundos": 28,
         "etiqueta": "s"
-      }
+      },
+      "camara": "empuje"
     },
     {
       "pieza": "PopaBarco",
@@ -85,7 +98,8 @@
         "reloj": {
           "texto": "28 s"
         }
-      }
+      },
+      "camara": "fija"
     },
     {
       "pieza": "PopaBarco",
@@ -97,6 +111,12 @@
           "texto": "28 s"
         },
         "resultado": "1 nudo"
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 620,
+        "y": 1150
       }
     },
     {
@@ -122,11 +142,12 @@
           "escala": 1.4
         },
         "satelite": true
-      }
+      },
+      "camara": "alejar"
     },
     {
       "pieza": "MarAtardecer",
-      "narracion": "Sigue para más datos así.",
+      "narracion": "Sigue para más datos del mar.",
       "props": {
         "barco": {
           "desde": 0.45,
@@ -142,7 +163,8 @@
           ],
           "y": 0.16
         }
-      }
+      },
+      "camara": "fija"
     }
   ]
 }

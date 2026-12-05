@@ -29,7 +29,8 @@ export const ManoCuerda: React.FC<Props> = ({ duracionFrames = 150, nudos = 5, u
   const dt = nudos > 1 ? (t1 - t0) / (nudos - 1) : t1 - t0;
   const vel = sep / dt;
   const x0 = W * 0.72; // donde está el nudo 0 cuando recorrido = 0
-  const recorrido = (x0 - manoX) + (f - t0) * vel; // en t0 el nudo 0 llega a la mano
+  const contacto = manoX + 175 * k; // donde el nudo TOCA los dedos (orilla derecha de la mano + medio nudo): ahí se cuenta
+  const recorrido = (x0 - contacto) + (f - t0) * vel; // en t0 el nudo 0 toca la mano
   const tiempos = Array.from({ length: nudos }, (_, i) => t0 + i * dt);
   const contados = tiempos.filter((t) => f >= t).length;
   const fCruce = contados > 0 ? tiempos[contados - 1] : 0;
@@ -83,8 +84,8 @@ export const ManoCuerda: React.FC<Props> = ({ duracionFrames = 150, nudos = 5, u
             return (
               <g key={`m${i}`}>
                 <path d={`M${a} ${cuerdaY - 46 * k} L${a} ${y} L${b} ${y} L${b} ${cuerdaY - 46 * k}`} stroke="#ffe3a3" strokeWidth={4 * kTexto} fill="none" />
-                <rect x={cx - 80 * kTexto} y={y - 58 * kTexto} width={160 * kTexto} height={64 * kTexto} rx={14 * kTexto} fill="#2a160a" stroke="#ffd27a" strokeWidth={3 * kTexto} />
-                <text x={cx} y={y - 12 * kTexto} textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight={900} fontSize={44 * kTexto} fill="#ffe3a3">{marca}</text>
+                <rect x={cx - 110 * kTexto} y={y - 80 * kTexto} width={220 * kTexto} height={90 * kTexto} rx={14 * kTexto} fill="#2a160a" stroke="#ffd27a" strokeWidth={3 * kTexto} />
+                <text x={cx} y={y - 14 * kTexto} textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight={900} fontSize={64 * kTexto} fill="#ffe3a3">{marca}</text>
               </g>
             );
           })}

@@ -73,7 +73,13 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
 
   const escenas = escenasT.map((e, i) => {
     const g = guion.escenas[i];
-    const transicion = g.transicion || estilo.transiciones?.[i % (estilo.transiciones.length || 1)] || 'corte';
+    let transicion = g.transicion || estilo.transiciones?.[i % (estilo.transiciones.length || 1)] || 'corte';
+    // Error real (5 dic 2026, nudos v2): "desenfoque" entra desde oscuro y entre dos escenas del mismo mundo parecía un
+    // parpadeo; entre dos tomas iguales (misma pieza y mismo momento) se veía un corte sin razón.
+    const previa = guion.escenas[i - 1];
+    const mismaToma = previa && previa.pieza === g.pieza && (previa.props?.momento ?? null) === (g.props?.momento ?? null) && JSON.stringify(previa.encuadre ?? null) === JSON.stringify(g.encuadre ?? null);
+    if (mismaToma) transicion = 'corte';
+    if (guion.lugar && !['corte', 'barrido', 'destello'].includes(transicion)) transicion = 'corte'; // un solo mundo: nunca pasar por oscuro
     const camara = g.camara || estilo.camaras?.[i % (estilo.camaras.length || 1)] || 'empuje';
     const sacudidas = [];
 

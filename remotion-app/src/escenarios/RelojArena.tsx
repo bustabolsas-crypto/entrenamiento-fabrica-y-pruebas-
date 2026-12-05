@@ -22,7 +22,10 @@ export const RelojArena: React.FC<Props> = ({ duracionFrames = 120, segundos, et
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const k = W / 1080;
-  const p = interpolate(f, [8, duracionFrames - 6], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  // primero lo VOLTEAN (giro de 180° con un pequeño rebote) y luego empieza a caer la arena
+  const volteo = spring({ frame: f - 2, fps, config: { damping: 11, stiffness: 120, mass: 0.8 } });
+  const giro = interpolate(volteo, [0, 1], [180, 0]);
+  const p = interpolate(f, [22, duracionFrames - 6], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const entra = spring({ frame: f, fps, config: { damping: 16 } });
   const parpadeo = 0.92 + 0.08 * Math.sin(f / 5) * Math.sin(f / 13);
 
@@ -79,7 +82,7 @@ export const RelojArena: React.FC<Props> = ({ duracionFrames = 120, segundos, et
       )}
       {/* reloj */}
       <svg width={RW * esc} height={RH * esc} viewBox={`0 0 ${RW} ${RH}`}
-        style={{ position: 'absolute', left: cx - (RW * esc) / 2, top: cy - (RH * esc) / 2, transform: `scale(${0.85 + 0.15 * entra})`, opacity: entra }}>
+        style={{ position: 'absolute', left: cx - (RW * esc) / 2, top: cy - (RH * esc) / 2, transform: `scale(${0.85 + 0.15 * entra}) rotate(${giro}deg)`, opacity: entra }}>
         <defs>
           <linearGradient id="madera" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#9a6534" /><stop offset="1" stopColor="#5a3518" /></linearGradient>
           <linearGradient id="vidrio" x1="0" x2="1"><stop offset="0" stopColor="rgba(255,255,255,0.28)" /><stop offset="0.35" stopColor="rgba(255,255,255,0.06)" /><stop offset="1" stopColor="rgba(255,255,255,0.18)" /></linearGradient>

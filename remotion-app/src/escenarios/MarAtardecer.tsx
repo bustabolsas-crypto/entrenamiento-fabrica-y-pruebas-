@@ -16,6 +16,8 @@ type Props = {
   satelite?: boolean; // satélite que cruza el cielo y le manda señal al barco (GPS) — el espacio DENTRO del mundo
   bandera?: string; // texto pintado en un banderín largo que ondea desde el mástil (números dentro de un objeto)
   titulo?: { texto: string; claves?: string[]; y?: number }; // título que brilla en el cielo (gancho o cierre sin fondo negro)
+  jalon?: { texto?: string; aleja?: boolean }; // de noche con Luna: línea Luna→mar con placa (ej. "384,000 km") y el agua que se levanta;
+  // aleja: la Luna se va alejando despacito (para "se aleja 3.8 cm al año")
   luna?: boolean | 'se-va'; // 'se-va': la Luna se desvanece durante la escena (el evento se VE).
   // de noche: true = Luna llena alta con cráteres; false = noche sin Luna (sin astro). Sin poner: el astro de siempre en el horizonte
 };
@@ -102,7 +104,7 @@ const Barco: React.FC<{ escala: number }> = ({ escala }) => (
   </svg>
 );
 
-export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte = 0.52, hora = 'atardecer', barco, etiquetas = [], satelite, bandera, titulo, luna }) => {
+export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte = 0.52, hora = 'atardecer', barco, etiquetas = [], satelite, bandera, titulo, luna, jalon }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const P = PALETAS[hora] ?? PALETAS.atardecer;
@@ -114,6 +116,9 @@ export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte 
   const solX = esLuna ? W * 0.66 : W * 0.5;
   const solY = esLuna ? H * 0.2 + Math.sin(f / 60) * 4 : hy - solR * 0.35 + interpolate(f, [0, duracionFrames], [0, solR * 0.25]); // baja despacito
   const respira = 1 + 0.04 * Math.sin(f / 18);
+  const conJalon = !!jalon && esLuna;
+  const aleja = conJalon && jalon?.aleja ? interpolate(f, [0, duracionFrames], [0, 1], { extrapolateRight: 'clamp' }) : 0;
+  const bulto = conJalon ? spring({ frame: f - duracionFrames * 0.15, fps, config: { damping: 18 } }) * (0.85 + 0.15 * Math.sin(f / 10)) : 0;
 
   const b = barco === true ? {} : barco || null;
   const bx = b ? interpolate(f, [0, duracionFrames], [W * (b.desde ?? 1.1), W * (b.hasta ?? 0.55)], { extrapolateRight: 'clamp' }) : 0;
@@ -139,7 +144,7 @@ export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte 
           return <circle key={i} cx={azar(i * 7) * W} cy={y} r={1 + azar(i) * 2} fill="#fff" opacity={Math.max(0, o)} />;
         })}
       </svg>
-      {!sinAstro && (<div style={{ opacity: opLuna, transform: luna === 'se-va' ? `scale(${0.6 + 0.4 * opLuna})` : undefined, transformOrigin: `${solX}px ${solY}px`, position: 'absolute', inset: 0 }}>
+      {!sinAstro && (<div style={{ opacity: opLuna, transform: luna === 'se-va' ? `scale(${0.6 + 0.4 * opLuna})` : aleja ? `translateY(${-aleja * 60 * (W / 1080)}px) scale(${1 - 0.25 * aleja})` : undefined, transformOrigin: `${solX}px ${solY}px`, position: 'absolute', inset: 0 }}>
       {/* halo del sol */}
       <div style={{ position: 'absolute', left: solX - solR * 6, top: solY - solR * 6, width: solR * 12, height: solR * 12, borderRadius: '50%',
         background: `radial-gradient(circle, ${P.halo}aa 0%, ${P.halo}44 22%, ${P.halo}11 45%, transparent 70%)`, transform: `scale(${respira})` }} />
@@ -205,6 +210,33 @@ export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte 
             background: `radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%)` }} />
         </div>
       )}
+      {/* jalón de la Luna: línea punteada Luna→mar, flechitas que suben y el agua que se levanta debajo */}
+      {conJalon && (() => {
+        const lx = solX, ly = solY - aleja * 60 * k + solR * (1 - 0.25 * aleja), my = hy + 60 * k;
+        return (
+          <>
+            <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
+              <path d={`M${lx - 340 * k} ${hy + 2} Q${lx} ${hy - 150 * k * bulto} ${lx + 340 * k} ${hy + 2} Z`} fill={P.agua[0]} />
+              <path d={`M${lx - 340 * k} ${hy + 2} Q${lx} ${hy - 150 * k * bulto} ${lx + 340 * k} ${hy + 2}`} fill="none" stroke={P.sol} strokeWidth={4 * k} opacity={0.8} />
+              <line x1={lx} y1={ly + 10 * k} x2={lx} y2={my} stroke="#e8edff" strokeWidth={4 * k} strokeDasharray={`${14 * k} ${12 * k}`} opacity={0.8} />
+              {[0, 1, 2].map((i) => {
+                const t = ((f / 45 + i / 3) % 1);
+                const y = my - (my - ly) * t;
+                return <polygon key={i} points={`${lx - 18 * k},${y + 14 * k} ${lx + 18 * k},${y + 14 * k} ${lx},${y - 12 * k}`} fill="#e8edff" opacity={Math.sin(t * Math.PI)} />;
+              })}
+            </svg>
+            {jalon?.texto && (
+              <div style={{ position: 'absolute', left: lx, top: (ly + my) / 2, transform: 'translate(-50%,-50%)', padding: `${8 * k}px ${26 * k}px`, borderRadius: 14 * k,
+                background: 'linear-gradient(180deg,#f6d58a,#a97a2c)', border: `${4 * k}px solid #6b4a14`, fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 900,
+                fontSize: 56 * k, color: '#3a2406', whiteSpace: 'nowrap', boxShadow: `0 ${6 * k}px ${16 * k}px rgba(0,0,0,0.35)` }}>
+                {jalon.texto}
+              </div>
+            )}
+          </>
+        );
+      })()}
+      {/* sin la Luna la noche se pone más oscura (se VE la diferencia) */}
+      {luna === 'se-va' && <AbsoluteFill style={{ background: '#000008', opacity: (1 - opLuna) * 0.55 }} />}
       {/* título que brilla en el cielo: palabras una por una, las claves en dorado */}
       {titulo?.texto && (
         <div style={{ position: 'absolute', left: W * 0.08, right: W * 0.08, top: (titulo.y ?? 0.2) * H, textAlign: 'center', fontFamily: 'Inter, system-ui, sans-serif',

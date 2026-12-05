@@ -2,7 +2,7 @@
   "id": "RadioBarco",
   "tipo": "escenarios",
   "estilo": "cualquiera",
-  "descripcion": "Cuarto de radio del barco con ventanilla redonda al mismo mar; radio de válvulas con el mensaje DENTRO de la pantalla, contador de repeticiones, antena con ondas, mano del marinero con micrófono y placa opcional.",
+  "descripcion": "El puente de mando de un barco: por el ventanal grande se ve el mismo mar; un radio con pantalla (el texto va dentro), micrófono en la mano y ondas en cada repetición. Banderas en la pantalla y avión por la ventana opcionales.",
   "usarPara": "Mayday, SOS, Morse, llamadas de auxilio, historia de la radio, comunicación en barcos. Úsalo con \"lugar\": \"mar\".",
   "lugares": [
     "mar"
@@ -11,7 +11,9 @@
     "pantalla": "opcional, máx 9: texto en la pantalla del radio (ej. MAYDAY)",
     "veces": "opcional: 1 a 3 repeticiones (ondas + contador)",
     "placa": "opcional, máx 10: placa del radio (ej. 1923)",
-    "hora": "opcional: atardecer | noche"
+    "hora": "opcional: atardecer | noche",
+    "avion": "opcional: true → cruza un avión por el ventanal",
+    "banderas": "opcional: lista de 'uk','fr','mx','us' → banderas dentro de la pantalla del radio"
   },
   "ejemplo": {
     "pantalla": "MAYDAY",

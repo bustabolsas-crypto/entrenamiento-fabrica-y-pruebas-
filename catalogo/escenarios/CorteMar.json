@@ -8,7 +8,7 @@
     "mar"
   ],
   "props": {
-    "momento": "lluvia | rio | evapora | capa",
+    "momento": "lluvia | rio | evapora | capa | siglos (pasan muchos días rápido y la sal se junta)",
     "texto": "opcional, máx 12: placa (en 'capa' sube con la sal; ej. 150 m)"
   },
   "ejemplo": {

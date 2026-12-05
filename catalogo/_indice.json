@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-05T21:35:51.205Z",
+  "generado": "2026-12-05T22:59:18.431Z",
   "piezas": [
     {
       "tipo": "cine",
@@ -770,14 +770,15 @@
       "tipo": "escenarios",
       "id": "BarcoCorte",
       "estilo": "cualquiera",
-      "descripcion": "Vista partida arriba/abajo del agua (mismo mar): el casco cortado muestra que por dentro es hueco (aire); clavo de acero que se hunde; flechas del agua empujando hacia arriba; bloque de agua apartada con placa.",
+      "descripcion": "Vista partida arriba/abajo del agua en el mismo mar: un barco de ACERO (placas grises con remaches, fondo rojo, puente y chimenea) cortado; por dentro es hueco (aire). Momentos: clavo que se hunde, hueco, empuje del agua, agua apartada.",
       "usarPara": "Por qué flotan los barcos, Arquímedes, densidad, submarinos, qué hay bajo el agua. Úsalo con \"lugar\": \"mar\".",
       "lugares": [
         "mar"
       ],
       "props": {
         "momento": "clavo | hueco | empuje | agua",
-        "texto": "opcional, máx 18: placa de latón (en el casco, el clavo o el bloque de agua)"
+        "texto": "opcional, máx 18: placa de latón (en el casco, el clavo o el bloque de agua)",
+        "carga": "opcional: true pone contenedores en la cubierta (barcos gigantes de carga)"
       },
       "ejemplo": {
         "momento": "empuje",
@@ -824,7 +825,7 @@
         "mar"
       ],
       "props": {
-        "momento": "lluvia | rio | evapora | capa",
+        "momento": "lluvia | rio | evapora | capa | siglos (pasan muchos días rápido y la sal se junta)",
         "texto": "opcional, máx 12: placa (en 'capa' sube con la sal; ej. 150 m)"
       },
       "ejemplo": {
@@ -839,15 +840,17 @@
       "tipo": "escenarios",
       "id": "CurvaHorizonte",
       "estilo": "cualquiera",
-      "descripcion": "El mar al atardecer con la curva de la Tierra exagerada: un vigía (persona en la playa o faro) mira; su línea de vista toca el horizonte en una boya con la distancia; el barco se aleja y se esconde de abajo hacia arriba.",
+      "descripcion": "El mar al atardecer con la curva de la Tierra exagerada: un vigía (persona o faro) mira; su línea de vista toca el horizonte (placa con la distancia sobre la línea). Arriba, un catalejo enseña lo que ve el vigía: el barco se hunde detrás del horizonte, primero el casco y al final las velas.",
       "usarPara": "Qué tan lejos está el horizonte, la Tierra es redonda, por qué los barcos desaparecen, faros, vigías. Úsalo con \"lugar\": \"mar\".",
       "lugares": [
         "mar"
       ],
       "props": {
         "observador": "opcional: playa | alto (faro)",
-        "distancia": "opcional, máx 8: texto de la boya (ej. 4.7 km)",
-        "barco": "opcional: false para quitar el barco"
+        "distancia": "opcional, máx 10: placa sobre la línea de vista (ej. 4.7 km)",
+        "barco": "opcional: false para quitar el barco",
+        "alturaTexto": "opcional: placa junto al vigía (ej. 1.70 m)",
+        "tramo": "opcional: todo | acerca | casco (se esconde el casco) | velas (se esconden las velas). Dos escenas seguidas = dos tramos"
       },
       "ejemplo": {
         "observador": "playa",
@@ -893,7 +896,9 @@
         "etiquetas": "opcional, EVITAR: números flotando en el mar se ven vacíos; mejor bandera, PopaBarco (placa, marca en la cuerda) o RelojArena",
         "satelite": "opcional: true → satélite que cruza el cielo con señal al barco (GPS, sin salir al espacio)",
         "bandera": "opcional, máx 22: texto pintado en un banderín que ondea desde el mástil (números dentro de un objeto); necesita barco",
-        "titulo": "opcional: {texto: máx 5 palabras, claves?: [palabras en dorado], y?: 0 a 1} título que brilla en el cielo (cierre o gancho)"
+        "titulo": "opcional: {texto: máx 5 palabras, claves?: [palabras en dorado], y?: 0 a 1} título que brilla en el cielo (cierre o gancho)",
+        "jalon": "opcional, de noche con luna:true: {texto, aleja} → línea Luna→mar con placa (ej. 384,000 km), el agua se levanta; aleja: la Luna se va alejando",
+        "luna": "opcional, de noche: true | false | 'se-va' (se desvanece y la noche se oscurece)"
       },
       "ejemplo": {
         "hora": "atardecer",
@@ -930,7 +935,8 @@
         "hora": "opcional: noche | atardecer | dia (por defecto noche)",
         "luna": "opcional: true (Luna llena alta) | false (sin Luna)",
         "marea": "opcional: normal | tercio",
-        "etiqueta": "opcional, máx 12: texto de la placa en lugar de los metros"
+        "etiqueta": "opcional, máx 12: texto de la placa en lugar de los metros",
+        "animales": "opcional: true → cangrejos en el muelle y peces que saltan"
       },
       "ejemplo": {
         "hora": "noche",
@@ -998,7 +1004,7 @@
       "tipo": "escenarios",
       "id": "RadioBarco",
       "estilo": "cualquiera",
-      "descripcion": "Cuarto de radio del barco con ventanilla redonda al mismo mar; radio de válvulas con el mensaje DENTRO de la pantalla, contador de repeticiones, antena con ondas, mano del marinero con micrófono y placa opcional.",
+      "descripcion": "El puente de mando de un barco: por el ventanal grande se ve el mismo mar; un radio con pantalla (el texto va dentro), micrófono en la mano y ondas en cada repetición. Banderas en la pantalla y avión por la ventana opcionales.",
       "usarPara": "Mayday, SOS, Morse, llamadas de auxilio, historia de la radio, comunicación en barcos. Úsalo con \"lugar\": \"mar\".",
       "lugares": [
         "mar"
@@ -1007,7 +1013,9 @@
         "pantalla": "opcional, máx 9: texto en la pantalla del radio (ej. MAYDAY)",
         "veces": "opcional: 1 a 3 repeticiones (ondas + contador)",
         "placa": "opcional, máx 10: placa del radio (ej. 1923)",
-        "hora": "opcional: atardecer | noche"
+        "hora": "opcional: atardecer | noche",
+        "avion": "opcional: true → cruza un avión por el ventanal",
+        "banderas": "opcional: lista de 'uk','fr','mx','us' → banderas dentro de la pantalla del radio"
       },
       "ejemplo": {
         "pantalla": "MAYDAY",

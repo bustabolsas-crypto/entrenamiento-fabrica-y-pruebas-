@@ -44,6 +44,7 @@ const TEXTOS = {
     trabajando: 'trabajando',
     carpetaKit: 'kit-fabrica-videos',
     necesitas: 'Necesitas',
+    aire: 'aire',
   },
   en: {
     suscribete: 'SUBSCRIBE!',
@@ -79,6 +80,7 @@ const TEXTOS = {
     trabajando: 'working',
     carpetaKit: 'video-factory-kit',
     necesitas: 'You need',
+    aire: 'air',
   },
 };
 export type Textos = typeof TEXTOS.es;

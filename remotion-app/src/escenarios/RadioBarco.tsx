@@ -1,4 +1,5 @@
-/* RadioBarco: el cuarto de radio del barco. Por la ventanilla redonda se ve el MISMO mar (MarAtardecer).
+/* RadioBarco: el puente de mando del barco. Por el ventanal grande se ve el MISMO mar (MarAtardecer).
+ * avion: true → por el ventanal cruza un avión (para "barcos y aviones"). banderas: ['uk','fr'] → banderas dentro de la pantalla.
  * Un radio de válvulas con pantalla (el texto va DENTRO de la pantalla), micrófono en la mano del marinero y ondas que salen
  * por la antena hacia el mar. Para Mayday, SOS, llamadas de auxilio, Morse, historia de la radio.
  * veces: cuántas veces se repite el mensaje (cada repetición = un pulso de ondas y el contador de la pantalla sube). */
@@ -13,10 +14,12 @@ type Props = {
   veces?: number; // 1 a 3
   placa?: string; // placa del radio, ej. "1923"
   hora?: 'atardecer' | 'noche';
+  avion?: boolean;
+  banderas?: ('uk' | 'fr' | 'mx' | 'us')[];
 };
 const clamp = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 
-export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = 'MAYDAY', veces = 1, placa, hora = 'atardecer' }) => {
+export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = 'MAYDAY', veces = 1, placa, hora = 'atardecer', avion = false, banderas = [] }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const k = W / 1080;
@@ -26,23 +29,41 @@ export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = '
   const dichas = inicios.filter((t) => f >= t).length;
   const ultimo = dichas > 0 ? inicios[dichas - 1] : 0;
   const pulso = dichas > 0 ? spring({ frame: f - ultimo, fps, config: { damping: 9 } }) : 0;
-  const venX = W * 0.68, venY = H * 0.26, venR = 190 * k; // ventanilla
-  const radX = W * 0.1, radY = H * 0.46, radW = W * 0.62, radH = 330 * k;
+  const venTop = H * 0.09, venBot = H * 0.4; // ventanal
+  const radX = W * 0.08, radY = H * 0.45, radW = W * 0.64, radH = 330 * k;
+  const avX = interpolate(f, [0, D], [W * 1.05, -W * 0.25]);
 
   return (
-    <AbsoluteFill style={{ overflow: 'hidden', background: 'linear-gradient(180deg,#4a2e17,#2a180a)' }}>
-      {/* tablas de la pared */}
-      <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
-        {Array.from({ length: 14 }).map((_, i) => <line key={i} x1={0} y1={i * 140 * k} x2={W} y2={i * 140 * k} stroke="#1c0f05" strokeWidth={3 * k} opacity={0.6} />)}
-      </svg>
-      {/* ventanilla con el mar */}
-      <div style={{ position: 'absolute', left: venX - venR, top: venY - venR, width: venR * 2, height: venR * 2, borderRadius: '50%', overflow: 'hidden',
-        border: `${22 * k}px solid #b0873e`, boxShadow: `0 0 0 ${6 * k}px #5b3a1e, inset 0 0 ${30 * k}px rgba(0,0,0,0.5)` }}>
-        <div style={{ position: 'absolute', left: -(W / 2 - venR), top: -(H * 0.45 - venR), width: W, height: H }}>
-          <MarAtardecer duracionFrames={D} hora={hora} horizonte={0.47} barco={{ desde: 0.62, hasta: 0.46, escala: 0.9 }} />
+    <AbsoluteFill style={{ overflow: 'hidden', background: 'linear-gradient(180deg,#3b4d63 0%,#2a3a4e 55%,#1d2938 100%)' }}>
+      {/* ventanal del puente con el mar */}
+      <div style={{ position: 'absolute', left: W * 0.04, top: venTop, width: W * 0.92, height: venBot - venTop, borderRadius: 26 * k, overflow: 'hidden',
+        border: `${18 * k}px solid #c9ced6`, boxShadow: `0 0 0 ${6 * k}px #6b7584, inset 0 0 ${30 * k}px rgba(0,0,0,0.35)` }}>
+        <div style={{ position: 'absolute', left: -W * 0.04, top: -venTop, width: W, height: H }}>
+          <MarAtardecer duracionFrames={D} hora={hora} horizonte={0.3} barco={{ desde: 0.7, hasta: 0.5, escala: 0.8 }} />
         </div>
-        {[0, 90, 180, 270].map((a) => <div key={a} style={{ position: 'absolute', left: venR - 6 * k + Math.cos((a * Math.PI) / 180) * (venR - 8 * k), top: venR - 6 * k + Math.sin((a * Math.PI) / 180) * (venR - 8 * k), width: 12 * k, height: 12 * k, borderRadius: '50%', background: '#e0c07a' }} />)}
+        {avion && (
+          <svg width={W} height={venBot - venTop} style={{ position: 'absolute', left: -W * 0.04, top: 0 }}>
+            <line x1={avX + 120 * k} y1={150 * k} x2={W * 1.4} y2={150 * k} stroke="#ffffff" strokeWidth={8 * k} opacity={0.5} strokeLinecap="round" />
+            <g transform={`translate(${avX} ${150 * k})`}>
+              <ellipse cx={0} cy={0} rx={110 * k} ry={16 * k} fill="#f2f4f7" />
+              <path d={`M${-10 * k} 0 L${40 * k} ${-70 * k} L${60 * k} ${-70 * k} L${40 * k} 0 Z`} fill="#d5dae2" />
+              <path d={`M${-10 * k} 0 L${40 * k} ${60 * k} L${60 * k} ${60 * k} L${40 * k} 0 Z`} fill="#c2c8d2" />
+              <path d={`M${80 * k} ${-6 * k} L${108 * k} ${-50 * k} L${120 * k} ${-50 * k} L${112 * k} ${-6 * k} Z`} fill="#c0392b" />
+              {[0, 1, 2, 3, 4].map((i) => <circle key={i} cx={(-70 + i * 22) * k} cy={-3 * k} r={4 * k} fill="#1f3550" />)}
+            </g>
+          </svg>
+        )}
+        {/* parteluces del ventanal */}
+        {[1, 2].map((i) => <div key={i} style={{ position: 'absolute', left: `${(i * 100) / 3}%`, top: 0, width: 14 * k, height: '100%', background: '#c9ced6', transform: 'translateX(-50%)' }} />)}
       </div>
+      {/* consola del puente (abajo): luces y botones */}
+      <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
+        <rect x={0} y={H * 0.62} width={W} height={H * 0.38} fill="#1a2330" />
+        <rect x={0} y={H * 0.62} width={W} height={14 * k} fill="#6b7584" />
+        {Array.from({ length: 10 }).map((_, i) => (
+          <circle key={i} cx={W * 0.08 + i * W * 0.093} cy={H * 0.66} r={14 * k} fill={['#3cff6a', '#ffd27a', '#ff5a4f'][i % 3]} opacity={0.35 + 0.65 * ((Math.sin(f / 7 + i * 1.7) + 1) / 2)} />
+        ))}
+      </svg>
       {/* ondas de radio que salen por la ventanilla en cada repetición */}
       <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
         {inicios.map((t0, j) => [0, 1, 2].map((r) => {
@@ -56,14 +77,14 @@ export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = '
         <circle cx={radX + radW * 0.85} cy={radY - 120 * k} r={12 * k} fill={pulso > 0.2 && pulso < 0.9 ? '#ff5a4f' : '#7a2a24'} />
       </svg>
       {/* el radio */}
-      <div style={{ position: 'absolute', left: radX, top: radY, width: radW, height: radH, borderRadius: 24 * k, background: 'linear-gradient(180deg,#8a5a2e,#4a2b12)',
-        border: `${6 * k}px solid #2a180a`, boxShadow: `0 ${20 * k}px ${40 * k}px rgba(0,0,0,0.5)` }}>
+      <div style={{ position: 'absolute', left: radX, top: radY, width: radW, height: radH, borderRadius: 24 * k, background: 'linear-gradient(180deg,#8d97a6,#4e5866)',
+        border: `${6 * k}px solid #232b36`, boxShadow: `0 ${20 * k}px ${40 * k}px rgba(0,0,0,0.5)` }}>
         {/* pantalla con el mensaje */}
         <div style={{ position: 'absolute', left: 30 * k, top: 30 * k, width: radW - 60 * k, height: 150 * k, borderRadius: 14 * k, background: '#0c1a10',
           border: `${4 * k}px solid #1c0f05`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20 * k,
           fontFamily: 'ui-monospace, Menlo, monospace', fontWeight: 900, fontSize: 86 * k, color: '#7dff9a', textShadow: `0 0 ${20 * k}px #3cff6a`,
           transform: `scale(${1 + 0.05 * pulso * (1 - pulso) * 4})` }}>
-          {dichas > 0 ? pantalla : ''}{dichas > 1 && <span style={{ fontSize: 56 * k, color: '#ffd27a' }}>×{dichas}</span>}
+          {dichas > 0 && banderas.map((b) => <Bandera key={b} pais={b} k={k} />)}{dichas > 0 ? pantalla : ''}{dichas > 1 && <span style={{ fontSize: 56 * k, color: '#ffd27a' }}>×{dichas}</span>}
         </div>
         {/* perillas y bocina */}
         {[0, 1, 2].map((i) => (
@@ -73,7 +94,7 @@ export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = '
           </div>
         ))}
         <div style={{ position: 'absolute', right: 40 * k, top: 200 * k, width: 200 * k, height: 100 * k, borderRadius: 12 * k,
-          background: 'repeating-linear-gradient(90deg,#2a180a 0 8px,#5b3a1e 8px 16px)' }} />
+          background: 'repeating-linear-gradient(90deg,#232b36 0 8px,#5d6776 8px 16px)' }} />
         {placa && (
           <div style={{ position: 'absolute', left: '50%', bottom: -30 * k, transform: 'translateX(-50%)', padding: `${6 * k}px ${26 * k}px`, borderRadius: 12 * k,
             background: 'linear-gradient(180deg,#f6d58a,#a97a2c)', border: `${4 * k}px solid #6b4a14`, fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 900, fontSize: 52 * k, color: '#3a2406' }}>
@@ -92,5 +113,18 @@ export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = '
         </g>
       </svg>
     </AbsoluteFill>
+  );
+};
+
+const Bandera: React.FC<{ pais: 'uk' | 'fr' | 'mx' | 'us'; k: number }> = ({ pais, k }) => {
+  const w = 120 * k, h = 80 * k;
+  return (
+    <svg width={w} height={h} viewBox="0 0 60 40" style={{ borderRadius: 4 * k, boxShadow: `0 0 ${10 * k}px rgba(0,0,0,0.6)` }}>
+      {pais === 'fr' && (<><rect width={20} height={40} fill="#0055a4" /><rect x={20} width={20} height={40} fill="#fff" /><rect x={40} width={20} height={40} fill="#ef4135" /></>)}
+      {pais === 'mx' && (<><rect width={20} height={40} fill="#006847" /><rect x={20} width={20} height={40} fill="#fff" /><rect x={40} width={20} height={40} fill="#ce1126" /><circle cx={30} cy={20} r={5} fill="#8a5a2e" /></>)}
+      {pais === 'uk' && (<><rect width={60} height={40} fill="#012169" /><path d="M0 0 L60 40 M60 0 L0 40" stroke="#fff" strokeWidth={8} /><path d="M0 0 L60 40 M60 0 L0 40" stroke="#c8102e" strokeWidth={3} />
+        <path d="M30 0 V40 M0 20 H60" stroke="#fff" strokeWidth={12} /><path d="M30 0 V40 M0 20 H60" stroke="#c8102e" strokeWidth={7} /></>)}
+      {pais === 'us' && (<>{Array.from({ length: 7 }).map((_, i) => <rect key={i} y={i * 6} width={60} height={3} fill="#b22234" />)}<rect width={26} height={21} fill="#3c3b6e" /></>)}
+    </svg>
   );
 };

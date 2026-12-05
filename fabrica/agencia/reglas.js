@@ -39,12 +39,12 @@ const tomaMundo = (e) => {
   const p = e.props || {};
   if (e.pieza === 'PopaBarco') return `PopaBarco (${p.momento ?? 'corre'})`;
   if (['BarcoCorte', 'CorteMar'].includes(e.pieza)) return `${e.pieza} (${p.momento ?? '-'}${e.encuadre ? ' cerca' : ''})`;
-  if (e.pieza === 'CurvaHorizonte') return `CurvaHorizonte (${p.observador ?? 'playa'}${p.distancia ? ' boya' : ''}${p.barco === false ? '' : ' barco'}${e.encuadre ? ' cerca' : ''})`;
-  if (e.pieza === 'MuelleMarea') return `MuelleMarea (${p.marea ?? 'normal'})`;
-  if (e.pieza === 'RadioBarco') return `RadioBarco (${p.pantalla ?? 'MAYDAY'}${e.encuadre ? ' cerca' : ''})`;
+  if (e.pieza === 'CurvaHorizonte') return `CurvaHorizonte (${p.observador ?? 'playa'}${p.distancia ? ' placa' : ''}${p.alturaTexto ? ' altura' : ''}${p.barco === false ? '' : ` barco ${p.tramo ?? 'todo'}`}${e.encuadre ? ' cerca' : ''})`;
+  if (e.pieza === 'MuelleMarea') return `MuelleMarea (${p.marea ?? 'normal'}${p.animales ? ' animales' : ''})`;
+  if (e.pieza === 'RadioBarco') return `RadioBarco (${p.pantalla ?? 'MAYDAY'}${p.avion ? ' avion' : ''}${(p.banderas || []).length ? ' banderas' : ''}${e.encuadre ? ' cerca' : ''})`;
   // el tamaño del protagonista también es otra toma: barco/avión de cerca (escala ≥ 2) ≠ lejos ≠ sin barco
   const plano = (obj) => (!obj ? 'sin' : (obj.escala ?? 1.6) >= 2 ? 'cerca' : (obj.escala ?? 1.6) <= 0.9 ? 'lejos' : 'medio');
-  if (e.pieza === 'MarAtardecer') return `MarAtardecer (${p.titulo ? 'titulo' : p.satelite ? 'satelite' : p.bandera ? 'bandera' : `barco ${plano(p.barco)}`})`;
+  if (e.pieza === 'MarAtardecer') return `MarAtardecer (${p.titulo ? 'titulo' : p.jalon ? `jalon${p.jalon.aleja ? ' aleja' : ''}` : p.luna === 'se-va' ? 'luna se va' : p.satelite ? 'satelite' : p.bandera ? 'bandera' : `barco ${plano(p.barco)}`})`;
   if (e.pieza === 'CieloNubes') return `CieloNubes (${p.titulo ? 'titulo' : p.letrero ? 'letrero' : p.altura ?? 'alto'} avion ${plano(p.avion)})`;
   return null;
 };
@@ -241,6 +241,28 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
   // 4e-ter. Números flotando en el mar vacío (error real, nudos v1): en un mundo, los números van dentro de objetos
   escenas.forEach((e, i) => {
     if (guion.lugar && e.pieza === 'MarAtardecer' && (e.props?.etiquetas || []).length) falla('numero-flotando', T('Números flotando sobre el mar: ponlos dentro de un objeto (banderín, placa de PopaBarco, marca en la cuerda, reloj).', 'Numbers floating over the sea: put them inside an object (pennant, PopaBarco plaque, rope mark, clock).'), i + 1, false);
+  });
+
+  // 4e-relleno. El paisaje base como relleno (error real, mar v3, 5 dic): cada vez que la voz decía algo abstracto (tiempo,
+  // historia, "en todo el mundo", una cifra) salía el mismo galeón quieto. En medio del video, el escenario base solo va si la
+  // narración habla de lo que se ve ahí (barco/vela, avión/nube) o si la escena trae su propio evento (jalón, Luna que se va...).
+  if (guion.lugar) escenas.forEach((e, i) => {
+    if (i === 0 || i === escenas.length - 1) return;
+    const p = e.props || {};
+    if (p.jalon || p.luna === 'se-va' || p.satelite || p.bandera || p.titulo) return;
+    const n = (e.narracion || '').toLowerCase();
+    const relleno = (e.pieza === 'MarAtardecer' && !/barco|vela|gale[oó]n|ship|sail|boat/.test(n)) || (e.pieza === 'CieloNubes' && !/avi[oó]n|nube|cielo|plane|cloud|sky/.test(n));
+    if (relleno) falla('paisaje-relleno', T(`El paisaje de siempre (${e.pieza}) tapa lo que dice la voz: "${(e.narracion || '').slice(0, 60)}". Muestra eso (otra toma con un objeto, una placa, el evento) o, si no existe la pieza, va a piezas-faltantes.`, `The usual scenery (${e.pieza}) covers what the voice says. Show it (another shot with an object, a plaque, the event) or, if the piece doesn't exist, it goes to missing pieces.`), i + 1, true);
+  });
+  // 4e-cifra. Cifras que solo viven en el subtítulo (error real, mar v3: 384,000 km, 3.8 cm, 5 km): en un mundo, cada número de la
+  // voz tiene que estar dentro de un objeto de la escena (placa, regla, pantalla, banderín). El gancho y el cierre no cuentan.
+  if (guion.lugar) escenas.forEach((e, i) => {
+    if (i === 0 || i === escenas.length - 1) return;
+    const nums = ((e.narracion || '').match(/\d[\d.,]*/g) || []).map((x) => x.replace(/[.,]/g, '')).filter((x) => x.length >= 2 || Number(x) > 3);
+    if (!nums.length) return;
+    const enEscena = JSON.stringify(e.props || {}).replace(/[.,]/g, '');
+    const faltan = nums.filter((x) => !enEscena.includes(x));
+    if (faltan.length) falla('cifra-sin-objeto', T(`La voz dice ${faltan.join(', ')} pero en la escena no hay ningún objeto con ese número (solo queda en el subtítulo). Ponlo en una placa, regla, pantalla o banderín de la toma.`, `The voice says ${faltan.join(', ')} but no object in the scene shows it. Put it on a plaque, ruler, screen or pennant.`), i + 1, true);
   });
 
   // 4e-cuater. Título de cierre largo: se arma mientras la voz dice el CTA y nadie puede leer las dos cosas (nudos v4)

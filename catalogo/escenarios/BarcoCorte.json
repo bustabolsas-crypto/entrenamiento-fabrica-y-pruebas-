@@ -2,14 +2,15 @@
   "id": "BarcoCorte",
   "tipo": "escenarios",
   "estilo": "cualquiera",
-  "descripcion": "Vista partida arriba/abajo del agua (mismo mar): el casco cortado muestra que por dentro es hueco (aire); clavo de acero que se hunde; flechas del agua empujando hacia arriba; bloque de agua apartada con placa.",
+  "descripcion": "Vista partida arriba/abajo del agua en el mismo mar: un barco de ACERO (placas grises con remaches, fondo rojo, puente y chimenea) cortado; por dentro es hueco (aire). Momentos: clavo que se hunde, hueco, empuje del agua, agua apartada.",
   "usarPara": "Por qué flotan los barcos, Arquímedes, densidad, submarinos, qué hay bajo el agua. Úsalo con \"lugar\": \"mar\".",
   "lugares": [
     "mar"
   ],
   "props": {
     "momento": "clavo | hueco | empuje | agua",
-    "texto": "opcional, máx 18: placa de latón (en el casco, el clavo o el bloque de agua)"
+    "texto": "opcional, máx 18: placa de latón (en el casco, el clavo o el bloque de agua)",
+    "carga": "opcional: true pone contenedores en la cubierta (barcos gigantes de carga)"
   },
   "ejemplo": {
     "momento": "empuje",

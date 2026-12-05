@@ -11,7 +11,8 @@
     "hora": "opcional: noche | atardecer | dia (por defecto noche)",
     "luna": "opcional: true (Luna llena alta) | false (sin Luna)",
     "marea": "opcional: normal | tercio",
-    "etiqueta": "opcional, máx 12: texto de la placa en lugar de los metros"
+    "etiqueta": "opcional, máx 12: texto de la placa en lugar de los metros",
+    "animales": "opcional: true → cangrejos en el muelle y peces que saltan"
   },
   "ejemplo": {
     "hora": "noche",

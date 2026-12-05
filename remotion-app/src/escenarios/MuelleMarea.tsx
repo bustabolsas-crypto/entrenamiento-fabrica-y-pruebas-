@@ -1,6 +1,7 @@
 /* MuelleMarea: un muelle de madera en el MISMO mar (MarAtardecer de fondo) con una regla de marea pintada en un poste.
  * El agua de enfrente sube y baja; la regla dice cuánto (el número va en el poste, no flotando). Una lancha amarrada sube y baja con ella.
  * Para mareas, la Luna, el mar subiendo. marea: 'normal' (sube y baja fuerte) | 'tercio' (casi nada: sin Luna).
+ * animales: true → cangrejos caminando en el muelle y peces que saltan con la luz de la Luna.
  * Todo sale de useCurrentFrame(). */
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
@@ -13,9 +14,10 @@ type Props = {
   luna?: boolean;
   marea?: 'normal' | 'tercio';
   etiqueta?: string; // placa en lo alto del poste, ej. "marea alta"
+  animales?: boolean;
 };
 
-export const MuelleMarea: React.FC<Props> = ({ duracionFrames = 120, hora = 'noche', luna, marea = 'normal', etiqueta }) => {
+export const MuelleMarea: React.FC<Props> = ({ duracionFrames = 120, hora = 'noche', luna, marea = 'normal', etiqueta, animales = false }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const k = W / 1080;
@@ -65,6 +67,38 @@ export const MuelleMarea: React.FC<Props> = ({ duracionFrames = 120, hora = 'noc
           <rect x={-120 * k} y={-6 * k} width={240 * k} height={10 * k} fill="#f2ead8" />
           <line x1={100 * k} y1={0} x2={W * 0.48 - W * 0.22} y2={base - H * 0.15 - nivel + 30 * k} stroke="#d9b27a" strokeWidth={4 * k} />
         </g>
+        {/* cangrejos que caminan de lado sobre las tablas del muelle */}
+        {animales && [0, 1, 2].map((i) => {
+          const x = W * [0.49, 0.76, 0.87][i] + Math.sin(f / (18 + i * 5) + i * 2) * 30 * k;
+          const y = base - H * 0.15;
+          const paso = Math.sin(f / 3 + i) * 5 * k;
+          return (
+            <g key={`c${i}`} transform={`translate(${x} ${y})`}>
+              {[-1, 1].map((l) => [0, 1, 2].map((p) => (
+                <line key={`${l}${p}`} x1={l * 14 * k} y1={-10 * k} x2={l * (30 + p * 6) * k} y2={(p % 2 ? paso : -paso) - 2 * k} stroke="#e0533a" strokeWidth={4 * k} />
+              )))}
+              <ellipse cx={0} cy={-16 * k} rx={24 * k} ry={15 * k} fill="#e0533a" />
+              {[-1, 1].map((l) => <circle key={l} cx={l * 30 * k} cy={-30 * k} r={9 * k} fill="#e0533a" />)}
+              {[-1, 1].map((l) => <circle key={`o${l}`} cx={l * 8 * k} cy={-32 * k} r={4 * k} fill="#fff" />)}
+            </g>
+          );
+        })}
+        {/* peces que saltan con la luz */}
+        {animales && [0, 1].map((i) => {
+          const per = 50 + i * 14, t = ((f + i * 25) % per) / per;
+          if (t > 0.6) return null;
+          const u = t / 0.6;
+          const x0 = W * (0.15 + i * 0.2);
+          const x = x0 + u * 160 * k, y = nivel - Math.sin(u * Math.PI) * 170 * k;
+          const ang = Math.cos(u * Math.PI) * -40;
+          return (
+            <g key={`p${i}`} transform={`translate(${x} ${y}) rotate(${-ang})`}>
+              <ellipse cx={0} cy={0} rx={34 * k} ry={13 * k} fill="#cfd8ff" />
+              <polygon points={`${-30 * k},0 ${-54 * k},${-16 * k} ${-54 * k},${16 * k}`} fill="#cfd8ff" />
+              <circle cx={20 * k} cy={-3 * k} r={3 * k} fill="#10142f" />
+            </g>
+          );
+        })}
         {/* agua de enfrente: tapa la parte de abajo de postes y regla */}
         <polygon points={`0,${H} ${puntos.join(' ')} ${W},${H}`} fill="url(#mmAgua)" />
         <polyline points={puntos.join(' ')} fill="none" stroke="#ffffff" strokeOpacity={0.5} strokeWidth={4 * k} />

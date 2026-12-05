@@ -1,5 +1,6 @@
-/* BarcoCorte: vista partida arriba/abajo del agua en el MISMO mar (MarAtardecer arriba). Abajo se ve el casco cortado:
- * por dentro es hueco (aire). Para explicar por qué flota.
+/* BarcoCorte: vista partida arriba/abajo del agua en el MISMO mar (MarAtardecer arriba). Abajo se ve el casco cortado
+ * de un barco de ACERO (placas grises con remaches, fondo rojo, puente y chimenea): por dentro es hueco (aire).
+ * carga: true pone contenedores en la cubierta (para barcos gigantes de carga).
  * momento: 'clavo'  → un clavo de acero cae y se hunde hasta el fondo con burbujas
  *          'hueco'  → el casco por dentro se ilumina: casi todo es aire
  *          'empuje' → flechas del agua empujan el casco hacia arriba
@@ -8,17 +9,20 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { MarAtardecer } from './MarAtardecer';
+import { useT } from '../idioma';
 
 type Props = {
   duracionFrames?: number;
   cuenta?: string;
   momento?: 'clavo' | 'hueco' | 'empuje' | 'agua';
   texto?: string;
+  carga?: boolean;
 };
 const clamp = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 
-export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'empuje', texto }) => {
+export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'empuje', texto, carga = false }) => {
   const f = useCurrentFrame();
+  const t = useT();
   const { width: W, height: H, fps } = useVideoConfig();
   const k = W / 1080;
   const D = duracionFrames;
@@ -29,7 +33,7 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
   const interior = `M${cx - ancho / 2 + 26 * k} ${agua - 50 * k} L${cx + ancho / 2 - 26 * k} ${agua - 50 * k} L${cx + ancho / 2 - 86 * k} ${agua + calado - 22 * k} L${cx - ancho / 2 + 110 * k} ${agua + calado - 22 * k} Z`;
   const luz = momento === 'hueco' ? interpolate(f, [D * 0.1, D * 0.35], [0, 1], clamp) : momento === 'agua' ? 0.4 : 0;
   const sAgua = momento === 'agua' ? spring({ frame: f - D * 0.15, fps, config: { damping: 14 } }) : 0;
-  const clavoY = momento === 'clavo' ? interpolate(f, [D * 0.1, D * 0.75], [agua - 260 * k, H * 0.8], { ...clamp, easing: (t) => t * t * (3 - 2 * t) }) : 0;
+  const clavoY = momento === 'clavo' ? interpolate(f, [D * 0.1, D * 0.75], [agua - 200 * k, H * 0.68], { ...clamp, easing: (t) => t * t * (3 - 2 * t) }) : 0;
 
   return (
     <AbsoluteFill style={{ overflow: 'hidden' }}>
@@ -42,29 +46,47 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
           <linearGradient id="bcBajo" x1="0" x2="0" y1="0" y2="1">
             <stop offset="0" stopColor="#6a3a7a" /><stop offset="0.5" stopColor="#2e1a55" /><stop offset="1" stopColor="#0d0820" />
           </linearGradient>
-          <linearGradient id="bcCasco" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#5b3a1e" /><stop offset="1" stopColor="#2a180a" /></linearGradient>
+          <linearGradient id="bcCasco" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#9aa4b4" /><stop offset="1" stopColor="#56606f" /></linearGradient>
+          <clipPath id="bcFondo"><rect x={0} y={agua + 40 * k} width={W} height={H} /></clipPath>
         </defs>
         {/* abajo del agua */}
         <rect x={0} y={agua} width={W} height={H - agua} fill="url(#bcBajo)" />
         {Array.from({ length: 6 }).map((_, i) => (
           <polygon key={i} points={`${W * (0.1 + i * 0.17)},${agua} ${W * (0.16 + i * 0.17)},${agua} ${W * (0.05 + i * 0.17)},${H} ${W * (0.0 + i * 0.17)},${H}`} fill="#ffd9a0" opacity={0.05 + 0.03 * Math.sin(f / 20 + i)} />
         ))}
-        <rect x={0} y={H * 0.9} width={W} height={H * 0.1} fill="#1a1030" />
+        <rect x={0} y={H * 0.7} width={W} height={H * 0.3} fill="#1a1030" />
+        <path d={`M0 ${H * 0.7} Q${W * 0.3} ${H * 0.69} ${W * 0.6} ${H * 0.705} T${W} ${H * 0.7}`} stroke="#3a2a55" strokeWidth={6 * k} fill="none" />
         {/* bloque de agua apartada (momento 'agua') */}
         {sAgua > 0 && (
           <path d={casco} transform={`translate(${-W * 0.22 * sAgua} 0)`} fill="#7fc4ff" opacity={0.28 * sAgua} stroke="#bfe3ff" strokeWidth={4 * k} strokeDasharray={`${14 * k} ${10 * k}`} />
         )}
-        {/* el barco: casco cortado + cubierta + mástil */}
+        {/* el barco de acero: casco cortado, fondo rojo, remaches, puente y chimenea */}
         <g transform={`translate(0 ${meceo})`}>
-          <rect x={cx - 8 * k} y={agua - 420 * k} width={16 * k} height={360 * k} fill="#4a2b12" />
-          <path d={`M${cx + 8 * k} ${agua - 400 * k} Q${cx + 200 * k} ${agua - 260 * k} ${cx + 8 * k} ${agua - 110 * k} Z`} fill="#f3ead3" />
-          <path d={`M${cx - 8 * k} ${agua - 380 * k} Q${cx - 170 * k} ${agua - 250 * k} ${cx - 8 * k} ${agua - 120 * k} Z`} fill="#efe4c8" />
-          <path d={casco} fill="url(#bcCasco)" stroke="#1c0f05" strokeWidth={5 * k} />
-          <path d={interior} fill="#f7e6c4" opacity={0.18 + 0.6 * luz} />
-          {[0.25, 0.5, 0.75].map((t, i) => (
-            <line key={i} x1={cx - ancho / 2 + 40 * k} y1={agua - 50 * k + (calado + 30 * k) * t} x2={cx + ancho / 2 - 40 * k} y2={agua - 50 * k + (calado + 30 * k) * t} stroke="#2a180a" strokeWidth={4 * k} opacity={0.6} />
-          ))}
-          {luz > 0.3 && <text x={cx} y={agua + calado * 0.45} textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight={900} fontSize={64 * k} fill="#5b3a1e" opacity={luz}>aire</text>}
+          {carga && [0, 1, 2].map((fila) => [0, 1, 2, 3, 4].map((c) => (
+            <rect key={`${fila}-${c}`} x={cx - 250 * k + c * 66 * k} y={agua - 70 * k - (fila + 1) * 46 * k} width={62 * k} height={42 * k} rx={3 * k}
+              fill={['#c0392b', '#2e86c1', '#d68910', '#1e8449', '#7d3c98'][(c + fila * 2) % 5]} stroke="#1c2330" strokeWidth={2 * k} />
+          )))}
+          <rect x={cx + 150 * k} y={agua - 330 * k} width={46 * k} height={110 * k} fill="#c0392b" />
+          <rect x={cx + 150 * k} y={agua - 340 * k} width={46 * k} height={18 * k} fill="#1c2330" />
+          <rect x={cx + 90 * k} y={agua - 230 * k} width={150 * k} height={160 * k} fill="#e8ecf0" stroke="#5a6372" strokeWidth={4 * k} />
+          {[0, 1, 2].map((i) => <rect key={i} x={cx + 104 * k + i * 44 * k} y={agua - 214 * k} width={34 * k} height={26 * k} fill="#1f3550" />)}
+          <path d={casco} fill="url(#bcCasco)" stroke="#2a313c" strokeWidth={5 * k} />
+          <path d={casco} fill="#a8322a" clipPath="url(#bcFondo)" />
+          <path d={interior} fill={luz > 0 ? '#f7e6c4' : '#1d2430'} opacity={luz > 0 ? 0.25 + 0.65 * luz : 0.85} />
+          {Array.from({ length: 7 }).map((_, i) => {
+            const x = cx - ancho / 2 + 50 * k + i * 76 * k;
+            return (
+              <g key={i}>
+                <line x1={x} y1={agua - 68 * k} x2={x} y2={agua - 52 * k} stroke="#3c4452" strokeWidth={3 * k} />
+                <circle cx={x + 18 * k} cy={agua - 60 * k} r={4 * k} fill="#d6dbe3" />
+                <circle cx={x + 38 * k} cy={agua - 60 * k} r={4 * k} fill="#d6dbe3" />
+              </g>
+            );
+          })}
+          {luz > 0.3 && (
+            <text x={cx} y={agua + calado * 0.45} textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight={900} fontSize={72 * k}
+              fill="#1d4f8a" stroke="#ffffff" strokeWidth={10 * k} paintOrder="stroke" opacity={luz}>{t.aire}</text>
+          )}
         </g>
         {/* flechas del agua empujando hacia arriba */}
         {momento === 'empuje' && [-0.3, -0.1, 0.1, 0.3].map((t, i) => {

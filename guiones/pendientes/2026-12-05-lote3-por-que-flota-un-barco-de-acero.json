@@ -17,38 +17,26 @@
   "gancho": "¿Cómo flota un barco de miles de toneladas de acero?",
   "escenas": [
     {
-      "pieza": "MarAtardecer",
-      "narracion": "¿Cómo flota un barco de *miles de toneladas* de acero?",
+      "pieza": "BarcoCorte",
+      "narracion": "¿Cómo flota un barco de *acero* si un clavo se hunde?",
       "props": {
-        "barco": {
-          "desde": 0.8,
-          "hasta": 0.5,
-          "escala": 2.0
-        }
+        "momento": "clavo"
       },
       "camara": "empuje"
     },
     {
       "pieza": "BarcoCorte",
-      "narracion": "Un clavo de acero se va al *fondo* en un segundo.",
+      "narracion": "El acero pesa casi *8 veces* más que el agua.",
       "props": {
         "momento": "clavo",
         "texto": "7.8 kg por litro"
       },
-      "camara": "fija"
-    },
-    {
-      "pieza": "MarAtardecer",
-      "narracion": "El acero pesa casi *8 veces* más que el agua.",
-      "props": {
-        "barco": {
-          "desde": 0.6,
-          "hasta": 0.4,
-          "escala": 2.2
-        },
-        "bandera": "acero = 8 x agua"
-      },
-      "camara": "alejar"
+      "camara": "fija",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 260,
+        "y": 1100
+      }
     },
     {
       "pieza": "BarcoCorte",
@@ -65,7 +53,12 @@
         "momento": "agua",
         "texto": "agua apartada"
       },
-      "camara": "fija"
+      "camara": "fija",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 480,
+        "y": 1000
+      }
     },
     {
       "pieza": "BarcoCorte",
@@ -76,28 +69,41 @@
       "camara": "empuje"
     },
     {
-      "pieza": "MarAtardecer",
+      "pieza": "BarcoCorte",
       "narracion": "Flota si aparta agua que pesa *lo mismo* que él.",
       "props": {
-        "barco": {
-          "desde": 0.6,
-          "hasta": 0.42,
-          "escala": 2.2
-        },
-        "bandera": "Arquímedes"
+        "momento": "agua",
+        "texto": "= peso del barco"
       },
-      "camara": "alejar"
+      "camara": "fija",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 480,
+        "y": 1000
+      }
     },
     {
       "pieza": "MarAtardecer",
       "narracion": "Lo descubrió *Arquímedes* hace más de 2,000 años.",
       "props": {
         "barco": {
-          "desde": 0.9,
-          "hasta": 0.6
+          "desde": 0.6,
+          "hasta": 0.45,
+          "escala": 2.2
         }
       },
-      "camara": "fija"
+      "camara": "alejar"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Por eso flotan barcos de *cientos de miles* de toneladas.",
+      "props": {
+        "barco": {
+          "desde": 0.85,
+          "hasta": 0.5
+        }
+      },
+      "camara": "empuje"
     },
     {
       "pieza": "MarAtardecer",

@@ -83,13 +83,13 @@ export const CorteMar: React.FC<Props> = ({ duracionFrames = 120, momento = 'rio
         {/* regla en el mar ('capa') */}
         {momento === 'capa' && (
           <g>
-            <rect x={W * 0.9} y={marY - 40 * k} width={40 * k} height={fondo - marY + 40 * k} fill="#f2ead8" stroke="#3a2412" strokeWidth={3 * k} />
-            {Array.from({ length: 8 }).map((_, i) => <line key={i} x1={W * 0.9} y1={fondo - i * (fondo - marY) / 7} x2={W * 0.9 + 22 * k} y2={fondo - i * (fondo - marY) / 7} stroke="#c0392b" strokeWidth={4 * k} />)}
+            <rect x={W * 0.8} y={marY - 40 * k} width={40 * k} height={fondo - marY + 40 * k} fill="#f2ead8" stroke="#3a2412" strokeWidth={3 * k} />
+            {Array.from({ length: 8 }).map((_, i) => <line key={i} x1={W * 0.8} y1={fondo - i * (fondo - marY) / 7} x2={W * 0.8 + 22 * k} y2={fondo - i * (fondo - marY) / 7} stroke="#c0392b" strokeWidth={4 * k} />)}
           </g>
         )}
       </svg>
       {texto && (
-        <div style={{ position: 'absolute', left: W * 0.79, top: momento === 'capa' ? fondo - capa * (fondo - marY) * 0.85 - 70 * k : marY - 120 * k, transform: 'translateX(-50%)',
+        <div style={{ position: 'absolute', left: W * 0.68, top: Math.min(momento === 'capa' ? fondo - capa * (fondo - marY) * 0.85 - 70 * k : marY - 120 * k, H * 0.66), transform: 'translateX(-50%)',
           padding: `${6 * k}px ${22 * k}px`, borderRadius: 14 * k, background: 'linear-gradient(180deg,#f6d58a,#a97a2c)', border: `${4 * k}px solid #6b4a14`,
           fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 900, fontSize: 50 * k, color: '#3a2406', whiteSpace: 'nowrap' }}>
           {texto}

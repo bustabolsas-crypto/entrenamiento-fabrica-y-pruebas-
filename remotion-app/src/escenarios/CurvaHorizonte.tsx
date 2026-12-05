@@ -28,7 +28,7 @@ export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observad
   const angT = Math.acos(R / (R + altura));
   const tang = enCurva(angT);
   // el barco se aleja: de ang pequeño a más allá del horizonte
-  const angB = interpolate(f, [0, duracionFrames], [angT * 0.45, angT * 1.6]);
+  const angB = interpolate(f, [0, duracionFrames], [angT * 0.6, angT * 1.25]);
   const b = enCurva(angB);
   const rotB = (angB * 180) / Math.PI;
   const solX = W * 0.8, solY = H * 0.45;
@@ -46,10 +46,10 @@ export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observad
         {barco && (
           <>
             <g transform={`translate(${b.x} ${b.y}) rotate(${rotB})`} opacity={0.25}>
-              <Barquito k={k} />
+              <Barquito k={k * 1.7} />
             </g>
             <g clipPath="url(#chVisible)">
-              <g transform={`translate(${b.x} ${b.y}) rotate(${rotB})`}><Barquito k={k} /></g>
+              <g transform={`translate(${b.x} ${b.y}) rotate(${rotB})`}><Barquito k={k * 1.7} /></g>
             </g>
           </>
         )}
@@ -73,13 +73,13 @@ export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observad
         )}
         <circle cx={ojo.x} cy={ojo.y} r={8 * k} fill="#ffd27a" />
         {/* boya en el horizonte */}
-        <g transform={`translate(${tang.x} ${tang.y}) rotate(${(angT * 180) / Math.PI})`}>
+        <g transform={`translate(${tang.x} ${tang.y}) rotate(${(angT * 180) / Math.PI}) scale(1.8)`}>
           <path d={`M${-22 * k} 0 L${22 * k} 0 L${14 * k} ${-50 * k} L${-14 * k} ${-50 * k} Z`} fill="#c0392b" />
           <circle cx={0} cy={-62 * k} r={10 * k} fill={Math.sin(f / 5) > 0 ? '#fff6a0' : '#a08a40'} />
         </g>
       </svg>
       {distancia && (
-        <div style={{ position: 'absolute', left: tang.x, top: tang.y - 160 * k, transform: 'translateX(-50%)', padding: `${8 * k}px ${26 * k}px`, borderRadius: 14 * k,
+        <div style={{ position: 'absolute', left: Math.min(tang.x, W * 0.72), top: tang.y - 240 * k, transform: 'translateX(-50%)', padding: `${8 * k}px ${26 * k}px`, borderRadius: 14 * k,
           background: 'linear-gradient(180deg,#f6d58a,#a97a2c)', border: `${4 * k}px solid #6b4a14`, fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 900,
           fontSize: 56 * k, color: '#3a2406', whiteSpace: 'nowrap' }}>
           {distancia}

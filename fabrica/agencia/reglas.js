@@ -38,9 +38,10 @@ export const lugarDeEscena = (e) => {
 const tomaMundo = (e) => {
   const p = e.props || {};
   if (e.pieza === 'PopaBarco') return `PopaBarco (${p.momento ?? 'corre'})`;
-  if (['BarcoCorte', 'CorteMar'].includes(e.pieza)) return `${e.pieza} (${p.momento ?? '-'})`;
-  if (e.pieza === 'CurvaHorizonte') return `CurvaHorizonte (${p.observador ?? 'playa'}${p.distancia ? ' boya' : ''}${p.barco === false ? '' : ' barco'})`;
+  if (['BarcoCorte', 'CorteMar'].includes(e.pieza)) return `${e.pieza} (${p.momento ?? '-'}${e.encuadre ? ' cerca' : ''})`;
+  if (e.pieza === 'CurvaHorizonte') return `CurvaHorizonte (${p.observador ?? 'playa'}${p.distancia ? ' boya' : ''}${p.barco === false ? '' : ' barco'}${e.encuadre ? ' cerca' : ''})`;
   if (e.pieza === 'MuelleMarea') return `MuelleMarea (${p.marea ?? 'normal'})`;
+  if (e.pieza === 'RadioBarco') return `RadioBarco (${p.pantalla ?? 'MAYDAY'}${e.encuadre ? ' cerca' : ''})`;
   // el tamaño del protagonista también es otra toma: barco/avión de cerca (escala ≥ 2) ≠ lejos ≠ sin barco
   const plano = (obj) => (!obj ? 'sin' : (obj.escala ?? 1.6) >= 2 ? 'cerca' : (obj.escala ?? 1.6) <= 0.9 ? 'lejos' : 'medio');
   if (e.pieza === 'MarAtardecer') return `MarAtardecer (${p.titulo ? 'titulo' : p.satelite ? 'satelite' : p.bandera ? 'bandera' : `barco ${plano(p.barco)}`})`;
@@ -218,6 +219,23 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
     const BASE = new Set(['MarAtardecer', 'CieloNubes']);
     const mec = escenas.filter((e) => !BASE.has(e.pieza)).length;
     if (mec < 2) falla('sin-mecanismo', T(`El video explica algo pero solo ${mec} escena(s) lo enseñan; el resto es paisaje. Mínimo 2 escenas con el mecanismo (corte, primer plano, objeto en acción). Si no existe la pieza, va a piezas-faltantes.`, `The video explains something but only ${mec} scene(s) show it; the rest is scenery. At least 2 scenes showing the mechanism. If the piece doesn't exist, it goes to missing pieces.`), 1, true);
+  }
+
+  // 4e-gancho. Abrir con la toma general del mundo cuando el video explica algo (error real, lote del mar: 4 de 5 abrían con el
+  // mismo galeón). Los primeros segundos van con la escena de mecanismo más viva.
+  if (guion.lugar && /^¿?\s*(por qu[eé]|c[oó]mo|qu[eé] pasar[ií]a|qu[eé] tan)/i.test(guion.titulo || '') && ['MarAtardecer', 'CieloNubes'].includes(escenas[0]?.pieza) && escenas[0]?.props?.luna !== 'se-va') {
+    falla('gancho-generico', T('El gancho abre con el paisaje general del mundo. Abre con la escena de mecanismo más viva (corte, primer plano, objeto en acción).', 'The hook opens on the generic scenery. Open on the most alive mechanism scene.'), 1, true);
+  }
+  // 4e-quieta. Misma toma (pieza + encuadre) varias escenas seguidas = 7-12 s sin cambiar de imagen (error real, lote del mar)
+  {
+    const clave = (e) => (tomaMundo(e) ?? e.pieza) + JSON.stringify(e.encuadre ?? null);
+    let i0 = 0;
+    for (let i = 1; i <= escenas.length; i++) {
+      if (i < escenas.length && clave(escenas[i]) === clave(escenas[i0])) continue;
+      const pal = escenas.slice(i0, i).reduce((s, e) => s + palabras(e.narracion || '').length, 0);
+      if (i - i0 >= 2 && pal > 20) falla('toma-quieta', T(`Escenas ${i0 + 1}-${i}: la misma toma (${escenas[i0].pieza}) unos ${Math.round(pal / 2.7)} s seguidos. Cambia de encuadre ("encuadre") u otra toma cada ~4 s.`, `Scenes ${i0 + 1}-${i}: the same shot (${escenas[i0].pieza}) for about ${Math.round(pal / 2.7)} s. Change framing or shot every ~4 s.`), i0 + 1, true);
+      i0 = i;
+    }
   }
 
   // 4e-ter. Números flotando en el mar vacío (error real, nudos v1): en un mundo, los números van dentro de objetos

@@ -16,7 +16,8 @@ type Props = {
   satelite?: boolean; // satélite que cruza el cielo y le manda señal al barco (GPS) — el espacio DENTRO del mundo
   bandera?: string; // texto pintado en un banderín largo que ondea desde el mástil (números dentro de un objeto)
   titulo?: { texto: string; claves?: string[]; y?: number }; // título que brilla en el cielo (gancho o cierre sin fondo negro)
-  luna?: boolean; // de noche: true = Luna llena alta con cráteres; false = noche sin Luna (sin astro). Sin poner: el astro de siempre en el horizonte
+  luna?: boolean | 'se-va'; // 'se-va': la Luna se desvanece durante la escena (el evento se VE).
+  // de noche: true = Luna llena alta con cráteres; false = noche sin Luna (sin astro). Sin poner: el astro de siempre en el horizonte
 };
 
 // pseudoaleatorio con semilla (mismo resultado en cada cuadro)
@@ -107,7 +108,8 @@ export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte 
   const P = PALETAS[hora] ?? PALETAS.atardecer;
   const hy = H * horizonte;
   const solR = Math.min(W, H) * 0.11;
-  const esLuna = hora === 'noche' && luna === true;
+  const esLuna = hora === 'noche' && (luna === true || luna === 'se-va');
+  const opLuna = luna === 'se-va' ? interpolate(f, [duracionFrames * 0.3, duracionFrames * 0.85], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1;
   const sinAstro = hora === 'noche' && luna === false;
   const solX = esLuna ? W * 0.66 : W * 0.5;
   const solY = esLuna ? H * 0.2 + Math.sin(f / 60) * 4 : hy - solR * 0.35 + interpolate(f, [0, duracionFrames], [0, solR * 0.25]); // baja despacito
@@ -137,7 +139,7 @@ export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte 
           return <circle key={i} cx={azar(i * 7) * W} cy={y} r={1 + azar(i) * 2} fill="#fff" opacity={Math.max(0, o)} />;
         })}
       </svg>
-      {!sinAstro && (<>
+      {!sinAstro && (<div style={{ opacity: opLuna, transform: luna === 'se-va' ? `scale(${0.6 + 0.4 * opLuna})` : undefined, transformOrigin: `${solX}px ${solY}px`, position: 'absolute', inset: 0 }}>
       {/* halo del sol */}
       <div style={{ position: 'absolute', left: solX - solR * 6, top: solY - solR * 6, width: solR * 12, height: solR * 12, borderRadius: '50%',
         background: `radial-gradient(circle, ${P.halo}aa 0%, ${P.halo}44 22%, ${P.halo}11 45%, transparent 70%)`, transform: `scale(${respira})` }} />
@@ -148,7 +150,7 @@ export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte 
           <div key={i} style={{ position: 'absolute', left: (x - r) * solR * 2, top: (y - r) * solR * 2, width: r * solR * 4, height: r * solR * 4, borderRadius: '50%', background: 'rgba(140,150,185,0.45)' }} />
         ))}
       </div>
-      </>)}
+      </div>)}
       {/* franjas de nubes delante del sol */}
       {[0, 1, 2].map((k) => (
         <div key={k} style={{ position: 'absolute', top: hy - solR * (0.9 - k * 0.32), left: -W * 0.2 + ((f * (0.4 + k * 0.15)) % (W * 0.4)) - W * 0.1,

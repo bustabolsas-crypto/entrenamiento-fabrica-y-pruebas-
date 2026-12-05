@@ -29,7 +29,7 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
   const interior = `M${cx - ancho / 2 + 26 * k} ${agua - 50 * k} L${cx + ancho / 2 - 26 * k} ${agua - 50 * k} L${cx + ancho / 2 - 86 * k} ${agua + calado - 22 * k} L${cx - ancho / 2 + 110 * k} ${agua + calado - 22 * k} Z`;
   const luz = momento === 'hueco' ? interpolate(f, [D * 0.1, D * 0.35], [0, 1], clamp) : momento === 'agua' ? 0.4 : 0;
   const sAgua = momento === 'agua' ? spring({ frame: f - D * 0.15, fps, config: { damping: 14 } }) : 0;
-  const clavoY = momento === 'clavo' ? interpolate(f, [D * 0.1, D * 0.75], [agua - 260 * k, H * 0.86], { ...clamp, easing: (t) => t * t * (3 - 2 * t) }) : 0;
+  const clavoY = momento === 'clavo' ? interpolate(f, [D * 0.1, D * 0.75], [agua - 260 * k, H * 0.8], { ...clamp, easing: (t) => t * t * (3 - 2 * t) }) : 0;
 
   return (
     <AbsoluteFill style={{ overflow: 'hidden' }}>
@@ -80,7 +80,7 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
         })}
         {/* clavo de acero que se hunde */}
         {momento === 'clavo' && (
-          <g transform={`translate(${W * 0.16} ${clavoY}) rotate(${interpolate(f, [D * 0.1, D * 0.75], [10, 70], clamp)})`}>
+          <g transform={`translate(${W * 0.2} ${clavoY}) rotate(${interpolate(f, [D * 0.1, D * 0.75], [10, 70], clamp)}) scale(2)`}>
             <rect x={-8 * k} y={-70 * k} width={16 * k} height={140 * k} fill="#9aa3b2" stroke="#4a5160" strokeWidth={3 * k} />
             <rect x={-26 * k} y={-80 * k} width={52 * k} height={14 * k} rx={4 * k} fill="#9aa3b2" stroke="#4a5160" strokeWidth={3 * k} />
             <polygon points={`${-8 * k},${70 * k} ${8 * k},${70 * k} 0,${96 * k}`} fill="#9aa3b2" />
@@ -88,13 +88,13 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
         )}
         {momento === 'clavo' && clavoY > agua && Array.from({ length: 6 }).map((_, i) => {
           const t = ((f / 18 + i / 6) % 1);
-          return <circle key={i} cx={W * 0.16 + Math.sin(i * 3 + f / 5) * 18 * k} cy={clavoY - t * 220 * k} r={(5 + 5 * (1 - t)) * k} fill="none" stroke="#cfeaff" strokeWidth={2 * k} opacity={1 - t} />;
+          return <circle key={i} cx={W * 0.2 + Math.sin(i * 3 + f / 5) * 18 * k} cy={clavoY - t * 220 * k} r={(5 + 5 * (1 - t)) * k} fill="none" stroke="#cfeaff" strokeWidth={2 * k} opacity={1 - t} />;
         })}
       </svg>
       {/* placa de latón (dentro de un objeto: el casco o el bloque de agua) */}
       {texto && (
-        <div style={{ position: 'absolute', left: momento === 'agua' ? cx - W * 0.22 * sAgua : momento === 'clavo' ? W * 0.3 : cx,
-          top: momento === 'clavo' ? H * 0.62 : agua + calado * 0.62, transform: 'translate(-50%,-50%)', padding: `${8 * k}px ${26 * k}px`,
+        <div style={{ position: 'absolute', left: momento === 'agua' ? cx - W * 0.22 * sAgua : momento === 'clavo' ? W * 0.2 : cx,
+          top: momento === 'clavo' ? Math.min(clavoY - 200 * k, H * 0.66) : momento === 'agua' ? agua + calado + 90 * k : agua + calado * 0.62, transform: 'translate(-50%,-50%)', padding: `${8 * k}px ${26 * k}px`,
           borderRadius: 14 * k, background: 'linear-gradient(180deg,#f6d58a,#a97a2c)', border: `${4 * k}px solid #6b4a14`, opacity: momento === 'agua' ? sAgua : 1,
           fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 900, color: '#3a2406', fontSize: 50 * k, whiteSpace: 'nowrap' }}>
           {texto}

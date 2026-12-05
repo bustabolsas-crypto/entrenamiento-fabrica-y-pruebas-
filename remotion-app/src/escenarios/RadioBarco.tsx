@@ -83,8 +83,8 @@ export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = '
       </div>
       {/* mano del marinero con el micrófono (se acerca al hablar) */}
       <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
-        <g transform={`translate(${W * 0.78} ${H * 0.72 - 20 * k * pulso})`}>
-          <path d={`M${40 * k} ${40 * k} L${260 * k} ${300 * k} L${120 * k} ${360 * k} L${-40 * k} ${80 * k} Z`} fill="#2a3f7a" />
+        <g transform={`translate(${W * 0.8} ${H * 0.58 - 20 * k * pulso})`}>
+          <path d={`M${40 * k} ${-10 * k} L${320 * k} ${60 * k} L${300 * k} ${170 * k} L${-20 * k} ${70 * k} Z`} fill="#2a3f7a" />
           <ellipse cx={0} cy={20 * k} rx={70 * k} ry={58 * k} fill="#e0a77a" />
           <rect x={-40 * k} y={-130 * k} width={80 * k} height={120 * k} rx={36 * k} fill="#2b2b2b" />
           {Array.from({ length: 5 }).map((_, i) => <line key={i} x1={-30 * k} y1={(-110 + i * 18) * k} x2={30 * k} y2={(-110 + i * 18) * k} stroke="#6a6a6a" strokeWidth={4 * k} />)}

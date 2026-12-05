@@ -8,7 +8,7 @@
     "mareas"
   ],
   "lugar": "mar-noche",
-  "descripcionPost": "La Luna jala el mar y causa la mayor parte de las mareas: su fuerza de marea es unas 2 veces la del Sol. Sin ella, las mareas serían de un tercio y las noches mucho más oscuras. Fuente: NASA.",
+  "descripcionPost": "La Luna, a 384,000 km, jala el mar y causa la mayor parte de las mareas. Sin ella, las mareas serían de un tercio y las noches mucho más oscuras. Además se aleja 3.8 cm cada año. Fuente: NASA.",
   "hashtags": [
     "datoscuriosos",
     "luna",
@@ -23,7 +23,7 @@
       "narracion": "¿Qué le pasaría al *mar* si la Luna desapareciera?",
       "props": {
         "hora": "noche",
-        "luna": true,
+        "luna": "se-va",
         "barco": {
           "desde": 0.75,
           "hasta": 0.5
@@ -36,43 +36,32 @@
       "narracion": "La Luna está a *384,000* kilómetros, pero jala el mar.",
       "props": {
         "hora": "noche",
-        "luna": true,
-        "barco": {
-          "desde": 0.6,
-          "hasta": 0.4,
-          "escala": 2.2
-        },
-        "bandera": "384,000 km"
+        "luna": true
       },
-      "camara": "fija"
+      "camara": "alejar"
     },
     {
       "pieza": "MuelleMarea",
-      "narracion": "Ese jalón levanta el agua: son las *mareas*.",
+      "narracion": "Ese jalón sube y baja el agua: son las *mareas*.",
       "props": {
         "hora": "noche",
         "luna": true,
         "marea": "normal"
       },
-      "camara": "alejar"
+      "camara": "fija"
     },
     {
       "pieza": "MarAtardecer",
-      "narracion": "La Luna jala unas *2 veces* más que el Sol.",
+      "narracion": "Ahora imagina que *desaparece*.",
       "props": {
         "hora": "noche",
-        "luna": true,
-        "barco": {
-          "desde": 0.8,
-          "hasta": 0.45,
-          "escala": 0.8
-        }
+        "luna": "se-va"
       },
       "camara": "empuje"
     },
     {
       "pieza": "MuelleMarea",
-      "narracion": "Sin ella, las mareas serían de un *tercio*.",
+      "narracion": "Las mareas serían de un *tercio*: casi no se moverían.",
       "props": {
         "hora": "noche",
         "luna": false,
@@ -95,31 +84,31 @@
       "camara": "alejar"
     },
     {
-      "pieza": "MarAtardecer",
-      "narracion": "Muchos animales del mar se guían con su *luz*.",
+      "pieza": "MuelleMarea",
+      "narracion": "Muchos animales del mar se guían con su *luz* y sus mareas.",
       "props": {
         "hora": "noche",
         "luna": true,
-        "barco": {
-          "desde": 0.9,
-          "hasta": 0.6,
-          "escala": 1.2
-        }
+        "marea": "normal"
       },
-      "camara": "empuje"
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 540,
+        "y": 900
+      }
     },
     {
       "pieza": "MarAtardecer",
-      "narracion": "Dato extra: se aleja *3.8 centímetros* cada año.",
+      "narracion": "Y ojo: cada año se aleja *3.8 centímetros*.",
       "props": {
         "hora": "noche",
         "luna": true,
         "barco": {
           "desde": 0.6,
-          "hasta": 0.4,
+          "hasta": 0.45,
           "escala": 2.2
-        },
-        "bandera": "3.8 cm al año"
+        }
       },
       "camara": "fija"
     },
@@ -128,7 +117,7 @@
       "narracion": "Sigue para más datos del *mar*.",
       "props": {
         "hora": "noche",
-        "luna": true,
+        "luna": false,
         "barco": {
           "desde": 0.5,
           "hasta": 0.38,

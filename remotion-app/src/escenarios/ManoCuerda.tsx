@@ -5,6 +5,7 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { MarAtardecer } from './MarAtardecer';
+import { armarConteo } from './conteo';
 
 type Props = {
   duracionFrames?: number;
@@ -12,11 +13,12 @@ type Props = {
   nudos?: number; // cuántos nudos pasan en la escena (por defecto 5)
   unidad?: string; // texto junto al último número, ej. "nudos"
   reloj?: boolean;
+  cuentaFrames?: number[]; // lo llena producir.js desde "contarEn"
   marca?: string; // distancia marcada entre dos nudos, sobre la cuerda (ej. "14 m")
   piel?: string;
 };
 
-export const ManoCuerda: React.FC<Props> = ({ duracionFrames = 150, nudos = 5, unidad = '', reloj = true, marca, piel = '#e0a77a' }) => {
+export const ManoCuerda: React.FC<Props> = ({ duracionFrames = 150, nudos = 5, unidad = '', reloj = true, marca, piel = '#e0a77a', cuentaFrames }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const k = (W / 1080) * 1.7; // primer plano: todo grande
@@ -25,14 +27,12 @@ export const ManoCuerda: React.FC<Props> = ({ duracionFrames = 150, nudos = 5, u
   const sep = W * 0.42; // distancia entre nudos
   const manoX = W * 0.36; // donde está la mano: ahí se "cuenta" el nudo
   // velocidad constante: el nudo i pasa por la mano en tiempos[i]; el número sube JUSTO cuando cruza
-  const t0 = duracionFrames * 0.16, t1 = duracionFrames * 0.84;
-  const dt = nudos > 1 ? (t1 - t0) / (nudos - 1) : t1 - t0;
-  const vel = sep / dt;
   const x0 = W * 0.72; // donde está el nudo 0 cuando recorrido = 0
   const contacto = manoX + 175 * k; // donde el nudo TOCA los dedos (orilla derecha de la mano + medio nudo): ahí se cuenta
-  const recorrido = (x0 - contacto) + (f - t0) * vel; // en t0 el nudo 0 toca la mano
-  const tiempos = Array.from({ length: nudos }, (_, i) => t0 + i * dt);
-  const contados = tiempos.filter((t) => f >= t).length;
+  const c = armarConteo({ n: nudos, sep, duracion: duracionFrames, cuentaFrames });
+  const recorrido = (x0 - contacto) + c.avance(f); // en tiempos[i] el nudo i toca la mano
+  const tiempos = c.tiempos;
+  const contados = c.contados(f);
   const fCruce = contados > 0 ? tiempos[contados - 1] : 0;
   const brinco = contados > 0 ? spring({ frame: f - fCruce, fps, config: { damping: 8, stiffness: 140 } }) : 0;
   const tiron = Math.sin(f / 4) * 3 * k;

@@ -3,7 +3,7 @@
   "tipo": "escenarios",
   "estilo": "cualquiera",
   "descripcion": "La popa del barco vista desde cubierta, mirando la estela, en el mismo mar del atardecer. Muestra el MECANISMO: carrete con cuerda sobre la borda, mano que la sostiene, tabla que se tira al agua y salpica, nudos que pasan por la mano y se cuentan en una placa de latón, reloj de arena sobre la borda con su número grabado.",
-  "usarPara": "Cómo se medía o se hacía algo a bordo: corredera y nudos, sondear la profundidad, pescar con cuerda. Varios momentos seguidos cuentan la acción paso a paso sin salir del mundo del mar.",
+  "usarPara": "Cómo se medía o se hacía algo a bordo: corredera y nudos, sondear la profundidad, pescar con cuerda. Varios momentos seguidos cuentan la acción paso a paso sin salir del mundo del mar. Para que cada número salga cuando la voz lo dice, pon en la escena (no en props) \"contarEn\": [\"uno\", \"dos\", …].",
   "lugares": [
     "mar"
   ],

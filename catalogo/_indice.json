@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-05T08:24:55.715Z",
+  "generado": "2026-12-05T08:28:22.952Z",
   "piezas": [
     {
       "tipo": "cine",
@@ -771,7 +771,7 @@
       "id": "ManoCuerda",
       "estilo": "cualquiera",
       "descripcion": "Primer plano de una mano de marinero con la cuerda trenzada que corre entre sus dedos a velocidad constante; cada nudo que CRUZA la mano suma 1 en una placa de latón pegada a la mano. Fondo: el mismo mar del atardecer desenfocado. Marca opcional de distancia entre nudos sobre la cuerda.",
-      "usarPara": "Contar cosas que pasan una por una (nudos, vueltas, intentos), medir con cuerda, historias de barcos y marineros.",
+      "usarPara": "Contar cosas que pasan una por una (nudos, vueltas, intentos), medir con cuerda, historias de barcos y marineros. Para que cada número salga cuando la voz lo dice, pon en la escena (no en props) \"contarEn\": [\"uno\", \"dos\", …].",
       "props": {
         "nudos": "opcional: cuántos nudos pasan (1 a 9, por defecto 5)",
         "unidad": "opcional, máx 8: texto junto al último número, ej. \"nudos\"",
@@ -851,7 +851,7 @@
       "id": "PopaBarco",
       "estilo": "cualquiera",
       "descripcion": "La popa del barco vista desde cubierta, mirando la estela, en el mismo mar del atardecer. Muestra el MECANISMO: carrete con cuerda sobre la borda, mano que la sostiene, tabla que se tira al agua y salpica, nudos que pasan por la mano y se cuentan en una placa de latón, reloj de arena sobre la borda con su número grabado.",
-      "usarPara": "Cómo se medía o se hacía algo a bordo: corredera y nudos, sondear la profundidad, pescar con cuerda. Varios momentos seguidos cuentan la acción paso a paso sin salir del mundo del mar.",
+      "usarPara": "Cómo se medía o se hacía algo a bordo: corredera y nudos, sondear la profundidad, pescar con cuerda. Varios momentos seguidos cuentan la acción paso a paso sin salir del mundo del mar. Para que cada número salga cuando la voz lo dice, pon en la escena (no en props) \"contarEn\": [\"uno\", \"dos\", …].",
       "lugares": [
         "mar"
       ],

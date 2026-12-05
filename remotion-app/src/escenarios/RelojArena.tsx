@@ -122,7 +122,7 @@ export const RelojArena: React.FC<Props> = ({ duracionFrames = 120, segundos, et
             padding: `${4 * k}px ${34 * k}px`, borderRadius: 16 * k, background: 'linear-gradient(180deg,#f6d58a,#a97a2c)', border: `${4 * k}px solid #6b4a14`,
             boxShadow: `0 0 ${30 * k}px rgba(255,190,80,0.55)`, fontFamily: 'Inter, system-ui, sans-serif', color: '#3a2406', fontWeight: 900, whiteSpace: 'nowrap', display: 'flex', alignItems: 'baseline', gap: 10 * k }}>
             <span style={{ fontSize: 96 * k, lineHeight: 1.05 }}>{Math.round(p * segundos)}</span>
-            {etiqueta && <span style={{ fontSize: 40 * k }}>{etiqueta}</span>}
+            {etiqueta && <span style={{ fontSize: 64 * k }}>{etiqueta}</span>}
           </div>
         );
       })()}

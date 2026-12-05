@@ -156,6 +156,20 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
         const p = (palabrasPorEscena[i] || []).find((w) => normalizar(w.texto) === normalizar(it.palabra));
         return p ? { ...it, aparece: p.inicio } : it;
       });
+    // Conteos que van con la voz: "contarEn": ["uno", "dos", …] → frames en que se oye cada número (error real: nudos v3,
+    // el "1" salía 1 s antes de oírse "uno"). La pieza hace que el objeto toque la mano justo en ese frame (+2).
+    if (Array.isArray(g.contarEn)) {
+      const ws = palabrasPorEscena[i] || [];
+      let desde = 0;
+      const frames = [];
+      for (const palabra of g.contarEn) {
+        const j = ws.findIndex((w, idx) => idx >= desde && normalizar(w.texto) === normalizar(palabra));
+        if (j < 0) { avisos.push(`Escena ${i + 1}: "${palabra}" (contarEn) no está en la voz; el conteo va parejo`); frames.length = 0; break; }
+        frames.push(Math.round(ws[j].inicio * fps) + 2);
+        desde = j + 1;
+      }
+      if (frames.length === g.contarEn.length) props.cuentaFrames = frames;
+    }
     return { ...e, props, transicion, camara, sacudidas, stickers, colorSubtitulos, efectos: efectosVisuales, filtro: g.filtro ?? estilo.filtro, encuadre: g.encuadre };
   });
 

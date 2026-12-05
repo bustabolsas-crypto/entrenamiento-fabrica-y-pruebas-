@@ -13,6 +13,7 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { MarAtardecer } from './MarAtardecer';
+import { armarConteo } from './conteo';
 
 type Props = {
   duracionFrames?: number;
@@ -25,11 +26,12 @@ type Props = {
   marca?: string; // 'medir': distancia entre dos nudos, ej. "14 m"
   resultado?: string; // 'medir': lo que dice la placa al final, ej. "1 nudo"
   piel?: string;
+  cuentaFrames?: number[]; // lo llena producir.js desde "contarEn": cuándo dice la voz cada número
 };
 
 const clamp = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 
-export const PopaBarco: React.FC<Props> = ({ duracionFrames = 120, momento = 'corre', hora = 'atardecer', nudos = 5, unidad = '', reloj = true, marca, resultado, piel = '#e0a77a' }) => {
+export const PopaBarco: React.FC<Props> = ({ duracionFrames = 120, momento = 'corre', hora = 'atardecer', nudos = 5, unidad = '', reloj = true, marca, resultado, piel = '#e0a77a', cuentaFrames }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const k = (W / 1080) * 1.2; // primer plano de la popa: todo un poco más grande
@@ -40,8 +42,8 @@ export const PopaBarco: React.FC<Props> = ({ duracionFrames = 120, momento = 'co
   const cuerdaY = bordaY - 12 * k; // la cuerda descansa sobre la borda
   const carreteX = W * 0.17;
   const carreteR = 130 * k;
-  const manoX = W * 0.56;
-  const relojX = W * 0.75;
+  const manoX = W * 0.5;
+  const relojX = W * 0.7;
   const sep = W * 0.22; // distancia en pantalla entre dos nudos
 
   // ── la cuerda: velocidad y cruces de nudos ──
@@ -50,12 +52,10 @@ export const PopaBarco: React.FC<Props> = ({ duracionFrames = 120, momento = 'co
   let fUltimo = -999;
   const tiempos: number[] = [];
   if (momento === 'corre') {
-    const t0 = D * 0.14, t1 = D * 0.84;
-    const dt = nudos > 1 ? (t1 - t0) / (nudos - 1) : t1 - t0;
-    const vel = sep / dt;
-    for (let i = 0; i < nudos; i++) tiempos.push(t0 + i * dt);
-    recorrido = (f - t0) * vel - 58 * k; // en t0 el nudo 0 TOCA los dedos (orilla izquierda de la mano): ahí se cuenta
-    contados = tiempos.filter((t) => f >= t).length;
+    const c = armarConteo({ n: nudos, sep, duracion: D, cuentaFrames });
+    tiempos.push(...c.tiempos);
+    recorrido = c.avance(f) - 58 * k; // en tiempos[i] el nudo i TOCA los dedos (orilla izquierda de la mano): ahí se cuenta
+    contados = c.contados(f);
     fUltimo = contados > 0 ? tiempos[contados - 1] : -999;
   } else if (momento === 'medir') {
     recorrido = f * 0.35 * k; // casi quieta
@@ -221,7 +221,8 @@ export const PopaBarco: React.FC<Props> = ({ duracionFrames = 120, momento = 'co
         {(momento === 'listo' || (momento === 'tirar' && f < D * 0.28)) && (
           <g>
             <path d={`M${manoX + 30 * k} ${cuerdaY} Q${(manoX + W * 0.76) / 2} ${cuerdaY + 26 * k} ${W * 0.76} ${bordaY - 70 * k}`} stroke="#c89a5c" strokeWidth={8 * k} fill="none" />
-            <g transform={`translate(${W * 0.76} ${bordaY - 52 * k + (momento === 'tirar' ? -interpolate(f, [D * 0.12, D * 0.28], [0, 40 * k], clamp) : 0)}) scale(${k * 1.25}) rotate(${Math.sin(f / 9) * 4})`}>
+            <g transform={`translate(${W * 0.76} ${bordaY - 52 * k + (momento === 'tirar' ? -interpolate(f, [D * 0.12, D * 0.28], [0, 40 * k], clamp) : -interpolate(f, [D * 0.55, D * 0.7, D * 0.9, D], [0, 34 * k, 34 * k, 10 * k], clamp))}) scale(${k * 1.25 * (momento === 'listo' ? 1 + 0.08 * Math.max(0, Math.sin(Math.PI * interpolate(f, [D * 0.55, D], [0, 1], clamp))) : 1)}) rotate(${Math.sin(f / 9) * 4})`}
+              style={{ filter: momento === 'listo' ? `drop-shadow(0 0 ${interpolate(f, [D * 0.5, D * 0.65], [0, 22], clamp)}px rgba(255,210,120,0.9))` : undefined }}>
               <path d="M0 -62 L50 0 A71 71 0 0 1 -50 0 Z" fill="#a8723c" stroke="#4a2b12" strokeWidth={5} strokeLinejoin="round" />
             <path d="M0 -55 L0 18 M-22 -26 L-30 12 M22 -26 L30 12" stroke="#7a4a20" strokeWidth={3} />
             <path d="M47 4 A68 68 0 0 1 -47 4" stroke="#5a5a62" strokeWidth={10} fill="none" />

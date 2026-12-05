@@ -1,0 +1,16 @@
+{
+  "id": "Velocimetro",
+  "tipo": "escenarios",
+  "estilo": "cualquiera",
+  "descripcion": "Tablero redondo con aguja que sube con resorte hasta un valor, arco que brilla, número grande y unidad (ej. 16 MPH).",
+  "usarPara": "Velocidad, temperatura, presión, porcentaje, cualquier medida que suba hasta un número.",
+  "props": {
+    "valor": "número al que sube la aguja",
+    "maximo": "opcional: tope del tablero (por defecto 140)",
+    "unidad": "opcional, máx 8: ej. \"km/h\", \"°C\", \"MPH\"",
+    "titulo": "opcional, máx 24",
+    "color": "opcional: color del arco"
+  },
+  "ejemplo": { "valor": 16, "maximo": 140, "unidad": "MPH" },
+  "subtitulosY": 1430
+}

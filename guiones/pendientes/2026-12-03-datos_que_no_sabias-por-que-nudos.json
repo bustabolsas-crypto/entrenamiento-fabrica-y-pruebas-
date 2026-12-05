@@ -1,0 +1,23 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "kurzgesagt",
+  "titulo": "¿Por qué los barcos miden su velocidad en nudos?",
+  "protagonista": ["barco", "nudo", "cuerda"],
+  "lugar": "mar",
+  "descripcionPost": "La velocidad de los barcos se mide con una cuerda, un reloj de arena y nudos de verdad. Fuente: NOAA y Royal Museums Greenwich.",
+  "hashtags": ["datoscuriosos", "barcos", "historia", "sabiasque", "nudos"],
+  "gancho": "Los barcos miden su velocidad en nudos, y es literal",
+  "escenas": [
+    { "pieza": "MarAtardecer", "narracion": "Los barcos miden su velocidad en *nudos*. Y es literal.", "props": { "barco": { "desde": 1.15, "hasta": 0.6 } }, "camara": "empuje" },
+    { "pieza": "PlanetaTierra", "narracion": "Hoy tenemos *satélites* y GPS para saberlo.", "props": { "satelites": 4, "acercar": true } },
+    { "pieza": "Velocimetro", "narracion": "Pero hace cuatrocientos años no había *velocímetro*.", "props": { "valor": 0, "maximo": 40, "unidad": "¿?" } },
+    { "pieza": "MarAtardecer", "narracion": "Los marineros tiraban al agua una tabla atada a una *cuerda*.", "props": { "barco": { "desde": 0.7, "hasta": 0.45 }, "hora": "atardecer" } },
+    { "pieza": "ManoCuerda", "narracion": "La cuerda tenía un *nudo* cada catorce metros.", "props": { "nudos": 2, "reloj": false } },
+    { "pieza": "RelojArena", "narracion": "Y volteaban un reloj de arena de *veintiocho* segundos.", "props": { "segundos": 28, "etiqueta": "segundos" } },
+    { "pieza": "ManoCuerda", "narracion": "Uno, dos, tres, cuatro… *cinco nudos*.", "props": { "nudos": 5, "unidad": "nudos" } },
+    { "pieza": "MarAtardecer", "narracion": "Catorce metros cada veintiocho segundos es *una milla náutica* por hora.", "props": { "hora": "noche", "etiquetas": [ { "texto": "14", "sub": "m", "y": 0.6 }, { "texto": "28", "sub": "s", "y": 0.86 } ] } },
+    { "pieza": "Velocimetro", "narracion": "Un nudo son casi *dos* kilómetros por hora.", "props": { "valor": 1.852, "maximo": 10, "unidad": "km/h" } },
+    { "pieza": "MarAtardecer", "narracion": "Y aunque hoy todo es GPS, seguimos diciendo *nudos*.", "props": { "hora": "dia", "barco": true } },
+    { "pieza": "TextoCinetico", "narracion": "Sigue para más datos así.", "props": { "frase": "Una cuerda, un reloj y el mar", "claves": ["mar"] } }
+  ]
+}

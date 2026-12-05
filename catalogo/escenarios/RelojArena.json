@@ -1,0 +1,15 @@
+{
+  "id": "RelojArena",
+  "tipo": "escenarios",
+  "estilo": "cualquiera",
+  "descripcion": "Reloj de arena grande en un camarote de barco: lámpara cálida que parpadea, pared de madera, mesa y mapa viejo. La arena cae de verdad durante la escena. Contador opcional que avanza con la arena.",
+  "usarPara": "Medir tiempo, cuenta regresiva, 'esperar X segundos', historia de la navegación, paciencia, plazos.",
+  "props": {
+    "segundos": "opcional: número; muestra un contador de 0 a ese número mientras cae la arena",
+    "etiqueta": "opcional, máx 14: texto chico bajo el contador, ej. \"segundos\"",
+    "lugar": "opcional: camarote | oscuro (por defecto camarote)"
+  },
+  "ejemplo": { "segundos": 28, "etiqueta": "segundos" },
+  "sfx": ["tic"],
+  "subtitulosY": 1430
+}

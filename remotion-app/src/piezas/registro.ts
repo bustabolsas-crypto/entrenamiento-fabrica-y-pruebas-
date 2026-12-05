@@ -86,6 +86,11 @@ import { QuePrefieres } from '../estilos/historias/QuePrefieres';
 import { FichaEspecie } from '../estilos/documental/FichaEspecie';
 import { CorteTierra } from '../estilos/documental/CorteTierra';
 import { Recorrido } from '../estilos/documental/Recorrido';
+import { MarAtardecer } from '../escenarios/MarAtardecer';
+import { RelojArena } from '../escenarios/RelojArena';
+import { PlanetaTierra } from '../escenarios/PlanetaTierra';
+import { Velocimetro } from '../escenarios/Velocimetro';
+import { ManoCuerda } from '../escenarios/ManoCuerda';
 import { CitaCuaderno } from '../estilos/documental/CitaCuaderno';
 // Diagramas vistos desde arriba (caricatura plana)
 import { DiagramaCenital } from '../estilos/diagramas/DiagramaCenital';
@@ -159,6 +164,11 @@ export const PIEZAS: Record<string, ComponentType<any>> = {
   FichaEspecie,
   CorteTierra,
   Recorrido,
+  MarAtardecer,
+  RelojArena,
+  PlanetaTierra,
+  Velocimetro,
+  ManoCuerda,
   CitaCuaderno,
   DiagramaCenital,
   Microbios,

@@ -1,0 +1,14 @@
+{
+  "id": "PlanetaTierra",
+  "tipo": "escenarios",
+  "estilo": "cualquiera",
+  "descripcion": "La Tierra en el espacio girando de verdad: continentes y nubes que se mueven, atmósfera que brilla, lado de noche, estrellas y satélites en órbita. Puede acercarse durante la escena.",
+  "usarPara": "En todo el mundo, GPS y satélites, población mundial, distancias, clima, 'desde el espacio', escala del planeta.",
+  "props": {
+    "satelites": "opcional: 0 a 6 (por defecto 3)",
+    "acercar": "opcional: true para que la cámara se acerque",
+    "etiqueta": "opcional, máx 16: número o dato arriba del planeta, ej. \"8,000 millones\""
+  },
+  "ejemplo": { "satelites": 3, "acercar": true, "etiqueta": "24 satélites GPS" },
+  "subtitulosY": 1430
+}

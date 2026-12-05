@@ -17,7 +17,7 @@ export const PIEZAS_TEXTO = new Set(['TextoCinetico', 'Dato', 'HookTexto', 'Stat
 export const TOMAS_POR_CAMARA = new Set(['Mundo3D', 'MundoIso', 'Recorrido', 'Cine3D']);
 export const PIEZAS_DINAMICAS = new Set(['DiagramaCenital', 'Cine3D', 'Mundo3D', 'MundoCorte', 'MundoIso', 'CorteTierra', 'Recorrido', 'QuePrefieres', 'CitaCuaderno', 'PizarronClase', 'TerminalComando', 'GraficaLinea', 'BarrasDuelo', 'OrbitaAgentes', 'VentanaApp', 'Objetos', 'EscenaPersonajes', 'FichaEspecie', 'MockupWhatsApp', 'NotificationStack', 'ReciboAnimado', 'VinetaComic', 'Microbios', 'MapaNoticia', 'FlechaCambio', 'LineaTiempo', 'UltimaHora', 'EscenaMonitos', 'FinalYT', 'Producto']);
 // Piezas que MUESTRAN cosas (lugares, objetos, personajes): al menos la mitad del video debería ser de estas
-export const PIEZAS_VISUALES = new Set([...PIEZAS_DINAMICAS, 'EdificioSilueta', 'Periodico', 'Personaje', 'ReporteLupa', 'MascotaHabla', 'PhoneTilt', 'PolaroidCierre', 'AbanicoTarjetas', 'Testimonio', 'FuenteNoticia']);
+export const PIEZAS_VISUALES = new Set(['MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', ...PIEZAS_DINAMICAS, 'EdificioSilueta', 'Periodico', 'Personaje', 'ReporteLupa', 'MascotaHabla', 'PhoneTilt', 'PolaroidCierre', 'AbanicoTarjetas', 'Testimonio', 'FuenteNoticia']);
 
 // Escenas con poco movimiento propio: más de 2 seguidas = "valle quieto" donde la gente se va
 export const esQuieta = (e) => PIEZAS_TEXTO.has(e.pieza) || (e.pieza === 'Objetos' && (e.props?.modo ?? 'centro') === 'centro' && !(e.props?.items || []).some((it) => it?.efecto)) ||
@@ -31,7 +31,17 @@ export const LIMITES = {
   minPorcentajeVisual: 0.5,
   maxRepeticionesSeguidas: 2,
   minPiezasDistintas: 3,
+  minPorcentajeMuestra: 0.4, // escenas que enseñan la cosa (no el monito, no el pizarrón, no texto)
+  maxPorcentajePresentador: 0.25, // monito + pizarrón
+  minPiezasCorto: 5, // tipos de pieza distintos en un video corto
 };
+
+// El monito y el pizarrón PRESENTAN (hablan, escriben): no cuentan como "mostrar la cosa"
+export const PIEZAS_PRESENTADOR = new Set(['MascotaHabla', 'PizarronClase']);
+// Piezas que ENSEÑAN la cosa de la que se habla (objeto, animal, lugar, gente haciendo algo)
+export const PIEZAS_MUESTRAN = new Set(['MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', 'Objetos', 'FichaEspecie', 'Microbios', 'CorteTierra', 'Recorrido', 'DiagramaCenital', 'MundoCorte',
+  'MundoIso', 'Mundo3D', 'Cine3D', 'EscenaPersonajes', 'VinetaComic', 'MapaNoticia', 'Producto', 'QuePrefieres', 'EscenaMonitos', 'PhoneTilt',
+  'MockupWhatsApp', 'EdificioSilueta', 'ClipJuego']);
 
 const limpio = (s) => String(s ?? '').replace(/\*/g, '');
 export const palabras = (s) => limpio(s).split(/\s+/).filter(Boolean);
@@ -144,6 +154,29 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
   escenas.forEach((e, i) => {
     const m = limpio(e.narracion).match(/(\d+)\s+(pisos|niveles|plantas|floors|levels|stories|storeys)/i);
     if (m && typeof e.props?.niveles === 'number' && Number(m[1]) !== e.props.niveles) falla('cifra-contradice', T(`La voz dice "${m[0]}" pero la escena dibuja ${e.props.niveles} niveles.`, `The voice says "${m[0]}" but the scene draws ${e.props.niveles} levels.`), i + 1);
+  });
+
+  // 4e. MOSTRAR LA COSA (error real 2 dic 2026: 9 videos de datos curiosos con monito + pizarrón + listas; en el del pulpo nunca
+  // salió un pulpo y en el del teclado nunca salió un teclado). El monito y el pizarrón PRESENTAN, no muestran.
+  if (guion.orientacion !== 'horizontal' && escenas.length >= 6) {
+    const muestra = (e) => PIEZAS_MUESTRAN.has(e.pieza) || (e.pieza === 'PizarronClase' && (e.props?.items || e.props?.objetos || e.props?.icono));
+    const pctMuestra = escenas.filter(muestra).length / escenas.length;
+    if (pctMuestra < LIMITES.minPorcentajeMuestra) falla('no-muestra', T(`Solo ${Math.round(pctMuestra * 100)}% de las escenas MUESTRAN la cosa de la que se habla (mínimo ${LIMITES.minPorcentajeMuestra * 100}%). El monito, el pizarrón, las listas y los números no cuentan: usa Objetos, FichaEspecie, Microbios, mapas, mundos o personajes haciendo algo.`, `Only ${Math.round(pctMuestra * 100)}% of the scenes SHOW the thing being talked about (min ${LIMITES.minPorcentajeMuestra * 100}%). The mascot, the board, lists and numbers don't count: use Objetos, FichaEspecie, Microbios, maps, worlds or characters doing something.`));
+    const pctPresentador = escenas.filter((e) => PIEZAS_PRESENTADOR.has(e.pieza)).length / escenas.length;
+    if (pctPresentador > LIMITES.maxPorcentajePresentador) falla('mucho-presentador', T(`${Math.round(pctPresentador * 100)}% de las escenas son el monito o el pizarrón (máximo ${LIMITES.maxPorcentajePresentador * 100}%). Se ve como el mismo video de siempre.`, `${Math.round(pctPresentador * 100)}% of the scenes are the mascot or the board (max ${LIMITES.maxPorcentajePresentador * 100}%). It looks like the same video as always.`));
+    const tipos = new Set(escenas.map((e) => e.pieza)).size;
+    if (!monitos && tipos < LIMITES.minPiezasCorto) falla('poca-variedad', T(`Solo usa ${tipos} piezas distintas (mínimo ${LIMITES.minPiezasCorto}). Cada video debe verse distinto al anterior.`, `It only uses ${tipos} different pieces (min ${LIMITES.minPiezasCorto}). Each video should look different from the last.`));
+    // el protagonista (pulpo, teclado, Tierra…) tiene que aparecer: guion.protagonista = ['pulpo'] o se busca en el título
+    const prot = (guion.protagonista || []).map((p) => String(p).toLowerCase());
+    if (prot.length) {
+      const sale = escenas.some((e) => JSON.stringify(e.props || {}).toLowerCase().match(new RegExp(prot.map((p) => p.replace(/[^a-z0-9ñáéíóú ]/g, '')).join('|'))));
+      if (!sale) falla('sin-protagonista', T(`Nunca se ve el protagonista (${prot.join(', ')}). Ponlo en pantalla (ícono en Objetos o FichaEspecie).`, `The main subject (${prot.join(', ')}) never appears. Put it on screen (icon in Objetos or FichaEspecie).`));
+    } else falla('sin-protagonista', T('Falta "protagonista" en el guion: la cosa de la que trata el video (ej. ["pulpo"]), para revisar que salga en pantalla.', 'Missing "protagonista" in the script: what the video is about (e.g. ["octopus"]), to check it appears on screen.'), undefined, false);
+  }
+
+  // 4f. Viñetas sin personajes = cuadros de color vacíos (error real 2 dic 2026: "Coche negro al sol" salió como un cuadro gris)
+  escenas.forEach((e, i) => {
+    if (e.pieza === 'VinetaComic' && (e.props?.vinetas || []).some((v) => !(v?.personajes || []).length)) falla('vineta-vacia', T('Una viñeta no tiene personajes: sale como un cuadro de color vacío. Cada viñeta necesita al menos una persona haciendo algo; para mostrar objetos usa Objetos.', 'A comic panel has no characters: it renders as an empty color box. Every panel needs at least one person doing something; to show objects use Objetos.'), i + 1);
   });
 
   // 5. Riesgo de "presentación de diapositivas": mucho texto, poca imagen

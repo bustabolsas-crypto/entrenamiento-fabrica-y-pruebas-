@@ -1,0 +1,25 @@
+{
+  "id": "MuelleMarea",
+  "tipo": "escenarios",
+  "estilo": "cualquiera",
+  "descripcion": "Muelle de madera en el mismo mar (MarAtardecer de fondo) con regla de marea pintada en un poste y placa con los metros; el agua de enfrente sube y baja y una lancha amarrada sube con ella.",
+  "usarPara": "Mareas, la Luna, el nivel del mar, puertos. marea 'tercio' = mareas muy chiquitas (sin Luna). Úsalo con \"lugar\": \"mar\".",
+  "lugares": [
+    "mar"
+  ],
+  "props": {
+    "hora": "opcional: noche | atardecer | dia (por defecto noche)",
+    "luna": "opcional: true (Luna llena alta) | false (sin Luna)",
+    "marea": "opcional: normal | tercio",
+    "etiqueta": "opcional, máx 12: texto de la placa en lugar de los metros"
+  },
+  "ejemplo": {
+    "hora": "noche",
+    "luna": true,
+    "marea": "normal"
+  },
+  "sfx": [
+    "olas"
+  ],
+  "subtitulosY": 1430
+}

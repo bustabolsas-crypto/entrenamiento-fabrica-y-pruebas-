@@ -15,9 +15,9 @@ export const PALABRAS_POR_SEGUNDO = 2.7; // voz de Edge a +5%
 export const PIEZAS_TEXTO = new Set(['TextoCinetico', 'Dato', 'HookTexto', 'StatBig', 'CifraNeon', 'TarjetaTitulo', 'TituloCapitulo', 'Declaracion', 'Portada', 'Lista', 'QuoteEditorial', 'ListaNumerada']);
 // Piezas con movimiento propio (cámara 3D, cosas que se dibujan o recorren): aguantan tomas más largas
 export const TOMAS_POR_CAMARA = new Set(['Mundo3D', 'MundoIso', 'Recorrido', 'Cine3D']);
-export const PIEZAS_DINAMICAS = new Set(['PopaBarco', 'ManoCuerda', 'DiagramaCenital', 'Cine3D', 'Mundo3D', 'MundoCorte', 'MundoIso', 'CorteTierra', 'Recorrido', 'QuePrefieres', 'CitaCuaderno', 'PizarronClase', 'TerminalComando', 'GraficaLinea', 'BarrasDuelo', 'OrbitaAgentes', 'VentanaApp', 'Objetos', 'EscenaPersonajes', 'FichaEspecie', 'MockupWhatsApp', 'NotificationStack', 'ReciboAnimado', 'VinetaComic', 'Microbios', 'MapaNoticia', 'FlechaCambio', 'LineaTiempo', 'UltimaHora', 'EscenaMonitos', 'FinalYT', 'Producto']);
+export const PIEZAS_DINAMICAS = new Set(['MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'PopaBarco', 'ManoCuerda', 'DiagramaCenital', 'Cine3D', 'Mundo3D', 'MundoCorte', 'MundoIso', 'CorteTierra', 'Recorrido', 'QuePrefieres', 'CitaCuaderno', 'PizarronClase', 'TerminalComando', 'GraficaLinea', 'BarrasDuelo', 'OrbitaAgentes', 'VentanaApp', 'Objetos', 'EscenaPersonajes', 'FichaEspecie', 'MockupWhatsApp', 'NotificationStack', 'ReciboAnimado', 'VinetaComic', 'Microbios', 'MapaNoticia', 'FlechaCambio', 'LineaTiempo', 'UltimaHora', 'EscenaMonitos', 'FinalYT', 'Producto']);
 // Piezas que MUESTRAN cosas (lugares, objetos, personajes): al menos la mitad del video debería ser de estas
-export const PIEZAS_VISUALES = new Set(['CieloNubes', 'PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', ...PIEZAS_DINAMICAS, 'EdificioSilueta', 'Periodico', 'Personaje', 'ReporteLupa', 'MascotaHabla', 'PhoneTilt', 'PolaroidCierre', 'AbanicoTarjetas', 'Testimonio', 'FuenteNoticia']);
+export const PIEZAS_VISUALES = new Set(['MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'CieloNubes', 'PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', ...PIEZAS_DINAMICAS, 'EdificioSilueta', 'Periodico', 'Personaje', 'ReporteLupa', 'MascotaHabla', 'PhoneTilt', 'PolaroidCierre', 'AbanicoTarjetas', 'Testimonio', 'FuenteNoticia']);
 
 // En qué mundo vive cada escenario (debe cuadrar con "lugares" de su ficha en catalogo/). Las piezas de solo texto
 // son "fondo liso": fuera de cualquier mundo. Error real (5 dic 2026, video de los nudos, 3/10): el mundo se rompía 6 veces
@@ -26,7 +26,8 @@ export const lugarDeEscena = (e) => {
   if (PIEZAS_TEXTO.has(e.pieza)) return 'liso';
   const p = e.props || {};
   if (['MarAtardecer', 'PopaBarco'].includes(e.pieza)) return (p.hora && p.hora !== 'atardecer') ? `mar-${p.hora}` : 'mar';
-  if (e.pieza === 'ManoCuerda') return 'mar';
+  if (['ManoCuerda', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar'].includes(e.pieza)) return 'mar';
+  if (e.pieza === 'MuelleMarea') return (p.hora && p.hora !== 'atardecer') ? `mar-${p.hora}` : (p.hora ? 'mar' : 'mar-noche');
   if (e.pieza === 'CieloNubes') return (p.hora && p.hora !== 'dia') ? `cielo-${p.hora}` : 'cielo';
   if (e.pieza === 'RelojArena') return p.lugar === 'cubierta' ? 'mar' : (p.lugar || 'camarote');
   if (e.pieza === 'PlanetaTierra') return 'espacio';
@@ -37,6 +38,9 @@ export const lugarDeEscena = (e) => {
 const tomaMundo = (e) => {
   const p = e.props || {};
   if (e.pieza === 'PopaBarco') return `PopaBarco (${p.momento ?? 'corre'})`;
+  if (['BarcoCorte', 'CorteMar'].includes(e.pieza)) return `${e.pieza} (${p.momento ?? '-'})`;
+  if (e.pieza === 'CurvaHorizonte') return `CurvaHorizonte (${p.observador ?? 'playa'}${p.distancia ? ' boya' : ''}${p.barco === false ? '' : ' barco'})`;
+  if (e.pieza === 'MuelleMarea') return `MuelleMarea (${p.marea ?? 'normal'})`;
   // el tamaño del protagonista también es otra toma: barco/avión de cerca (escala ≥ 2) ≠ lejos ≠ sin barco
   const plano = (obj) => (!obj ? 'sin' : (obj.escala ?? 1.6) >= 2 ? 'cerca' : (obj.escala ?? 1.6) <= 0.9 ? 'lejos' : 'medio');
   if (e.pieza === 'MarAtardecer') return `MarAtardecer (${p.titulo ? 'titulo' : p.satelite ? 'satelite' : p.bandera ? 'bandera' : `barco ${plano(p.barco)}`})`;
@@ -64,7 +68,7 @@ export const LIMITES = {
 // El monito y el pizarrón PRESENTAN (hablan, escriben): no cuentan como "mostrar la cosa"
 export const PIEZAS_PRESENTADOR = new Set(['MascotaHabla', 'PizarronClase']);
 // Piezas que ENSEÑAN la cosa de la que se habla (objeto, animal, lugar, gente haciendo algo)
-export const PIEZAS_MUESTRAN = new Set(['CieloNubes', 'PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', 'Objetos', 'FichaEspecie', 'Microbios', 'CorteTierra', 'Recorrido', 'DiagramaCenital', 'MundoCorte',
+export const PIEZAS_MUESTRAN = new Set(['MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'CieloNubes', 'PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', 'Objetos', 'FichaEspecie', 'Microbios', 'CorteTierra', 'Recorrido', 'DiagramaCenital', 'MundoCorte',
   'MundoIso', 'Mundo3D', 'Cine3D', 'EscenaPersonajes', 'VinetaComic', 'MapaNoticia', 'Producto', 'QuePrefieres', 'EscenaMonitos', 'PhoneTilt',
   'MockupWhatsApp', 'EdificioSilueta', 'ClipJuego']);
 
@@ -206,6 +210,14 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
   if (guion.lugar && escenas.some((e) => lugarDeEscena(e) === guion.lugar)) {
     const rotas = escenas.map((e, i) => ({ i, l: lugarDeEscena(e) })).filter((x) => x.l && x.l !== guion.lugar);
     for (const r of rotas.slice(0, 4)) falla('lugar-roto', T(`La escena se sale del mundo del video (${r.l === 'liso' ? 'fondo liso de solo texto' : r.l} en vez de "${guion.lugar}"). Cuéntalo dentro del mismo lugar: otra toma, un objeto o un número dentro de la escena.`, `The scene leaves the video's world (${r.l === 'liso' ? 'plain text background' : r.l} instead of "${guion.lugar}"). Tell it inside the same place: another shot, an object or a number inside the scene.`), r.i + 1, rotas.length > 1);
+  }
+
+  // 4e-mec. Explica "por qué / cómo / qué pasaría" con puro paisaje (error real, lote del 5 dic: 5 videos del mar con el mismo
+  // barco 30 s, aprobados por reglas y vacíos de verdad): mínimo 2 escenas que ENSEÑEN el mecanismo (no el escenario base).
+  if (guion.lugar && /^¿?\s*(por qu[eé]|c[oó]mo|qu[eé] pasar[ií]a)/i.test(guion.titulo || '')) {
+    const BASE = new Set(['MarAtardecer', 'CieloNubes']);
+    const mec = escenas.filter((e) => !BASE.has(e.pieza)).length;
+    if (mec < 2) falla('sin-mecanismo', T(`El video explica algo pero solo ${mec} escena(s) lo enseñan; el resto es paisaje. Mínimo 2 escenas con el mecanismo (corte, primer plano, objeto en acción). Si no existe la pieza, va a piezas-faltantes.`, `The video explains something but only ${mec} scene(s) show it; the rest is scenery. At least 2 scenes showing the mechanism. If the piece doesn't exist, it goes to missing pieces.`), 1, true);
   }
 
   // 4e-ter. Números flotando en el mar vacío (error real, nudos v1): en un mundo, los números van dentro de objetos

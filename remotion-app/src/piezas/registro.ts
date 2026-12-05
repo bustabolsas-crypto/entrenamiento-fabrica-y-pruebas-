@@ -93,6 +93,11 @@ import { Velocimetro } from '../escenarios/Velocimetro';
 import { ManoCuerda } from '../escenarios/ManoCuerda';
 import { PopaBarco } from '../escenarios/PopaBarco';
 import { CieloNubes } from '../escenarios/CieloNubes';
+import { MuelleMarea } from '../escenarios/MuelleMarea';
+import { BarcoCorte } from '../escenarios/BarcoCorte';
+import { RadioBarco } from '../escenarios/RadioBarco';
+import { CurvaHorizonte } from '../escenarios/CurvaHorizonte';
+import { CorteMar } from '../escenarios/CorteMar';
 import { CitaCuaderno } from '../estilos/documental/CitaCuaderno';
 // Diagramas vistos desde arriba (caricatura plana)
 import { DiagramaCenital } from '../estilos/diagramas/DiagramaCenital';
@@ -173,6 +178,11 @@ export const PIEZAS: Record<string, ComponentType<any>> = {
   ManoCuerda,
   PopaBarco,
   CieloNubes,
+  MuelleMarea,
+  BarcoCorte,
+  RadioBarco,
+  CurvaHorizonte,
+  CorteMar,
   CitaCuaderno,
   DiagramaCenital,
   Microbios,

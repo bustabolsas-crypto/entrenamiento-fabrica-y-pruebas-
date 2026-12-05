@@ -16,6 +16,7 @@ type Props = {
   satelite?: boolean; // satélite que cruza el cielo y le manda señal al barco (GPS) — el espacio DENTRO del mundo
   bandera?: string; // texto pintado en un banderín largo que ondea desde el mástil (números dentro de un objeto)
   titulo?: { texto: string; claves?: string[]; y?: number }; // título que brilla en el cielo (gancho o cierre sin fondo negro)
+  luna?: boolean; // de noche: true = Luna llena alta con cráteres; false = noche sin Luna (sin astro). Sin poner: el astro de siempre en el horizonte
 };
 
 // pseudoaleatorio con semilla (mismo resultado en cada cuadro)
@@ -100,14 +101,16 @@ const Barco: React.FC<{ escala: number }> = ({ escala }) => (
   </svg>
 );
 
-export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte = 0.52, hora = 'atardecer', barco, etiquetas = [], satelite, bandera, titulo }) => {
+export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte = 0.52, hora = 'atardecer', barco, etiquetas = [], satelite, bandera, titulo, luna }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const P = PALETAS[hora] ?? PALETAS.atardecer;
   const hy = H * horizonte;
   const solR = Math.min(W, H) * 0.11;
-  const solX = W * 0.5;
-  const solY = hy - solR * 0.35 + interpolate(f, [0, duracionFrames], [0, solR * 0.25]); // baja despacito
+  const esLuna = hora === 'noche' && luna === true;
+  const sinAstro = hora === 'noche' && luna === false;
+  const solX = esLuna ? W * 0.66 : W * 0.5;
+  const solY = esLuna ? H * 0.2 + Math.sin(f / 60) * 4 : hy - solR * 0.35 + interpolate(f, [0, duracionFrames], [0, solR * 0.25]); // baja despacito
   const respira = 1 + 0.04 * Math.sin(f / 18);
 
   const b = barco === true ? {} : barco || null;
@@ -134,12 +137,18 @@ export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte 
           return <circle key={i} cx={azar(i * 7) * W} cy={y} r={1 + azar(i) * 2} fill="#fff" opacity={Math.max(0, o)} />;
         })}
       </svg>
+      {!sinAstro && (<>
       {/* halo del sol */}
       <div style={{ position: 'absolute', left: solX - solR * 6, top: solY - solR * 6, width: solR * 12, height: solR * 12, borderRadius: '50%',
         background: `radial-gradient(circle, ${P.halo}aa 0%, ${P.halo}44 22%, ${P.halo}11 45%, transparent 70%)`, transform: `scale(${respira})` }} />
-      {/* sol */}
+      {/* sol (o Luna llena con cráteres) */}
       <div style={{ position: 'absolute', left: solX - solR, top: solY - solR, width: solR * 2, height: solR * 2, borderRadius: '50%',
-        background: `radial-gradient(circle at 50% 45%, #ffffff 0%, ${P.sol} 45%, ${P.halo} 100%)`, boxShadow: `0 0 ${solR}px ${P.halo}` }} />
+        background: esLuna ? 'radial-gradient(circle at 40% 38%, #ffffff 0%, #e9ecf7 55%, #b9c0dc 100%)' : `radial-gradient(circle at 50% 45%, #ffffff 0%, ${P.sol} 45%, ${P.halo} 100%)`, boxShadow: `0 0 ${solR}px ${P.halo}` }}>
+        {esLuna && [[0.3, 0.35, 0.16], [0.62, 0.58, 0.22], [0.45, 0.72, 0.1], [0.7, 0.3, 0.09]].map(([x, y, r], i) => (
+          <div key={i} style={{ position: 'absolute', left: (x - r) * solR * 2, top: (y - r) * solR * 2, width: r * solR * 4, height: r * solR * 4, borderRadius: '50%', background: 'rgba(140,150,185,0.45)' }} />
+        ))}
+      </div>
+      </>)}
       {/* franjas de nubes delante del sol */}
       {[0, 1, 2].map((k) => (
         <div key={k} style={{ position: 'absolute', top: hy - solR * (0.9 - k * 0.32), left: -W * 0.2 + ((f * (0.4 + k * 0.15)) % (W * 0.4)) - W * 0.1,
@@ -157,7 +166,7 @@ export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte 
           const y = Math.pow(t, 1.4) * (H - hy);
           const ancho = solR * (0.5 + t * 2.6) * (0.6 + 0.4 * Math.sin(f / 6 + i * 1.7));
           const dx = Math.sin(f / 11 + i) * 14 * t;
-          return <rect key={i} x={solX - ancho / 2 + dx} y={y} width={ancho} height={2 + t * 6} rx={3} fill={P.sol} opacity={(1 - t) * 0.75} />;
+          return <rect key={i} x={solX - ancho / 2 + dx} y={y} width={ancho} height={2 + t * 6} rx={3} fill={P.sol} opacity={sinAstro ? 0 : (1 - t) * (esLuna ? 0.45 : 0.75)} />;
         })}
         {/* olas: líneas finas que se desplazan */}
         {Array.from({ length: 30 }).map((_, i) => {

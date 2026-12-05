@@ -1,0 +1,23 @@
+{
+  "id": "CurvaHorizonte",
+  "tipo": "escenarios",
+  "estilo": "cualquiera",
+  "descripcion": "El mar al atardecer con la curva de la Tierra exagerada: un vigía (persona en la playa o faro) mira; su línea de vista toca el horizonte en una boya con la distancia; el barco se aleja y se esconde de abajo hacia arriba.",
+  "usarPara": "Qué tan lejos está el horizonte, la Tierra es redonda, por qué los barcos desaparecen, faros, vigías. Úsalo con \"lugar\": \"mar\".",
+  "lugares": [
+    "mar"
+  ],
+  "props": {
+    "observador": "opcional: playa | alto (faro)",
+    "distancia": "opcional, máx 8: texto de la boya (ej. 4.7 km)",
+    "barco": "opcional: false para quitar el barco"
+  },
+  "ejemplo": {
+    "observador": "playa",
+    "distancia": "4.7 km"
+  },
+  "sfx": [
+    "olas"
+  ],
+  "subtitulosY": 1430
+}

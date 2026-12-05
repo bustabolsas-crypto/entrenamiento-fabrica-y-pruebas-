@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-05T08:55:15.822Z",
+  "generado": "2026-12-05T21:35:51.205Z",
   "piezas": [
     {
       "tipo": "cine",
@@ -768,6 +768,28 @@
     },
     {
       "tipo": "escenarios",
+      "id": "BarcoCorte",
+      "estilo": "cualquiera",
+      "descripcion": "Vista partida arriba/abajo del agua (mismo mar): el casco cortado muestra que por dentro es hueco (aire); clavo de acero que se hunde; flechas del agua empujando hacia arriba; bloque de agua apartada con placa.",
+      "usarPara": "Por qué flotan los barcos, Arquímedes, densidad, submarinos, qué hay bajo el agua. Úsalo con \"lugar\": \"mar\".",
+      "lugares": [
+        "mar"
+      ],
+      "props": {
+        "momento": "clavo | hueco | empuje | agua",
+        "texto": "opcional, máx 18: placa de latón (en el casco, el clavo o el bloque de agua)"
+      },
+      "ejemplo": {
+        "momento": "empuje",
+        "texto": "el agua empuja"
+      },
+      "sfx": [
+        "olas"
+      ],
+      "subtitulosY": 1430
+    },
+    {
+      "tipo": "escenarios",
       "id": "CieloNubes",
       "estilo": "cualquiera",
       "descripcion": "El cielo como MUNDO: degradado con sol y halo, 3 capas de nubes con paralaje (las de cerca pasan más rápido), suelo lejano con campos y ciudad (altura bajo), avión con estela que cruza, letrero remolcado por el avión con texto (números dentro de un objeto) y título que brilla en el cielo.",
@@ -790,6 +812,50 @@
         },
         "letrero": "900 km/h"
       },
+      "subtitulosY": 1430
+    },
+    {
+      "tipo": "escenarios",
+      "id": "CorteMar",
+      "estilo": "cualquiera",
+      "descripcion": "De lado y con la paleta del atardecer: montaña de roca, río que baja al mar, sol y nube. Lluvia que desgasta la roca, granitos de sal bajando por el río, vapor subiendo (la sal se queda) y capa de sal contra una regla.",
+      "usarPara": "De dónde sale la sal del mar, el ciclo del agua, erosión, ríos y mar. Úsalo con \"lugar\": \"mar\".",
+      "lugares": [
+        "mar"
+      ],
+      "props": {
+        "momento": "lluvia | rio | evapora | capa",
+        "texto": "opcional, máx 12: placa (en 'capa' sube con la sal; ej. 150 m)"
+      },
+      "ejemplo": {
+        "momento": "rio"
+      },
+      "sfx": [
+        "olas"
+      ],
+      "subtitulosY": 1430
+    },
+    {
+      "tipo": "escenarios",
+      "id": "CurvaHorizonte",
+      "estilo": "cualquiera",
+      "descripcion": "El mar al atardecer con la curva de la Tierra exagerada: un vigía (persona en la playa o faro) mira; su línea de vista toca el horizonte en una boya con la distancia; el barco se aleja y se esconde de abajo hacia arriba.",
+      "usarPara": "Qué tan lejos está el horizonte, la Tierra es redonda, por qué los barcos desaparecen, faros, vigías. Úsalo con \"lugar\": \"mar\".",
+      "lugares": [
+        "mar"
+      ],
+      "props": {
+        "observador": "opcional: playa | alto (faro)",
+        "distancia": "opcional, máx 8: texto de la boya (ej. 4.7 km)",
+        "barco": "opcional: false para quitar el barco"
+      },
+      "ejemplo": {
+        "observador": "playa",
+        "distancia": "4.7 km"
+      },
+      "sfx": [
+        "olas"
+      ],
       "subtitulosY": 1430
     },
     {
@@ -853,6 +919,31 @@
     },
     {
       "tipo": "escenarios",
+      "id": "MuelleMarea",
+      "estilo": "cualquiera",
+      "descripcion": "Muelle de madera en el mismo mar (MarAtardecer de fondo) con regla de marea pintada en un poste y placa con los metros; el agua de enfrente sube y baja y una lancha amarrada sube con ella.",
+      "usarPara": "Mareas, la Luna, el nivel del mar, puertos. marea 'tercio' = mareas muy chiquitas (sin Luna). Úsalo con \"lugar\": \"mar\".",
+      "lugares": [
+        "mar"
+      ],
+      "props": {
+        "hora": "opcional: noche | atardecer | dia (por defecto noche)",
+        "luna": "opcional: true (Luna llena alta) | false (sin Luna)",
+        "marea": "opcional: normal | tercio",
+        "etiqueta": "opcional, máx 12: texto de la placa en lugar de los metros"
+      },
+      "ejemplo": {
+        "hora": "noche",
+        "luna": true,
+        "marea": "normal"
+      },
+      "sfx": [
+        "olas"
+      ],
+      "subtitulosY": 1430
+    },
+    {
+      "tipo": "escenarios",
       "id": "PlanetaTierra",
       "estilo": "cualquiera",
       "descripcion": "La Tierra en el espacio girando de verdad: continentes y nubes que se mueven, atmósfera que brilla, lado de noche, estrellas y satélites en órbita. Puede acercarse durante la escena.",
@@ -897,6 +988,30 @@
         "reloj": {
           "texto": "28 s"
         }
+      },
+      "sfx": [
+        "olas"
+      ],
+      "subtitulosY": 1430
+    },
+    {
+      "tipo": "escenarios",
+      "id": "RadioBarco",
+      "estilo": "cualquiera",
+      "descripcion": "Cuarto de radio del barco con ventanilla redonda al mismo mar; radio de válvulas con el mensaje DENTRO de la pantalla, contador de repeticiones, antena con ondas, mano del marinero con micrófono y placa opcional.",
+      "usarPara": "Mayday, SOS, Morse, llamadas de auxilio, historia de la radio, comunicación en barcos. Úsalo con \"lugar\": \"mar\".",
+      "lugares": [
+        "mar"
+      ],
+      "props": {
+        "pantalla": "opcional, máx 9: texto en la pantalla del radio (ej. MAYDAY)",
+        "veces": "opcional: 1 a 3 repeticiones (ondas + contador)",
+        "placa": "opcional, máx 10: placa del radio (ej. 1923)",
+        "hora": "opcional: atardecer | noche"
+      },
+      "ejemplo": {
+        "pantalla": "MAYDAY",
+        "veces": 3
       },
       "sfx": [
         "olas"

@@ -1,0 +1,21 @@
+{
+  "id": "CorteMar",
+  "tipo": "escenarios",
+  "estilo": "cualquiera",
+  "descripcion": "De lado y con la paleta del atardecer: montaña de roca, río que baja al mar, sol y nube. Lluvia que desgasta la roca, granitos de sal bajando por el río, vapor subiendo (la sal se queda) y capa de sal contra una regla.",
+  "usarPara": "De dónde sale la sal del mar, el ciclo del agua, erosión, ríos y mar. Úsalo con \"lugar\": \"mar\".",
+  "lugares": [
+    "mar"
+  ],
+  "props": {
+    "momento": "lluvia | rio | evapora | capa",
+    "texto": "opcional, máx 12: placa (en 'capa' sube con la sal; ej. 150 m)"
+  },
+  "ejemplo": {
+    "momento": "rio"
+  },
+  "sfx": [
+    "olas"
+  ],
+  "subtitulosY": 1430
+}

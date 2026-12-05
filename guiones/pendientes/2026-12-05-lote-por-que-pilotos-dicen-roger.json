@@ -1,0 +1,130 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "kurzgesagt",
+  "titulo": "¿Por qué los pilotos dicen \"Roger\"?",
+  "protagonista": [
+    "avion",
+    "piloto"
+  ],
+  "lugar": "cielo",
+  "descripcionPost": "En la radio, la R significaba \"recibido\". En el alfabeto de radio de la Segunda Guerra Mundial la R se decía \"Roger\", y se quedó. \"Wilco\" significa \"lo haré\". Fuente: Smithsonian.",
+  "hashtags": [
+    "datoscuriosos",
+    "aviones",
+    "sabiasque",
+    "historia",
+    "pilotos"
+  ],
+  "gancho": "¿Por qué los pilotos dicen Roger por la radio?",
+  "escenas": [
+    {
+      "pieza": "CieloNubes",
+      "narracion": "¿Por qué los pilotos dicen *Roger* por la radio?",
+      "props": {
+        "altura": "alto",
+        "avion": {
+          "desde": 0.8,
+          "hasta": 0.15
+        },
+        "letrero": "Roger"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "No es el *nombre* de nadie.",
+      "props": {
+        "altura": "alto",
+        "avion": {
+          "desde": 0.6,
+          "hasta": 0.4,
+          "escala": 2.2
+        }
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "Al principio los mensajes se mandaban en *código Morse*.",
+      "props": {
+        "altura": "bajo",
+        "avion": {
+          "desde": 0.9,
+          "hasta": 0.55,
+          "y": 0.25,
+          "escala": 0.6
+        }
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "Para decir *recibido*, mandaban solo la letra R.",
+      "props": {
+        "altura": "alto",
+        "avion": {
+          "desde": 0.8,
+          "hasta": 0.2
+        },
+        "letrero": "R"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "Con la radio de *voz*, una letra sola se oía mal.",
+      "props": {
+        "altura": "alto"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "En la *Segunda Guerra Mundial*, la R se decía Roger.",
+      "props": {
+        "altura": "alto",
+        "avion": {
+          "desde": 0.85,
+          "hasta": 0.25
+        },
+        "letrero": "R = Roger"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "Y se quedó: *Roger* significa recibido.",
+      "props": {
+        "altura": "bajo"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "Y si dicen *Wilco*, quiere decir: lo haré.",
+      "props": {
+        "altura": "alto",
+        "avion": {
+          "desde": 0.75,
+          "hasta": 0.3,
+          "y": 0.3
+        }
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "Sigue para más datos del *cielo*.",
+      "props": {
+        "altura": "alto",
+        "titulo": {
+          "texto": "Roger: recibido",
+          "claves": [
+            "recibido"
+          ]
+        }
+      },
+      "camara": "alejar"
+    }
+  ]
+}

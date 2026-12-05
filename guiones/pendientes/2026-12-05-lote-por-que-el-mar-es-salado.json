@@ -1,0 +1,123 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "kurzgesagt",
+  "titulo": "¿Por qué el mar es salado y los ríos no?",
+  "protagonista": [
+    "mar",
+    "sal"
+  ],
+  "lugar": "mar",
+  "descripcionPost": "Los ríos arrastran sal de las rocas al mar; el agua se evapora y la sal se queda. Cada litro de mar trae unos 35 gramos de sal; toda junta cubriría los continentes con una capa de unos 150 metros. Fuente: NOAA y USGS.",
+  "hashtags": [
+    "datoscuriosos",
+    "mar",
+    "sabiasque",
+    "ciencia",
+    "naturaleza"
+  ],
+  "gancho": "¿Por qué el mar es salado y los ríos no?",
+  "escenas": [
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "¿Por qué el *mar* es salado y los ríos no?",
+      "props": {
+        "barco": {
+          "desde": 0.75,
+          "hasta": 0.5
+        }
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "La lluvia va *gastando* las rocas poquito a poquito.",
+      "props": {},
+      "camara": "fija"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Y los ríos llevan esa *sal* hasta el mar.",
+      "props": {
+        "barco": {
+          "desde": 0.85,
+          "hasta": 0.55,
+          "escala": 0.7
+        }
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "El sol *evapora* el agua, pero la sal se queda.",
+      "props": {},
+      "camara": "empuje"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Así durante *millones* de años.",
+      "props": {
+        "barco": {
+          "desde": 0.7,
+          "hasta": 0.4
+        }
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Hoy cada litro de mar trae unos *35 gramos* de sal.",
+      "props": {
+        "barco": {
+          "desde": 0.6,
+          "hasta": 0.4,
+          "escala": 2.2
+        },
+        "bandera": "35 g por litro"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Si secaras el mar, la sal haría una capa de *150 metros*.",
+      "props": {
+        "barco": {
+          "desde": 0.6,
+          "hasta": 0.42,
+          "escala": 2.2
+        },
+        "bandera": "150 m de sal"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Más alta que un edificio de *40 pisos*.",
+      "props": {
+        "barco": {
+          "desde": 0.7,
+          "hasta": 0.5,
+          "escala": 2.4
+        }
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Sigue para más datos del *mar*.",
+      "props": {
+        "barco": {
+          "desde": 0.5,
+          "hasta": 0.38,
+          "escala": 1.4
+        },
+        "titulo": {
+          "texto": "Sal de las rocas",
+          "claves": [
+            "rocas"
+          ]
+        }
+      },
+      "camara": "alejar"
+    }
+  ]
+}

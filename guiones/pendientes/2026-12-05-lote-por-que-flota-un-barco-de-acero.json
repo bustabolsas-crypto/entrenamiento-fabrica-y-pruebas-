@@ -1,0 +1,128 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "kurzgesagt",
+  "titulo": "¿Por qué flota un barco de acero?",
+  "protagonista": [
+    "barco"
+  ],
+  "lugar": "mar",
+  "descripcionPost": "Un barco flota si empuja agua que pesa lo mismo que él: el principio de Arquímedes. Por dentro casi todo es aire, así que pesa menos que el agua que desplaza. El acero es casi 8 veces más pesado que el agua. Fuente: NOAA.",
+  "hashtags": [
+    "datoscuriosos",
+    "barcos",
+    "sabiasque",
+    "ciencia",
+    "fisica"
+  ],
+  "gancho": "¿Cómo flota un barco de miles de toneladas de acero?",
+  "escenas": [
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "¿Cómo flota un barco de *miles de toneladas* de acero?",
+      "props": {
+        "barco": {
+          "desde": 0.8,
+          "hasta": 0.5,
+          "escala": 2.0
+        }
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Un clavo de acero se va al *fondo* en un segundo.",
+      "props": {},
+      "camara": "fija"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "El acero pesa casi *8 veces* más que el agua.",
+      "props": {
+        "barco": {
+          "desde": 0.6,
+          "hasta": 0.4,
+          "escala": 2.2
+        },
+        "bandera": "acero = 8 x agua"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "El secreto es la *forma*: el barco es hueco.",
+      "props": {
+        "barco": {
+          "desde": 0.7,
+          "hasta": 0.5,
+          "escala": 2.4
+        }
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Al entrar al mar, *empuja* agua hacia los lados.",
+      "props": {
+        "barco": {
+          "desde": 0.85,
+          "hasta": 0.55
+        }
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Y el agua lo *empuja* de regreso hacia arriba.",
+      "props": {
+        "barco": {
+          "desde": 0.75,
+          "hasta": 0.45,
+          "escala": 1.4
+        }
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Flota si mueve agua que pesa *lo mismo* que él.",
+      "props": {
+        "barco": {
+          "desde": 0.6,
+          "hasta": 0.42,
+          "escala": 2.2
+        },
+        "bandera": "Arquímedes"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Lo descubrió *Arquímedes* hace más de 2,000 años.",
+      "props": {
+        "barco": {
+          "desde": 0.9,
+          "hasta": 0.6
+        }
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Sigue para más datos del *mar*.",
+      "props": {
+        "barco": {
+          "desde": 0.5,
+          "hasta": 0.38,
+          "escala": 1.4
+        },
+        "titulo": {
+          "texto": "Hueco, por eso flota",
+          "claves": [
+            "flota"
+          ]
+        }
+      },
+      "camara": "alejar"
+    }
+  ]
+}

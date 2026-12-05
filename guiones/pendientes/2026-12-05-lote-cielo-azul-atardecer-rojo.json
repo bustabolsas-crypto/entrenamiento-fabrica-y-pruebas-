@@ -1,0 +1,118 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "kurzgesagt",
+  "titulo": "¿Por qué el cielo es azul y el atardecer rojo?",
+  "protagonista": [
+    "cielo",
+    "sol"
+  ],
+  "lugar": "cielo",
+  "descripcionPost": "La luz del Sol trae todos los colores; el aire rebota mucho más el azul (unas 5 veces más que el rojo). Al atardecer la luz cruza más aire y solo llega el rojo. Fuente: NASA.",
+  "hashtags": [
+    "datoscuriosos",
+    "cielo",
+    "sabiasque",
+    "ciencia",
+    "atardecer"
+  ],
+  "gancho": "¿Por qué el cielo es azul si la luz del Sol es blanca?",
+  "escenas": [
+    {
+      "pieza": "CieloNubes",
+      "narracion": "¿Por qué el cielo es *azul* si la luz es blanca?",
+      "props": {
+        "altura": "alto"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "La luz del Sol trae *todos* los colores juntos.",
+      "props": {
+        "altura": "bajo"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "Tarda unos *8 minutos* en llegar hasta aquí.",
+      "props": {
+        "altura": "alto",
+        "avion": {
+          "desde": 0.85,
+          "hasta": 0.4,
+          "y": 0.2,
+          "escala": 0.7
+        },
+        "letrero": "8 minutos"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "Al chocar con el aire, el *azul* rebota para todos lados.",
+      "props": {
+        "altura": "alto"
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "Rebota unas *5 veces* más que el rojo.",
+      "props": {
+        "altura": "bajo",
+        "avion": {
+          "desde": 0.8,
+          "hasta": 0.45,
+          "y": 0.25,
+          "escala": 0.6
+        },
+        "letrero": "5 veces"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "Por eso mires a donde mires, ves *azul*.",
+      "props": {
+        "altura": "bajo"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "Al atardecer la luz cruza *mucho más* aire.",
+      "props": {
+        "altura": "alto",
+        "avion": {
+          "desde": 0.9,
+          "hasta": 0.3
+        }
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "El azul se pierde en el camino y llega el *rojo*.",
+      "props": {
+        "altura": "alto",
+        "hora": "atardecer"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "CieloNubes",
+      "narracion": "Sigue para más datos del *cielo*.",
+      "props": {
+        "altura": "alto",
+        "titulo": {
+          "texto": "El aire pinta el cielo",
+          "claves": [
+            "cielo"
+          ]
+        }
+      },
+      "camara": "alejar"
+    }
+  ]
+}

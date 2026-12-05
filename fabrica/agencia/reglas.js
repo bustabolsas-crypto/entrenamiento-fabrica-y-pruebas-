@@ -17,7 +17,7 @@ export const PIEZAS_TEXTO = new Set(['TextoCinetico', 'Dato', 'HookTexto', 'Stat
 export const TOMAS_POR_CAMARA = new Set(['Mundo3D', 'MundoIso', 'Recorrido', 'Cine3D']);
 export const PIEZAS_DINAMICAS = new Set(['PopaBarco', 'ManoCuerda', 'DiagramaCenital', 'Cine3D', 'Mundo3D', 'MundoCorte', 'MundoIso', 'CorteTierra', 'Recorrido', 'QuePrefieres', 'CitaCuaderno', 'PizarronClase', 'TerminalComando', 'GraficaLinea', 'BarrasDuelo', 'OrbitaAgentes', 'VentanaApp', 'Objetos', 'EscenaPersonajes', 'FichaEspecie', 'MockupWhatsApp', 'NotificationStack', 'ReciboAnimado', 'VinetaComic', 'Microbios', 'MapaNoticia', 'FlechaCambio', 'LineaTiempo', 'UltimaHora', 'EscenaMonitos', 'FinalYT', 'Producto']);
 // Piezas que MUESTRAN cosas (lugares, objetos, personajes): al menos la mitad del video debería ser de estas
-export const PIEZAS_VISUALES = new Set(['PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', ...PIEZAS_DINAMICAS, 'EdificioSilueta', 'Periodico', 'Personaje', 'ReporteLupa', 'MascotaHabla', 'PhoneTilt', 'PolaroidCierre', 'AbanicoTarjetas', 'Testimonio', 'FuenteNoticia']);
+export const PIEZAS_VISUALES = new Set(['CieloNubes', 'PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', ...PIEZAS_DINAMICAS, 'EdificioSilueta', 'Periodico', 'Personaje', 'ReporteLupa', 'MascotaHabla', 'PhoneTilt', 'PolaroidCierre', 'AbanicoTarjetas', 'Testimonio', 'FuenteNoticia']);
 
 // En qué mundo vive cada escenario (debe cuadrar con "lugares" de su ficha en catalogo/). Las piezas de solo texto
 // son "fondo liso": fuera de cualquier mundo. Error real (5 dic 2026, video de los nudos, 3/10): el mundo se rompía 6 veces
@@ -27,6 +27,7 @@ export const lugarDeEscena = (e) => {
   const p = e.props || {};
   if (['MarAtardecer', 'PopaBarco'].includes(e.pieza)) return (p.hora && p.hora !== 'atardecer') ? `mar-${p.hora}` : 'mar';
   if (e.pieza === 'ManoCuerda') return 'mar';
+  if (e.pieza === 'CieloNubes') return (p.hora && p.hora !== 'dia') ? `cielo-${p.hora}` : 'cielo';
   if (e.pieza === 'RelojArena') return p.lugar === 'cubierta' ? 'mar' : (p.lugar || 'camarote');
   if (e.pieza === 'PlanetaTierra') return 'espacio';
   if (e.pieza === 'Velocimetro') return 'tablero';
@@ -36,7 +37,10 @@ export const lugarDeEscena = (e) => {
 const tomaMundo = (e) => {
   const p = e.props || {};
   if (e.pieza === 'PopaBarco') return `PopaBarco (${p.momento ?? 'corre'})`;
-  if (e.pieza === 'MarAtardecer') return `MarAtardecer (${p.titulo ? 'titulo' : p.satelite ? 'satelite' : p.bandera ? 'bandera' : 'abierto'})`;
+  // el tamaño del protagonista también es otra toma: barco/avión de cerca (escala ≥ 2) ≠ lejos ≠ sin barco
+  const plano = (obj) => (!obj ? 'sin' : (obj.escala ?? 1.6) >= 2 ? 'cerca' : (obj.escala ?? 1.6) <= 0.9 ? 'lejos' : 'medio');
+  if (e.pieza === 'MarAtardecer') return `MarAtardecer (${p.titulo ? 'titulo' : p.satelite ? 'satelite' : p.bandera ? 'bandera' : `barco ${plano(p.barco)}`})`;
+  if (e.pieza === 'CieloNubes') return `CieloNubes (${p.titulo ? 'titulo' : p.letrero ? 'letrero' : p.altura ?? 'alto'} avion ${plano(p.avion)})`;
   return null;
 };
 
@@ -60,7 +64,7 @@ export const LIMITES = {
 // El monito y el pizarrón PRESENTAN (hablan, escriben): no cuentan como "mostrar la cosa"
 export const PIEZAS_PRESENTADOR = new Set(['MascotaHabla', 'PizarronClase']);
 // Piezas que ENSEÑAN la cosa de la que se habla (objeto, animal, lugar, gente haciendo algo)
-export const PIEZAS_MUESTRAN = new Set(['PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', 'Objetos', 'FichaEspecie', 'Microbios', 'CorteTierra', 'Recorrido', 'DiagramaCenital', 'MundoCorte',
+export const PIEZAS_MUESTRAN = new Set(['CieloNubes', 'PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', 'Objetos', 'FichaEspecie', 'Microbios', 'CorteTierra', 'Recorrido', 'DiagramaCenital', 'MundoCorte',
   'MundoIso', 'Mundo3D', 'Cine3D', 'EscenaPersonajes', 'VinetaComic', 'MapaNoticia', 'Producto', 'QuePrefieres', 'EscenaMonitos', 'PhoneTilt',
   'MockupWhatsApp', 'EdificioSilueta', 'ClipJuego']);
 
@@ -192,7 +196,7 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
     // el protagonista (pulpo, teclado, Tierra…) tiene que aparecer: guion.protagonista = ['pulpo'] o se busca en el título
     const prot = (guion.protagonista || []).map((p) => String(p).toLowerCase());
     if (prot.length) {
-      const sale = escenas.some((e) => JSON.stringify(e.props || {}).toLowerCase().match(new RegExp(prot.map((p) => p.replace(/[^a-z0-9ñáéíóú ]/g, '')).join('|'))));
+      const sale = escenas.some((e) => (e.pieza + ' ' + JSON.stringify(e.props || {})).toLowerCase().match(new RegExp(prot.map((p) => p.replace(/[^a-z0-9ñáéíóú ]/g, '')).join('|'))));
       if (!sale) falla('sin-protagonista', T(`Nunca se ve el protagonista (${prot.join(', ')}). Ponlo en pantalla (ícono en Objetos o FichaEspecie).`, `The main subject (${prot.join(', ')}) never appears. Put it on screen (icon in Objetos or FichaEspecie).`));
     } else falla('sin-protagonista', T('Falta "protagonista" en el guion: la cosa de la que trata el video (ej. ["pulpo"]), para revisar que salga en pantalla.', 'Missing "protagonista" in the script: what the video is about (e.g. ["octopus"]), to check it appears on screen.'), undefined, false);
   }
@@ -208,6 +212,10 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
   escenas.forEach((e, i) => {
     if (guion.lugar && e.pieza === 'MarAtardecer' && (e.props?.etiquetas || []).length) falla('numero-flotando', T('Números flotando sobre el mar: ponlos dentro de un objeto (banderín, placa de PopaBarco, marca en la cuerda, reloj).', 'Numbers floating over the sea: put them inside an object (pennant, PopaBarco plaque, rope mark, clock).'), i + 1, false);
   });
+
+  // 4e-cuater. Título de cierre largo: se arma mientras la voz dice el CTA y nadie puede leer las dos cosas (nudos v4)
+  const ultimaE = escenas[escenas.length - 1];
+  if (ultimaE?.props?.titulo?.texto && palabras(ultimaE.props.titulo.texto).length > 5) falla('titulo-cierre-largo', T(`El título del cierre tiene ${palabras(ultimaE.props.titulo.texto).length} palabras y compite con el subtítulo del CTA: máximo 5.`, `The closing title has ${palabras(ultimaE.props.titulo.texto).length} words and competes with the CTA caption: max 5.`), escenas.length, false);
 
   // 4f. Viñetas sin personajes = cuadros de color vacíos (error real 2 dic 2026: "Coche negro al sol" salió como un cuadro gris)
   escenas.forEach((e, i) => {

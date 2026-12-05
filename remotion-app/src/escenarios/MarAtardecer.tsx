@@ -199,7 +199,7 @@ export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte 
         <div style={{ position: 'absolute', left: W * 0.08, right: W * 0.08, top: (titulo.y ?? 0.2) * H, textAlign: 'center', fontFamily: 'Inter, system-ui, sans-serif',
           fontWeight: 900, fontSize: 92 * k, lineHeight: 1.08, color: '#fff6e0', textShadow: '0 0 40px rgba(255,170,80,0.7), 0 4px 18px rgba(30,10,40,0.6)' }}>
           {titulo.texto.split(/\s+/).map((w, i) => {
-            const s2 = spring({ frame: f - 6 - i * 5, fps, config: { damping: 14 } });
+            const s2 = spring({ frame: f - i * 2, fps, config: { damping: 14, stiffness: 180 } }); // completo en ~0.5 s: no compite con el subtítulo del CTA
             const clave = (titulo.claves || []).some((c) => w.toLowerCase().replace(/[^a-záéíóúñü0-9]/g, '') === c.toLowerCase());
             return <span key={i} style={{ display: 'inline-block', marginRight: '0.25em', opacity: s2, transform: `translateY(${(1 - s2) * 30}px)`, color: clave ? '#ffc861' : undefined }}>{w}</span>;
           })}

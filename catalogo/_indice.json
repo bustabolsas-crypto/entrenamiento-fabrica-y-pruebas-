@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-05T08:28:22.952Z",
+  "generado": "2026-12-05T08:55:15.822Z",
   "piezas": [
     {
       "tipo": "cine",
@@ -768,6 +768,32 @@
     },
     {
       "tipo": "escenarios",
+      "id": "CieloNubes",
+      "estilo": "cualquiera",
+      "descripcion": "El cielo como MUNDO: degradado con sol y halo, 3 capas de nubes con paralaje (las de cerca pasan más rápido), suelo lejano con campos y ciudad (altura bajo), avión con estela que cruza, letrero remolcado por el avión con texto (números dentro de un objeto) y título que brilla en el cielo.",
+      "usarPara": "Todo lo que pase en el aire: aviones, vuelos, clima, nubes, aves, globos, paracaidistas. Úsalo con \"lugar\": \"cielo\" y regresa a él en todo el video (gancho y cierre incluidos). No cambies de hora a mitad del video.",
+      "lugares": [
+        "cielo"
+      ],
+      "props": {
+        "hora": "opcional: dia | atardecer (igual en todo el video)",
+        "altura": "opcional: alto (encima de las nubes) | bajo (se ve el suelo)",
+        "avion": "opcional: true o {desde: 0 a 1.2 (por defecto 0.8, ya se ve en el cuadro 0), hasta: 0 a 1, y: 0 a 1, escala}",
+        "letrero": "opcional, máx 14: texto en el letrero que remolca el avión, ej. \"900 km/h\"; necesita avion",
+        "titulo": "opcional: {texto: máx 5 palabras, claves?: [palabras en dorado], y?: 0 a 1} título en el cielo (gancho o cierre)"
+      },
+      "ejemplo": {
+        "altura": "alto",
+        "avion": {
+          "desde": 1.15,
+          "hasta": 0.3
+        },
+        "letrero": "900 km/h"
+      },
+      "subtitulosY": 1430
+    },
+    {
+      "tipo": "escenarios",
       "id": "ManoCuerda",
       "estilo": "cualquiera",
       "descripcion": "Primer plano de una mano de marinero con la cuerda trenzada que corre entre sus dedos a velocidad constante; cada nudo que CRUZA la mano suma 1 en una placa de latón pegada a la mano. Fondo: el mismo mar del atardecer desenfocado. Marca opcional de distancia entre nudos sobre la cuerda.",
@@ -801,7 +827,7 @@
         "etiquetas": "opcional, EVITAR: números flotando en el mar se ven vacíos; mejor bandera, PopaBarco (placa, marca en la cuerda) o RelojArena",
         "satelite": "opcional: true → satélite que cruza el cielo con señal al barco (GPS, sin salir al espacio)",
         "bandera": "opcional, máx 22: texto pintado en un banderín que ondea desde el mástil (números dentro de un objeto); necesita barco",
-        "titulo": "opcional: {texto: máx 7 palabras, claves?: [palabras en dorado], y?: 0 a 1} título que brilla en el cielo (cierre o gancho)"
+        "titulo": "opcional: {texto: máx 5 palabras, claves?: [palabras en dorado], y?: 0 a 1} título que brilla en el cielo (cierre o gancho)"
       },
       "ejemplo": {
         "hora": "atardecer",

@@ -11,7 +11,7 @@
     "etiquetas": "opcional, EVITAR: números flotando en el mar se ven vacíos; mejor bandera, PopaBarco (placa, marca en la cuerda) o RelojArena",
     "satelite": "opcional: true → satélite que cruza el cielo con señal al barco (GPS, sin salir al espacio)",
     "bandera": "opcional, máx 22: texto pintado en un banderín que ondea desde el mástil (números dentro de un objeto); necesita barco",
-    "titulo": "opcional: {texto: máx 7 palabras, claves?: [palabras en dorado], y?: 0 a 1} título que brilla en el cielo (cierre o gancho)"
+    "titulo": "opcional: {texto: máx 5 palabras, claves?: [palabras en dorado], y?: 0 a 1} título que brilla en el cielo (cierre o gancho)"
   },
   "ejemplo": {
     "hora": "atardecer",

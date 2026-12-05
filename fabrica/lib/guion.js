@@ -6,7 +6,7 @@ import { RUTAS } from './rutas.js';
 export const FPS = 30;
 const HUECO_ENTRE_ESCENAS = 0.25; // segundos de silencio entre escenas
 const MINIMO_ESCENA = 1.8;        // segundos
-const COLA_FINAL = 1.0;           // segundos extra al final
+const COLA_FINAL = 0.5;           // segundos extra al final (error real, nudos v4: con 1.0 + hueco + el silencio de la voz quedaban 2.2 s quietos)
 
 const PREFIJO_NUEVA = 'NUEVA:';
 
@@ -103,7 +103,8 @@ export const calcularTiempos = (guion, voces, { hueco = HUECO_ENTRE_ESCENAS, ind
     const ultima = i === guion.escenas.length - 1;
     const habla = voces[i].duracion;
     // duracionMinima: la escena dura al menos eso aunque la voz sea corta (un clip de juego de 7 s con "Número 3")
-    const dur = Math.max(hueco > 0 ? MINIMO_ESCENA : 0, habla + hueco, e.duracionMinima || 0) + (ultima && !guion.vozPropia ? COLA_FINAL : 0);
+    // la última escena no lleva hueco (no viene nada después): solo la cola corta
+    const dur = Math.max(hueco > 0 ? MINIMO_ESCENA : 0, habla + (ultima && !guion.vozPropia ? 0 : hueco), e.duracionMinima || 0) + (ultima && !guion.vozPropia ? COLA_FINAL : 0);
     huecos.push(dur - habla);
     const inicio = Math.round(t * FPS);
     const fin = Math.round((t + dur) * FPS);

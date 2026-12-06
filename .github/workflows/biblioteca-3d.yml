@@ -59,16 +59,10 @@ jobs:
         run: |
           ffmpeg -loglevel error -y -framerate 30 -i "cuadros/${{ matrix.toma }}-${{ matrix.luz }}-%04d.png" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p "${{ matrix.toma }}-${{ matrix.luz }}.mp4"
           ffmpeg -loglevel error -y -i "cuadros/${{ matrix.toma }}-${{ matrix.luz }}-0001.png" -q:v 3 "${{ matrix.toma }}-${{ matrix.luz }}.jpg"
-      - name: Prueba (artifact)
-        if: inputs.prueba == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: prueba-${{ matrix.toma }}-${{ matrix.luz }}
-          path: "${{ matrix.toma }}-${{ matrix.luz }}.*"
-      - name: Subir a la release biblioteca-3d
-        if: inputs.prueba != 'true'
+      - name: Subir a la release (biblioteca-3d, o biblioteca-3d-pruebas si es prueba)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view biblioteca-3d >/dev/null 2>&1 || gh release create biblioteca-3d --title "Biblioteca 3D" --notes "Tomas 3D ya renderizadas (pieza Toma3D)." || true
-          gh release upload biblioteca-3d "${{ matrix.toma }}-${{ matrix.luz }}.mp4" "${{ matrix.toma }}-${{ matrix.luz }}.jpg" "cuadros/${{ matrix.toma }}.json" --clobber
+          R=biblioteca-3d; [ "${{ inputs.prueba }}" = "true" ] && R=biblioteca-3d-pruebas
+          gh release view $R >/dev/null 2>&1 || gh release create $R --title "$R" --notes "Tomas 3D ya renderizadas (pieza Toma3D)." || true
+          gh release upload $R "${{ matrix.toma }}-${{ matrix.luz }}.mp4" "${{ matrix.toma }}-${{ matrix.luz }}.jpg" "cuadros/${{ matrix.toma }}.json" --clobber

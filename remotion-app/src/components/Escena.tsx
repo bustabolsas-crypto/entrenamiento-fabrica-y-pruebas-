@@ -23,7 +23,11 @@ interface EscenaProps {
   encuadre?: { tipo?: 'general' | 'medio' | 'primerPlano'; x?: number; y?: number };
   sacudidas?: number[];
   filtro?: Filtro; // vuelve pintada / deformada toda la escena
+  tomas?: Toma[]; // cortes dentro de la escena: desde ese frame se usa otro encuadre
 }
+
+type Encuadre = { tipo?: 'general' | 'medio' | 'primerPlano'; x?: number; y?: number };
+export interface Toma { frame: number; encuadre: Encuadre | null }
 
 /* Filtros SVG que se aplican a toda la escena:
  *  pintado   trazos de óleo que "hierven" (estilo Van Gogh)
@@ -71,8 +75,12 @@ const DUR_TRANSICION = 10; // frames
 // Ruido suave y determinista (mismo resultado en cada render).
 const ruido = (x: number) => Math.sin(x * 12.9898) * 43758.5453 % 1;
 
-export const Escena = ({ children, duracion, transicion = 'corte', camara = 'empuje', sacudidas = [], filtro, encuadre }: EscenaProps) => {
+export const Escena = ({ children, duracion, transicion = 'corte', camara = 'empuje', sacudidas = [], filtro, encuadre: encuadreBase, tomas = [] }: EscenaProps) => {
   const frame = useCurrentFrame();
+  // Toma actual: la última que ya empezó (corte seco); antes de la primera, el encuadre de la escena
+  const tomaActual = [...tomas].reverse().find((t) => frame >= t.frame);
+  const encuadre = tomaActual ? tomaActual.encuadre ?? undefined : encuadreBase;
+  const desdeCorte = tomaActual ? frame - tomaActual.frame : 999;
   const { fps } = useVideoConfig();
   const p = Math.min(1, frame / DUR_TRANSICION);
   const entrada = spring({ frame, fps, config: { damping: 18, stiffness: 160, mass: 0.7 } });
@@ -104,6 +112,9 @@ export const Escena = ({ children, duracion, transicion = 'corte', camara = 'emp
     x += Math.max(-mx, Math.min(mx, -(fx - 540) * escala));
     y += Math.max(-my, Math.min(my, -(fy - 760) * escala));
   }
+
+  // ── Golpe de corte: al entrar una toma nueva la imagen "aterriza" (3% más grande que se asienta en ~8 frames) ──
+  if (desdeCorte < 10) escala *= 1 + 0.03 * Math.exp(-desdeCorte / 3);
 
   // ── Durante una transición con desenfoque la orilla se ve transparente: se agranda un poco para taparla ──
   if (['deslizar', 'zoom', 'desenfoque'].includes(transicion) && p < 1) escala *= 1 + (1 - p) * 0.08;

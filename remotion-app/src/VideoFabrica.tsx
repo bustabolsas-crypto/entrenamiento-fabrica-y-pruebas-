@@ -4,7 +4,7 @@
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { PIEZAS } from './piezas/registro';
 import { Subtitulos, type Palabra, type EstiloSubtitulos } from './components/Subtitulos';
-import { Escena, type Camara, type Transicion, type Filtro } from './components/Escena';
+import { Escena, type Camara, type Transicion, type Filtro, type Toma } from './components/Escena';
 import { Sticker, type StickerProps } from './components/Sticker';
 import { Efectos } from './components/efectos/Efectos';
 import { getTema } from './temas';
@@ -24,6 +24,8 @@ export interface EscenaProcesada {
   colorSubtitulos?: string;  // color de énfasis solo para esta escena
   efectos?: string[];        // efectos visuales encima de la escena (polvo, grano, niebla...)
   filtro?: Filtro;           // pintado | ondas | acuarela | vhs
+  encuadre?: { tipo?: 'general' | 'medio' | 'primerPlano'; x?: number; y?: number };
+  tomas?: Toma[];            // cortes dentro de la escena (frames relativos)
 }
 
 export interface EfectoSonido {
@@ -84,7 +86,7 @@ export const VideoFabrica = ({
         const Pieza = PIEZAS[e.pieza];
         return (
           <Sequence key={i} from={e.inicio} durationInFrames={e.duracion} name={`${i + 1}. ${e.pieza}`}>
-            <Escena duracion={e.duracion} transicion={i === 0 ? 'corte' : e.transicion} camara={e.camara} sacudidas={e.sacudidas} filtro={e.filtro} encuadre={e.encuadre}>
+            <Escena duracion={e.duracion} transicion={i === 0 ? 'corte' : e.transicion} camara={e.camara} sacudidas={e.sacudidas} filtro={e.filtro} encuadre={e.encuadre} tomas={e.tomas}>
               {Pieza ? <Pieza {...e.props} duracionFrames={e.duracion} cuenta={cuenta} /> : <PiezaFaltante id={e.pieza} />}
               <Efectos lista={e.efectos} duracion={e.duracion} />
             </Escena>

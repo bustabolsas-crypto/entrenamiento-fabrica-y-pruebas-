@@ -175,7 +175,22 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
       }
       if (frames.length === g.contarEn.length) props.cuentaFrames = frames;
     }
-    return { ...e, props, transicion, camara, sacudidas, stickers, colorSubtitulos, efectos: efectosVisuales, filtro: g.filtro ?? estilo.filtro, encuadre: g.encuadre };
+    // Tomas: cortes dentro de la escena en una palabra (referencias del 6 dic: una toma cada 2-2.5 s).
+    // g.tomas = [{ en: 'palabra', encuadre: {tipo, x, y} | null }]  → corte seco a ese encuadre al decir la palabra.
+    let tomas;
+    if (Array.isArray(g.tomas) && g.tomas.length) {
+      const ws = palabrasPorEscena[i] || [];
+      let desde = 0;
+      tomas = [];
+      for (const t of g.tomas) {
+        const j = ws.findIndex((w, idx) => idx >= desde && normalizar(w.texto) === normalizar(t.en ?? ''));
+        if (j < 0) { avisos.push(`Escena ${i + 1}: la toma en "${t.en}" no está en la voz; se omite`); continue; }
+        tomas.push({ frame: Math.round(ws[j].inicio * fps), encuadre: t.encuadre ?? null });
+        desde = j + 1;
+      }
+      if (tomas.length && ['empuje', 'acercar'].includes(camara)) camara = 'fija'; // con cortes, nada de doble zoom
+    }
+    return { ...e, props, transicion, camara, sacudidas, stickers, colorSubtitulos, efectos: efectosVisuales, filtro: g.filtro ?? estilo.filtro, encuadre: g.encuadre, ...(tomas?.length ? { tomas } : {}) };
   });
 
   return { escenas, efectos, avisos };

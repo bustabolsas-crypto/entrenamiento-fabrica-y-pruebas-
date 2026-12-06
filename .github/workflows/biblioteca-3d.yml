@@ -1,0 +1,56 @@
+name: Biblioteca 3D
+
+# Renderiza UNA vez las tomas 3D de un mundo (cada toma × cada luz en paralelo) y las guarda en la release
+# "biblioteca-3d" de este repo. Los videos después solo usan los clips ya hechos (pieza Toma3D): ya no se renderiza 3D por video.
+on:
+  workflow_dispatch:
+    inputs:
+      mundo: { description: "mundo (archivo en fabrica/blender/biblioteca/)", default: "costa" }
+      tomas: { description: "tomas separadas por coma", default: "costa-lejos,costa-montana,costa-rio,costa-desembocadura,costa-mar" }
+      luces: { description: "luces separadas por coma", default: "dia,atardecer,noche" }
+      frames: { description: "cuadros por clip (30 = 1 s)", default: "120" }
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matriz: ${{ steps.m.outputs.matriz }}
+    steps:
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          t = [x.strip() for x in "${{ inputs.tomas }}".split(',') if x.strip()]
+          l = [x.strip() for x in "${{ inputs.luces }}".split(',') if x.strip()]
+          print('matriz=' + json.dumps({'include': [{'toma': a, 'luz': b} for a in t for b in l]}))
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matriz) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Blender (módulo bpy)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 > /dev/null
+          pip install -q bpy
+      - name: Renderizar ${{ matrix.toma }} (${{ matrix.luz }})
+        run: python fabrica/blender/biblioteca/${{ inputs.mundo }}.py --toma ${{ matrix.toma }} --luz ${{ matrix.luz }} --frames ${{ inputs.frames }} --salida cuadros
+      - name: Armar el clip
+        run: |
+          ffmpeg -loglevel error -y -framerate 30 -i "cuadros/${{ matrix.toma }}-${{ matrix.luz }}-%04d.png" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p "${{ matrix.toma }}-${{ matrix.luz }}.mp4"
+          ffmpeg -loglevel error -y -i "cuadros/${{ matrix.toma }}-${{ matrix.luz }}-0001.png" -q:v 3 "${{ matrix.toma }}-${{ matrix.luz }}.jpg"
+      - name: Subir a la release biblioteca-3d
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view biblioteca-3d >/dev/null 2>&1 || gh release create biblioteca-3d --title "Biblioteca 3D" --notes "Tomas 3D ya renderizadas (pieza Toma3D)." || true
+          gh release upload biblioteca-3d "${{ matrix.toma }}-${{ matrix.luz }}.mp4" "${{ matrix.toma }}-${{ matrix.luz }}.jpg" --clobber

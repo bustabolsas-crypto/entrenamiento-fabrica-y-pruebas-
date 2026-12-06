@@ -51,6 +51,7 @@ jobs:
       - name: Hacer los videos (parte ${{ matrix.parte }} de ${{ needs.plan.outputs.total }})
         env:
           COLA_GUIONES: "0"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # solo para el revisor visual (los guiones los escribe Claude)
         run: |
           set -o pipefail
           mkdir -p output

@@ -46,7 +46,9 @@ export const Toma3D: React.FC<Props> = ({ duracionFrames = 120, toma, luz = 'dia
     const x = t * (rio.length - 1), i = Math.min(rio.length - 2, Math.floor(x)), u = x - i;
     return [rio[i][0] + (rio[i + 1][0] - rio[i][0]) * u, rio[i][1] + (rio[i + 1][1] - rio[i][1]) * u];
   };
-  const mar = pos('mar') ?? [W * 0.5, H * 0.8];
+  const mar0 = pos('mar') ?? [W * 0.5, H * 0.65];
+  // el punto del mar puede quedar fuera del cuadro en algunas tomas: se acerca a la zona visible del agua (arriba de subtítulos)
+  const mar = [Math.min(W * 0.85, Math.max(W * 0.15, mar0[0])), Math.min(H * 0.68, Math.max(H * 0.5, mar0[1]))];
 
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#5b86b8' }}>
@@ -59,13 +61,13 @@ export const Toma3D: React.FC<Props> = ({ duracionFrames = 120, toma, luz = 'dia
         {efecto === 'sal-rio' && Array.from({ length: 22 }).map((_, i) => {
           const t = ((f / 75 + azar(i * 7)) % 1), q = enRio(t);
           if (!q) return null;
-          const s = (10 + 6 * Math.sin(f / 5 + i)) * k;
-          return <rect key={i} x={q[0] - s / 2 + Math.sin(i * 5) * 6 * k} y={q[1] - s / 2} width={s} height={s} transform={`rotate(45 ${q[0]} ${q[1]})`} fill="#ffffff" stroke="#9fb8cc" strokeWidth={2 * k} opacity={0.95} />;
+          const s = (20 + 6 * Math.sin(f / 5 + i)) * k;
+          return <rect key={i} x={q[0] - s / 2 + Math.sin(i * 5) * 10 * k} y={q[1] - s / 2} width={s} height={s} transform={`rotate(45 ${q[0]} ${q[1]})`} fill="#ffffff" stroke="#1d4f8a" strokeWidth={4 * k} opacity={0.95} style={{ filter: 'drop-shadow(0 0 6px rgba(0,0,0,0.5))' }} />;
         })}
         {efecto === 'sal-mar' && Array.from({ length: Math.round(interpolate(f, [0, duracionFrames], [20, 90], clamp)) }).map((_, i) => {
           const x = mar[0] + (azar(i) - 0.5) * W * 0.9, y = mar[1] + (azar(i * 9) - 0.5) * H * 0.18;
-          const s = (9 + 4 * azar(i * 2)) * k;
-          return <rect key={i} x={x} y={y} width={s} height={s} transform={`rotate(45 ${x} ${y})`} fill="#ffffff" stroke="#9fb8cc" strokeWidth={2 * k} opacity={0.6 + 0.4 * Math.sin(f / 7 + i)} />;
+          const s = (16 + 6 * azar(i * 2)) * k;
+          return <rect key={i} x={x} y={y} width={s} height={s} transform={`rotate(45 ${x} ${y})`} fill="#ffffff" stroke="#1d4f8a" strokeWidth={3 * k} opacity={0.6 + 0.4 * Math.sin(f / 7 + i)} />;
         })}
         {efecto === 'vapor' && Array.from({ length: 14 }).map((_, i) => {
           const t = ((f / 55 + i / 14) % 1);
@@ -77,7 +79,7 @@ export const Toma3D: React.FC<Props> = ({ duracionFrames = 120, toma, luz = 'dia
         const q = pos(pl.en);
         if (!q) return null;
         const s = spring({ frame: f - (pl.desde ?? 0.15) * duracionFrames, fps, config: { damping: 14 } });
-        const x = Math.min(W * 0.8, Math.max(W * 0.2, q[0] + (pl.dx ?? 0) * W)), y = Math.min(H * 0.66, Math.max(H * 0.1, q[1] + (pl.dy ?? -0.06) * H));
+        const x = Math.min(W * 0.8, Math.max(W * 0.2, q[0] + (pl.dx ?? 0) * W)), y = Math.min(H * 0.56, Math.max(H * 0.12, q[1] + (pl.dy ?? -0.08) * H)) // nunca en la franja de subtítulos;
         return (
           <React.Fragment key={i}>
             <svg width={W} height={H} style={{ position: 'absolute', inset: 0, opacity: s }}>

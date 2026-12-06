@@ -16,11 +16,12 @@ type Props = {
   luz?: 'dia' | 'atardecer' | 'noche' | 'tormenta';
   placas?: Placa[];
   efecto?: 'ninguno' | 'lluvia' | 'sal-rio' | 'vapor' | 'sal-mar';
+  titulo?: { texto: string; claves?: string[]; y?: number }; // título en el cielo (cierre)
 };
 const clamp = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 const azar = (i: number) => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
 
-export const Toma3D: React.FC<Props> = ({ duracionFrames = 120, toma, luz = 'dia', placas = [], efecto = 'ninguno' }) => {
+export const Toma3D: React.FC<Props> = ({ duracionFrames = 120, toma, luz = 'dia', placas = [], efecto = 'ninguno', titulo }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const k = W / 1080;
@@ -91,6 +92,16 @@ export const Toma3D: React.FC<Props> = ({ duracionFrames = 120, toma, luz = 'dia
           </React.Fragment>
         );
       })}
+      {titulo?.texto && (
+        <div style={{ position: 'absolute', left: W * 0.08, right: W * 0.08, top: (titulo.y ?? 0.16) * H, textAlign: 'center', fontFamily: 'Inter, system-ui, sans-serif',
+          fontWeight: 900, fontSize: 96 * k, lineHeight: 1.08, color: '#ffffff', textShadow: '0 4px 24px rgba(10,30,60,0.55)' }}>
+          {titulo.texto.split(/\s+/).map((w, i) => {
+            const s2 = spring({ frame: f - i * 2, fps, config: { damping: 14, stiffness: 180 } });
+            const clave = (titulo.claves || []).some((c) => w.toLowerCase().replace(/[^a-záéíóúñü0-9]/g, '') === c.toLowerCase());
+            return <span key={i} style={{ display: 'inline-block', marginRight: '0.25em', opacity: s2, transform: `translateY(${(1 - s2) * 30}px)`, color: clave ? '#ffd27a' : undefined }}>{w}</span>;
+          })}
+        </div>
+      )}
     </AbsoluteFill>
   );
 };

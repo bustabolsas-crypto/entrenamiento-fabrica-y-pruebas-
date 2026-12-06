@@ -11,7 +11,8 @@
     "toma": "id de la toma (ej. costa-rio)",
     "luz": "opcional: dia | atardecer | noche (la misma en todo el video)",
     "placas": "opcional: [{texto, en: pico|valle|playa|desembocadura|mar, dx?, dy?}] placa con línea al punto del mundo",
-    "efecto": "opcional: lluvia | sal-rio | vapor | sal-mar"
+    "efecto": "opcional: lluvia | sal-rio | vapor | sal-mar",
+    "titulo": "opcional: {texto (máx 5 palabras), claves} título en el cielo para el cierre"
   },
   "ejemplo": {
     "toma": "costa-rio",

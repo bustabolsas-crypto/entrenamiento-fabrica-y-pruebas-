@@ -179,6 +179,8 @@ os.makedirs(A.salida, exist_ok=True)
 json.dump({'toma': A.toma, 'frames': A.frames, 'inicio': proyectar(1), 'fin': proyectar(A.frames)}, open(os.path.join(A.salida, f'{A.toma}.json'), 'w'))
 sc.render.fps = 30
 sc.render.engine = 'CYCLES'; sc.cycles.samples = A.muestras; sc.cycles.use_denoising = True
+sc.render.use_persistent_data = True  # no rearma la escena en cada cuadro
+sc.cycles.use_adaptive_sampling = True
 sc.render.resolution_x, sc.render.resolution_y = RW, RH
 sc.view_settings.view_transform = 'AgX'
 try: sc.view_settings.look = 'AgX - Punchy'

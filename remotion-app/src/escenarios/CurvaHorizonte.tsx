@@ -15,12 +15,14 @@ type Props = {
   alturaTexto?: string; // placa junto al vigía, ej. "1.70 m"
   barco?: boolean;
   tramo?: 'todo' | 'acerca' | 'casco' | 'velas';
+  vista?: 'diagrama' | 'catalejo'; // 'catalejo' = primer plano de lo que ve el vigía (otra toma del mismo mundo)
   hora?: 'atardecer' | 'noche' | 'dia';
 };
 
 const TRAMOS = { todo: [0, 1], acerca: [0, 0.4], casco: [0.36, 0.62], velas: [0.6, 1] } as const;
 
-export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observador = 'playa', distancia, alturaTexto, barco = true, tramo = 'todo', hora = 'atardecer' }) => {
+export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observador = 'playa', distancia, alturaTexto, barco = true, tramo = 'todo', hora = 'atardecer', vista = 'diagrama' }) => {
+  const grande = vista === 'catalejo';
   const P = PALETAS[hora] ?? PALETAS.atardecer;
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
@@ -49,9 +51,10 @@ export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observad
   const mitad = { x: ojo.x + dir.x * 0.55, y: ojo.y + dir.y * 0.55 };
 
   // catalejo (lo que ve el vigía)
-  const tcx = W * 0.5, tcy = H * 0.25, tr = 230 * k;
-  const hz = tcy + 20 * k; // horizonte dentro del catalejo
-  const altoBarcoT = 275 * k;
+  const tcx = W * 0.5, tcy = grande ? H * 0.36 : H * 0.25, tr = grande ? W * 0.44 : 230 * k;
+  const escTel = tr / (230 * k);
+  const hz = tcy + 20 * k * escTel; // horizonte dentro del catalejo
+  const altoBarcoT = 275 * k * escTel;
   const escalaT = interpolate(q, [0, 0.4, 1], [1, 0.8, 0.7]);
   const baseT = q < 0.4 ? hz + interpolate(q, [0, 0.4], [90 * k, 4 * k]) : hz + oculto * altoBarcoT * escalaT;
 
@@ -62,7 +65,7 @@ export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observad
       <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
         <defs>
           <linearGradient id="chMar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={P.agua[0]} /><stop offset="0.15" stopColor={P.agua[1]} /><stop offset="1" stopColor={P.agua[2]} /></linearGradient>
-          <linearGradient id="chCieloT" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#5a2a6e" /><stop offset="0.6" stopColor="#f39a4a" /><stop offset="1" stopColor="#ffd27a" /></linearGradient>
+          <linearGradient id="chCieloT" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={P.cielo[1]} /><stop offset="0.6" stopColor={P.cielo[3]} /><stop offset="1" stopColor={P.cielo[4]} /></linearGradient>
           <clipPath id="chVisible"><polygon points={`${ojo.x},${ojo.y} ${tang.x + dir.x * 3},${tang.y + dir.y * 3} ${W * 3},${-H} ${-W},${-H}`} /></clipPath>
           <clipPath id="chLente"><circle cx={tcx} cy={tcy} r={tr} /></clipPath>
           <clipPath id="chSobreMar"><rect x={tcx - tr} y={tcy - tr} width={tr * 2} height={hz - (tcy - tr)} /></clipPath>
@@ -87,8 +90,14 @@ export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observad
           </g>
         ) : (
           <g>
-            <circle cx={cx} cy={ojo.y} r={20 * k} fill="#2a1a3a" />
-            <rect x={cx - 17 * k} y={ojo.y + 18 * k} width={34 * k} height={suelo - ojo.y - 18 * k} rx={12 * k} fill="#2a1a3a" />
+            {/* vigía: persona con catalejo (piernas, cuerpo, cabeza, brazo apuntando al mar) */}
+            <line x1={cx - 8 * k} y1={suelo} x2={cx - 4 * k} y2={suelo - 50 * k} stroke="#1f2a44" strokeWidth={14 * k} strokeLinecap="round" />
+            <line x1={cx + 10 * k} y1={suelo} x2={cx + 6 * k} y2={suelo - 50 * k} stroke="#1f2a44" strokeWidth={14 * k} strokeLinecap="round" />
+            <rect x={cx - 18 * k} y={ojo.y + 16 * k} width={36 * k} height={suelo - ojo.y - 62 * k} rx={14 * k} fill="#d9480f" />
+            <circle cx={cx} cy={ojo.y} r={20 * k} fill="#f1c27d" />
+            <path d={`M${cx - 20 * k} ${ojo.y - 4 * k} Q${cx} ${ojo.y - 34 * k} ${cx + 20 * k} ${ojo.y - 4 * k} Z`} fill="#3b2416" />
+            <line x1={cx + 10 * k} y1={ojo.y + 30 * k} x2={cx + 46 * k} y2={ojo.y + 4 * k} stroke="#d9480f" strokeWidth={12 * k} strokeLinecap="round" />
+            <rect x={cx + 14 * k} y={ojo.y - 8 * k} width={52 * k} height={14 * k} rx={5 * k} fill="#c9a24e" transform={`rotate(${(Math.atan2(dir.y, dir.x) * 180) / Math.PI} ${cx + 14 * k} ${ojo.y - 1 * k})`} />
           </g>
         )}
         <circle cx={ojo.x} cy={ojo.y} r={7 * k} fill="#ffd27a" />
@@ -98,6 +107,7 @@ export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observad
         {/* catalejo: lo que ve el vigía */}
         {barco && (
           <g>
+            {grande && <rect x={0} y={0} width={W} height={H} fill="#000" opacity={0.55} />}
             <line x1={ojo.x + 10 * k} y1={ojo.y - 10 * k} x2={tcx - tr * 0.75} y2={tcy + tr * 0.7} stroke="#e8c27a" strokeWidth={3 * k} strokeDasharray={`${10 * k} ${10 * k}`} opacity={0.6} />
             <circle cx={tcx} cy={tcy} r={tr + 22 * k} fill="#6b4a14" />
             <circle cx={tcx} cy={tcy} r={tr + 12 * k} fill="#c9a24e" />
@@ -107,7 +117,7 @@ export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observad
               <line x1={tcx - tr} y1={hz} x2={tcx + tr} y2={hz} stroke="#ffd27a" strokeWidth={3 * k} opacity={0.7} />
               <g clipPath={q >= 0.4 ? 'url(#chSobreMar)' : undefined}>
                 <g transform={`translate(${tcx + interpolate(q, [0, 1], [-40 * k, 40 * k])} ${baseT}) scale(${escalaT})`}>
-                  <Barquito k={k * 1.3} />
+                  <Barquito k={k * 1.3 * escTel} />
                 </g>
               </g>
               {/* brillo del vidrio */}
@@ -117,7 +127,7 @@ export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observad
         )}
       </svg>
       {distancia && (
-        <Placa x={Math.min(Math.max(mitad.x, W * 0.25), W * 0.75)} y={mitad.y - 90 * k} k={k}>{distancia}</Placa>
+        <Placa x={Math.min(Math.max(mitad.x, W * 0.25), W * 0.7)} y={mitad.y - 170 * k} k={k}>{distancia}</Placa>
       )}
       {alturaTexto && (
         <Placa x={Math.max(cx + 40 * k, W * 0.2)} y={suelo + 60 * k} k={k}>{alturaTexto}</Placa>

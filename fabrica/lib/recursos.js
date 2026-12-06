@@ -3,6 +3,10 @@
 //   noto    → @iconify-json/noto (Apache 2.0, a color, emoji de Google)
 //   tabler  → @iconify-json/tabler (MIT, de línea, toma el color que le pidas)
 //   bandera → @iconify-json/flag (MIT): "bandera:mx", "bandera:us", "bandera:jp"... (código de país)
+// Agregados el 5 dic 2026 (56,833 íconos en total, todos MIT o Apache 2.0, sin atribución obligatoria):
+//   emoji → fluent-emoji (MIT, a color con degradado) · fx → fxemoji (Apache) · notov1 → noto-v1 (Apache)
+//   color → flat-color-icons (MIT) · park → icon-park (Apache) · mdi → Material Design Icons (Apache)
+//   ph → Phosphor (MIT) · ms → material-symbols (Apache)   (los últimos tres son de línea: toman el color)
 //
 // En el guion cualquier objeto puede llevar `"icono": "pizza"` (o "cohete", o "noto:rocket").
 // Antes de renderizar, resolverIconos() busca el dibujo y lo mete como `iconoSvg`.
@@ -14,7 +18,9 @@ import { getIconData, iconToSVG, iconToHTML, replaceIDs } from '@iconify/utils';
 import { RUTAS } from './rutas.js';
 
 const require = createRequire(import.meta.url);
-const SETS = { fluent: 'fluent-emoji-flat', noto: 'noto', tabler: 'tabler', bandera: 'flag' };
+const SETS = { fluent: 'fluent-emoji-flat', noto: 'noto', tabler: 'tabler', bandera: 'flag', emoji: 'fluent-emoji', fx: 'fxemoji', notov1: 'noto-v1', color: 'flat-color-icons', park: 'icon-park', mdi: 'mdi', ph: 'ph', ms: 'material-symbols' };
+// Orden de búsqueda sin prefijo: primero los de color (se ven mejor en video), al final los de línea
+const ORDEN = ['fluent', 'noto', 'emoji', 'fx', 'notov1', 'color', 'park', 'tabler', 'mdi', 'ph', 'ms'];
 const cache = {};
 const coleccion = (k) => (cache[k] ??= require(`@iconify-json/${SETS[k]}/icons.json`));
 
@@ -37,7 +43,7 @@ export function buscarIcono(pedido, { exacto = false } = {}) {
   let [pref, nombre] = pedido.includes(':') ? pedido.split(':') : [null, pedido];
   nombre = limpiar(nombre);
   if (pref === 'bandera' && !nombre.includes('-')) nombre += '-4x3';
-  const orden = pref && SETS[pref] ? [pref] : ['fluent', 'noto', 'tabler'];
+  const orden = pref && SETS[pref] ? [pref] : ORDEN;
   // plural en español → singular ("llaves" → "llave", "flores" → "flor"): la IA casi siempre escribe en plural
   const singular = nombre.endsWith('es') && nombre.length > 4 ? [nombre.slice(0, -1), nombre.slice(0, -2)] : nombre.endsWith('s') && nombre.length > 3 ? [nombre.slice(0, -1)] : [];
   const candidatos = [...new Set([nombre, traducir(nombre), ...singular.flatMap((s) => [traducir(s), s])].filter(Boolean))];

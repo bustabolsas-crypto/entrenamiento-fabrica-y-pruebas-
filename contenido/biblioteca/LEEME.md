@@ -2,7 +2,9 @@
 
 No se guarda en git: npm la baja (~60 MB) y la fábrica toma solo lo que usa cada video.
 
-## Íconos — `"icono": "..."` en Objetos, stickers o cualquier lista `items`
+## Íconos — `"icono": "..."` en Objetos, stickers o cualquier lista `items` (56,833 en total)
+Sin prefijo busca primero en los de color y al final en los de línea. Agregados el 5 dic 2026 (MIT/Apache, sin atribución): `emoji:` fluent-emoji 3,174 (color con degradado) · `fx:` fxemoji 1,034 · `notov1:` 2,162 · `color:` flat-color-icons 329 · `park:` icon-park 2,658 · `mdi:` 7,638 · `ph:` Phosphor 9,161 · `ms:` material-symbols 16,530.
+
 | Prefijo | Colección | Cuántos | Licencia | Cómo se ve |
 |---|---|---|---|---|
 | (ninguno) o `fluent:` | Fluent Emoji Flat | 3,174 | MIT | a color, plano (el default) |
@@ -58,3 +60,19 @@ En el guion: `"sfx": [{ "efecto": "explosion", "palabra": "boom" }]`.
 Lo que no existe en las colecciones se dibuja aquí (SVG de 128×128, contorno negro de 4-5 px como la caricatura).
 Se piden igual que cualquier ícono (`"icono": "pan partido"`) y tienen prioridad. Sinónimos en `iconos-es.json`.
 Hoy: `pan-partido` (rebanada con agujeritos), `masa` (bola de masa cruda).
+
+## Biblioteca 2D — `"b2d:<paquete>/<ruta>"` (3,959 imágenes CC0, release `biblioteca-2d` del repo público)
+Índice completo en `biblioteca-2d.json`. Se baja solo el paquete que usa un guion (`fabrica/lib/biblioteca2d.js`). Busca con `buscar2D("tree")`.
+| Paquete | Imágenes | Qué trae |
+|---|---|---|
+| seamless-sky-backgrounds | 236 | cielos de foto (día, nubes, atardecer) para el fondo |
+| background-elements | 125 | montañas, árboles, pasto, casas, castillos, nubes, sol, luna (capas de paisaje) |
+| smoke-particle-assets | 78 | humo negro, explosión, destello, bocanada blanca |
+| isometric-city / -buildings-1 / -landscape | 142 / 131 / 130 | ciudad, edificios y terreno isométricos |
+| isometric-vehicles-1 | 551 | coches, camiones, autobuses isométricos (varios ángulos) |
+| animal-pack | 97 | animales caricatura |
+| modular-character-pack | 447 | personajes armables (cabeza, cuerpo, brazos) |
+| platformer-art-complete-pack | 978 | fondos, terreno, casas, objetos estilo juego |
+| physics-assets | 581 | piezas de madera, metal, vidrio, piedra |
+| game-icons | 432 | íconos de interfaz |
+| cloud-set, city-mega-pack, 2d-pixel-city-pack, svg-apartment | 7 / 9 / 9 / 6 | nubes, ciudad pixel, departamento |

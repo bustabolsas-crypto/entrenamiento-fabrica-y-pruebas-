@@ -7,7 +7,9 @@
   "transiciones": [
     "corte",
     "zoom",
-    "corte"
+    "corte",
+    "persiana",
+    "reloj"
   ],
   "camaras": [
     "empuje",
@@ -28,7 +30,9 @@
     "VinetaComic",
     "TextoCinetico",
     "Dato",
-    "MascotaHabla"
+    "MascotaHabla",
+    "Objetos",
+    "Microbios"
   ],
   "efectos": []
 }

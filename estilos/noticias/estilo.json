@@ -9,7 +9,8 @@
     "zoom",
     "corte",
     "corte",
-    "subir"
+    "subir",
+    "latigo"
   ],
   "camaras": [
     "empuje",
@@ -38,7 +39,8 @@
     "MapaNoticia",
     "FlechaCambio",
     "LineaTiempo",
-    "FuenteNoticia"
+    "FuenteNoticia",
+    "Objetos"
   ],
   "colorSubtitulosPorTono": {
     "verde": "#4ade80",

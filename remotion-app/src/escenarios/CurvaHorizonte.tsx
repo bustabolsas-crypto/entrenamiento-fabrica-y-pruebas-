@@ -4,6 +4,7 @@
  * observador: 'playa' (bajito, ve cerca) | 'alto' (faro, ve mucho más lejos).
  * tramo: qué parte del viaje del barco pasa en esta escena (para que dos escenas seguidas no repitan lo mismo). */
 import React from 'react';
+import { PALETAS } from './MarAtardecer';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 
 type Props = {
@@ -14,11 +15,13 @@ type Props = {
   alturaTexto?: string; // placa junto al vigía, ej. "1.70 m"
   barco?: boolean;
   tramo?: 'todo' | 'acerca' | 'casco' | 'velas';
+  hora?: 'atardecer' | 'noche' | 'dia';
 };
 
 const TRAMOS = { todo: [0, 1], acerca: [0, 0.4], casco: [0.36, 0.62], velas: [0.6, 1] } as const;
 
-export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observador = 'playa', distancia, alturaTexto, barco = true, tramo = 'todo' }) => {
+export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observador = 'playa', distancia, alturaTexto, barco = true, tramo = 'todo', hora = 'atardecer' }) => {
+  const P = PALETAS[hora] ?? PALETAS.atardecer;
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const k = W / 1080;
@@ -53,12 +56,12 @@ export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observad
   const baseT = q < 0.4 ? hz + interpolate(q, [0, 0.4], [90 * k, 4 * k]) : hz + oculto * altoBarcoT * escalaT;
 
   return (
-    <AbsoluteFill style={{ overflow: 'hidden', background: 'linear-gradient(180deg,#1b0f3a 0%,#5a2a6e 30%,#c0466b 52%,#f39a4a 64%,#ffd27a 72%)' }}>
+    <AbsoluteFill style={{ overflow: 'hidden', background: `linear-gradient(180deg,${P.cielo[0]} 0%,${P.cielo[1]} 30%,${P.cielo[2]} 52%,${P.cielo[3]} 64%,${P.cielo[4]} 72%)` }}>
       <div style={{ position: 'absolute', left: solX - 110 * k, top: solY - 110 * k, width: 220 * k, height: 220 * k, borderRadius: '50%',
-        background: 'radial-gradient(circle at 50% 45%,#fff 0%,#fff1b8 50%,#ffb347 100%)', boxShadow: `0 0 ${140 * k}px #ffb347` }} />
+        background: `radial-gradient(circle at 50% 45%,#fff 0%,${P.sol} 50%,${P.halo} 100%)`, boxShadow: `0 0 ${140 * k}px ${P.halo}` }} />
       <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
         <defs>
-          <linearGradient id="chMar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#7a3a6e" /><stop offset="0.15" stopColor="#4a2160" /><stop offset="1" stopColor="#1c0f33" /></linearGradient>
+          <linearGradient id="chMar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={P.agua[0]} /><stop offset="0.15" stopColor={P.agua[1]} /><stop offset="1" stopColor={P.agua[2]} /></linearGradient>
           <linearGradient id="chCieloT" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#5a2a6e" /><stop offset="0.6" stopColor="#f39a4a" /><stop offset="1" stopColor="#ffd27a" /></linearGradient>
           <clipPath id="chVisible"><polygon points={`${ojo.x},${ojo.y} ${tang.x + dir.x * 3},${tang.y + dir.y * 3} ${W * 3},${-H} ${-W},${-H}`} /></clipPath>
           <clipPath id="chLente"><circle cx={tcx} cy={tcy} r={tr} /></clipPath>
@@ -100,7 +103,7 @@ export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observad
             <circle cx={tcx} cy={tcy} r={tr + 12 * k} fill="#c9a24e" />
             <g clipPath="url(#chLente)">
               <rect x={tcx - tr} y={tcy - tr} width={tr * 2} height={tr * 2} fill="url(#chCieloT)" />
-              <rect x={tcx - tr} y={hz} width={tr * 2} height={tr * 2} fill="#4a2160" />
+              <rect x={tcx - tr} y={hz} width={tr * 2} height={tr * 2} fill={P.agua[1]} />
               <line x1={tcx - tr} y1={hz} x2={tcx + tr} y2={hz} stroke="#ffd27a" strokeWidth={3 * k} opacity={0.7} />
               <g clipPath={q >= 0.4 ? 'url(#chSobreMar)' : undefined}>
                 <g transform={`translate(${tcx + interpolate(q, [0, 1], [-40 * k, 40 * k])} ${baseT}) scale(${escalaT})`}>

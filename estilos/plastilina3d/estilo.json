@@ -7,7 +7,8 @@
   "transiciones": [
     "corte",
     "zoom",
-    "corte"
+    "corte",
+    "iris"
   ],
   "camaras": [
     "fija"
@@ -30,6 +31,7 @@
     "TextoCinetico",
     "Dato",
     "EscenaPersonajes",
-    "QuePrefieres"
+    "QuePrefieres",
+    "Objetos"
   ]
 }

@@ -34,7 +34,8 @@
     "CodigoBloqueado",
     "StatBig",
     "HookTexto",
-    "BarrasComparacion"
+    "BarrasComparacion",
+    "Objetos"
   ],
   "efectos": [
     "polvo",

@@ -1,6 +1,8 @@
 /* Escena — Envuelve cada pieza con una transición de entrada y un movimiento de cámara.
  *
  * transicion: 'corte' | 'deslizar' | 'subir' | 'zoom' | 'desenfoque' | 'barrido' | 'destello'
+ *   | 'iris' (círculo que se abre) | 'reloj' (barrido de manecillas) | 'persiana' (franjas) | 'latigo' (paneo rapidísimo) | 'quemado' (película que se quema)
+ *   (ideas de reactvideoeditor/remotion-templates, MIT, reescritas para la escena de entrada)
  * camara:     'fija' | 'empuje' | 'alejar' | 'paneo-izq' | 'paneo-der' | 'flotar'
  * encuadre:   {tipo: general | medio | primerPlano, x, y} acerca la toma a un punto (una cara, un objeto)
  * sacudidas:  frames (relativos a la escena) donde la cámara tiembla, p. ej. cuando suena un golpe.
@@ -8,7 +10,7 @@
 import type { ReactNode } from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 
-export type Transicion = 'corte' | 'deslizar' | 'subir' | 'zoom' | 'desenfoque' | 'barrido' | 'destello';
+export type Transicion = 'corte' | 'deslizar' | 'subir' | 'zoom' | 'desenfoque' | 'barrido' | 'destello' | 'iris' | 'reloj' | 'persiana' | 'latigo' | 'quemado';
 export type Camara = 'fija' | 'empuje' | 'alejar' | 'paneo-izq' | 'paneo-der' | 'flotar';
 
 export type Filtro = 'pintado' | 'ondas' | 'acuarela' | 'vhs';
@@ -126,7 +128,33 @@ export const Escena = ({ children, duracion, transicion = 'corte', camara = 'emp
   const idFiltro = `filtro-${filtro ?? 'x'}-${duracion}`;
   let clip = 'none';
   let destello = 0;
+  let quemado = 0;
   switch (transicion) {
+    case 'iris':
+      clip = `circle(${interpolate(entrada, [0, 1], [0, 75])}% at 50% 45%)`;
+      break;
+    case 'reloj': {
+      const a = Math.min(1, entrada) * 360;
+      const pts = ['50% 50%', '50% -20%'];
+      for (let g = 0; g <= a; g += 10) { const r = (g * Math.PI) / 180; pts.push(`${50 + 120 * Math.sin(r)}% ${50 - 120 * Math.cos(r)}%`); }
+      clip = entrada >= 1 ? 'none' : `polygon(${pts.join(',')})`;
+      break;
+    }
+    case 'persiana': {
+      const n = 8, alto = 100 / n, abierto = Math.min(1, entrada) * alto;
+      const pts: string[] = [];
+      for (let i = 0; i < n; i++) { const y0 = i * alto; pts.push(`0% ${y0}%`, `100% ${y0}%`, `100% ${y0 + abierto}%`, `0% ${y0 + abierto}%`, `0% ${y0}%`); }
+      clip = entrada >= 1 ? 'none' : `polygon(evenodd, ${pts.join(',')})`;
+      break;
+    }
+    case 'latigo':
+      x += (1 - entrada) * 900;
+      escala *= 1 + Math.max(0, 1 - entrada) * 0.12;
+      filtroCss = `blur(${Math.max(0, 1 - p) * 24}px)`;
+      break;
+    case 'quemado':
+      quemado = interpolate(frame, [0, 3, 12], [0, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+      break;
     case 'deslizar':
       // se desliza poquito y se agranda lo justo para no enseñar la orilla (antes: franja oscura de 260 px)
       x += (1 - entrada) * 60;
@@ -178,6 +206,7 @@ export const Escena = ({ children, duracion, transicion = 'corte', camara = 'emp
         </>) : null}
       </AbsoluteFill>
       {destello > 0 ? <AbsoluteFill style={{ background: '#fff', opacity: destello }} /> : null}
+      {quemado > 0 ? <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 20% 60%, #fff3c4 0%, #ff9a3c 30%, #c2410c 60%, transparent 85%)', opacity: quemado, mixBlendMode: 'screen' }} /> : null}
     </AbsoluteFill>
   );
 };

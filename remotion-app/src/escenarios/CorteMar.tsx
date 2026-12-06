@@ -8,6 +8,7 @@
  * Todo el dibujo vive arriba de y≈0.7: abajo queda el fondo del mar quieto para los subtítulos.
  * texto: placa de la regla en 'capa' (ej. "150 m"). */
 import React from 'react';
+import { PALETAS } from './MarAtardecer';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 
 type Props = {
@@ -15,11 +16,13 @@ type Props = {
   cuenta?: string;
   momento?: 'lluvia' | 'rio' | 'evapora' | 'capa' | 'siglos';
   texto?: string;
+  hora?: 'atardecer' | 'noche' | 'dia';
 };
 const clamp = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 const azar = (i: number) => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
 
-export const CorteMar: React.FC<Props> = ({ duracionFrames = 120, momento = 'rio', texto }) => {
+export const CorteMar: React.FC<Props> = ({ duracionFrames = 120, momento = 'rio', texto, hora = 'atardecer' }) => {
+  const P = PALETAS[hora] ?? PALETAS.atardecer;
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const k = W / 1080;
@@ -37,14 +40,14 @@ export const CorteMar: React.FC<Props> = ({ duracionFrames = 120, momento = 'rio
   const solY = momento === 'siglos' ? H * (0.2 - 0.14 * Math.sin(solArco * Math.PI)) : H * 0.05;
 
   return (
-    <AbsoluteFill style={{ overflow: 'hidden', background: 'linear-gradient(180deg,#1b0f3a 0%,#5a2a6e 28%,#c0466b 48%,#f39a4a 58%,#ffd27a 62%)' }}>
+    <AbsoluteFill style={{ overflow: 'hidden', background: `linear-gradient(180deg,${P.cielo[0]} 0%,${P.cielo[1]} 28%,${P.cielo[2]} 48%,${P.cielo[3]} 58%,${P.cielo[4]} 62%)` }}>
       {/* sol */}
       <div style={{ position: 'absolute', left: solX - 100 * k, top: solY, width: 200 * k, height: 200 * k, borderRadius: '50%',
-        background: 'radial-gradient(circle at 50% 45%,#fff 0%,#fff1b8 50%,#ffb347 100%)', boxShadow: `0 0 ${130 * k}px #ffb347`,
+        background: `radial-gradient(circle at 50% 45%,#fff 0%,${P.sol} 50%,${P.halo} 100%)`, boxShadow: `0 0 ${140 * k}px ${P.halo}`,
         transform: `scale(${momento === 'evapora' ? 1.1 + 0.05 * Math.sin(f / 8) : 1})` }} />
       <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
         <defs>
-          <linearGradient id="cmMar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#7a3a6e" /><stop offset="1" stopColor="#1c0f33" /></linearGradient>
+          <linearGradient id="cmMar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={P.agua[0]} /><stop offset="1" stopColor={P.agua[2]} /></linearGradient>
           <linearGradient id="cmRoca" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#8a6a8a" /><stop offset="1" stopColor="#3a2440" /></linearGradient>
         </defs>
         {/* nube */}

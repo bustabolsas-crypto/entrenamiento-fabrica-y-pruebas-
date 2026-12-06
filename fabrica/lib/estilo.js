@@ -79,7 +79,7 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
     const previa = guion.escenas[i - 1];
     const mismaToma = previa && previa.pieza === g.pieza && (previa.props?.momento ?? null) === (g.props?.momento ?? null) && JSON.stringify(previa.encuadre ?? null) === JSON.stringify(g.encuadre ?? null);
     if (mismaToma) transicion = 'corte';
-    if (guion.lugar && !['corte', 'barrido', 'destello'].includes(transicion)) transicion = 'corte'; // un solo mundo: nunca pasar por oscuro
+    if (guion.lugar && !['corte', 'barrido', 'destello', 'iris', 'reloj', 'persiana', 'latigo', 'quemado'].includes(transicion)) transicion = 'corte'; // un solo mundo: nunca pasar por oscuro
     let camara = g.camara || estilo.camaras?.[i % (estilo.camaras.length || 1)] || 'empuje';
     // el cierre nunca se queda quieto (error real, nudos v4: cola de 2 s sin movimiento)
     if (i === escenasT.length - 1 && camara === 'fija') camara = 'alejar';

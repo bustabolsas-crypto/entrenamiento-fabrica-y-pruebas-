@@ -7,7 +7,8 @@
   "transiciones": [
     "desenfoque",
     "zoom",
-    "destello"
+    "destello",
+    "persiana"
   ],
   "camaras": [
     "empuje",
@@ -26,7 +27,8 @@
     "Portada",
     "Dato",
     "Lista",
-    "TextoCinetico"
+    "TextoCinetico",
+    "Objetos"
   ],
   "efectos": [
     "grano",

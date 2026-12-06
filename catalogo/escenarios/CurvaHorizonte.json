@@ -12,7 +12,8 @@
     "distancia": "opcional, máx 10: placa sobre la línea de vista (ej. 4.7 km)",
     "barco": "opcional: false para quitar el barco",
     "alturaTexto": "opcional: placa junto al vigía (ej. 1.70 m)",
-    "tramo": "opcional: todo | acerca | casco (se esconde el casco) | velas (se esconden las velas). Dos escenas seguidas = dos tramos"
+    "tramo": "opcional: todo | acerca | casco (se esconde el casco) | velas (se esconden las velas). Dos escenas seguidas = dos tramos",
+    "hora": "opcional: atardecer | dia | noche (varía la luz entre videos; la misma en todo el video)"
   },
   "ejemplo": {
     "observador": "playa",

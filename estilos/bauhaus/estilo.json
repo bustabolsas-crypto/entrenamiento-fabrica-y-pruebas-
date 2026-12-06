@@ -26,7 +26,8 @@
     "Portada",
     "Dato",
     "Lista",
-    "TextoCinetico"
+    "TextoCinetico",
+    "Objetos"
   ],
   "efectos": [
     "grano"

@@ -8,7 +8,7 @@
  * texto: placa de latón pegada al casco o al bloque de agua. */
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { MarAtardecer } from './MarAtardecer';
+import { MarAtardecer, PALETAS } from './MarAtardecer';
 import { useT } from '../idioma';
 
 type Props = {
@@ -17,10 +17,12 @@ type Props = {
   momento?: 'clavo' | 'hueco' | 'empuje' | 'agua';
   texto?: string;
   carga?: boolean;
+  hora?: 'atardecer' | 'noche' | 'dia';
 };
 const clamp = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 
-export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'empuje', texto, carga = false }) => {
+export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'empuje', texto, carga = false, hora = 'atardecer' }) => {
+  const P = PALETAS[hora] ?? PALETAS.atardecer;
   const f = useCurrentFrame();
   const t = useT();
   const { width: W, height: H, fps } = useVideoConfig();
@@ -39,12 +41,12 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
     <AbsoluteFill style={{ overflow: 'hidden' }}>
       {/* arriba: el mismo mar al atardecer */}
       <AbsoluteFill style={{ clipPath: `inset(0 0 ${H - agua}px 0)` }}>
-        <MarAtardecer duracionFrames={D} horizonte={0.36} />
+        <MarAtardecer duracionFrames={D} horizonte={0.36} hora={hora} />
       </AbsoluteFill>
       <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
         <defs>
           <linearGradient id="bcBajo" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#6a3a7a" /><stop offset="0.5" stopColor="#2e1a55" /><stop offset="1" stopColor="#0d0820" />
+            <stop offset="0" stopColor={P.agua[0]} /><stop offset="0.5" stopColor={P.agua[1]} /><stop offset="1" stopColor={P.agua[2]} />
           </linearGradient>
           <linearGradient id="bcCasco" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#9aa4b4" /><stop offset="1" stopColor="#56606f" /></linearGradient>
           <clipPath id="bcFondo"><rect x={0} y={agua + 40 * k} width={W} height={H} /></clipPath>
@@ -54,7 +56,7 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
         {Array.from({ length: 6 }).map((_, i) => (
           <polygon key={i} points={`${W * (0.1 + i * 0.17)},${agua} ${W * (0.16 + i * 0.17)},${agua} ${W * (0.05 + i * 0.17)},${H} ${W * (0.0 + i * 0.17)},${H}`} fill="#ffd9a0" opacity={0.05 + 0.03 * Math.sin(f / 20 + i)} />
         ))}
-        <rect x={0} y={H * 0.7} width={W} height={H * 0.3} fill="#1a1030" />
+        <rect x={0} y={H * 0.7} width={W} height={H * 0.3} fill={P.agua[2]} />
         <path d={`M0 ${H * 0.7} Q${W * 0.3} ${H * 0.69} ${W * 0.6} ${H * 0.705} T${W} ${H * 0.7}`} stroke="#3a2a55" strokeWidth={6 * k} fill="none" />
         {/* bloque de agua apartada (momento 'agua') */}
         {sAgua > 0 && (

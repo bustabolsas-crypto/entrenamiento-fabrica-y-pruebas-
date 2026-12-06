@@ -387,3 +387,29 @@ export const reglasProducto = (g) => {
   return errores;
 };
 
+
+// ---- Variedad del lote (error real, 5 dic 2026): Claude escribió 11 guiones seguidos con el mismo estilo y la misma luz,
+// aunque la cuenta tiene 8 estilos. Todos los videos se veían iguales. En un lote de la misma cuenta:
+// dos seguidos no repiten estilo, y ningún "look" (estilo + lugar + luz) pasa de la mitad del lote.
+const luzDe = (g) => {
+  const p = (g.escenas || []).find((e) => e.props?.hora || e.props?.luz)?.props || {};
+  return p.luz || p.hora || 'atardecer';
+};
+export const lookDe = (g) => `${g.estilo || '-'} · ${g.lugar || '-'} · ${luzDe(g)}`;
+/** guiones: [{ archivo, guion }] en el orden del lote. Regresa [{ archivo, problema }] de los que rompen la variedad. */
+export const variedadLote = (guiones) => {
+  const malos = [];
+  const porCuenta = {};
+  for (const x of guiones) (porCuenta[x.guion.cuenta] ??= []).push(x);
+  for (const lista of Object.values(porCuenta)) {
+    const cuenta = {};
+    lista.forEach((x, i) => {
+      const prev = lista[i - 1]?.guion;
+      const look = lookDe(x.guion);
+      cuenta[look] = (cuenta[look] || 0) + 1;
+      if (prev && prev.estilo && prev.estilo === x.guion.estilo) malos.push({ archivo: x.archivo, problema: `mismo estilo ("${x.guion.estilo}") que el guion anterior de la cuenta: alterna los estilos de config/cuentas.json` });
+      else if (lista.length >= 3 && cuenta[look] > Math.ceil(lista.length / 2)) malos.push({ archivo: x.archivo, problema: `más de la mitad del lote se ve igual (${look}): cambia estilo, lugar o luz (día, noche, tormenta)` });
+    });
+  }
+  return malos;
+};

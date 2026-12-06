@@ -8,7 +8,8 @@
     "corte",
     "zoom",
     "corte",
-    "deslizar"
+    "deslizar",
+    "latigo"
   ],
   "camaras": [
     "empuje",
@@ -27,7 +28,8 @@
     "Portada",
     "Dato",
     "Lista",
-    "TextoCinetico"
+    "TextoCinetico",
+    "Objetos"
   ],
   "efectos": [
     "grano"

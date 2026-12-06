@@ -7,7 +7,8 @@
   "transiciones": [
     "corte",
     "desenfoque",
-    "corte"
+    "corte",
+    "iris"
   ],
   "camaras": [
     "fija"
@@ -22,7 +23,8 @@
     "MundoCorte",
     "EscenaPersonajes",
     "TextoCinetico",
-    "Dato"
+    "Dato",
+    "Objetos"
   ],
   "efectos": [
     "polvo",

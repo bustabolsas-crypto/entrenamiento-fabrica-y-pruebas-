@@ -7,7 +7,8 @@
   "transiciones": [
     "corte",
     "zoom",
-    "corte"
+    "corte",
+    "persiana"
   ],
   "camaras": [
     "empuje",
@@ -27,6 +28,7 @@
     "TextoCinetico",
     "Dato",
     "Lista",
-    "EscenaPersonajes"
+    "EscenaPersonajes",
+    "Objetos"
   ]
 }

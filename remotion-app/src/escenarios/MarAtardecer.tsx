@@ -28,7 +28,7 @@ const azar = (i: number) => {
   return x - Math.floor(x);
 };
 
-const PALETAS = {
+export const PALETAS = {
   atardecer: { cielo: ['#1b0f3a', '#5a2a6e', '#c0466b', '#f39a4a', '#ffd27a'], agua: ['#7a3a6e', '#4a2160', '#1c0f33'], sol: '#fff1b8', halo: '#ffb347' },
   noche: { cielo: ['#05060f', '#0d1330', '#1b2350', '#2d3366', '#3b3f75'], agua: ['#1a1f45', '#10142f', '#05060f'], sol: '#e8edff', halo: '#8fa2ff' },
   dia: { cielo: ['#3d7bd9', '#62a0e8', '#8cc2f2', '#bfe0f7', '#e6f4fb'], agua: ['#2f7bbf', '#1f5c95', '#123a63'], sol: '#fffbe6', halo: '#fff0a8' },

@@ -25,7 +25,9 @@
     "MascotaHabla",
     "Dato",
     "Lista",
-    "TextoCinetico"
+    "TextoCinetico",
+    "Objetos",
+    "Microbios"
   ],
   "efectos": [
     "polvo"

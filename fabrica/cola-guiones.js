@@ -22,7 +22,7 @@ import { cargarConfig } from './lib/cuentas.js';
 import { cargarIndice } from './lib/catalogo.js';
 import { validarGuion } from './lib/guion.js';
 import { subirArchivos, leerRama } from './lib/rama-git.js';
-import { revisarReglas, resumenFallas, reglasProducto } from './agencia/reglas.js';
+import { revisarReglas, resumenFallas, reglasProducto, variedadLote } from './agencia/reglas.js';
 import { prepararGuionNoticia, noticiasVigentes, guionVigente } from './noticias/cola.js';
 import { dirigir } from './agencia/director-auto.js';
 import { idCompu } from './agencia/compartir.js';
@@ -205,6 +205,7 @@ export const subirACola = (rutas, { probar = false } = {}) => {
   // se leen una sola vez por idioma, solo si hay guiones de noticias
   const cacheNoticias = {};
   const noticias = (idioma) => (cacheNoticias[idioma] ??= noticiasVigentes({ idioma }));
+  const aceptados = [];
   for (const archivo of juntarArchivos(rutas)) {
     let g;
     try { g = JSON.parse(fs.readFileSync(archivo, 'utf8')); } catch (e) { rechazados.push({ archivo, problemas: [`no es JSON válido: ${e.message}`] }); continue; }
@@ -212,7 +213,14 @@ export const subirACola = (rutas, { probar = false } = {}) => {
     if (!r.ok) { rechazados.push({ archivo, problemas: r.problemas }); continue; }
     const ruta = `${r.faltantes ? 'espera' : 'cola'}/${g.cuenta}/${fecha}-${g.cuenta}-${slug(g.titulo)}.json`;
     archivos[ruta] = JSON.stringify(r.guion, null, 2) + '\n';
+    aceptados.push({ archivo, ruta, guion: r.guion });
     log(`  ${r.faltantes ? '⏸' : '✓'} ${path.basename(archivo)} → ${ruta} (${r.puntaje}/100)${r.faltantes ? ` · falta: ${r.guion._espera.faltan.join(', ')}` : ''}`);
+  }
+  // variedad del lote: que no salgan todos iguales (mismo estilo/luz)
+  for (const m of variedadLote(aceptados)) {
+    const a = aceptados.find((x) => x.archivo === m.archivo);
+    if (a) delete archivos[a.ruta];
+    rechazados.push({ archivo: m.archivo, problemas: [m.problema] });
   }
   rechazados.forEach((x) => log(`  ✗ ${path.basename(x.archivo)}:\n     - ${x.problemas.join('\n     - ')}`));
   if (rechazados.length) anotarRechazos(rechazados);

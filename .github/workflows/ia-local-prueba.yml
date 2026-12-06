@@ -1,0 +1,27 @@
+name: Probar IA local (gratis)
+# Prueba si una IA con visión corre gratis en las máquinas de GitHub y cuánto tarda por cuadro.
+on:
+  workflow_dispatch:
+    inputs:
+      modelo: { description: "Modelo de Ollama", default: "qwen2.5vl:3b" }
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: contenido/pruebas-ia }
+      - name: Instalar Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          nproc; free -g
+      - name: Bajar modelo
+        run: time ollama pull "${{ inputs.modelo }}"
+      - name: Revisar cuadros
+        run: |
+          P='Eres un revisor estricto de videos de TikTok. Responde SOLO JSON: {"mitad_abajo_vacia":true/false,"texto_cortado":true/false,"numero_flotando_en_cielo":true/false,"oscuro":true/false,"que_se_ve":"frase corta","calificacion":1-10}'
+          for f in contenido/pruebas-ia/*.png; do
+            echo "== $f"
+            B=$(base64 -w0 "$f")
+            /usr/bin/time -f "tardó %e s" curl -s http://localhost:11434/api/generate -d "{\"model\":\"${{ inputs.modelo }}\",\"prompt\":$(jq -Rs . <<<"$P"),\"images\":[\"$B\"],\"stream\":false,\"format\":\"json\"}" | jq -r .response
+          done

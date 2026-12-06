@@ -14,12 +14,12 @@ type Props = {
   distancia?: string; // placa sobre la línea de vista, ej. "4.7 km"
   alturaTexto?: string; // placa junto al vigía, ej. "1.70 m"
   barco?: boolean;
-  tramo?: 'todo' | 'acerca' | 'casco' | 'velas';
+  tramo?: 'todo' | 'acerca' | 'detras' | 'casco' | 'velas';
   vista?: 'diagrama' | 'catalejo'; // 'catalejo' = primer plano de lo que ve el vigía (otra toma del mismo mundo)
   hora?: 'atardecer' | 'noche' | 'dia';
 };
 
-const TRAMOS = { todo: [0, 1], acerca: [0, 0.4], casco: [0.36, 0.62], velas: [0.6, 1] } as const;
+const TRAMOS = { todo: [0, 1], acerca: [0, 0.4], detras: [0.42, 0.68], casco: [0.36, 0.62], velas: [0.6, 1] } as const;
 
 export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observador = 'playa', distancia, alturaTexto, barco = true, tramo = 'todo', hora = 'atardecer', vista = 'diagrama' }) => {
   const grande = vista === 'catalejo';
@@ -32,14 +32,15 @@ export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observad
   const R = W * 1.4;
   const cx = W * 0.09, cy = suelo + R;
   const enCurva = (ang: number) => ({ x: cx + R * Math.sin(ang), y: cy - R * Math.cos(ang) });
-  const altura = (observador === 'alto' ? 250 : 130) * k;
+  const altura = (observador === 'alto' ? 250 : 190) * k;
   const ojo = { x: cx, y: suelo - altura };
   const angT = Math.acos(R / (R + altura));
   const tang = enCurva(angT);
 
   // avance del barco en todo su viaje (q de 0 a 1), según el tramo de esta escena
   const [q0, q1] = TRAMOS[tramo] ?? TRAMOS.todo;
-  const q = interpolate(f, [0, duracionFrames * 0.9], [q0, q1], { extrapolateRight: 'clamp' });
+  // empieza a moverse desde el primer cuadro (error real: la lupa enseñaba el barco entero mientras la voz decía "se esconde")
+  const q = interpolate(f, [0, duracionFrames * 0.85], [q0, q1], { extrapolateRight: 'clamp', easing: (t) => t * t * (3 - 2 * t) });
   const angB = interpolate(q, [0, 0.4, 1], [angT * 0.5, angT, angT * 1.15]);
   const b = enCurva(angB);
   const rotB = (angB * 180) / Math.PI * 0.4; // inclinado de verdad se ve como si se hundiera
@@ -107,7 +108,7 @@ export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observad
         {/* catalejo: lo que ve el vigía */}
         {barco && (
           <g>
-            {grande && <rect x={0} y={0} width={W} height={H} fill="#000" opacity={0.55} />}
+            {grande && <rect x={0} y={0} width={W} height={H} fill="#000" opacity={0.2} />}
             <line x1={ojo.x + 10 * k} y1={ojo.y - 10 * k} x2={tcx - tr * 0.75} y2={tcy + tr * 0.7} stroke="#e8c27a" strokeWidth={3 * k} strokeDasharray={`${10 * k} ${10 * k}`} opacity={0.6} />
             <circle cx={tcx} cy={tcy} r={tr + 22 * k} fill="#6b4a14" />
             <circle cx={tcx} cy={tcy} r={tr + 12 * k} fill="#c9a24e" />
@@ -127,7 +128,7 @@ export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observad
         )}
       </svg>
       {distancia && (
-        <Placa x={Math.min(Math.max(mitad.x, W * 0.25), W * 0.7)} y={mitad.y - 170 * k} k={k}>{distancia}</Placa>
+        <Placa x={Math.min(Math.max(mitad.x, W * 0.25), W * 0.7)} y={mitad.y - 200 * k} k={k}>{distancia}</Placa>
       )}
       {alturaTexto && (
         <Placa x={Math.max(cx + 40 * k, W * 0.2)} y={suelo + 60 * k} k={k}>{alturaTexto}</Placa>

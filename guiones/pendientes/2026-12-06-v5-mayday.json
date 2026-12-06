@@ -1,0 +1,120 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "kurzgesagt",
+  "titulo": "¿Por qué se grita \"Mayday\" en una emergencia?",
+  "protagonista": [
+    "barco",
+    "radio"
+  ],
+  "lugar": "mar",
+  "descripcionPost": "\"Mayday\" viene del francés \"m'aidez\" (ayúdenme). Lo propuso en 1923 Frederick Mockford, oficial de radio del aeropuerto de Croydon, en Londres. Se dice 3 veces para que no se confunda. Fuente: Smithsonian.",
+  "hashtags": [
+    "datoscuriosos",
+    "barcos",
+    "sabiasque",
+    "historia",
+    "mayday"
+  ],
+  "gancho": "¿Por qué en una emergencia gritan Mayday?",
+  "escenas": [
+    {
+      "pieza": "RadioBarco",
+      "narracion": "¿Por qué en una emergencia gritan *Mayday*?",
+      "props": {
+        "pantalla": "MAYDAY",
+        "veces": 1,
+        "emergencia": true
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "RadioBarco",
+      "narracion": "No tiene nada que ver con el mes de *mayo*.",
+      "props": {
+        "pantalla": "MAYO ✗",
+        "veces": 1
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 420,
+        "y": 960
+      }
+    },
+    {
+      "pieza": "RadioBarco",
+      "narracion": "Viene del francés *m'aidez*: ayúdenme.",
+      "props": {
+        "pantalla": "M'AIDEZ",
+        "veces": 1,
+        "banderas": [
+          "fr"
+        ]
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "RadioBarco",
+      "narracion": "Lo propuso en *1923* un oficial de radio de Londres.",
+      "props": {
+        "pantalla": "1923",
+        "veces": 1,
+        "placa": "Londres",
+        "banderas": [
+          "uk"
+        ]
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "RadioBarco",
+      "narracion": "Buscaba una palabra que entendieran *ingleses* y franceses.",
+      "props": {
+        "pantalla": "MAYDAY",
+        "veces": 1,
+        "banderas": [
+          "uk",
+          "fr"
+        ]
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 420,
+        "y": 960
+      }
+    },
+    {
+      "pieza": "RadioBarco",
+      "narracion": "Y se dice *3 veces* para que nadie la confunda.",
+      "props": {
+        "pantalla": "MAYDAY",
+        "veces": 3
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "RadioBarco",
+      "narracion": "Hoy la usan *barcos* y aviones en todo el mundo.",
+      "props": {
+        "pantalla": "MAYDAY",
+        "veces": 1,
+        "avion": true
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Sigue para más datos del *mar*.",
+      "props": {
+        "titulo": {
+          "texto": "Mayday: ayúdenme",
+          "claves": [
+            "ayúdenme"
+          ]
+        }
+      },
+      "camara": "alejar"
+    }
+  ]
+}

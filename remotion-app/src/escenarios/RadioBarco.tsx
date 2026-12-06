@@ -16,16 +16,17 @@ type Props = {
   hora?: 'atardecer' | 'noche';
   avion?: boolean;
   banderas?: ('uk' | 'fr' | 'mx' | 'us')[];
+  emergencia?: boolean; // tormenta en el ventanal, barco ladeado y alarma roja (para el gancho "en una emergencia")
 };
 const clamp = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 
-export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = 'MAYDAY', veces = 1, placa, hora = 'atardecer', avion = false, banderas = [] }) => {
+export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = 'MAYDAY', veces = 1, placa, hora = 'atardecer', avion = false, banderas = [], emergencia = false }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const k = W / 1080;
   const D = duracionFrames;
   const n = Math.max(1, Math.min(3, veces));
-  const inicios = Array.from({ length: n }, (_, i) => D * (0.12 + (i * 0.7) / n));
+  const inicios = Array.from({ length: n }, (_, i) => D * (0.02 + (i * 0.75) / n)); // el texto sale desde el inicio (error real: pantalla vacía)
   const dichas = inicios.filter((t) => f >= t).length;
   const ultimo = dichas > 0 ? inicios[dichas - 1] : 0;
   const pulso = dichas > 0 ? spring({ frame: f - ultimo, fps, config: { damping: 9 } }) : 0;
@@ -39,8 +40,27 @@ export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = '
       <div style={{ position: 'absolute', left: W * 0.04, top: venTop, width: W * 0.92, height: venBot - venTop, borderRadius: 26 * k, overflow: 'hidden',
         border: `${18 * k}px solid #c9ced6`, boxShadow: `0 0 0 ${6 * k}px #6b7584, inset 0 0 ${30 * k}px rgba(0,0,0,0.35)` }}>
         <div style={{ position: 'absolute', left: -W * 0.04, top: -venTop, width: W, height: H }}>
-          <MarAtardecer duracionFrames={D} hora={hora} horizonte={0.3} barco={{ desde: 0.7, hasta: 0.5, escala: 0.8 }} />
+          <MarAtardecer duracionFrames={D} hora={emergencia ? 'noche' : hora} horizonte={0.3} />
         </div>
+        {/* barco de vapor de acero (de la época del radio, 1923), no un galeón */}
+        <svg width={W} height={venBot - venTop} style={{ position: 'absolute', left: -W * 0.04, top: 0 }}>
+          <g transform={`translate(${W * 0.62} ${H * 0.3 - venTop + 6 * k}) rotate(${emergencia ? Math.sin(f / 9) * 14 : Math.sin(f / 30) * 2})`}>
+            <path d={`M${-150 * k} ${-30 * k} L${150 * k} ${-30 * k} L${120 * k} ${10 * k} L${-130 * k} ${10 * k} Z`} fill="#2b2f36" />
+            <rect x={-60 * k} y={-70 * k} width={110 * k} height={40 * k} fill="#e9edf2" />
+            <rect x={-10 * k} y={-120 * k} width={30 * k} height={50 * k} fill="#c0392b" />
+            <rect x={-10 * k} y={-128 * k} width={30 * k} height={10 * k} fill="#111" />
+          </g>
+          {emergencia && (
+            <>
+              <rect x={0} y={0} width={W} height={venBot - venTop} fill="#1a1f2b" opacity={0.45} />
+              {Array.from({ length: 50 }).map((_, i) => {
+                const x = ((i * 97) % 100) / 100 * W, t = ((f / 10 + (i * 37) % 100 / 100) % 1), y = t * (venBot - venTop);
+                return <line key={i} x1={x} y1={y} x2={x - 14 * k} y2={y + 40 * k} stroke="#cfe0ff" strokeWidth={3 * k} opacity={0.6} />;
+              })}
+              {Math.floor(f / 4) % 9 === 0 && <rect x={0} y={0} width={W} height={venBot - venTop} fill="#ffffff" opacity={0.5} />}
+            </>
+          )}
+        </svg>
         {avion && (
           <svg width={W} height={venBot - venTop} style={{ position: 'absolute', left: -W * 0.04, top: 0 }}>
             <line x1={avX + 120 * k} y1={150 * k} x2={W * 1.4} y2={150 * k} stroke="#ffffff" strokeWidth={8 * k} opacity={0.5} strokeLinecap="round" />
@@ -56,6 +76,7 @@ export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = '
         {/* parteluces del ventanal */}
         {[1, 2].map((i) => <div key={i} style={{ position: 'absolute', left: `${(i * 100) / 3}%`, top: 0, width: 14 * k, height: '100%', background: '#c9ced6', transform: 'translateX(-50%)' }} />)}
       </div>
+      {emergencia && <AbsoluteFill style={{ background: '#ff1e1e', opacity: 0.18 * (0.5 + 0.5 * Math.sin(f / 4)), pointerEvents: 'none', zIndex: 5 }} />}
       {/* consola del puente (abajo): luces y botones */}
       <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
         <rect x={0} y={H * 0.62} width={W} height={H * 0.38} fill="#1a2330" />
@@ -96,7 +117,7 @@ export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = '
         <div style={{ position: 'absolute', right: 40 * k, top: 200 * k, width: 200 * k, height: 100 * k, borderRadius: 12 * k,
           background: 'repeating-linear-gradient(90deg,#232b36 0 8px,#5d6776 8px 16px)' }} />
         {placa && (
-          <div style={{ position: 'absolute', left: '50%', bottom: -30 * k, transform: 'translateX(-50%)', padding: `${6 * k}px ${26 * k}px`, borderRadius: 12 * k,
+          <div style={{ position: 'absolute', left: '50%', top: -74 * k, transform: 'translateX(-50%)', padding: `${6 * k}px ${26 * k}px`, borderRadius: 12 * k,
             background: 'linear-gradient(180deg,#f6d58a,#a97a2c)', border: `${4 * k}px solid #6b4a14`, fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 900, fontSize: 52 * k, color: '#3a2406' }}>
             {placa}
           </div>

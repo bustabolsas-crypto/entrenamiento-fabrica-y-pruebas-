@@ -216,8 +216,8 @@ export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte 
         return (
           <>
             <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
-              <path d={`M${lx - 340 * k} ${hy + 2} Q${lx} ${hy - 150 * k * bulto} ${lx + 340 * k} ${hy + 2} Z`} fill={P.agua[0]} />
-              <path d={`M${lx - 340 * k} ${hy + 2} Q${lx} ${hy - 150 * k * bulto} ${lx + 340 * k} ${hy + 2}`} fill="none" stroke={P.sol} strokeWidth={4 * k} opacity={0.8} />
+              <path d={`M${lx - 340 * k} ${hy + 2} Q${lx} ${hy - 230 * k * bulto} ${lx + 340 * k} ${hy + 2} Z`} fill={P.agua[0]} />
+              <path d={`M${lx - 340 * k} ${hy + 2} Q${lx} ${hy - 230 * k * bulto} ${lx + 340 * k} ${hy + 2}`} fill="none" stroke={P.sol} strokeWidth={4 * k} opacity={0.8} />
               <line x1={lx} y1={ly + 10 * k} x2={lx} y2={my} stroke="#e8edff" strokeWidth={4 * k} strokeDasharray={`${14 * k} ${12 * k}`} opacity={0.8} />
               {[0, 1, 2].map((i) => {
                 const t = ((f / 45 + i / 3) % 1);
@@ -236,7 +236,7 @@ export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte 
         );
       })()}
       {/* sin la Luna la noche se pone más oscura (se VE la diferencia) */}
-      {luna === 'se-va' && <AbsoluteFill style={{ background: '#000008', opacity: (1 - opLuna) * 0.55 }} />}
+      {luna === 'se-va' && <AbsoluteFill style={{ background: '#000008', opacity: (1 - opLuna) * 0.3 }} />} {/* nunca a negro (error real: el gancho de la Luna se quedaba casi negro) */}
       {/* título que brilla en el cielo: palabras una por una, las claves en dorado */}
       {titulo?.texto && (
         <div style={{ position: 'absolute', left: W * 0.08, right: W * 0.08, top: (titulo.y ?? 0.2) * H, textAlign: 'center', fontFamily: 'Inter, system-ui, sans-serif',

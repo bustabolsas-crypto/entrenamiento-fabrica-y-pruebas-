@@ -69,11 +69,11 @@ export const MuelleMarea: React.FC<Props> = ({ duracionFrames = 120, hora = 'noc
         </g>
         {/* cangrejos que caminan de lado sobre las tablas del muelle */}
         {animales && [0, 1, 2].map((i) => {
-          const x = W * [0.49, 0.76, 0.87][i] + Math.sin(f / (18 + i * 5) + i * 2) * 30 * k;
+          const x = W * [0.36, 0.8, 0.9][i] + Math.sin(f / (18 + i * 5) + i * 2) * 20 * k;
           const y = base - H * 0.15;
           const paso = Math.sin(f / 3 + i) * 5 * k;
           return (
-            <g key={`c${i}`} transform={`translate(${x} ${y})`}>
+            <g key={`c${i}`} transform={`translate(${x} ${y}) scale(1.8)`}>
               {[-1, 1].map((l) => [0, 1, 2].map((p) => (
                 <line key={`${l}${p}`} x1={l * 14 * k} y1={-10 * k} x2={l * (30 + p * 6) * k} y2={(p % 2 ? paso : -paso) - 2 * k} stroke="#e0533a" strokeWidth={4 * k} />
               )))}
@@ -92,7 +92,7 @@ export const MuelleMarea: React.FC<Props> = ({ duracionFrames = 120, hora = 'noc
           const x = x0 + u * 160 * k, y = nivel - Math.sin(u * Math.PI) * 170 * k;
           const ang = Math.cos(u * Math.PI) * -40;
           return (
-            <g key={`p${i}`} transform={`translate(${x} ${y}) rotate(${-ang})`}>
+            <g key={`p${i}`} transform={`translate(${x} ${y}) rotate(${-ang}) scale(1.8)`}>
               <ellipse cx={0} cy={0} rx={34 * k} ry={13 * k} fill="#cfd8ff" />
               <polygon points={`${-30 * k},0 ${-54 * k},${-16 * k} ${-54 * k},${16 * k}`} fill="#cfd8ff" />
               <circle cx={20 * k} cy={-3 * k} r={3 * k} fill="#10142f" />

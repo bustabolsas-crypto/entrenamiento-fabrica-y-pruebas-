@@ -1,0 +1,112 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "kurzgesagt",
+  "titulo": "¿Qué pasaría si la Luna desapareciera?",
+  "protagonista": [
+    "luna",
+    "mar",
+    "mareas"
+  ],
+  "lugar": "mar-noche",
+  "descripcionPost": "La Luna, a 384,000 km, jala el mar y causa la mayor parte de las mareas. Sin ella, las mareas serían de un tercio y las noches mucho más oscuras. Además se aleja 3.8 cm cada año. Fuente: NASA.",
+  "hashtags": [
+    "datoscuriosos",
+    "luna",
+    "sabiasque",
+    "ciencia",
+    "mar"
+  ],
+  "gancho": "¿Qué le pasaría al mar si la Luna desapareciera?",
+  "escenas": [
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "¿Qué le pasaría al *mar* si la Luna desapareciera?",
+      "props": {
+        "hora": "noche",
+        "luna": true,
+        "jalon": {}
+      },
+      "camara": "empuje"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "La Luna está a *384,000* kilómetros, pero jala el mar.",
+      "props": {
+        "hora": "noche",
+        "luna": true,
+        "jalon": {
+          "texto": "384,000 km"
+        }
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "MuelleMarea",
+      "narracion": "Ese jalón sube y baja el agua: son las *mareas*.",
+      "props": {
+        "hora": "noche",
+        "luna": true,
+        "marea": "normal"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Ahora imagina que *desaparece*: las noches serían mucho más oscuras.",
+      "props": {
+        "hora": "noche",
+        "luna": "se-va"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "MuelleMarea",
+      "narracion": "Las mareas serían de un *tercio*: casi no se moverían.",
+      "props": {
+        "hora": "noche",
+        "luna": false,
+        "marea": "tercio"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "MuelleMarea",
+      "narracion": "Y muchos animales que se guían con su *luz* y sus mareas se perderían.",
+      "props": {
+        "hora": "noche",
+        "luna": false,
+        "marea": "tercio",
+        "animales": true
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Y ojo: hoy se aleja *3.8 centímetros* cada año.",
+      "props": {
+        "hora": "noche",
+        "luna": true,
+        "jalon": {
+          "texto": "+3.8 cm al año",
+          "aleja": true
+        }
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Sigue para más datos del *mar*.",
+      "props": {
+        "hora": "noche",
+        "luna": false,
+        "titulo": {
+          "texto": "El mar sin Luna",
+          "claves": [
+            "Luna"
+          ]
+        }
+      },
+      "camara": "alejar"
+    }
+  ]
+}

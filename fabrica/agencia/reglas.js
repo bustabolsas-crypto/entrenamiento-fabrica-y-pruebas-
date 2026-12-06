@@ -215,6 +215,12 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
     for (const r of rotas.slice(0, 4)) falla('lugar-roto', T(`La escena se sale del mundo del video (${r.l === 'liso' ? 'fondo liso de solo texto' : r.l} en vez de "${guion.lugar}"). Cuéntalo dentro del mismo lugar: otra toma, un objeto o un número dentro de la escena.`, `The scene leaves the video's world (${r.l === 'liso' ? 'plain text background' : r.l} instead of "${guion.lugar}"). Tell it inside the same place: another shot, an object or a number inside the scene.`), r.i + 1, rotas.length > 1);
   }
 
+  // 4e-sinlugar. Video que explica algo SIN "lugar" (error real, lote 5 del 6 dic: 9 de 10 guiones sin mundo, cada escena con
+  // otro fondo y otra plantilla; calificaciones de 2 a 5). Lo que explica pasa en UN mundo (ver CLAUDE.md, video de los nudos).
+  if (!guion.lugar && /^¿?\s*(por qu[eé]|c[oó]mo|qu[eé] pasar[ií]a|qu[eé] tan)/i.test(guion.titulo || '')) {
+    falla('sin-lugar', T('El video explica algo pero no tiene "lugar": cada escena sale en otro fondo y se ve como plantillas sueltas. Pon "lugar" y cuenta todo dentro de ese mundo (otras tomas del mismo lugar, objetos y números dentro de la escena).', 'The video explains something but has no "lugar": every scene looks like a loose template. Set "lugar" and tell everything inside that world.'), 1, true);
+  }
+
   // 4e-mec. Explica "por qué / cómo / qué pasaría" con puro paisaje (error real, lote del 5 dic: 5 videos del mar con el mismo
   // barco 30 s, aprobados por reglas y vacíos de verdad): mínimo 2 escenas que ENSEÑEN el mecanismo (no el escenario base).
   if (guion.lugar && /^¿?\s*(por qu[eé]|c[oó]mo|qu[eé] pasar[ií]a)/i.test(guion.titulo || '')) {

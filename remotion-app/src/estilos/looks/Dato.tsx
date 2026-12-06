@@ -8,8 +8,11 @@ export const Dato = ({ numero, prefijo = '', sufijo = '', texto, decimales = 0, 
   const frame = useCurrentFrame();
   const P = paleta(look);
   const a = useEntra(0, 160, 11);
-  const p = interpolate(frame, [4, 36], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
-  const valor = `${prefijo}${(numero * p).toLocaleString('es-MX', { minimumFractionDigits: decimales, maximumFractionDigits: decimales })}${sufijo}`;
+  // cuenta rápido (0.5 s) para que ningún cuadro enseñe un número falso; los años no cuentan ni llevan coma (error real lote 5)
+  const esAnio = Number.isInteger(numero) && numero >= 1000 && numero <= 2100 && !prefijo && !sufijo;
+  const p = esAnio ? 1 : interpolate(frame, [2, 16], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+  const fmt = (n: number) => (esAnio ? String(n) : n.toLocaleString('es-MX', { minimumFractionDigits: decimales, maximumFractionDigits: decimales }));
+  const valor = `${prefijo}${fmt(numero * p)}${sufijo}`;
   // el tamaño sale del número final (no cambia mientras cuenta) y siempre cabe a lo ancho (error real: 1,000,000,000 se salía)
   const largo = `${prefijo}${numero.toLocaleString('es-MX', { minimumFractionDigits: decimales, maximumFractionDigits: decimales })}${sufijo}`.length;
   const tam = Math.min(230, Math.floor(840 / (largo * 0.6)));

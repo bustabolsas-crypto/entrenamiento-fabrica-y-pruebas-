@@ -1,11 +1,13 @@
 // Los 3 jueces (Claude, Gemini, local) sobre los mismos videos: guardar, comparar y aprender.
 // - contenido/calidad/jueces.jsonl: una línea por (video, juez) con respuestas y calificación.
 // - contenido/calidad/instrucciones-<juez>.md: lo que cada juez IA aprendió al compararse (se le agrega a su prompt).
-// Uso: node fabrica/calidad/jueces.js comparar      → tabla y en qué preguntas difieren
+// Uso: npm run calidad -- comparar | entrenar | bajar | agregar <archivo.jsonl>
+//      node fabrica/calidad/jueces.js comparar      → tabla y en qué preguntas difieren
 //      node fabrica/calidad/jueces.js agregar <archivo.jsonl>  → suma resultados (del workflow o de Claude)
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { execFileSync } from 'child_process';
 import { PREGUNTAS } from './preguntas.js';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -57,6 +59,28 @@ export const comparar = (filas = leer()) => {
   return { tabla, difPreguntas, errorMedio: { gemini: error('gemini'), local: error('local') } };
 };
 
+/** Trae las calificaciones automáticas que la fábrica dejó en los resumen-*.json de la bandeja (necesita gh). */
+export const bajarDeLaBandeja = (repo = process.env.PRIVADO || 'bustabolsas-crypto/proyectos-video-v2') => {
+  const yaEstan = new Set(leer().map((f) => `${clave(f.video)}|${f.juez}`));
+  const lista = JSON.parse(execFileSync('gh', ['api', `repos/${repo}/releases/tags/bandeja`, '--paginate', '--jq', '[.assets[] | select(.name|startswith("resumen-")) | {id, name}]']).toString().replace(/\]\s*\[/g, ','));
+  const nuevas = [];
+  for (const a of lista) {
+    let resumen;
+    try { resumen = JSON.parse(execFileSync('gh', ['api', '-H', 'Accept: application/octet-stream', `repos/${repo}/releases/assets/${a.id}`]).toString()); } catch { continue; }
+    for (const r of [].concat(resumen)) {
+      if (!r?.calidad) continue;
+      const video = path.basename(r.salida ?? r.guion ?? '');
+      for (const [juez, j] of Object.entries(r.calidad.jueces ?? {})) {
+        if (j?.calificacion == null || yaEstan.has(`${clave(video)}|${juez}`)) continue;
+        nuevas.push({ video, juez, ...j });
+        yaEstan.add(`${clave(video)}|${juez}`);
+      }
+    }
+  }
+  if (nuevas.length) agregar(nuevas);
+  return nuevas.length;
+};
+
 /** Aprende a calificar como Claude a partir de las medidas del Medidor (regresión con freno, sin IA). */
 export const entrenarLocal = async (filas = leer()) => {
   const { RASGOS } = await import('./medidor.js');
@@ -89,7 +113,10 @@ export const entrenarLocal = async (filas = leer()) => {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [cmd, arch] = process.argv.slice(2);
-  if (cmd === 'entrenar') {
+  if (cmd === 'bajar') {
+    const n = bajarDeLaBandeja();
+    console.log(`${n} calificación(es) nuevas de la bandeja agregadas.`);
+  } else if (cmd === 'entrenar') {
     const r = await entrenarLocal();
     console.log(`Modelo local entrenado con ${r.n} videos · error medio contra Claude: ${r.error}`);
   } else if (cmd === 'agregar') {

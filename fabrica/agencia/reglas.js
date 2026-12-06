@@ -253,6 +253,15 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
     }
   }
 
+  // 4e-cuatro. Toma de más de 3 s (referencias del 6 dic: toma cada 2-2.5 s). Una escena larga se parte en "tomas"
+  // (cortes o cambios de encuadre dentro de la escena). Leve por ahora; grave con REGLA_TOMA_3S=grave.
+  {
+    const MAX = 3.3; // s
+    const largas = escenas.map((e, i) => ({ i, seg: palabras(e.narracion || '').length / PALABRAS_POR_SEGUNDO, n: 1 + (Array.isArray(e.tomas) ? e.tomas.length : 0) }))
+      .filter((x) => x.seg / x.n > MAX);
+    if (largas.length) falla('toma-larga', T(`${largas.length} escena(s) con una sola toma de más de 3 s (escenas ${largas.map((x) => x.i + 1).join(', ')}). Parte la narración o agrega "tomas" (cortes dentro de la escena en la palabra clave).`, `${largas.length} scene(s) hold one shot for more than 3 s (scenes ${largas.map((x) => x.i + 1).join(', ')}). Split the narration or add "tomas" (cuts on the key word).`), largas[0].i + 1, process.env.REGLA_TOMA_3S === 'grave');
+  }
+
   // 4e-ter. Números flotando en el mar vacío (error real, nudos v1): en un mundo, los números van dentro de objetos
   escenas.forEach((e, i) => {
     if (guion.lugar && e.pieza === 'MarAtardecer' && (e.props?.etiquetas || []).length) falla('numero-flotando', T('Números flotando sobre el mar: ponlos dentro de un objeto (banderín, placa de PopaBarco, marca en la cuerda, reloj).', 'Numbers floating over the sea: put them inside an object (pennant, PopaBarco plaque, rope mark, clock).'), i + 1, false);

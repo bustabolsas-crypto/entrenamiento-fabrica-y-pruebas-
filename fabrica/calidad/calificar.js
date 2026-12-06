@@ -1,0 +1,47 @@
+// Califica un video terminado con los jueces automáticos (Medidor gratis + Gemini si hay clave)
+// y regresa una guía corta de errores. La fábrica lo llama después de cada render (fabrica.js)
+// y el resultado viaja en resumen-render.json → bandeja → historial (npm run calidad -- bajar).
+// Apagar Gemini: CALIDAD_GEMINI=0. Apagar todo: CALIDAD=0.
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { medir } from './medidor.js';
+import { PREGUNTAS } from './preguntas.js';
+
+const MALAS = Object.fromEntries(PREGUNTAS.map((p) => [p.id, p]));
+
+/** Lista de errores legible a partir de las respuestas de los jueces. */
+const guiaDeErrores = (jueces) => {
+  const errores = new Map();
+  for (const [juez, r] of Object.entries(jueces)) {
+    for (const [id, v] of Object.entries(r?.respuestas ?? {})) {
+      const p = MALAS[id];
+      if (p && v === p.mala) errores.set(id, [...(errores.get(id) ?? []), juez]);
+    }
+  }
+  return [...errores.entries()].map(([id, quien]) => `${id} (${quien.join('+')})`);
+};
+
+export const calificar = async (video, { gemini = process.env.CALIDAD_GEMINI !== '0' && !!process.env.GEMINI_API_KEY } = {}) => {
+  const jueces = {};
+  try {
+    const m = medir(video);
+    jueces.local = { calificacion: m.calificacion, respuestas: m.respuestas, medidas: m.medidas, problemas: m.problemas };
+  } catch (e) { jueces.local = { error: String(e.message).slice(0, 160) }; }
+  if (gemini) {
+    try {
+      const { juzgarConGemini } = await import('./juez-gemini.js');
+      const g = await juzgarConGemini(video);
+      jueces.gemini = { calificacion: g.calificacion, respuestas: g.respuestas, problemas: g.problemas, lo_mejor: g.lo_mejor, tokens: g.tokens };
+    } catch (e) { jueces.gemini = { error: String(e.message).slice(0, 160) }; }
+  }
+  const notas = Object.values(jueces).map((j) => j.calificacion).filter((n) => typeof n === 'number');
+  return {
+    calificacion: notas.length ? +Math.min(...notas).toFixed(1) : null, // la más baja manda: así no se cuela nada malo
+    errores: guiaDeErrores(jueces),
+    jueces,
+  };
+};
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  for (const v of process.argv.slice(2).filter((a) => a.endsWith('.mp4'))) console.log(JSON.stringify({ video: path.basename(v), ...(await calificar(v)) }, null, 1));
+}

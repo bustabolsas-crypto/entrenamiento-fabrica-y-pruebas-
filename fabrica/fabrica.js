@@ -95,7 +95,15 @@ const main = async () => {
       if (r.estado === 'listo') {
         mover(archivo, RUTAS.guiones.completados);
         resumen.listos.push(r.salida);
-        detalle.push({ guion: path.basename(archivo), estado: 'listo', salida: path.relative(RUTAS.raiz, r.salida) });
+        // Los jueces automáticos califican el video terminado (Medidor gratis + Gemini): ver CALIDAD-AUTOMATICA.md
+        let calidad = null;
+        if (process.env.CALIDAD !== '0') {
+          try {
+            calidad = await (await import('./calidad/calificar.js')).calificar(r.salida);
+            log(`  ⭐ calidad ${calidad.calificacion ?? '?'}/10 (local ${calidad.jueces.local?.calificacion ?? '-'} · gemini ${calidad.jueces.gemini?.calificacion ?? '-'})${calidad.errores.length ? ' · ' + calidad.errores.join(', ') : ''}`);
+          } catch (e) { log(`  Aviso: no se pudo calificar (${String(e.message).slice(0, 100)})`); }
+        }
+        detalle.push({ guion: path.basename(archivo), estado: 'listo', salida: path.relative(RUTAS.raiz, r.salida), ...(calidad ? { calidad } : {}) });
       } else if (r.estado === 'en-espera') {
         // si venía de la cola de Claude, regresa a espera/ en la rama para que Claude haga lo que falta (todo junto)
         try { const g = JSON.parse(fs.readFileSync(archivo, 'utf8')); if (g._cola) (await import('./cola-guiones.js')).mandarAEspera(archivo, r.faltantes); } catch { /* sin internet: queda local */ }

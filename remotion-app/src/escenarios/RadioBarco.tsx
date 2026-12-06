@@ -16,11 +16,12 @@ type Props = {
   hora?: 'atardecer' | 'noche';
   avion?: boolean;
   banderas?: ('uk' | 'fr' | 'mx' | 'us')[];
+  operador?: boolean; // un radiotelegrafista de uniforme con audífonos, sentado frente al radio ("un oficial de radio")
   emergencia?: boolean; // tormenta en el ventanal, barco ladeado y alarma roja (para el gancho "en una emergencia")
 };
 const clamp = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 
-export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = 'MAYDAY', veces = 1, placa, hora = 'atardecer', avion = false, banderas = [], emergencia = false }) => {
+export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = 'MAYDAY', veces = 1, placa, hora = 'atardecer', avion = false, banderas = [], emergencia = false, operador = false }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const k = W / 1080;
@@ -64,7 +65,7 @@ export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = '
         {avion && (
           <svg width={W} height={venBot - venTop} style={{ position: 'absolute', left: -W * 0.04, top: 0 }}>
             <line x1={avX + 120 * k} y1={150 * k} x2={W * 1.4} y2={150 * k} stroke="#ffffff" strokeWidth={8 * k} opacity={0.5} strokeLinecap="round" />
-            <g transform={`translate(${avX} ${150 * k})`}>
+            <g transform={`translate(${avX} ${190 * k}) scale(1.9)`}>
               <ellipse cx={0} cy={0} rx={110 * k} ry={16 * k} fill="#f2f4f7" />
               <path d={`M${-10 * k} 0 L${40 * k} ${-70 * k} L${60 * k} ${-70 * k} L${40 * k} 0 Z`} fill="#d5dae2" />
               <path d={`M${-10 * k} 0 L${40 * k} ${60 * k} L${60 * k} ${60 * k} L${40 * k} 0 Z`} fill="#c2c8d2" />
@@ -123,8 +124,28 @@ export const RadioBarco: React.FC<Props> = ({ duracionFrames = 120, pantalla = '
           </div>
         )}
       </div>
+      {operador && (
+        <svg width={W} height={H} style={{ position: 'absolute', inset: 0, zIndex: 4 }}>
+          {/* radiotelegrafista de espaldas a la cámara, a la derecha del radio: gorra, audífonos, uniforme y la boca que se mueve al hablar */}
+          <g transform={`translate(${W * 0.8} ${H * 0.6})`}>
+            <rect x={-150 * k} y={60 * k} width={300 * k} height={420 * k} rx={90 * k} fill="#1f2f5a" />
+            {[0, 1, 2].map((i) => <circle key={i} cx={0} cy={(130 + i * 70) * k} r={10 * k} fill="#e8c27a" />)}
+            <rect x={-40 * k} y={20 * k} width={80 * k} height={60 * k} fill="#e0a77a" />
+            <circle cx={0} cy={-40 * k} r={95 * k} fill="#e0a77a" />
+            <path d={`M${-100 * k} ${-60 * k} Q0 ${-200 * k} ${100 * k} ${-60 * k} L${120 * k} ${-50 * k} L${-120 * k} ${-50 * k} Z`} fill="#1f2f5a" />
+            <rect x={-60 * k} y={-110 * k} width={120 * k} height={20 * k} fill="#e8c27a" />
+            <path d={`M${-98 * k} ${-40 * k} Q0 ${-180 * k} ${98 * k} ${-40 * k}`} stroke="#222" strokeWidth={16 * k} fill="none" />
+            <rect x={-122 * k} y={-70 * k} width={44 * k} height={70 * k} rx={14 * k} fill="#333" />
+            <rect x={78 * k} y={-70 * k} width={44 * k} height={70 * k} rx={14 * k} fill="#333" />
+            <circle cx={-30 * k} cy={-50 * k} r={10 * k} fill="#222" />
+            <ellipse cx={-55 * k} cy={10 * k} rx={22 * k} ry={(6 + 10 * pulso) * k} fill="#7a2e22" />
+            <line x1={-120 * k} y1={160 * k} x2={-330 * k} y2={60 * k} stroke="#1f2f5a" strokeWidth={50 * k} strokeLinecap="round" />
+            <circle cx={-340 * k} cy={55 * k} r={30 * k} fill="#e0a77a" />
+          </g>
+        </svg>
+      )}
       {/* mano del marinero con el micrófono (se acerca al hablar) */}
-      <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
+      <svg width={W} height={H} style={{ position: 'absolute', inset: 0, display: operador ? 'none' : undefined }}>
         <g transform={`translate(${W * 0.8} ${H * 0.58 - 20 * k * pulso})`}>
           <path d={`M${40 * k} ${-10 * k} L${320 * k} ${60 * k} L${300 * k} ${170 * k} L${-20 * k} ${70 * k} Z`} fill="#2a3f7a" />
           <ellipse cx={0} cy={20 * k} rx={70 * k} ry={58 * k} fill="#e0a77a" />

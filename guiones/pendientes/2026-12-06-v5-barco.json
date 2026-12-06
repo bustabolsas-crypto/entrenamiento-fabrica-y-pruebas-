@@ -1,0 +1,113 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "kurzgesagt",
+  "titulo": "¿Por qué flota un barco de acero?",
+  "protagonista": [
+    "barco"
+  ],
+  "lugar": "mar",
+  "descripcionPost": "Un barco flota si empuja agua que pesa lo mismo que él: el principio de Arquímedes. Por dentro casi todo es aire, así que pesa menos que el agua que desplaza. El acero es casi 8 veces más pesado que el agua. Fuente: NOAA.",
+  "hashtags": [
+    "datoscuriosos",
+    "barcos",
+    "sabiasque",
+    "ciencia",
+    "fisica"
+  ],
+  "gancho": "¿Cómo flota un barco de miles de toneladas de acero?",
+  "escenas": [
+    {
+      "pieza": "BarcoCorte",
+      "narracion": "¿Cómo flota un barco de *acero* si un clavo se hunde?",
+      "props": {
+        "momento": "clavo"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "BarcoCorte",
+      "narracion": "El acero pesa casi *8 veces* más que el agua.",
+      "props": {
+        "momento": "pesa",
+        "texto": "7.8 kg por litro"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "BarcoCorte",
+      "narracion": "El secreto es la *forma*: por dentro casi todo es aire.",
+      "props": {
+        "momento": "hueco"
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 600,
+        "y": 900
+      }
+    },
+    {
+      "pieza": "BarcoCorte",
+      "narracion": "Al entrar al mar, *aparta* un montón de agua.",
+      "props": {
+        "momento": "agua",
+        "texto": "agua apartada"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "BarcoCorte",
+      "narracion": "Y el agua lo *empuja* de regreso hacia arriba.",
+      "props": {
+        "momento": "empuje"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "BarcoCorte",
+      "narracion": "Flota si aparta agua que pesa *lo mismo* que él.",
+      "props": {
+        "momento": "agua",
+        "texto": "= peso del barco"
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 450,
+        "y": 1000
+      }
+    },
+    {
+      "pieza": "BarcoCorte",
+      "narracion": "Lo descubrió *Arquímedes*, un griego, en el año 250 antes de Cristo.",
+      "props": {
+        "momento": "empuje",
+        "texto": "250 a.C."
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "BarcoCorte",
+      "narracion": "Por eso flotan barcos de *cientos de miles* de toneladas.",
+      "props": {
+        "momento": "agua",
+        "carga": true,
+        "texto": "200,000 t"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Sigue para más datos del *mar*.",
+      "props": {
+        "titulo": {
+          "texto": "Hueco, por eso flota",
+          "claves": [
+            "flota"
+          ]
+        }
+      },
+      "camara": "alejar"
+    }
+  ]
+}

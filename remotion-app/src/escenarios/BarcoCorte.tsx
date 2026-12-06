@@ -14,7 +14,7 @@ import { useT } from '../idioma';
 type Props = {
   duracionFrames?: number;
   cuenta?: string;
-  momento?: 'clavo' | 'hueco' | 'empuje' | 'agua';
+  momento?: 'clavo' | 'hueco' | 'empuje' | 'agua' | 'pesa'; // pesa: balanza en el muelle, 1 litro de acero contra 8 de agua
   texto?: string;
   carga?: boolean;
   hora?: 'atardecer' | 'noche' | 'dia';
@@ -63,7 +63,7 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
           <path d={casco} transform={`translate(${-W * 0.22 * sAgua} 0)`} fill="#7fc4ff" opacity={0.28 * sAgua} stroke="#bfe3ff" strokeWidth={4 * k} strokeDasharray={`${14 * k} ${10 * k}`} />
         )}
         {/* el barco de acero: casco cortado, fondo rojo, remaches, puente y chimenea */}
-        <g transform={`translate(0 ${meceo})`}>
+        <g transform={`translate(0 ${momento === 'pesa' ? H : meceo})`}>
           {carga && [0, 1, 2].map((fila) => [0, 1, 2, 3, 4].map((c) => (
             <rect key={`${fila}-${c}`} x={cx - 250 * k + c * 66 * k} y={agua - 70 * k - (fila + 1) * 46 * k} width={62 * k} height={42 * k} rx={3 * k}
               fill={['#c0392b', '#2e86c1', '#d68910', '#1e8449', '#7d3c98'][(c + fila * 2) % 5]} stroke="#1c2330" strokeWidth={2 * k} />
@@ -103,6 +103,33 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
           );
         })}
         {/* clavo de acero que se hunde */}
+        {momento === 'pesa' && (() => {
+          // balanza: un cubo de acero (1 L) pesa como casi 8 cubos de agua
+          const bx = W * 0.5, by = agua - 300 * k, inc = interpolate(spring({ frame: f - D * 0.1, fps, config: { damping: 10 } }), [0, 1], [14, 0]);
+          const n = Math.min(8, Math.floor(interpolate(f, [D * 0.15, D * 0.7], [0, 8.99], clamp)));
+          const brazo = 200 * k, ang = (inc * Math.PI) / 180;
+          const ly = by + Math.sin(ang) * brazo, ry = by - Math.sin(ang) * brazo;
+          return (
+            <g transform={`translate(${bx} ${agua}) scale(1.5) translate(${-bx} ${-agua})`}>
+              <rect x={bx - 10 * k} y={by} width={20 * k} height={300 * k} fill="#5a4630" />
+              <rect x={bx - 90 * k} y={by + 290 * k} width={180 * k} height={24 * k} rx={6 * k} fill="#3a2d1e" />
+              <line x1={bx - brazo} y1={ly} x2={bx + brazo} y2={ry} stroke="#c9a24e" strokeWidth={12 * k} strokeLinecap="round" />
+              <circle cx={bx} cy={by} r={18 * k} fill="#c9a24e" />
+              {[[-1, ly], [1, ry]].map(([sg, y], i) => (
+                <g key={i}>
+                  <line x1={bx + sg * brazo} y1={y} x2={bx + sg * brazo - 70 * k} y2={y + 110 * k} stroke="#8d7a55" strokeWidth={3 * k} />
+                  <line x1={bx + sg * brazo} y1={y} x2={bx + sg * brazo + 70 * k} y2={y + 110 * k} stroke="#8d7a55" strokeWidth={3 * k} />
+                  <rect x={bx + sg * brazo - 90 * k} y={y + 108 * k} width={180 * k} height={14 * k} rx={7 * k} fill="#8d7a55" />
+                </g>
+              ))}
+              <rect x={bx - brazo - 50 * k} y={ly + 8 * k} width={100 * k} height={100 * k} rx={6 * k} fill="#8b95a5" stroke="#3c4452" strokeWidth={5 * k} />
+              <text x={bx - brazo} y={ly + 70 * k} textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight={900} fontSize={30 * k} fill="#1c2330">acero</text>
+              {Array.from({ length: n }).map((_, i) => (
+                <rect key={i} x={bx + brazo - 84 * k + (i % 4) * 42 * k} y={ry + 70 * k - Math.floor(i / 4) * 42 * k} width={38 * k} height={38 * k} rx={5 * k} fill="#4aa3df" stroke="#1d4f8a" strokeWidth={3 * k} />
+              ))}
+            </g>
+          );
+        })()}
         {momento === 'clavo' && (
           <g transform={`translate(${W * 0.2} ${clavoY}) rotate(${interpolate(f, [D * 0.1, D * 0.75], [10, 70], clamp)}) scale(2)`}>
             <rect x={-8 * k} y={-70 * k} width={16 * k} height={140 * k} fill="#9aa3b2" stroke="#4a5160" strokeWidth={3 * k} />
@@ -118,7 +145,7 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
       {/* placa de latón (dentro de un objeto: el casco o el bloque de agua) */}
       {texto && (
         <div style={{ position: 'absolute', left: momento === 'agua' ? cx - W * 0.22 * sAgua : momento === 'clavo' ? W * 0.2 : cx,
-          top: momento === 'clavo' ? Math.min(clavoY - 200 * k, H * 0.66) : momento === 'agua' ? agua + calado + 90 * k : agua + calado * 0.62, transform: 'translate(-50%,-50%)', padding: `${8 * k}px ${26 * k}px`,
+          top: momento === 'pesa' ? H * 0.12 : momento === 'clavo' ? Math.min(clavoY - 200 * k, H * 0.66) : momento === 'agua' ? agua + calado + 90 * k : agua + calado * 0.62, transform: 'translate(-50%,-50%)', padding: `${8 * k}px ${26 * k}px`,
           borderRadius: 14 * k, background: 'linear-gradient(180deg,#f6d58a,#a97a2c)', border: `${4 * k}px solid #6b4a14`, opacity: momento === 'agua' ? sAgua : 1,
           fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 900, color: '#3a2406', fontSize: 50 * k, whiteSpace: 'nowrap' }}>
           {texto}

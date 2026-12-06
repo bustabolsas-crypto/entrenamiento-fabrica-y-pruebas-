@@ -26,6 +26,7 @@ import { construirIndice } from './lib/catalogo.js';
 import { validarGuion, registrarFaltantes, calcularTiempos } from './lib/guion.js';
 import { resolverVoz, generarVoces, unirVoces, duracionAudio, estimarPalabras } from './lib/voz.js';
 import { resolverIconos } from './lib/recursos.js';
+import { asegurarToma3D } from './lib/tomas3d.js';
 import { estilosDeCuenta } from './lib/elegir.js';
 import { cargarEstilo, prepararNarracion, marcarEnfasis, planearEscenas } from './lib/estilo.js';
 
@@ -221,6 +222,8 @@ export const producirVideo = async (archivoGuion, opciones = {}) => {
       if (agregados.length) return { estado: 'error', errores: [tx(`El plan agregó español a un video en inglés:\n${agregados.join('\n')}`, `The plan added Spanish to an English video:\n${agregados.join('\n')}`)] };
     }
     // Íconos de la biblioteca (pizza, cohete, bandera:mx...) → dibujo listo dentro de las props
+    // biblioteca 3D: bajar los clips que pide el guion antes de renderizar (error real: 404 en el render de GitHub)
+    for (const e of plan.escenas) if (e.pieza === 'Toma3D' && e.props?.toma && !asegurarToma3D(e.props.toma, e.props.luz || 'dia')) throw new Error(`Falta la toma 3D ${e.props.toma}-${e.props.luz || 'dia'} en la release biblioteca-3d`);
     const iconosFaltantes = resolverIconos(plan.escenas);
     if (iconosFaltantes.length) log(tx(`  Aviso: no encontré estos íconos (anotados en piezas-faltantes/iconos.md): ${iconosFaltantes.join(', ')}`, `  Note: couldn't find these icons (logged in piezas-faltantes/iconos.md): ${iconosFaltantes.join(', ')}`));
     // Copiar la voz dentro del bundle para que Remotion la encuentre con staticFile()

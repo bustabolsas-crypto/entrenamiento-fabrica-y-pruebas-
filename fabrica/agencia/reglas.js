@@ -31,6 +31,8 @@ export const lugarDeEscena = (e) => {
   if (e.pieza === 'CieloNubes') return (p.hora && p.hora !== 'dia') ? `cielo-${p.hora}` : 'cielo';
   if (e.pieza === 'RelojArena') return p.lugar === 'cubierta' ? 'mar' : (p.lugar || 'camarote');
   if (e.pieza === 'Toma3D') return String(p.toma || '').split('-')[0] || null;
+  if (e.pieza === 'Mundo3D') return p.escenario || 'pueblo';
+  if (e.pieza === 'MundoCorte') return p.volcan ? 'volcan' : 'subsuelo';
   if (e.pieza === 'PlanetaTierra') return 'espacio';
   if (e.pieza === 'Velocimetro') return 'tablero';
   return null; // pieza sin mundo conocido: no se juzga
@@ -40,6 +42,10 @@ const tomaMundo = (e) => {
   const p = e.props || {};
   if (e.pieza === 'PopaBarco') return `PopaBarco (${p.momento ?? 'corre'})`;
   if (e.pieza === 'Toma3D') return `Toma3D (${p.toma}${p.efecto ? ' ' + p.efecto : ''})`;
+  // mundos armados por props: otra cámara u otro protagonista = otra toma
+  if (e.pieza === 'Mundo3D') return `Mundo3D (${p.escenario ?? '-'} ${p.camara ?? 'orbita'} ${(p.personajes || []).map((x) => x.modelo + (x.anim ? ':' + x.anim : '')).join('+')} ${(p.objetos || []).map((x) => x.modelo).join('+')})`;
+  if (e.pieza === 'MundoCorte') return `MundoCorte (${JSON.stringify(p.camara ?? null)} ${p.volcan ? 'volcan' : ''})`;
+  if (e.pieza === 'EscenaPersonajes') return `EscenaPersonajes (${p.plano ?? ''} ${(p.personajes || []).map((x) => (x.accion || x.pose || '') + (x.camina ? ' camina' : '')).join('+')} ${p.fuga?.movil?.icono ?? ''} ${p.lejos?.icono ?? ''})`;
   if (['BarcoCorte', 'CorteMar'].includes(e.pieza)) return `${e.pieza} (${p.momento ?? '-'}${e.encuadre ? ' cerca' : ''})`;
   if (e.pieza === 'CurvaHorizonte') return `CurvaHorizonte (${p.observador ?? 'playa'}${p.distancia ? ' placa' : ''}${p.alturaTexto ? ' altura' : ''}${p.barco === false ? '' : ` barco ${p.tramo ?? 'todo'}`}${e.encuadre ? ' cerca' : ''})`;
   if (e.pieza === 'MuelleMarea') return `MuelleMarea (${p.marea ?? 'normal'}${p.animales ? ' animales' : ''})`;

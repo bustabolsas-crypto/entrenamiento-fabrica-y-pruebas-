@@ -1,0 +1,183 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "caricatura3d",
+  "lugar": "espacio",
+  "titulo": "¿Qué tan alto saltarías en la Luna?",
+  "gancho": "¿Qué tan alto saltarías en la Luna?",
+  "descripcionPost": "La gravedad de la Luna es 1/6 de la de la Tierra: un salto de 50 cm aquí sería de unos 3 m allá y duraría unos 4 segundos en el aire. Una persona de 60 kg pesaría como 10 kg. Fuente: NASA.",
+  "hashtags": [
+    "datoscuriosos",
+    "sabiasque",
+    "luna",
+    "espacio",
+    "nasa"
+  ],
+  "escenas": [
+    {
+      "pieza": "Mundo3D",
+      "narracion": "¿Qué tan alto *saltarías* en la Luna?",
+      "props": {
+        "escenario": "espacio",
+        "acabado": "caricatura",
+        "camara": "dron",
+        "titulo": "Luna",
+        "personajes": [
+          {
+            "modelo": "astronaut",
+            "x": 0,
+            "z": 0,
+            "anim": "saludar"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Allá la gravedad es *seis* veces más débil.",
+      "props": {
+        "escenario": "espacio",
+        "acabado": "caricatura",
+        "camara": "lateral",
+        "titulo": "gravedad ÷ 6",
+        "personajes": [
+          {
+            "modelo": "astronaut",
+            "x": -1,
+            "z": 0.5,
+            "anim": "caminar",
+            "hastaX": 1
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Si aquí pesas 60 kilos, allá pesarías como *10*.",
+      "props": {
+        "escenario": "espacio",
+        "acabado": "caricatura",
+        "camara": "acercar",
+        "personajes": [
+          {
+            "modelo": "astronaut",
+            "x": 0,
+            "z": 0,
+            "anim": "si",
+            "dice": "60 kg → 10 kg"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Un salto de *50 centímetros* aquí…",
+      "props": {
+        "escenario": "espacio",
+        "acabado": "caricatura",
+        "camara": "deslizar",
+        "personajes": [
+          {
+            "modelo": "astronaut",
+            "x": 0,
+            "z": 0,
+            "anim": "quieto",
+            "dice": "50 cm"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "…allá sería de unos *3 metros*.",
+      "props": {
+        "escenario": "espacio",
+        "acabado": "caricatura",
+        "camara": "lateral",
+        "titulo": "3 metros",
+        "personajes": [
+          {
+            "modelo": "astronaut",
+            "x": 0,
+            "z": 0,
+            "anim": "caer"
+          }
+        ],
+        "objetos": []
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Y te quedarías unos *4 segundos* en el aire.",
+      "props": {
+        "escenario": "espacio",
+        "acabado": "caricatura",
+        "camara": "orbita",
+        "personajes": [
+          {
+            "modelo": "astronaut",
+            "x": 0,
+            "z": 0,
+            "anim": "saludar",
+            "dice": "4 segundos…"
+          }
+        ],
+        "objetos": [
+          {
+            "modelo": "satellite_dish",
+            "x": 2,
+            "z": -1
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Por eso los astronautas avanzaban dando *brinquitos*.",
+      "props": {
+        "escenario": "espacio",
+        "acabado": "caricatura",
+        "camara": "seguir",
+        "personajes": [
+          {
+            "modelo": "astronaut",
+            "x": -3,
+            "hastaX": 2.5,
+            "z": 0.5,
+            "anim": "correr"
+          }
+        ],
+        "objetos": [
+          {
+            "modelo": "rover",
+            "x": 2.5,
+            "z": -1
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Sigue para más datos del *espacio*.",
+      "props": {
+        "escenario": "espacio",
+        "acabado": "caricatura",
+        "camara": "alejar",
+        "personajes": [
+          {
+            "modelo": "astronaut",
+            "x": 0,
+            "z": 0,
+            "anim": "saludar"
+          }
+        ],
+        "objetos": [
+          {
+            "modelo": "satellite_dish",
+            "x": 2,
+            "z": -1.5
+          }
+        ]
+      }
+    }
+  ]
+}

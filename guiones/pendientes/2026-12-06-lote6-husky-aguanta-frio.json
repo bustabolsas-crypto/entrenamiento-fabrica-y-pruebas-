@@ -1,0 +1,200 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "juguete3d",
+  "lugar": "nieve",
+  "titulo": "¿Por qué un husky aguanta tanto frío?",
+  "gancho": "¿Cómo duerme un husky en la nieve sin congelarse?",
+  "descripcionPost": "El husky siberiano tiene doble capa de pelo: una de abajo, densa, que atrapa aire caliente, y otra de arriba que repele la nieve. Duerme hecho bolita y se tapa la nariz con la cola. Aguanta hasta unos -50 °C. Fuente: American Kennel Club.",
+  "hashtags": [
+    "datoscuriosos",
+    "sabiasque",
+    "perros",
+    "husky",
+    "animales"
+  ],
+  "escenas": [
+    {
+      "pieza": "Mundo3D",
+      "narracion": "¿Cómo duerme un *husky* en la nieve sin congelarse?",
+      "props": {
+        "escenario": "nieve",
+        "acabado": "juguete",
+        "camara": "acercar",
+        "titulo": "¿Sin frío?",
+        "personajes": [
+          {
+            "modelo": "husky",
+            "x": 0,
+            "z": 0,
+            "anim": "acostado",
+            "alto": 1.1
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Aguanta hasta unos *50 grados* bajo cero.",
+      "props": {
+        "escenario": "nieve",
+        "acabado": "juguete",
+        "camara": "acercar",
+        "titulo": "-50 °C",
+        "personajes": [
+          {
+            "modelo": "husky",
+            "x": 0,
+            "z": 0,
+            "anim": "quieto",
+            "alto": 1.1
+          },
+          {
+            "modelo": "blocky_h",
+            "x": 1.6,
+            "z": 1,
+            "anim": "quieto",
+            "cara": "llorando",
+            "dice": "¡-50 grados!"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Tiene *dos* capas de pelo.",
+      "props": {
+        "escenario": "nieve",
+        "acabado": "juguete",
+        "camara": "detalle",
+        "foco": 0,
+        "personajes": [
+          {
+            "modelo": "husky",
+            "x": 0,
+            "z": 0.5,
+            "anim": "quieto",
+            "dice": "2 capas",
+            "alto": 1.1
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "La de abajo atrapa *aire* calientito, como un edredón.",
+      "props": {
+        "escenario": "nieve",
+        "acabado": "juguete",
+        "camara": "orbita",
+        "personajes": [
+          {
+            "modelo": "husky",
+            "x": 0,
+            "z": 0,
+            "anim": "acostado",
+            "alto": 1.1
+          }
+        ],
+        "objetos": [
+          {
+            "modelo": "tent",
+            "x": -2,
+            "z": -1
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "La de arriba *repele* la nieve y el agua.",
+      "props": {
+        "escenario": "nieve",
+        "acabado": "juguete",
+        "camara": "lateral",
+        "personajes": [
+          {
+            "modelo": "husky",
+            "x": -1,
+            "hastaX": 1.5,
+            "z": 0.5,
+            "anim": "correr",
+            "alto": 1.1
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Para dormir se hace *bolita* y se tapa la nariz con la cola.",
+      "props": {
+        "escenario": "nieve",
+        "acabado": "juguete",
+        "camara": "cara",
+        "foco": 0,
+        "personajes": [
+          {
+            "modelo": "husky",
+            "x": 0,
+            "z": 0,
+            "anim": "acostado",
+            "alto": 1.1
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Por eso jalaban *trineos* por cientos de kilómetros.",
+      "props": {
+        "escenario": "nieve",
+        "acabado": "juguete",
+        "camara": "seguir",
+        "personajes": [
+          {
+            "modelo": "husky",
+            "x": -3,
+            "hastaX": 2.5,
+            "z": 0,
+            "anim": "correr",
+            "alto": 1.1
+          },
+          {
+            "modelo": "husky",
+            "x": -3.8,
+            "hastaX": 1.7,
+            "z": 0.8,
+            "anim": "correr",
+            "color": "#6b6b6b",
+            "alto": 1.1
+          }
+        ],
+        "objetos": []
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Sigue para más datos de *perros*.",
+      "props": {
+        "escenario": "nieve",
+        "acabado": "juguete",
+        "camara": "alejar",
+        "personajes": [
+          {
+            "modelo": "husky",
+            "x": 0,
+            "z": 0,
+            "anim": "quieto",
+            "alto": 1.1
+          },
+          {
+            "modelo": "blocky_h",
+            "x": 1.4,
+            "z": 1,
+            "anim": "saludar",
+            "cara": "feliz"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "plastilina3d",
+  "lugar": "desierto",
+  "titulo": "¿Cómo aguanta un cactus sin agua?",
+  "gancho": "¿Cómo vive un cactus meses sin una gota de agua?",
+  "descripcionPost": "Un sahuaro puede guardar más de 750 litros de agua tras una lluvia; sus pliegues se estiran como acordeón. Las espinas son hojas que no pierden agua y le dan sombra. Abre sus poros de noche para no evaporarse. Fuente: Servicio de Parques de EE. UU.",
+  "hashtags": [
+    "datoscuriosos",
+    "sabiasque",
+    "cactus",
+    "desierto",
+    "plantas"
+  ],
+  "escenas": [
+    {
+      "pieza": "Mundo3D",
+      "narracion": "¿Cómo vive un *cactus* meses sin una gota de agua?",
+      "props": {
+        "escenario": "desierto",
+        "acabado": "plastilina",
+        "camara": "dron",
+        "titulo": "¿Sin agua?",
+        "objetos": [
+          {
+            "modelo": "cactus",
+            "x": 0,
+            "z": 0,
+            "escala": 2.5
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Cuando llueve, un sahuaro guarda hasta *750 litros*.",
+      "props": {
+        "escenario": "desierto",
+        "acabado": "plastilina",
+        "camara": "acercar",
+        "objetos": [
+          {
+            "modelo": "cactus",
+            "x": 0,
+            "z": 0,
+            "escala": 2.5
+          }
+        ],
+        "personajes": [
+          {
+            "modelo": "blocky_q",
+            "x": 1.5,
+            "z": 1,
+            "anim": "si",
+            "dice": "¡750 litros!"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Sus pliegues se *estiran* como un acordeón.",
+      "props": {
+        "escenario": "desierto",
+        "acabado": "plastilina",
+        "camara": "detalle",
+        "foco": 0,
+        "personajes": [
+          {
+            "modelo": "blocky_e",
+            "x": 0.8,
+            "z": 1,
+            "anim": "quieto",
+            "cara": "sorprendido"
+          }
+        ],
+        "objetos": [
+          {
+            "modelo": "cactus",
+            "x": -0.4,
+            "z": 0.5,
+            "escala": 3
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Sus *espinas* son hojas: casi no pierden agua.",
+      "props": {
+        "escenario": "desierto",
+        "acabado": "plastilina",
+        "camara": "lateral",
+        "objetos": [
+          {
+            "modelo": "cactus",
+            "x": -1,
+            "z": 0,
+            "escala": 2
+          },
+          {
+            "modelo": "cactus",
+            "x": 1.5,
+            "z": -1,
+            "escala": 1.4
+          }
+        ],
+        "personajes": [
+          {
+            "modelo": "blocky_k",
+            "x": 0.6,
+            "z": 1.2,
+            "anim": "no",
+            "dice": "¡Pica!"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Y le hacen *sombra*: el sol no lo calienta tanto.",
+      "props": {
+        "escenario": "desierto",
+        "acabado": "plastilina",
+        "camara": "panoramica",
+        "objetos": [
+          {
+            "modelo": "cactus",
+            "x": 0,
+            "z": 0,
+            "escala": 2.5
+          },
+          {
+            "modelo": "rock_tall",
+            "x": 2,
+            "z": -1
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Respira de *noche*, cuando no se evapora el agua.",
+      "props": {
+        "escenario": "desierto",
+        "acabado": "plastilina",
+        "camara": "orbita",
+        "cielo": "linear-gradient(180deg,#0b1030,#2a3270)",
+        "objetos": [
+          {
+            "modelo": "cactus",
+            "x": 0,
+            "z": 0,
+            "escala": 2.5
+          }
+        ],
+        "personajes": [
+          {
+            "modelo": "fox",
+            "x": 1.5,
+            "z": 1,
+            "anim": "caminar",
+            "hastaX": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Un sahuaro puede vivir más de *150 años*.",
+      "props": {
+        "escenario": "desierto",
+        "acabado": "plastilina",
+        "camara": "alejar",
+        "titulo": "+150 años",
+        "objetos": [
+          {
+            "modelo": "cactus",
+            "x": 0,
+            "z": 0,
+            "escala": 3
+          },
+          {
+            "modelo": "cactus",
+            "x": -2,
+            "z": -1.5,
+            "escala": 1.5
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Sigue para más datos de *plantas*.",
+      "props": {
+        "escenario": "desierto",
+        "acabado": "plastilina",
+        "camara": "orbita",
+        "objetos": [
+          {
+            "modelo": "cactus",
+            "x": 0,
+            "z": 0,
+            "escala": 2
+          }
+        ],
+        "personajes": [
+          {
+            "modelo": "blocky_q",
+            "x": 1,
+            "z": 1,
+            "anim": "saludar",
+            "cara": "feliz"
+          }
+        ]
+      }
+    }
+  ]
+}

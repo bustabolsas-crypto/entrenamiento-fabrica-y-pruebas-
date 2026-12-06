@@ -1,0 +1,231 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "lowpoly3d",
+  "lugar": "bosque",
+  "titulo": "¿Qué pasaría si los dinosaurios siguieran vivos?",
+  "gancho": "¿Y si los dinosaurios nunca se hubieran extinguido?",
+  "descripcionPost": "El T. rex medía unos 12 m y pesaba unas 8 toneladas. Un asteroide de unos 10 km cayó hace 66 millones de años en Chicxulub, Yucatán. Las aves son dinosaurios: el pariente vivo más cercano del T. rex es la gallina. Fuente: Museo de Historia Natural de Londres.",
+  "hashtags": [
+    "datoscuriosos",
+    "sabiasque",
+    "dinosaurios",
+    "quepasaria",
+    "yucatan"
+  ],
+  "escenas": [
+    {
+      "pieza": "Mundo3D",
+      "narracion": "¿Y si los *dinosaurios* nunca se hubieran extinguido?",
+      "props": {
+        "escenario": "bosque",
+        "camara": "dron",
+        "titulo": "¿Dinosaurios hoy?",
+        "personajes": [
+          {
+            "modelo": "trex",
+            "x": 0,
+            "z": 0,
+            "anim": "caminar",
+            "hastaX": 1
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Un *T. rex* medía 12 metros: más que un camión.",
+      "props": {
+        "escenario": "bosque",
+        "camara": "lateral",
+        "personajes": [
+          {
+            "modelo": "trex",
+            "x": -1,
+            "z": 0.5,
+            "anim": "quieto"
+          },
+          {
+            "modelo": "blocky_a",
+            "x": 1.6,
+            "z": 1,
+            "anim": "quieto",
+            "cara": "miedo",
+            "dice": "¡12 metros!"
+          }
+        ],
+        "objetos": [
+          {
+            "modelo": "sedan",
+            "x": 2.8,
+            "z": -1
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Y pesaba unas *8 toneladas*, como cinco coches.",
+      "props": {
+        "escenario": "bosque",
+        "camara": "acercar",
+        "personajes": [
+          {
+            "modelo": "trex",
+            "x": 0,
+            "z": 0,
+            "anim": "quieto",
+            "dice": "8 toneladas"
+          }
+        ],
+        "objetos": [
+          {
+            "modelo": "sedan",
+            "x": -2,
+            "z": 1.5
+          },
+          {
+            "modelo": "taxi",
+            "x": 2,
+            "z": 1.5
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Hace *66 millones* de años cayó un asteroide gigante.",
+      "props": {
+        "escenario": "bosque",
+        "camara": "panoramica",
+        "titulo": "66 M",
+        "objetos": [
+          {
+            "modelo": "meteor",
+            "x": 0,
+            "z": -1,
+            "cae": true,
+            "aparece": 0.5,
+            "escala": 3
+          }
+        ],
+        "personajes": [
+          {
+            "modelo": "triceratops",
+            "x": -1.5,
+            "z": 1,
+            "anim": "correr",
+            "hastaX": 1.5
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Cayó en *Yucatán*: el cráter de Chicxulub mide 180 kilómetros.",
+      "props": {
+        "escenario": "bosque",
+        "camara": "alejar",
+        "titulo": "180 km",
+        "objetos": [
+          {
+            "modelo": "meteor",
+            "x": 0,
+            "z": -1,
+            "escala": 1.5
+          },
+          {
+            "modelo": "campfire",
+            "x": 1.2,
+            "z": 0.5
+          },
+          {
+            "modelo": "campfire",
+            "x": -1.2,
+            "z": 0.2
+          }
+        ],
+        "personajes": [
+          {
+            "modelo": "triceratops",
+            "x": -2,
+            "z": 1,
+            "anim": "correr",
+            "hastaX": 2
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Pero no se acabaron todos: las *aves* son dinosaurios.",
+      "props": {
+        "escenario": "bosque",
+        "camara": "orbita",
+        "personajes": [
+          {
+            "modelo": "raptor",
+            "x": -1,
+            "z": 0.5,
+            "anim": "caminar",
+            "hastaX": 0
+          },
+          {
+            "modelo": "blob_bird",
+            "x": 1.2,
+            "z": 0.8,
+            "anim": "saludar",
+            "dice": "¡Soy su nieto!"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Si siguieran vivos, nosotros quizá *no* existiríamos.",
+      "props": {
+        "escenario": "bosque",
+        "camara": "seguir",
+        "personajes": [
+          {
+            "modelo": "blocky_c",
+            "x": -2,
+            "hastaX": 2.5,
+            "z": 1,
+            "anim": "correr",
+            "cara": "grito"
+          },
+          {
+            "modelo": "raptor",
+            "x": -3.5,
+            "hastaX": 1,
+            "z": 0.5,
+            "anim": "correr"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Sigue para más *¿qué pasaría?*",
+      "props": {
+        "escenario": "bosque",
+        "camara": "alejar",
+        "personajes": [
+          {
+            "modelo": "trex",
+            "x": 0,
+            "z": 0,
+            "anim": "quieto"
+          },
+          {
+            "modelo": "blocky_a",
+            "x": 1.4,
+            "z": 1,
+            "anim": "saludar",
+            "cara": "feliz"
+          }
+        ]
+      }
+    }
+  ]
+}

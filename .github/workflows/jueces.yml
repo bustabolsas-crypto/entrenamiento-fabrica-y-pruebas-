@@ -40,6 +40,7 @@ jobs:
           ref: calibracion
           token: ${{ secrets.BANDEJA_TOKEN }}
           path: refs
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: Juez Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

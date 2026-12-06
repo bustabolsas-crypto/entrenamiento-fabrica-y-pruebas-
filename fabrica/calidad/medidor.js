@@ -3,11 +3,13 @@
 // Uso: node fabrica/calidad/medidor.js video.mp4 [--recorte arriba,abajo] [--json]
 //   --recorte 0.07,0.10  quita bandas de arriba/abajo (para grabaciones de pantalla de TikTok).
 import { execFileSync, spawnSync } from 'child_process';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const FPS = 6; // cuadros por segundo que se analizan
-const ANCHO = 90; // ancho de los cuadros chiquitos en gris
+const ANCHO = 90;
+const UMBRAL_QUIETO = Number(process.env.UMBRAL_QUIETO ?? 6); // cambio máximo en 2 s para llamarlo "quieto" // ancho de los cuadros chiquitos en gris
 
 const ff = (args, opts = {}) => execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', ...args], { maxBuffer: 1 << 28, ...opts });
 
@@ -93,11 +95,14 @@ export const medir = (video, { recorte = [0, 0], franjaSubs = [0.62, 0.82] } = {
   // Momentos quietos: ventanas de 2 s donde casi nada cambia (sin contar la franja de subtítulos)
   const v = 2 * FPS;
   const quietos = [];
+  const maxVentana = [];
   for (let i = 0; i + v < lista.length; i += FPS / 2) {
     let max = 0;
     for (let j = i + 1; j <= i + v; j++) max = Math.max(max, diferencia(lista[i], lista[j], alto, franjaSubs));
-    if (max < 2.2) quietos.push(+(i / FPS).toFixed(1));
+    maxVentana.push(max);
+    if (max < UMBRAL_QUIETO) quietos.push(+(i / FPS).toFixed(1));
   }
+  const fracQ = (u) => +(maxVentana.filter((m) => m < u).length / Math.max(1, maxVentana.length)).toFixed(2);
   // Cambio por segundo (qué tan seguido pasa algo nuevo)
   const cambioSeg = [];
   for (let s = 0; s + 1 < lista.length / FPS; s++) cambioSeg.push(diferencia(lista[s * FPS], lista[Math.min(lista.length - 1, (s + 1) * FPS)], alto, franjaSubs));
@@ -122,7 +127,7 @@ export const medir = (video, { recorte = [0, 0], franjaSubs = [0.62, 0.82] } = {
     tomasLargas: tomas.filter((t) => t > 3).length,
     fracTomasLargas: +(tomas.filter((t) => t > 3).reduce((s, t) => s + t, 0) / dur).toFixed(2),
     quietos: quietos.length,
-    fracQuieto: +((quietos.length * 0.5) / dur).toFixed(2),
+    fracQuieto: fracQ(UMBRAL_QUIETO),
     cambioMedio: +media(cambioSeg).toFixed(2),
     fracVacioAbajo: +fracVacioAbajo.toFixed(2),
     fracVacioArriba: +fracVacioArriba.toFixed(2),
@@ -137,8 +142,8 @@ export const medir = (video, { recorte = [0, 0], franjaSubs = [0.62, 0.82] } = {
   // Respuestas a las preguntas medibles (mismas ids que preguntas.js)
   const respuestas = {
     toma_larga: medidas.fracTomasLargas > 0.25,
-    momento_quieto: medidas.fracQuieto > 0.08,
-    mitad_vacia: Math.max(medidas.fracVacioAbajo, medidas.fracVacioArriba) > 0.5,
+    momento_quieto: medidas.fracQuieto > 0.06,
+    mitad_vacia: medidas.detalleAbajo < 10 || Math.max(medidas.fracVacioAbajo, medidas.fracVacioArriba) > 0.5,
     oscuro: medidas.fracOscuro > 0.2,
     audio_hueco: medidas.huecosAudio > 0,
   };
@@ -149,15 +154,23 @@ export const medir = (video, { recorte = [0, 0], franjaSubs = [0.62, 0.82] } = {
   return { medidas, respuestas, problemas, calificacion: calificacionLocal(medidas) };
 };
 
-/** Calificación local provisional. Se recalibra con las calificaciones de Claude y Gemini (jueces.jsonl). */
+// Lo que el calificador local usa para predecir la calificación (se aprende de Claude/Gemini).
+export const RASGOS = ['segPorToma', 'fracQuieto', 'cambioMedio', 'detalleAbajo', 'detalleArriba', 'fracOscuro', 'huecosAudio'];
+const MODELO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../contenido/calidad/modelo-local.json');
+
+/** Calificación local: modelo aprendido (jueces.js entrenar) o, si no hay, una fórmula a mano. */
 export const calificacionLocal = (m) => {
+  if (fs.existsSync(MODELO)) {
+    const { pesos, base, media: mu, escala } = JSON.parse(fs.readFileSync(MODELO, 'utf8'));
+    const c = base + RASGOS.reduce((s, r, i) => s + pesos[i] * ((Number(m[r]) || 0) - mu[i]) / escala[i], 0);
+    return +Math.min(10, Math.max(1, c)).toFixed(1);
+  }
   let c = 10;
-  c -= Math.min(3, Math.max(0, m.segPorToma - 2.2) * 1.0); // tomas largas
-  c -= Math.min(2.5, Math.max(0, 14 - (m.detalleArriba + m.detalleAbajo) / 2) * 0.3); // pantalla pobre en detalle
-  c -= Math.min(1.5, m.fracQuieto * 6); // tramos quietos
-  c -= Math.min(1.5, Math.max(m.fracVacioAbajo, m.fracVacioArriba) * 2); // pantalla vacía
-  c -= Math.min(1.5, m.fracOscuro * 4); // oscuridad
-  c -= Math.min(1, m.huecosAudio * 0.5); // huecos de audio
+  c -= Math.min(3, Math.max(0, m.segPorToma - 2.2) * 1.0);
+  c -= Math.min(2.5, Math.max(0, 14 - (m.detalleArriba + m.detalleAbajo) / 2) * 0.3);
+  c -= Math.min(1.5, m.fracQuieto * 6);
+  c -= Math.min(1.5, m.fracOscuro * 4);
+  c -= Math.min(1, m.huecosAudio * 0.5);
   return +Math.max(1, c).toFixed(1);
 };
 

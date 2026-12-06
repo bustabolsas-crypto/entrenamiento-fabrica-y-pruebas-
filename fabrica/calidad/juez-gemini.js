@@ -2,6 +2,8 @@
 // de preguntas que Claude y el Medidor (preguntas.js). Gasta poco: un video corto = una llamada.
 // Uso: GEMINI_API_KEY=... node fabrica/calidad/juez-gemini.js video1.mp4 [video2.mp4 ...]
 import fs from 'fs';
+import os from 'os';
+import { execFileSync } from 'child_process';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { instruccionesJuez, contarMalas } from './preguntas.js';
@@ -13,8 +15,12 @@ const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 export const juzgarConGemini = async (video, { extra = leerInstruccionesExtra('gemini') } = {}) => {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('Falta GEMINI_API_KEY');
-  const datos = fs.readFileSync(video);
-  if (datos.length > 19e6) throw new Error(`video muy pesado para enviarlo directo (${(datos.length / 1e6).toFixed(1)} MB)`);
+  let datos = fs.readFileSync(video);
+  if (datos.length > 15e6) { // muy pesado para mandarlo directo: se baja a 540 px (Gemini no necesita más)
+    const chico = path.join(os.tmpdir(), `juez-${Date.now()}.mp4`);
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', video, '-vf', 'scale=540:-2', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-c:a', 'aac', '-b:a', '64k', chico]);
+    datos = fs.readFileSync(chico);
+  }
   const sistema = instruccionesJuez() + (extra ? `\n\nAPRENDIDO AL COMPARAR CON OTROS JUECES (síguelo):\n${extra}` : '');
   const cuerpo = {
     systemInstruction: { parts: [{ text: sistema }] },

@@ -57,9 +57,42 @@ export const comparar = (filas = leer()) => {
   return { tabla, difPreguntas, errorMedio: { gemini: error('gemini'), local: error('local') } };
 };
 
+/** Aprende a calificar como Claude a partir de las medidas del Medidor (regresión con freno, sin IA). */
+export const entrenarLocal = async (filas = leer()) => {
+  const { RASGOS } = await import('./medidor.js');
+  const by = {};
+  for (const f of filas) (by[clave(f.video)] ??= {})[f.juez] = f;
+  const datos = Object.values(by).filter((v) => v.claude?.calificacion != null && v.local?.medidas)
+    .map((v) => ({ x: RASGOS.map((r) => Number(v.local.medidas[r]) || 0), y: v.claude.calificacion }));
+  const n = datos.length, k = RASGOS.length;
+  const media = RASGOS.map((_, i) => datos.reduce((s, d) => s + d.x[i], 0) / n);
+  const escala = RASGOS.map((_, i) => Math.sqrt(datos.reduce((s, d) => s + (d.x[i] - media[i]) ** 2, 0) / n) || 1);
+  const X = datos.map((d) => d.x.map((v, i) => (v - media[i]) / escala[i]));
+  const base = datos.reduce((s, d) => s + d.y, 0) / n;
+  const y = datos.map((d) => d.y - base);
+  // (XᵀX + λI) w = Xᵀy  con λ grande porque hay pocos videos (evita aprenderse de memoria)
+  const lambda = Math.max(2, 20 - n / 3);
+  const A = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => X.reduce((s, r) => s + r[i] * r[j], 0) + (i === j ? lambda : 0)));
+  const b = Array.from({ length: k }, (_, i) => X.reduce((s, r, f) => s + r[i] * y[f], 0));
+  for (let c = 0; c < k; c++) { // Gauss
+    const p = A[c][c];
+    for (let j = c; j < k; j++) A[c][j] /= p;
+    b[c] /= p;
+    for (let f = 0; f < k; f++) if (f !== c) { const m = A[f][c]; for (let j = c; j < k; j++) A[f][j] -= m * A[c][j]; b[f] -= m * b[c]; }
+  }
+  const pesos = b.map((v) => +v.toFixed(4));
+  const pred = X.map((r) => base + r.reduce((s, v, i) => s + v * pesos[i], 0));
+  const error = +(pred.reduce((s, p, i) => s + Math.abs(p - datos[i].y), 0) / n).toFixed(2);
+  fs.writeFileSync(path.join(CARPETA, 'modelo-local.json'), JSON.stringify({ rasgos: RASGOS, pesos, base, media, escala, n, error, fecha: new Date().toISOString() }, null, 2));
+  return { n, error };
+};
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [cmd, arch] = process.argv.slice(2);
-  if (cmd === 'agregar') {
+  if (cmd === 'entrenar') {
+    const r = await entrenarLocal();
+    console.log(`Modelo local entrenado con ${r.n} videos · error medio contra Claude: ${r.error}`);
+  } else if (cmd === 'agregar') {
     agregar(fs.readFileSync(arch, 'utf8').split('\n').filter((l) => l.startsWith('{')).map((l) => JSON.parse(l)));
     console.log('Agregado a', path.relative(RAIZ, ARCHIVO));
   } else {

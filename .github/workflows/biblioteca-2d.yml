@@ -1,0 +1,24 @@
+name: Biblioteca 2D
+
+# Baja paquetes 2D de dominio público (CC0: Kenney, Open Doodles, Humaaans) y los guarda en la release "biblioteca-2d".
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar paquetes
+        run: bash herramientas/biblioteca-2d.sh
+      - name: Subir a la release biblioteca-2d
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd b2d
+          gh release view biblioteca-2d >/dev/null 2>&1 || gh release create biblioteca-2d --title "Biblioteca 2D" --notes "Paquetes 2D CC0 para la fábrica." || true
+          gh release upload biblioteca-2d *.zip indice.txt --clobber

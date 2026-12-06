@@ -165,6 +165,18 @@ for fr, (pos, obj) in ((1, T['desde']), (A.frames, T['hasta'])):
     mira.location = obj; mira.keyframe_insert('location', frame=fr)
 
 sc.frame_start, sc.frame_end = 1, A.frames
+
+# ---------- puntos clave en pantalla (para que Remotion ponga placas, sal y flechas EXACTO encima) ----------
+import json
+from bpy_extras.object_utils import world_to_camera_view
+PUNTOS = {'pico': (-16, 34, 16.5), 'mar': (4, -11, 0), 'playa': (-4, -5.5, 0.3), 'desembocadura': (-1.5, -5.2, 0.1), 'valle': (-6, 14, altura(-6, 14))}
+rio3d = [(x, y, altura(x, y) + 0.1) for x, y in RIO if altura(x, y) > 0.12]
+def proyectar(fr):
+    sc.frame_set(fr); bpy.context.view_layer.update()
+    pt = lambda p: [round(v, 4) for v in (lambda c: (c.x, 1 - c.y, c.z))(world_to_camera_view(sc, cam, Vector(p)))]
+    return {'puntos': {k: pt(p) for k, p in PUNTOS.items()}, 'rio': [pt(p) for p in rio3d]}
+os.makedirs(A.salida, exist_ok=True)
+json.dump({'toma': A.toma, 'frames': A.frames, 'inicio': proyectar(1), 'fin': proyectar(A.frames)}, open(os.path.join(A.salida, f'{A.toma}.json'), 'w'))
 sc.render.fps = 30
 sc.render.engine = 'CYCLES'; sc.cycles.samples = A.muestras; sc.cycles.use_denoising = True
 sc.render.resolution_x, sc.render.resolution_y = RW, RH

@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-05T22:59:18.431Z",
+  "generado": "2026-12-06T00:01:45.567Z",
   "piezas": [
     {
       "tipo": "cine",
@@ -1049,6 +1049,31 @@
         "camarote",
         "mar"
       ]
+    },
+    {
+      "tipo": "escenarios",
+      "id": "Toma3D",
+      "estilo": "cualquiera",
+      "descripcion": "Clip 3D YA RENDERIZADO de la biblioteca (Blender, una sola vez): paisajes de verdad con luz, agua y árboles. Encima Remotion pone placas pegadas a puntos del mundo y efectos (sal bajando por el río, lluvia, vapor, sal en el mar).",
+      "usarPara": "Cualquier video de naturaleza que pase en un mundo de la biblioteca. Mundo costa (lugar \"costa\"): costa-lejos (todo: montaña, río, playa, mar), costa-montana (montaña nevada), costa-rio (el río bajando por el valle), costa-desembocadura (donde el río entra al mar), costa-mar (mar abierto desde la playa: títulos y cierres). Una toma por escena, cambiando de toma cada 3-4 s.",
+      "lugares": [
+        "costa"
+      ],
+      "props": {
+        "toma": "id de la toma (ej. costa-rio)",
+        "luz": "opcional: dia | atardecer | noche (la misma en todo el video)",
+        "placas": "opcional: [{texto, en: pico|valle|playa|desembocadura|mar, dx?, dy?}] placa con línea al punto del mundo",
+        "efecto": "opcional: lluvia | sal-rio | vapor | sal-mar"
+      },
+      "ejemplo": {
+        "toma": "costa-rio",
+        "luz": "dia",
+        "efecto": "sal-rio"
+      },
+      "sfx": [
+        "olas"
+      ],
+      "subtitulosY": 1430
     },
     {
       "tipo": "escenarios",

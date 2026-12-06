@@ -2,6 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { RUTAS } from './rutas.js';
+import { asegurarToma3D } from './tomas3d.js';
 
 export const FPS = 30;
 const HUECO_ENTRE_ESCENAS = 0.25; // segundos de silencio entre escenas
@@ -52,6 +53,11 @@ export const validarGuion = (guion, indice) => {
     if (id === 'EscenaMonitos' && props.fondo && !fs.existsSync(path.join(RUTAS.public, 'fondos-yt', `${props.fondo}.jpg`))) {
       faltantes.push({ id: `Fondo-${props.fondo}`, escena: n,
         descripcion: `Fondo fijo "${props.fondo}" para EscenaMonitos. Se arma en fabrica/blender/escenarios.py, se agrega a fabrica/fondos-yt.js y se saca con: npm run fondos-yt -- ${props.fondo}` });
+    }
+    // biblioteca 3D: se bajan solo los clips que pide el guion; si la toma no existe todavía, el guion espera
+    if (id === 'Toma3D' && props.toma && !asegurarToma3D(props.toma, props.luz || 'dia')) {
+      faltantes.push({ id: `Toma3D-${props.toma}-${props.luz || 'dia'}`, escena: n,
+        descripcion: `Toma 3D "${props.toma}" con luz "${props.luz || 'dia'}". Se arma en fabrica/blender/biblioteca/ y se renderiza con el workflow "Biblioteca 3D" del repo público.` });
     }
     for (const [clave, desc] of Object.entries(ficha.props || {})) {
       if (!esOpcional(desc) && (props[clave] === undefined || props[clave] === null || props[clave] === '')) {

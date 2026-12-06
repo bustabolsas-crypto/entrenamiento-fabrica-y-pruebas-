@@ -14,6 +14,7 @@ ap.add_argument('--frames', type=int, default=120)
 ap.add_argument('--res', default='1080x1920')
 ap.add_argument('--muestras', type=int, default=16)
 ap.add_argument('--salida', default='/tmp/costa')
+ap.add_argument('--hdri', default='', help='cielo de verdad de Poly Haven (CC0), archivo .hdr; si no, cielo calculado')
 ap.add_argument('--solo', type=int, default=-1, help='renderiza solo ese cuadro (para revisar)')
 A = ap.parse_args(argv)
 
@@ -141,7 +142,17 @@ rio.data.materials.append(agua('rioM', (0.08, 0.36, 0.6, 1), 60, 0.3, 3.0))
 # ---------- luz ----------
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
 bg = w.node_tree.nodes['Background']
-if A.luz == 'noche':
+if A.hdri and os.path.exists(A.hdri):
+    # cielo real (Poly Haven, CC0): nubes y luz de verdad; el sol de la lámpara solo afina las sombras
+    env = w.node_tree.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(A.hdri)
+    mp = w.node_tree.nodes.new('ShaderNodeMapping'); tc = w.node_tree.nodes.new('ShaderNodeTexCoord')
+    mp.inputs['Rotation'].default_value[2] = math.radians(200)
+    w.node_tree.links.new(tc.outputs['Generated'], mp.inputs['Vector']); w.node_tree.links.new(mp.outputs['Vector'], env.inputs['Vector'])
+    w.node_tree.links.new(env.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = 1.0
+    bpy.ops.object.light_add(type='SUN', rotation=(math.radians(55), 0, math.radians(200)))
+    bpy.context.object.data.energy = 1.5 if A.luz != 'atardecer' else 0.8
+    if A.luz == 'atardecer': bpy.context.object.data.color = (1, 0.62, 0.35)
+elif A.luz == 'noche':
     bg.inputs['Color'].default_value = (0.004, 0.008, 0.03, 1); bg.inputs['Strength'].default_value = 1
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(60), 0, math.radians(160)))
     bpy.context.object.data.energy = 0.25; bpy.context.object.data.color = (0.6, 0.7, 1)

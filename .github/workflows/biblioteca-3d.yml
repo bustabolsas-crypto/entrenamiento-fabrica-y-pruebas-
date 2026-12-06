@@ -9,6 +9,7 @@ on:
       tomas: { description: "tomas separadas por coma", default: "costa-lejos,costa-montana,costa-rio,costa-desembocadura,costa-mar" }
       luces: { description: "luces separadas por coma", default: "dia,atardecer,noche" }
       frames: { description: "cuadros por clip (30 = 1 s)", default: "120" }
+      prueba: { description: "true = no sube a la release, deja el clip como artifact", default: "false" }
 
 permissions:
   contents: write
@@ -42,13 +43,30 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 > /dev/null
           pip install -q bpy
+      - name: Cielo real (Poly Haven, CC0)
+        run: |
+          case "${{ matrix.luz }}" in
+            dia) H=kloofendal_48d_partly_cloudy_puresky ;;
+            atardecer) H=belfast_sunset_puresky ;;
+            tormenta) H=kloofendal_overcast_puresky ;;
+            *) H= ;;
+          esac
+          if [ -n "$H" ]; then curl -sfL -o cielo.hdr "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/${H}_2k.hdr" || rm -f cielo.hdr; fi
+          ls -la cielo.hdr 2>/dev/null || echo "sin HDRI: cielo calculado"
       - name: Renderizar ${{ matrix.toma }} (${{ matrix.luz }})
-        run: python fabrica/blender/biblioteca/${{ inputs.mundo }}.py --toma ${{ matrix.toma }} --luz ${{ matrix.luz }} --frames ${{ inputs.frames }} --salida cuadros
+        run: python fabrica/blender/biblioteca/${{ inputs.mundo }}.py --toma ${{ matrix.toma }} --luz ${{ matrix.luz }} --frames ${{ inputs.frames }} --salida cuadros --hdri cielo.hdr
       - name: Armar el clip
         run: |
           ffmpeg -loglevel error -y -framerate 30 -i "cuadros/${{ matrix.toma }}-${{ matrix.luz }}-%04d.png" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p "${{ matrix.toma }}-${{ matrix.luz }}.mp4"
           ffmpeg -loglevel error -y -i "cuadros/${{ matrix.toma }}-${{ matrix.luz }}-0001.png" -q:v 3 "${{ matrix.toma }}-${{ matrix.luz }}.jpg"
+      - name: Prueba (artifact)
+        if: inputs.prueba == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: prueba-${{ matrix.toma }}-${{ matrix.luz }}
+          path: "${{ matrix.toma }}-${{ matrix.luz }}.*"
       - name: Subir a la release biblioteca-3d
+        if: inputs.prueba != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

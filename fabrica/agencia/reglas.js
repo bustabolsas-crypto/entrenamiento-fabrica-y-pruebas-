@@ -49,7 +49,7 @@ const tomaMundo = (e) => {
   if (e.pieza === 'EscenaPersonajes') return `EscenaPersonajes (${p.plano ?? ''} ${(p.personajes || []).map((x) => (x.accion || x.pose || '') + (x.camina ? ' camina' : '')).join('+')} ${p.fuga?.movil?.icono ?? ''} ${p.lejos?.icono ?? ''})`;
   if (['BarcoCorte', 'CorteMar'].includes(e.pieza)) return `${e.pieza} (${p.momento ?? '-'}${e.encuadre ? ' cerca' : ''})`;
   if (e.pieza === 'CurvaHorizonte') return `CurvaHorizonte (${p.vista === 'catalejo' ? 'catalejo ' : ''}${p.observador ?? 'playa'}${p.distancia ? ' placa' : ''}${p.alturaTexto ? ' altura' : ''}${p.barco === false ? '' : ` barco ${p.tramo ?? 'todo'}`}${e.encuadre ? ' cerca' : ''})`;
-  if (e.pieza === 'MuelleMarea') return `MuelleMarea (${p.marea ?? 'normal'}${p.animales ? ' animales' : ''})`;
+  if (e.pieza === 'MuelleMarea') return `MuelleMarea (${p.marea ?? 'normal'}${p.animales ? ' animales' : ''}${p.charcas ? ' charcas' : ''}${p.luna === 'se-va' ? ' luna se va' : ''}${e.encuadre ? ' cerca' : ''})`;
   if (e.pieza === 'RadioBarco') return `RadioBarco (${p.pantalla ?? 'MAYDAY'}${p.avion ? ' avion' : ''}${(p.banderas || []).length ? ' banderas' : ''}${e.encuadre ? ' cerca' : ''})`;
   // el tamaño del protagonista también es otra toma: barco/avión de cerca (escala ≥ 2) ≠ lejos ≠ sin barco
   const plano = (obj) => (!obj ? 'sin' : (obj.escala ?? 1.6) >= 2 ? 'cerca' : (obj.escala ?? 1.6) <= 0.9 ? 'lejos' : 'medio');

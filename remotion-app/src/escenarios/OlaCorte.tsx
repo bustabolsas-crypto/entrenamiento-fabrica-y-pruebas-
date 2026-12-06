@@ -159,13 +159,13 @@ export const OlaCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'cir
 
         {momento === 'gigante' && (() => {
           const p = interpolate(f, [0, D], [0, 1], clamp);
-          const alto = 520 * k, cx = interpolate(p, [0, 1], [W * 0.95, W * 0.6]);
+          const alto = 700 * k, cx = interpolate(p, [0, 1], [W * 0.95, W * 0.62]);
           let d = `M${W} ${H} L${W} ${nivel}`;
           for (let x = W; x >= 0; x -= 10) { const u = (x - cx) / (230 * k); d += ` L${x} ${nivel - alto * Math.exp(-u * u)}`; }
           return (
             <>
               {/* faro de 26 m para comparar (8 pisos) */}
-              <g transform={`translate(${W * 0.22} ${nivel + 40 * k}) scale(0.62)`}>
+              <g transform={`translate(${W * 0.2} ${nivel + 40 * k}) scale(1.3, 0.62)`}>
                 {/* faro de unos 17 m: la ola de 26 m le saca 1.5 veces */}
                 <polygon points={`${-50 * k},0 ${50 * k},0 ${30 * k},${-alto} ${-30 * k},${-alto}`} fill="#f2ead8" />
                 {[0.25, 0.55, 0.85].map((q, i) => <rect key={i} x={-46 * k + 16 * k * q} y={-alto * q - 18 * k} width={92 * k - 32 * k * q} height={36 * k} fill="#c0392b" />)}
@@ -173,7 +173,7 @@ export const OlaCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'cir
               </g>
               <path d={d + ` L0 ${H} Z`} fill="url(#ocAgua)" />
               {/* surfista en la cara de la ola, para la escala */}
-              <g transform={`translate(${cx + 150 * k} ${nivel - alto * 0.55}) rotate(-25) scale(2)`}>
+              <g transform={`translate(${cx + 150 * k} ${nivel - alto * 0.55}) rotate(-25) scale(3)`}>
                 <ellipse cx={0} cy={10 * k} rx={40 * k} ry={7 * k} fill="#ffd27a" />
                 <line x1={-6 * k} y1={4 * k} x2={0} y2={-30 * k} stroke="#111" strokeWidth={7 * k} strokeLinecap="round" />
                 <line x1={6 * k} y1={4 * k} x2={0} y2={-30 * k} stroke="#111" strokeWidth={7 * k} strokeLinecap="round" />

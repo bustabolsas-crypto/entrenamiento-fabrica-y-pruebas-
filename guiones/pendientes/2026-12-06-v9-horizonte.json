@@ -1,0 +1,173 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "kurzgesagt",
+  "titulo": "¿Qué tan lejos está el horizonte?",
+  "protagonista": [
+    "mar",
+    "horizonte",
+    "barco"
+  ],
+  "lugar": "mar",
+  "descripcionPost": "Para una persona de 1.70 m parada en la playa, el horizonte está a unos 4.7 km, porque la Tierra es curva. Desde 100 m de altura se ve hasta unos 36 km. Por eso los barcos desaparecen de abajo hacia arriba. Fuente: NOAA.",
+  "hashtags": [
+    "datoscuriosos",
+    "mar",
+    "sabiasque",
+    "ciencia",
+    "tierra"
+  ],
+  "gancho": "¿Qué tan lejos está esa línea del horizonte?",
+  "escenas": [
+    {
+      "pieza": "CurvaHorizonte",
+      "narracion": "¿Qué tan *lejos* está la línea del horizonte?",
+      "props": {
+        "observador": "playa",
+        "hora": "dia",
+        "vista": "catalejo",
+        "tramo": "todo"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "CurvaHorizonte",
+      "narracion": "Parece el fin del mundo…",
+      "props": {
+        "observador": "playa",
+        "hora": "dia",
+        "tramo": "acerca"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "CurvaHorizonte",
+      "narracion": "…pero está mucho más *cerca* de lo que crees.",
+      "props": {
+        "observador": "playa",
+        "hora": "dia",
+        "tramo": "acerca"
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 540,
+        "y": 900
+      }
+    },
+    {
+      "pieza": "CurvaHorizonte",
+      "narracion": "Es que la Tierra es *curva*: el barco se esconde detrás.",
+      "props": {
+        "observador": "playa",
+        "hora": "dia",
+        "tramo": "detras"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "CurvaHorizonte",
+      "narracion": "Si mides 1.70…",
+      "props": {
+        "observador": "playa",
+        "hora": "dia",
+        "tramo": "acerca",
+        "alturaTexto": "1.70 m"
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 250,
+        "y": 1000
+      }
+    },
+    {
+      "pieza": "CurvaHorizonte",
+      "narracion": "…ves hasta unos *4.7* kilómetros.",
+      "props": {
+        "observador": "playa",
+        "hora": "dia",
+        "tramo": "acerca",
+        "distancia": "4.7 km",
+        "alturaTexto": "1.70 m"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "CurvaHorizonte",
+      "narracion": "Por eso, al alejarse un barco, primero desaparece el *casco*…",
+      "props": {
+        "observador": "playa",
+        "hora": "dia",
+        "tramo": "casco"
+      },
+      "camara": "fija",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 700,
+        "y": 1000
+      }
+    },
+    {
+      "pieza": "CurvaHorizonte",
+      "narracion": "…y al final las *velas*.",
+      "props": {
+        "observador": "playa",
+        "hora": "dia",
+        "tramo": "velas"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "CurvaHorizonte",
+      "narracion": "Por eso los faros y los vigías van *arriba*.",
+      "props": {
+        "observador": "alto",
+        "hora": "dia",
+        "tramo": "acerca"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "CurvaHorizonte",
+      "narracion": "Desde 100 metros de altura…",
+      "props": {
+        "observador": "alto",
+        "hora": "dia",
+        "tramo": "acerca",
+        "alturaTexto": "100 m"
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 250,
+        "y": 850
+      }
+    },
+    {
+      "pieza": "CurvaHorizonte",
+      "narracion": "…ves hasta *36 kilómetros*.",
+      "props": {
+        "observador": "alto",
+        "hora": "dia",
+        "tramo": "acerca",
+        "distancia": "36 km",
+        "vista": "catalejo"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Sigue para más datos del *mar*.",
+      "props": {
+        "titulo": {
+          "texto": "Más alto, más lejos",
+          "claves": [
+            "lejos"
+          ]
+        },
+        "hora": "dia"
+      },
+      "camara": "alejar"
+    }
+  ]
+}

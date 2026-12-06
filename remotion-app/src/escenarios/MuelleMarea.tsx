@@ -105,7 +105,7 @@ export const MuelleMarea: React.FC<Props> = ({ duracionFrames = 120, hora = 'noc
         <polyline points={puntos.join(' ')} fill="none" stroke="#ffffff" strokeOpacity={0.5} strokeWidth={4 * k} />
         {charcas && [0.18, 0.5, 0.82].map((cxf, i) => {
           // rocas en primer plano con charcas que se van secando (el mar ya no sube a llenarlas)
-          const cx = W * cxf, cy = H * (0.87 + (i % 2) * 0.04), seca = interpolate(f, [0, duracionFrames], [1, 0.15], { extrapolateRight: 'clamp' });
+          const cx = W * cxf, cy = H * (0.64 + (i % 2) * 0.04), seca = interpolate(f, [0, duracionFrames], [1, 0.15], { extrapolateRight: 'clamp' });
           return (
             <g key={`ch${i}`}>
               <ellipse cx={cx} cy={cy} rx={230 * k} ry={90 * k} fill="#3d3a46" />

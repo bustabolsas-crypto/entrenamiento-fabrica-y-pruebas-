@@ -99,6 +99,7 @@ for i in range(2600):
     z = altura(x, y)
     if not (0.7 < z < 7) or dist_rio(x, y) < 1.4: continue
     if ruido(x, y, 0.15) < -0.05: continue  # bosques en manchones, no parejo
+    if any(math.hypot(x - c[0][0], y - c[0][1]) < 6 for c in (T['desde'], T['hasta'])): continue  # nada pegado a la cámara
     d = bpy.data.objects.new(f'p{k}', pino.data); sc.collection.objects.link(d)
     s = 0.6 + noise.random() * 0.7
     d.location = (x, y, z - 0.05); d.scale = (s, s, s * (0.9 + noise.random() * 0.4)); d.rotation_euler[2] = noise.random() * 6.28
@@ -137,6 +138,7 @@ for i, (x, y) in enumerate(pts):
 for i in range(len(pts) - 1): fs.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2))
 rm = bpy.data.meshes.new('rio'); rm.from_pydata(vs, [], fs)
 rio = bpy.data.objects.new('rio', rm); sc.collection.objects.link(rio)
+for pg in rm.polygons: pg.use_smooth = True
 rio.data.materials.append(agua('rioM', (0.08, 0.36, 0.6, 1), 60, 0.3, 3.0))
 
 # ---------- luz ----------

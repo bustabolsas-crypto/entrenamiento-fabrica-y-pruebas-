@@ -188,7 +188,7 @@ export const OlaCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'cir
       {texto && (
         <div style={{ position: 'absolute', left: W * 0.5, top: H * 0.24, transform: 'translate(-50%,-50%)', padding: `${10 * k}px ${30 * k}px`, borderRadius: 16 * k,
           background: 'linear-gradient(180deg,#f6d58a,#a97a2c)', border: `${4 * k}px solid #6b4a14`, fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 900,
-          fontSize: 62 * k, color: '#3a2406', whiteSpace: 'nowrap', boxShadow: `0 ${8 * k}px ${20 * k}px rgba(0,0,0,0.35)` }}>
+          fontSize: 50 * k, color: '#3a2406', whiteSpace: 'nowrap', boxShadow: `0 ${8 * k}px ${20 * k}px rgba(0,0,0,0.35)` }}>
           {texto}
         </div>
       )}

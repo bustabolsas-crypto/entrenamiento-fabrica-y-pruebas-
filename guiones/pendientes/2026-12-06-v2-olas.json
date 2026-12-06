@@ -1,0 +1,147 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "kurzgesagt",
+  "lugar": "mar",
+  "titulo": "¿Por qué rompen las olas?",
+  "gancho": "¿Por qué las olas rompen al llegar a la playa?",
+  "descripcionPost": "En una ola el agua casi no viaja: cada gota da vueltas en su lugar y lo que avanza es la energía. Al llegar a la playa el fondo frena la parte de abajo; la ola crece y rompe cuando su altura es como 0.8 veces la profundidad. Sebastian Steudtner surfeó en Nazaré (Portugal) una ola de 26.2 m en 2020 (récord Guinness).",
+  "hashtags": [
+    "datoscuriosos",
+    "sabiasque",
+    "olas",
+    "mar",
+    "surf"
+  ],
+  "escenas": [
+    {
+      "pieza": "OlaCorte",
+      "narracion": "¿Por qué las olas *rompen* al llegar a la playa?",
+      "props": {
+        "hora": "dia",
+        "momento": "rompe"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "OlaCorte",
+      "narracion": "Todo empieza con el *viento*: empuja el agua y hace olitas.",
+      "props": {
+        "hora": "dia",
+        "momento": "viento"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "OlaCorte",
+      "narracion": "Pero el agua no viaja: cada gota da *vueltas* en su lugar.",
+      "props": {
+        "hora": "dia",
+        "momento": "circulos"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "OlaCorte",
+      "narracion": "Mira la boya: sube y baja, pero no *avanza*. Lo que viaja es la energía.",
+      "props": {
+        "hora": "dia",
+        "momento": "circulos"
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 540,
+        "y": 800
+      }
+    },
+    {
+      "pieza": "OlaCorte",
+      "narracion": "Al llegar a la playa, el fondo *frena* la parte de abajo.",
+      "props": {
+        "hora": "dia",
+        "momento": "orilla"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "OlaCorte",
+      "narracion": "Arriba sigue rápida y la ola *crece*…",
+      "props": {
+        "hora": "dia",
+        "momento": "orilla"
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 540,
+        "y": 750
+      }
+    },
+    {
+      "pieza": "OlaCorte",
+      "narracion": "…rompe cuando mide como *0.8* de la profundidad.",
+      "props": {
+        "hora": "dia",
+        "momento": "rompe",
+        "texto": "0.8 × fondo"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "OlaCorte",
+      "narracion": "La cresta se adelanta, se enrosca… y se *cae*.",
+      "props": {
+        "hora": "dia",
+        "momento": "rompe"
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 500,
+        "y": 800
+      }
+    },
+    {
+      "pieza": "OlaCorte",
+      "narracion": "En Nazaré, Portugal, surfearon una ola…",
+      "props": {
+        "hora": "dia",
+        "momento": "gigante",
+        "texto": "26 m · Nazaré"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "OlaCorte",
+      "narracion": "…de *26 metros*: como un edificio de 8 pisos.",
+      "props": {
+        "hora": "dia",
+        "momento": "gigante",
+        "texto": "26 m"
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 760,
+        "y": 700
+      }
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Sigue para más datos del *mar*.",
+      "props": {
+        "titulo": {
+          "texto": "El agua da vueltas",
+          "claves": [
+            "vueltas"
+          ]
+        },
+        "hora": "dia"
+      },
+      "camara": "alejar"
+    }
+  ],
+  "protagonista": [
+    "ola"
+  ]
+}

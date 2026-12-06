@@ -1,0 +1,31 @@
+name: Poly Haven índice
+
+# Guarda la lista COMPLETA de Poly Haven (HDRIs, texturas y modelos, todo CC0) en la release "biblioteca-3d".
+# No se baja todo (serían cientos de GB): la fábrica baja cada cosa en 1k/2k solo cuando un video la pide.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  indice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bajar la lista
+        run: |
+          curl -sfL "https://api.polyhaven.com/assets" -o polyhaven.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('polyhaven.json'))
+          tipos = {0: 'hdri', 1: 'textura', 2: 'modelo'}
+          res = {}
+          for k, v in d.items():
+              res.setdefault(tipos.get(v.get('type'), 'otro'), []).append({'id': k, 'nombre': v.get('name'), 'categorias': v.get('categories', []), 'tags': v.get('tags', [])})
+          json.dump(res, open('polyhaven-indice.json', 'w'), ensure_ascii=False)
+          print('CUENTA', {t: len(x) for t, x in res.items()})
+          PY
+      - name: Subir
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload biblioteca-3d polyhaven-indice.json -R ${{ github.repository }} --clobber

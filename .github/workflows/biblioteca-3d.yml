@@ -9,7 +9,8 @@ on:
       tomas: { description: "tomas separadas por coma", default: "costa-lejos,costa-montana,costa-rio,costa-desembocadura,costa-mar" }
       luces: { description: "luces separadas por coma", default: "dia,atardecer,noche" }
       frames: { description: "cuadros por clip (30 = 1 s)", default: "120" }
-      prueba: { description: "true = no sube a la release, deja el clip como artifact", default: "false" }
+      prueba: { description: "true = sube a biblioteca-3d-pruebas", default: "false" }
+      solo_json: { description: "true = solo rehace los puntos (JSON) de tomas ya renderizadas, sin video", default: "false" }
 
 permissions:
   contents: write
@@ -53,13 +54,23 @@ jobs:
           esac
           if [ -n "$H" ]; then curl -sfL -o cielo.hdr "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/${H}_2k.hdr" || rm -f cielo.hdr; fi
           ls -la cielo.hdr 2>/dev/null || echo "sin HDRI: cielo calculado"
+      - name: Solo puntos (JSON)
+        if: inputs.solo_json == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python fabrica/blender/biblioteca/${{ inputs.mundo }}.py --toma ${{ matrix.toma }} --luz ${{ matrix.luz }} --frames ${{ inputs.frames }} --salida cuadros --res 108x192 --muestras 1 --solo 1
+          gh release upload biblioteca-3d "cuadros/${{ matrix.toma }}.json" --clobber
       - name: Renderizar ${{ matrix.toma }} (${{ matrix.luz }})
+        if: inputs.solo_json != 'true'
         run: python fabrica/blender/biblioteca/${{ inputs.mundo }}.py --toma ${{ matrix.toma }} --luz ${{ matrix.luz }} --frames ${{ inputs.frames }} --salida cuadros --hdri cielo.hdr
       - name: Armar el clip
+        if: inputs.solo_json != 'true'
         run: |
           ffmpeg -loglevel error -y -framerate 30 -i "cuadros/${{ matrix.toma }}-${{ matrix.luz }}-%04d.png" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p "${{ matrix.toma }}-${{ matrix.luz }}.mp4"
           ffmpeg -loglevel error -y -i "cuadros/${{ matrix.toma }}-${{ matrix.luz }}-0001.png" -q:v 3 "${{ matrix.toma }}-${{ matrix.luz }}.jpg"
       - name: Subir a la release (biblioteca-3d, o biblioteca-3d-pruebas si es prueba)
+        if: inputs.solo_json != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

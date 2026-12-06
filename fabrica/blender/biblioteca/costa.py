@@ -30,6 +30,12 @@ TOMAS = {
     'costa-desembocadura': dict(desde=((6, -10, 3.2), (-2, -2, 0.3)), hasta=((5, -9, 3), (-2, -2, 0.3)), lente=28),
     # mar abierto desde la playa: horizonte bajo, mucho cielo (para títulos y cierres)
     'costa-mar': dict(desde=((0, -4, 1.6), (0, -60, 2.5)), hasta=((0, -5, 1.6), (0, -60, 2.5)), lente=26),
+    # la ladera rocosa donde la lluvia gasta la roca (primer paso del mecanismo)
+    'costa-roca': dict(desde=((-4, 18, 9), (-14, 30, 10)), hasta=((-5, 19, 9.5), (-14, 30, 10.5)), lente=32),
+    # pegado a la superficie del mar: aquí se ve el vapor subir y la sal quedarse
+    'costa-superficie': dict(desde=((3, -14, 1.1), (-4, -40, 0.6)), hasta=((2, -15, 1.0), (-4, -40, 0.6)), lente=30),
+    # la tierra desde arriba, para medir la capa de sal "sobre la tierra"
+    'costa-llanura': dict(desde=((22, -2, 14), (2, 10, 1)), hasta=((20, -1, 13), (2, 10, 1)), lente=26),
 }
 T = TOMAS[A.toma]
 
@@ -104,6 +110,22 @@ for i in range(2600):
     s = 0.6 + noise.random() * 0.7
     d.location = (x, y, z - 0.05); d.scale = (s, s, s * (0.9 + noise.random() * 0.4)); d.rotation_euler[2] = noise.random() * 6.28
     k += 1
+
+# ---------- piedras en la ladera (la roca que la lluvia va gastando) ----------
+bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.5, location=(0, 0, -100))
+piedra = bpy.context.object
+for v in piedra.data.vertices: v.co *= 0.75 + 0.5 * noise.random()
+mp = bpy.data.materials.new('piedra'); mp.use_nodes = True
+mp.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.36, 0.33, 0.3, 1)
+mp.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.95
+piedra.data.materials.append(mp)
+for i in range(1400):
+    x = (noise.random() - 0.5) * 70; y = 8 + noise.random() * 42
+    z = altura(x, y)
+    if not (5 < z < 13): continue
+    d = bpy.data.objects.new(f'r{i}', piedra.data); sc.collection.objects.link(d)
+    s_ = 0.4 + noise.random() * 1.2
+    d.location = (x, y, z - 0.1); d.scale = (s_, s_ * (0.7 + noise.random() * 0.6), s_ * 0.6); d.rotation_euler = (noise.random(), noise.random(), noise.random() * 6.28)
 
 # ---------- agua animada (mar y río) ----------
 def agua(nombre, color, escala, fuerza, vel):
@@ -187,7 +209,13 @@ rio3d = [(x, y, altura(x, y) + 0.1) for x, y in RIO if altura(x, y) > 0.12]
 def proyectar(fr):
     sc.frame_set(fr); bpy.context.view_layer.update()
     pt = lambda p: [round(v, 4) for v in (lambda c: (c.x, 1 - c.y, c.z))(world_to_camera_view(sc, cam, Vector(p)))]
-    return {'puntos': {k: pt(p) for k, p in PUNTOS.items()}, 'rio': [pt(p) for p in rio3d]}
+    # zonas: muestras del mar y de la montaña, para que los efectos (vapor, lluvia, sal) salgan del lugar correcto
+    vis = lambda q: 0 <= q[0] <= 1 and 0 <= q[1] <= 1 and q[2] > 0
+    mar = [pt((x, y, 0.05)) for x in range(-40, 41, 4) for y in range(-60, -6, 3)]
+    mont = [pt((x, y, altura(x, y))) for x in range(-30, 31, 2) for y in range(10, 50, 2) if altura(x, y) > 8]
+    tierra = [pt((x, y, altura(x, y))) for x in range(-20, 31, 3) for y in range(-4, 24, 3) if 0.5 < altura(x, y) < 6]
+    return {'puntos': {k: pt(p) for k, p in PUNTOS.items()}, 'rio': [pt(p) for p in rio3d],
+            'zonas': {'mar': [q for q in mar if vis(q)], 'montana': [q for q in mont if vis(q)], 'tierra': [q for q in tierra if vis(q)]}}
 os.makedirs(A.salida, exist_ok=True)
 json.dump({'toma': A.toma, 'frames': A.frames, 'inicio': proyectar(1), 'fin': proyectar(A.frames)}, open(os.path.join(A.salida, f'{A.toma}.json'), 'w'))
 sc.render.fps = 30

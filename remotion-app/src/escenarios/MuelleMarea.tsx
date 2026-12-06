@@ -11,22 +11,23 @@ type Props = {
   duracionFrames?: number;
   cuenta?: string;
   hora?: 'atardecer' | 'noche' | 'dia';
-  luna?: boolean;
-  marea?: 'normal' | 'tercio';
+  luna?: boolean | 'se-va';
+  marea?: 'normal' | 'tercio' | 'cae'; // cae: empieza normal y se encoge a un tercio (la Luna se va)
+  charcas?: boolean; // rocas con charcas de marea en primer plano que se secan, con un cangrejo
   etiqueta?: string; // placa en lo alto del poste, ej. "marea alta"
   animales?: boolean;
 };
 
-export const MuelleMarea: React.FC<Props> = ({ duracionFrames = 120, hora = 'noche', luna, marea = 'normal', etiqueta, animales = false }) => {
+export const MuelleMarea: React.FC<Props> = ({ duracionFrames = 120, hora = 'noche', luna, marea = 'normal', etiqueta, animales = false, charcas = false }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const k = W / 1080;
-  const amp = (marea === 'tercio' ? 0.33 : 1) * 150 * k;
+  const amp = (marea === 'tercio' ? 0.33 : marea === 'cae' ? interpolate(f, [0, duracionFrames * 0.8], [1, 0.33], { extrapolateRight: 'clamp' }) : 1) * 150 * k;
   // un ciclo de marea "acelerado" por escena: baja → sube
   const fase = interpolate(f, [0, duracionFrames], [-Math.PI / 2, Math.PI * 1.1]);
   const base = H * 0.6;
   const nivel = base - Math.sin(fase) * amp; // y de la superficie del agua de enfrente
-  const rango = marea === 'tercio' ? '1.3 m' : '4 m'; // cuánto sube y baja (lo que se compara)
+  const rango = marea === 'tercio' || (marea === 'cae' && f > duracionFrames * 0.6) ? '1.3 m' : '4 m'; // cuánto sube y baja (lo que se compara)
   const posteX = W * 0.6;
   const reglaTop = base - 220 * k, reglaBot = base + 180 * k;
   const ola = (x: number) => Math.sin(x / (60 * k) + f / 8) * 8 * k;
@@ -102,6 +103,25 @@ export const MuelleMarea: React.FC<Props> = ({ duracionFrames = 120, hora = 'noc
         {/* agua de enfrente: tapa la parte de abajo de postes y regla */}
         <polygon points={`0,${H} ${puntos.join(' ')} ${W},${H}`} fill="url(#mmAgua)" />
         <polyline points={puntos.join(' ')} fill="none" stroke="#ffffff" strokeOpacity={0.5} strokeWidth={4 * k} />
+        {charcas && [0.18, 0.5, 0.82].map((cxf, i) => {
+          // rocas en primer plano con charcas que se van secando (el mar ya no sube a llenarlas)
+          const cx = W * cxf, cy = H * (0.87 + (i % 2) * 0.04), seca = interpolate(f, [0, duracionFrames], [1, 0.15], { extrapolateRight: 'clamp' });
+          return (
+            <g key={`ch${i}`}>
+              <ellipse cx={cx} cy={cy} rx={230 * k} ry={90 * k} fill="#3d3a46" />
+              <ellipse cx={cx} cy={cy - 18 * k} rx={170 * k} ry={52 * k} fill="#2a2833" />
+              <ellipse cx={cx} cy={cy - 18 * k} rx={150 * k * seca} ry={40 * k * seca} fill="#7fb2ff" opacity={0.95} />
+              {i === 1 && (
+                <g transform={`translate(${cx + 60 * k} ${cy - 30 * k}) scale(1.6)`}>
+                  <ellipse cx={0} cy={0} rx={24 * k} ry={15 * k} fill="#e0533a" />
+                  {[-1, 1].map((l) => <circle key={l} cx={l * 30 * k} cy={-12 * k} r={9 * k} fill="#e0533a" />)}
+                  {[-1, 1].map((l) => <circle key={`o${l}`} cx={l * 8 * k} cy={-16 * k} r={4 * k} fill="#fff" />)}
+                </g>
+              )}
+              {i === 0 && seca > 0.4 && <ellipse cx={cx - 20 * k + Math.sin(f / 6) * 30 * k} cy={cy - 18 * k} rx={26 * k} ry={9 * k} fill="#ffd27a" />}
+            </g>
+          );
+        })}
       </svg>
       {/* placa de latón en el poste con el nivel (dentro del objeto) */}
       <div style={{ position: 'absolute', left: posteX, top: reglaTop - 70 * k, transform: 'translateX(-50%)', padding: `${6 * k}px ${22 * k}px`,

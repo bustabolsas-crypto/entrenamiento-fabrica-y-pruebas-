@@ -165,14 +165,15 @@ export const OlaCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'cir
           return (
             <>
               {/* faro de 26 m para comparar (8 pisos) */}
-              <g transform={`translate(${W * 0.22} ${nivel + 40 * k})`}>
+              <g transform={`translate(${W * 0.22} ${nivel + 40 * k}) scale(0.62)`}>
+                {/* faro de unos 17 m: la ola de 26 m le saca 1.5 veces */}
                 <polygon points={`${-50 * k},0 ${50 * k},0 ${30 * k},${-alto} ${-30 * k},${-alto}`} fill="#f2ead8" />
                 {[0.25, 0.55, 0.85].map((q, i) => <rect key={i} x={-46 * k + 16 * k * q} y={-alto * q - 18 * k} width={92 * k - 32 * k * q} height={36 * k} fill="#c0392b" />)}
                 <rect x={-36 * k} y={-alto - 50 * k} width={72 * k} height={50 * k} fill="#ffe9a8" />
               </g>
               <path d={d + ` L0 ${H} Z`} fill="url(#ocAgua)" />
               {/* surfista en la cara de la ola, para la escala */}
-              <g transform={`translate(${cx + 150 * k} ${nivel - alto * 0.55}) rotate(-25)`}>
+              <g transform={`translate(${cx + 150 * k} ${nivel - alto * 0.55}) rotate(-25) scale(2)`}>
                 <ellipse cx={0} cy={10 * k} rx={40 * k} ry={7 * k} fill="#ffd27a" />
                 <line x1={-6 * k} y1={4 * k} x2={0} y2={-30 * k} stroke="#111" strokeWidth={7 * k} strokeLinecap="round" />
                 <line x1={6 * k} y1={4 * k} x2={0} y2={-30 * k} stroke="#111" strokeWidth={7 * k} strokeLinecap="round" />

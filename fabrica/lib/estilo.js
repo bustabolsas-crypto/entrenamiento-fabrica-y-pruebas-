@@ -80,8 +80,10 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
     const mismaToma = previa && previa.pieza === g.pieza && (previa.props?.momento ?? null) === (g.props?.momento ?? null) && JSON.stringify(previa.encuadre ?? null) === JSON.stringify(g.encuadre ?? null);
     if (mismaToma) transicion = 'corte';
     // un solo mundo: corte seco (o destello claro). Iris, reloj, persiana, barrido y quemado dejan ver negro detrás (error real, noche 6 dic: pasos por oscuro en 4 de 5 videos)
-    if (guion.lugar && !['corte', 'destello', 'latigo'].includes(transicion)) transicion = 'corte';
+    if (guion.lugar && !['corte', 'destello'].includes(transicion)) transicion = 'corte'; // el látigo también enseñaba 0.2 s de negro
     let camara = g.camara || estilo.camaras?.[i % (estilo.camaras.length || 1)] || 'empuje';
+    // encuadre + empuje = doble zoom que saca placas y círculos del cuadro (error real, noche 6 dic): con encuadre la cámara solo se aleja un poco o queda fija
+    if (g.encuadre && ['empuje', 'acercar'].includes(camara)) camara = 'fija';
     // el cierre nunca se queda quieto (error real, nudos v4: cola de 2 s sin movimiento)
     if (i === escenasT.length - 1 && camara === 'fija') camara = 'alejar';
     const sacudidas = [];

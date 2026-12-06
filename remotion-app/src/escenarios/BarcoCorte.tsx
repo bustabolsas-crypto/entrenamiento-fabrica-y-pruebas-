@@ -35,7 +35,7 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
   const interior = `M${cx - ancho / 2 + 26 * k} ${agua - 50 * k} L${cx + ancho / 2 - 26 * k} ${agua - 50 * k} L${cx + ancho / 2 - 86 * k} ${agua + calado - 22 * k} L${cx - ancho / 2 + 110 * k} ${agua + calado - 22 * k} Z`;
   const luz = momento === 'hueco' ? interpolate(f, [D * 0.1, D * 0.35], [0, 1], clamp) : momento === 'agua' ? 0.4 : 0;
   const sAgua = momento === 'agua' ? spring({ frame: f - D * 0.15, fps, config: { damping: 14 } }) : 0;
-  const clavoY = momento === 'clavo' ? interpolate(f, [D * 0.1, D * 0.75], [agua - 200 * k, H * 0.68], { ...clamp, easing: (t) => t * t * (3 - 2 * t) }) : 0;
+  const clavoY = momento === 'clavo' ? interpolate(f, [D * 0.1, D * 0.75], [agua - 200 * k, H * 0.6], { ...clamp, easing: (t) => t * t * (3 - 2 * t) }) : 0;
 
   return (
     <AbsoluteFill style={{ overflow: 'hidden' }}>
@@ -131,12 +131,21 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
           );
         })()}
         {momento === 'clavo' && (
-          <g transform={`translate(${W * 0.2} ${clavoY}) rotate(${interpolate(f, [D * 0.1, D * 0.75], [10, 70], clamp)}) scale(2)`}>
+          <g transform={`translate(${W * 0.2} ${clavoY}) rotate(${interpolate(f, [D * 0.1, D * 0.75], [10, 70], clamp)}) scale(3)`}>
             <rect x={-8 * k} y={-70 * k} width={16 * k} height={140 * k} fill="#9aa3b2" stroke="#4a5160" strokeWidth={3 * k} />
             <rect x={-26 * k} y={-80 * k} width={52 * k} height={14 * k} rx={4 * k} fill="#9aa3b2" stroke="#4a5160" strokeWidth={3 * k} />
             <polygon points={`${-8 * k},${70 * k} ${8 * k},${70 * k} 0,${96 * k}`} fill="#9aa3b2" />
           </g>
         )}
+        {momento === 'clavo' && (() => {
+          // salpicadura cuando el clavo entra al agua (el gancho tiene que verse fuerte)
+          const tEntra = interpolate(clavoY, [agua - 40 * k, agua + 200 * k], [0, 1], clamp);
+          if (tEntra <= 0 || tEntra >= 1) return null;
+          return Array.from({ length: 14 }).map((_, i) => {
+            const a = Math.PI * (0.15 + 0.7 * (i / 13)), r = 160 * k * Math.sin(tEntra * Math.PI);
+            return <circle key={`s${i}`} cx={W * 0.2 - Math.cos(a) * r} cy={agua - Math.sin(a) * r * 0.9} r={(10 + (i % 3) * 5) * k} fill="#e8f6ff" opacity={1 - tEntra} />;
+          });
+        })()}
         {momento === 'clavo' && clavoY > agua && Array.from({ length: 6 }).map((_, i) => {
           const t = ((f / 18 + i / 6) % 1);
           return <circle key={i} cx={W * 0.2 + Math.sin(i * 3 + f / 5) * 18 * k} cy={clavoY - t * 220 * k} r={(5 + 5 * (1 - t)) * k} fill="none" stroke="#cfeaff" strokeWidth={2 * k} opacity={1 - t} />;

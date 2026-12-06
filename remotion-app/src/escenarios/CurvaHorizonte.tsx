@@ -140,7 +140,7 @@ export const CurvaHorizonte: React.FC<Props> = ({ duracionFrames = 120, observad
 const Placa: React.FC<{ x: number; y: number; k: number; children: React.ReactNode }> = ({ x, y, k, children }) => (
   <div style={{ position: 'absolute', left: x, top: y, transform: 'translate(-50%,-50%)', padding: `${8 * k}px ${26 * k}px`, borderRadius: 14 * k,
     background: 'linear-gradient(180deg,#f6d58a,#a97a2c)', border: `${4 * k}px solid #6b4a14`, fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 900,
-    fontSize: 56 * k, color: '#3a2406', whiteSpace: 'nowrap', boxShadow: `0 ${6 * k}px ${16 * k}px rgba(0,0,0,0.35)` }}>
+    fontSize: 76 * k, color: '#3a2406', whiteSpace: 'nowrap', boxShadow: `0 ${6 * k}px ${16 * k}px rgba(0,0,0,0.35)` }}>
     {children}
   </div>
 );

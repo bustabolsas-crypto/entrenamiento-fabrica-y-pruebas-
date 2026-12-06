@@ -4,7 +4,7 @@
 set -u
 UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 C() { curl -sfL -A "$UA" "$@"; }
-echo "prueba kenney: $(curl -sL -A "$UA" -o /dev/null -w '%{http_code}' https://kenney.nl/assets/smoke-particles)"
+echo "prueba kenney:"; C https://kenney.nl/assets/smoke-particles | grep -oiE '(href|src|data-[a-z-]+|action)="[^"]*(zip|download|media)[^"]*"' | head -20; C https://kenney.nl/assets/smoke-particles | grep -oiE '[^ "]*\.zip[^ "]*' | head
 mkdir -p b2d && cd b2d
 : > indice.txt
 # Kenney (todo CC0): fondos, humo/partículas, vehículos, ciudad isométrica, caminos, etc.

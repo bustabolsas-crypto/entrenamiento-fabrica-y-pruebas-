@@ -286,6 +286,16 @@ def lluvia():
     return estereo(norm(x * f, 0.55), 1.0)
 
 
+def olas():
+    # mar tranquilo: ruido grave que sube y baja como olas que llegan (2 olas en 4 s)
+    d = 4.0
+    tt = t(d)
+    ola = 0.35 + 0.65 * np.clip(np.sin(2 * np.pi * tt / 2.0 - 1.2), 0, 1) ** 2
+    x = lp(ruido(d), 900) * ola + hp(lp(ruido(d), 4000), 1500) * ola ** 3 * 0.25
+    f = np.minimum(1, np.minimum(tt / 0.5, (d - tt) / 0.6))
+    return estereo(norm(x * f, 0.5), 1.0)
+
+
 def trueno():
     d = 2.5
     x = lp(ruido(d), 180) * env(d, 0.02, d, 2.5) + lp(ruido(d), 1200) * env(d, 0.001, 0.3, 4) * 0.5
@@ -439,7 +449,7 @@ EFECTOS = {
     "subida": subida, "sello": sello, "corte": corte, "monedas": monedas, "latido": latido,
     "glitch": glitch, "estatica": estatica, "notificacion": notificacion, "mensaje": mensaje, "camara": camara,
     "caja-registradora": caja_registradora, "boing": boing, "deslizar": deslizar, "burbuja": burbuja, "gota": gota,
-    "viento": viento, "lluvia": lluvia, "trueno": trueno, "crujido-puerta": crujido_puerta, "pasos": pasos,
+    "viento": viento, "lluvia": lluvia, "olas": olas, "trueno": trueno, "crujido-puerta": crujido_puerta, "pasos": pasos,
     "reloj": reloj, "alarma": alarma, "sirena": sirena, "explosion": explosion, "zap": zap, "magia": magia,
     "timbre": timbre, "redoble": redoble, "platillo": platillo, "braam": braam, "susurro": susurro,
     "aplausos": aplausos, "victoria": victoria, "fallo": fallo, "escritura": escritura, "pagina": pagina,

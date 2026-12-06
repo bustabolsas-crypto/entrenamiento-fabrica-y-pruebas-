@@ -1,26 +1,18 @@
 #!/usr/bin/env bash
-# Baja paquetes 2D gratis y de dominio público (CC0) para la biblioteca 2D de la fábrica.
-# Corre en GitHub (la compu del sandbox no puede entrar a estos sitios). Cada paquete queda como <id>.zip + un índice.
+# Baja paquetes 2D de dominio público (CC0) para la biblioteca 2D de la fábrica, desde OpenGameArt (enlaces directos).
+# kenney.nl no deja bajar sin pasar por su página de donación; OpenGameArt tiene copias de muchos paquetes de Kenney.
 set -u
 UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 C() { curl -sfL -A "$UA" "$@"; }
 mkdir -p b2d && cd b2d
 : > indice.txt
-# Kenney (todo CC0): fondos, humo/partículas, vehículos, ciudad isométrica, caminos, etc.
-KENNEY="background-elements-redux background-elements smoke-particles particle-pack pixel-vehicle-pack racing-pack road-textures isometric-city isometric-vehicles isometric-buildings isometric-landscape platformer-art-deluxe platformer-pack-redux animal-pack-redux toon-characters-1 shape-characters emotes-pack cursor-pack board-game-icons game-icons map-pack medieval-rts topdown-shooter tiny-town tiny-dungeon city-kit-commercial car-kit food-kit furniture-kit nature-kit holiday-kit space-kit pattern-pack"
-for id in $KENNEY; do
-  pag=$(C "https://kenney.nl/assets/$id") || { echo "✗ $id (sin página)" | tee -a indice.txt; continue; }
-  dir=$(echo "$pag" | grep -oE "https://kenney\.nl/media/pages/assets/$id/[^/\"]+/" | head -1)
-  [ -z "$dir" ] && { echo "✗ $id (sin carpeta)" | tee -a indice.txt; continue; }
-  ok=
-  for z in "kenney_$id.zip" "kenney_${id//-/}.zip" "kenney_${id//-/_}.zip" "kenney-$id.zip"; do
-    C "$dir$z" -o "kenney-$id.zip" && unzip -tq "kenney-$id.zip" >/dev/null 2>&1 && { ok=1; break; }
-  done
-  [ -z "$ok" ] && { rm -f "kenney-$id.zip"; echo "✗ $id (zip no encontrado en $dir)" | tee -a indice.txt; continue; }
-  echo "✓ kenney-$id $(du -h kenney-$id.zip | cut -f1) $(unzip -l kenney-$id.zip | tail -1 | awk '{print $2}') archivos" | tee -a indice.txt
-done
-# Open Doodles y Humaaans (CC0, Pablo Stanley)
-for par in "open-doodles https://www.opendoodles.com/opendoodles.zip" "humaaans https://www.humaaans.com/humaaans.zip"; do
-  set -- $par; C "$2" -o "$1.zip" && unzip -tq "$1.zip" >/dev/null 2>&1 && echo "✓ $1 $(du -h $1.zip | cut -f1)" | tee -a indice.txt || { rm -f "$1.zip"; echo "✗ $1" | tee -a indice.txt; }
+OGA="smoke-particle-assets background-elements city-mega-pack platformer-art-complete-pack-often-updated animal-pack isometric-city isometric-vehicles-1 isometric-buildings-1 isometric-landscape seamless-sky-backgrounds cloud-set svg-apartment 2d-pixel-city-pack lowpoly-nature-pack game-icons modular-character-pack physics-assets"
+for id in $OGA; do
+  pag=$(C "https://opengameart.org/content/$id") || { echo "✗ $id (sin página)" | tee -a indice.txt; continue; }
+  urls=$(echo "$pag" | grep -oE 'https://opengameart\.org/sites/default/files/[^"]+\.(zip|svg|png|7z)' | sort -u)
+  [ -z "$urls" ] && { echo "✗ $id (sin archivos)" | tee -a indice.txt; continue; }
+  mkdir -p "oga-$id"; n=0
+  for u in $urls; do C "$u" -o "oga-$id/$(basename "$u")" && n=$((n+1)); done
+  (cd "oga-$id" && zip -qr "../oga-$id.zip" .) && echo "✓ oga-$id: $n archivo(s) $(du -sh oga-$id | cut -f1)" | tee -a indice.txt
 done
 ls -la

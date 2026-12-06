@@ -1,0 +1,112 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "cinetico",
+  "titulo": "La regla de los 2 minutos",
+  "gancho": "Si algo tarda menos de 2 minutos, hazlo ya.",
+  "descripcionPost": "La regla de los 2 minutos viene de David Allen (\"Getting Things Done\", 2001): si una tarea toma menos de 2 minutos, hazla en ese momento; anotarla tarda casi lo mismo.",
+  "hashtags": [
+    "datoscuriosos",
+    "sabiasque",
+    "productividad",
+    "habitos",
+    "tips"
+  ],
+  "escenas": [
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "¿Dejas todo para después? Prueba esta *regla*.",
+      "props": {
+        "titulo": "La regla de 2 minutos",
+        "personajes": [
+          {
+            "cabello": "picos",
+            "colorCabello": "#3b2416",
+            "ropa": "#ef4444",
+            "pose": "cruzados",
+            "expresion": "cansado"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Si algo tarda menos de *dos minutos*, hazlo ya.",
+      "props": {
+        "modo": "centro",
+        "items": [
+          {
+            "icono": "stopwatch",
+            "texto": "2 min",
+            "efecto": "brilla"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Anotarlo para después te quita casi el *mismo* tiempo.",
+      "props": {
+        "modo": "versus",
+        "items": [
+          {
+            "icono": "memo",
+            "texto": "Anotarlo"
+          },
+          {
+            "icono": "reloj",
+            "texto": "Hacerlo"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Por ejemplo: contestar ese *mensaje*, lavar tu taza, tender la cama.",
+      "props": {
+        "escenario": "casa",
+        "camara": "orbita",
+        "personajes": [
+          {
+            "modelo": "blocky_e",
+            "x": 0,
+            "z": 1,
+            "anim": "si",
+            "dice": "¡Listo en 2 min!"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "La propuso David *Allen* en su libro de 2001.",
+      "props": {
+        "numero": 2001,
+        "texto": "Getting Things Done, David Allen"
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Lo pequeño ya no se *junta* y la cabeza descansa.",
+      "props": {
+        "personajes": [
+          {
+            "cabello": "picos",
+            "colorCabello": "#3b2416",
+            "ropa": "#ef4444",
+            "pose": "celebrar",
+            "expresion": "feliz"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Sigue para más *trucos* así.",
+      "props": {
+        "texto": "¿Qué harás hoy en 2 min?",
+        "pose": "senalar",
+        "expresion": "feliz"
+      }
+    }
+  ]
+}

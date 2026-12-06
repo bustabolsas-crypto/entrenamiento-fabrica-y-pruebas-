@@ -1,0 +1,124 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "kurzgesagt",
+  "titulo": "¿Por qué el mar es salado y los ríos no?",
+  "protagonista": [
+    "mar",
+    "sal"
+  ],
+  "lugar": "mar",
+  "descripcionPost": "Los ríos arrastran sal de las rocas al mar; el agua se evapora y la sal se queda. Cada litro de mar trae unos 35 gramos; si regaras toda esa sal sobre los continentes, haría una capa de unos 150 metros. Fuente: NOAA y USGS.",
+  "hashtags": [
+    "datoscuriosos",
+    "mar",
+    "sabiasque",
+    "ciencia",
+    "naturaleza"
+  ],
+  "gancho": "¿Por qué el mar es salado y los ríos no?",
+  "escenas": [
+    {
+      "pieza": "CorteMar",
+      "narracion": "¿Por qué el *mar* es salado y los ríos no?",
+      "props": {
+        "momento": "lluvia",
+        "hora": "dia"
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 260,
+        "y": 450
+      }
+    },
+    {
+      "pieza": "CorteMar",
+      "narracion": "La lluvia va *gastando* las rocas poquito a poquito.",
+      "props": {
+        "momento": "lluvia",
+        "hora": "dia"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "CorteMar",
+      "narracion": "Y los ríos llevan esa *sal* hasta el mar.",
+      "props": {
+        "momento": "rio",
+        "hora": "dia"
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 560,
+        "y": 650
+      }
+    },
+    {
+      "pieza": "CorteMar",
+      "narracion": "El mar no tiene *salida*: su agua solo se va al cielo.",
+      "props": {
+        "momento": "evapora",
+        "hora": "dia"
+      },
+      "camara": "alejar"
+    },
+    {
+      "pieza": "CorteMar",
+      "narracion": "El sol la *evapora*, pero la sal se queda.",
+      "props": {
+        "momento": "evapora",
+        "hora": "dia"
+      },
+      "camara": "empuje",
+      "encuadre": {
+        "tipo": "medio",
+        "x": 820,
+        "y": 950
+      }
+    },
+    {
+      "pieza": "CorteMar",
+      "narracion": "Hoy cada litro de mar trae unos *35 gramos* de sal.",
+      "props": {
+        "momento": "evapora",
+        "texto": "35 g por litro",
+        "hora": "dia"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "CorteMar",
+      "narracion": "Así, poco a poco, durante *millones* de años.",
+      "props": {
+        "momento": "siglos",
+        "hora": "dia"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "CorteMar",
+      "narracion": "Si la regaras sobre la tierra, haría una capa de *150 metros*.",
+      "props": {
+        "momento": "capa",
+        "texto": "150 m",
+        "hora": "dia"
+      },
+      "camara": "fija"
+    },
+    {
+      "pieza": "MarAtardecer",
+      "narracion": "Sigue para más datos del *mar*.",
+      "props": {
+        "titulo": {
+          "texto": "Sal de las rocas",
+          "claves": [
+            "rocas"
+          ]
+        },
+        "hora": "dia"
+      },
+      "camara": "alejar"
+    }
+  ]
+}

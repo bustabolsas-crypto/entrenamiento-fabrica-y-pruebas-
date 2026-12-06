@@ -1,0 +1,206 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "isometrico",
+  "titulo": "¿Cómo llega el agua a tu casa?",
+  "gancho": "¿De dónde sale el agua de tu llave?",
+  "descripcionPost": "El agua viaja de la presa a una planta potabilizadora, luego a tanques elevados y por tuberías hasta tu casa. La presión del tanque alto la empuja sin bombas. El Sistema Cutzamala lleva agua a la CDMX desde 1982.",
+  "hashtags": [
+    "datoscuriosos",
+    "sabiasque",
+    "agua",
+    "ciudad",
+    "ciencia"
+  ],
+  "escenas": [
+    {
+      "pieza": "Objetos",
+      "narracion": "¿De dónde sale el agua de tu *llave*?",
+      "props": {
+        "modo": "centro",
+        "items": [
+          {
+            "icono": "potable-water",
+            "efecto": "burbujas",
+            "texto": "¿De dónde?"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "MundoIso",
+      "narracion": "Empieza en una *presa*, lejos de la ciudad.",
+      "props": {
+        "tamano": 6,
+        "elementos": [
+          {
+            "tipo": "casa",
+            "x": 4,
+            "y": 4,
+            "etiqueta": "Tu casa",
+            "color": "#f4a261"
+          },
+          {
+            "tipo": "cubo",
+            "x": 0,
+            "y": 0,
+            "alto": 1,
+            "color": "#3a86ff",
+            "etiqueta": "Presa"
+          }
+        ],
+        "yaVisibles": 1
+      }
+    },
+    {
+      "pieza": "MundoIso",
+      "narracion": "Luego pasa por una planta que la *limpia*.",
+      "props": {
+        "tamano": 6,
+        "elementos": [
+          {
+            "tipo": "casa",
+            "x": 4,
+            "y": 4,
+            "etiqueta": "Tu casa",
+            "color": "#f4a261"
+          },
+          {
+            "tipo": "cubo",
+            "x": 0,
+            "y": 0,
+            "alto": 1,
+            "color": "#3a86ff",
+            "etiqueta": "Presa"
+          },
+          {
+            "tipo": "fabrica",
+            "x": 2,
+            "y": 0,
+            "etiqueta": "Potabilizadora"
+          }
+        ],
+        "conexiones": [
+          [
+            1,
+            2
+          ]
+        ],
+        "yaVisibles": 2
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Sube a un *tanque* en lo alto.",
+      "props": {
+        "modo": "centro",
+        "items": [
+          {
+            "icono": "droplet",
+            "efecto": "brilla",
+            "texto": "tanque arriba"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "MundoIso",
+      "narracion": "Desde ahí *baja* sola por las tuberías, sin bombas.",
+      "props": {
+        "tamano": 6,
+        "elementos": [
+          {
+            "tipo": "casa",
+            "x": 4,
+            "y": 4,
+            "etiqueta": "Tu casa",
+            "color": "#f4a261"
+          },
+          {
+            "tipo": "cubo",
+            "x": 0,
+            "y": 0,
+            "alto": 1,
+            "color": "#3a86ff",
+            "etiqueta": "Presa"
+          },
+          {
+            "tipo": "fabrica",
+            "x": 2,
+            "y": 0,
+            "etiqueta": "Potabilizadora"
+          },
+          {
+            "tipo": "torre",
+            "x": 4,
+            "y": 1,
+            "alto": 5,
+            "etiqueta": "Tanque",
+            "color": "#8ecae6"
+          }
+        ],
+        "conexiones": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "yaVisibles": 4
+      }
+    },
+    {
+      "pieza": "LineaTiempo",
+      "narracion": "El Cutzamala funciona desde *1982*.",
+      "props": {
+        "titulo": "Cutzamala",
+        "momentos": [
+          {
+            "fecha": "1976",
+            "texto": "Empieza la obra"
+          },
+          {
+            "fecha": "1982",
+            "texto": "Primera agua"
+          },
+          {
+            "fecha": "Hoy",
+            "texto": "Lleva miles de litros"
+          }
+        ],
+        "tono": "azul"
+      }
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "A la CDMX le llega desde el *Cutzamala*, a más de 100 kilómetros.",
+      "props": {
+        "numero": 100,
+        "prefijo": "+",
+        "sufijo": " km",
+        "texto": "viaja el agua del Cutzamala"
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Sigue para más datos de tu *ciudad*.",
+      "props": {
+        "personajes": [
+          {
+            "cabello": "coleta",
+            "colorCabello": "#a0522d",
+            "ropa": "#22c55e",
+            "pose": "saludar",
+            "expresion": "feliz"
+          }
+        ]
+      }
+    }
+  ]
+}

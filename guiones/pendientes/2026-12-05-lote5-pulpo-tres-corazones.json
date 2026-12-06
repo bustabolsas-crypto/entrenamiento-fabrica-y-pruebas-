@@ -1,0 +1,133 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "documental",
+  "titulo": "¿Por qué el pulpo tiene tres corazones?",
+  "gancho": "¿Sabías que el pulpo tiene tres corazones?",
+  "descripcionPost": "El pulpo tiene 3 corazones: 2 mandan sangre a las branquias y 1 al resto del cuerpo. Su sangre es azul por la hemocianina, que lleva cobre. Fuente: Smithsonian Ocean y NOAA.",
+  "hashtags": [
+    "datoscuriosos",
+    "sabiasque",
+    "pulpo",
+    "mar",
+    "animales"
+  ],
+  "escenas": [
+    {
+      "pieza": "FichaEspecie",
+      "narracion": "¿Sabías que el *pulpo* tiene tres corazones?",
+      "props": {
+        "icono": "pulpo",
+        "nombre": "Pulpo común",
+        "cientifico": "Octopus vulgaris",
+        "lamina": 3,
+        "medida": "1 metro"
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Dos corazones mandan sangre a las *branquias*.",
+      "props": {
+        "modo": "fila",
+        "titulo": "2 corazones",
+        "items": [
+          {
+            "icono": "corazon",
+            "texto": "Branquia izq."
+          },
+          {
+            "icono": "corazon",
+            "texto": "Branquia der."
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "FichaEspecie",
+      "narracion": "Y el tercero la reparte por todo el *cuerpo*.",
+      "props": {
+        "icono": "pulpo",
+        "nombre": "Pulpo común",
+        "items": [
+          {
+            "texto": "2 corazones",
+            "x": 0.35,
+            "y": 0.45
+          },
+          {
+            "texto": "1 corazón",
+            "x": 0.62,
+            "y": 0.38,
+            "palabra": "cuerpo"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Su sangre es *azul*: lleva cobre en vez de hierro.",
+      "props": {
+        "modo": "versus",
+        "titulo": "Sangre",
+        "items": [
+          {
+            "icono": "gota",
+            "texto": "Tú: hierro"
+          },
+          {
+            "icono": "noto:blue-heart",
+            "texto": "Pulpo: cobre"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Cuando nada, el corazón del cuerpo se *detiene*.",
+      "props": {
+        "personajes": [
+          {
+            "cabello": "chino",
+            "ropa": "#3a86ff",
+            "pose": "sorpresa",
+            "expresion": "sorprendido"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Por eso prefiere *arrastrarse*: nadar lo cansa muchísimo.",
+      "props": {
+        "escenario": "playa",
+        "camara": "lateral",
+        "personajes": [
+          {
+            "modelo": "blocky_c",
+            "x": 0,
+            "z": 1,
+            "anim": "no",
+            "dice": "¿Nadar? No"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "Tiene *8* brazos y cada uno puede probar lo que toca.",
+      "props": {
+        "numero": 8,
+        "sufijo": " brazos",
+        "texto": "que también saborean"
+      }
+    },
+    {
+      "pieza": "FichaEspecie",
+      "narracion": "Sigue para más datos de *animales*.",
+      "props": {
+        "icono": "pulpo",
+        "nombre": "Pulpo común",
+        "cientifico": "Octopus vulgaris"
+      }
+    }
+  ]
+}

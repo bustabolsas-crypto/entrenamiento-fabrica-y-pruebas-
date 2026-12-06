@@ -1,0 +1,139 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "lowpoly3d",
+  "titulo": "¿Qué pasaría si todos saltáramos a la vez?",
+  "gancho": "¿Y si todo el mundo saltara al mismo tiempo?",
+  "descripcionPost": "Si 8,000 millones de personas saltaran a la vez, la Tierra se movería menos que el ancho de un átomo: la Tierra pesa unos 6 cuatrillones de toneladas y todos nosotros juntos, unas 400 millones. Fuente: Randall Munroe, What If? (xkcd).",
+  "hashtags": [
+    "datoscuriosos",
+    "sabiasque",
+    "quepasaria",
+    "ciencia",
+    "tierra"
+  ],
+  "escenas": [
+    {
+      "pieza": "Mundo3D",
+      "narracion": "¿Y si todo el *mundo* saltara al mismo tiempo?",
+      "props": {
+        "escenario": "ciudad",
+        "camara": "picada",
+        "titulo": "¿Y si saltamos todos?",
+        "personajes": [
+          {
+            "modelo": "blocky_a",
+            "x": -1,
+            "z": 1,
+            "anim": "si"
+          },
+          {
+            "modelo": "blocky_c",
+            "x": 1,
+            "z": 0.5,
+            "anim": "si"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "Somos unos *8,000* millones de personas.",
+      "props": {
+        "escenario": "pueblo",
+        "camara": "orbita",
+        "personajes": [
+          {
+            "modelo": "blocky_e",
+            "x": -1.5,
+            "z": 0.5,
+            "anim": "saludar",
+            "dice": "8,000 millones"
+          },
+          {
+            "modelo": "blocky_h",
+            "x": 0.5,
+            "z": 1,
+            "anim": "si"
+          },
+          {
+            "modelo": "blocky_k",
+            "x": 1.6,
+            "z": -0.5,
+            "anim": "si"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "Juntos pesamos unos *400* millones de toneladas.",
+      "props": {
+        "numero": 400,
+        "sufijo": " millones de t",
+        "texto": "pesamos todos juntos"
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Pero la Tierra pesa *15 millones* de veces más.",
+      "props": {
+        "modo": "versus",
+        "items": [
+          {
+            "icono": "busts-in-silhouette",
+            "texto": "Nosotros"
+          },
+          {
+            "icono": "globe-showing-americas",
+            "texto": "×15 millones"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "FichaEspecie",
+      "narracion": "Se movería menos que el ancho de un *átomo*.",
+      "props": {
+        "icono": "atom-symbol",
+        "nombre": "Un átomo",
+        "medida": "0.0000001 mm"
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Lo único que sentirías es el *ruido*: un trueno gigante.",
+      "props": {
+        "personajes": [
+          {
+            "cabello": "picos",
+            "colorCabello": "#3b2416",
+            "ropa": "#ef4444",
+            "pose": "sorpresa",
+            "expresion": "sorprendido"
+          },
+          {
+            "cabello": "coleta",
+            "colorCabello": "#a0522d",
+            "ropa": "#22c55e",
+            "pose": "sorpresa",
+            "expresion": "sorprendido",
+            "x": 0.7
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Sigue para más *¿qué pasaría?*",
+      "props": {
+        "modo": "centro",
+        "items": [
+          {
+            "icono": "red-question-mark",
+            "texto": "¿Qué pasaría?"
+          }
+        ]
+      }
+    }
+  ]
+}

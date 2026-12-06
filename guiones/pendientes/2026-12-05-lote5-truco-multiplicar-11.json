@@ -1,0 +1,133 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "pizarron",
+  "titulo": "El truco para multiplicar por 11",
+  "gancho": "¿Multiplicar por 11 en tu cabeza? Así de fácil.",
+  "descripcionPost": "Para multiplicar un número de dos cifras por 11: separa las cifras y en medio pon su suma. 23 × 11 = 253. Si la suma pasa de 9, llevas 1.",
+  "hashtags": [
+    "datoscuriosos",
+    "sabiasque",
+    "matematicas",
+    "truco",
+    "escuela"
+  ],
+  "escenas": [
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "¿Multiplicar por *11* en tu cabeza? ¡Así de fácil!",
+      "props": {
+        "texto": "¿23 × 11 en 2 segundos?",
+        "pose": "saludar",
+        "expresion": "emocionado"
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Vamos con 23 por 11.",
+      "props": {
+        "titulo": "¿Cuánto da?",
+        "personajes": [
+          {
+            "cabello": "chino",
+            "ropa": "#3a86ff",
+            "pose": "pensar",
+            "expresion": "pensando"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Separa el 2 y el 3, y deja un *hueco* en medio.",
+      "props": {
+        "modo": "fila",
+        "items": [
+          {
+            "icono": "noto:keycap-2",
+            "texto": "2"
+          },
+          {
+            "icono": "noto:white-large-square",
+            "texto": "hueco"
+          },
+          {
+            "icono": "noto:keycap-3",
+            "texto": "3"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "En el hueco va la *suma*: 2 más 3, 5.",
+      "props": {
+        "escenario": "escuela",
+        "camara": "acercar",
+        "personajes": [
+          {
+            "modelo": "blocky_q",
+            "x": 0,
+            "z": 1,
+            "anim": "si",
+            "dice": "2 + 3 = 5"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "Listo: 23 por 11 es *253*.",
+      "props": {
+        "numero": 253,
+        "texto": "el resultado"
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Si la suma pasa de 9, *llevas* uno: 48 por 11 es 528.",
+      "props": {
+        "titulo": "¡Se lleva 1!",
+        "personajes": [
+          {
+            "cabello": "coleta",
+            "colorCabello": "#a0522d",
+            "ropa": "#22c55e",
+            "pose": "senalar",
+            "expresion": "emocionado",
+            "camina": "der"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Practica con estos: 34, 52 y 61.",
+      "props": {
+        "modo": "cuadricula",
+        "items": [
+          {
+            "icono": "noto:keycap-3",
+            "texto": "34 → 374"
+          },
+          {
+            "icono": "noto:keycap-5",
+            "texto": "52 → 572"
+          },
+          {
+            "icono": "noto:keycap-6",
+            "texto": "61 → 671"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Sigue para más *trucos* de mate.",
+      "props": {
+        "texto": "¿Cuánto es 72 × 11?",
+        "pose": "senalar",
+        "expresion": "feliz"
+      }
+    }
+  ]
+}

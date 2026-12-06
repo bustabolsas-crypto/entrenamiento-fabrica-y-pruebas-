@@ -1,0 +1,147 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "mundo",
+  "titulo": "¿Por qué la Torre Latino aguanta los temblores?",
+  "gancho": "¿Cómo aguanta la Torre Latino los temblores?",
+  "descripcionPost": "La Torre Latinoamericana (CDMX, 1956) tiene 44 pisos y fue de los primeros rascacielos en zona sísmica. Está sobre 361 pilotes de 33 m que llegan a suelo firme. Aguantó los sismos de 1957 y 1985. Fuente: Torre Latinoamericana.",
+  "hashtags": [
+    "datoscuriosos",
+    "sabiasque",
+    "mexico",
+    "cdmx",
+    "ingenieria"
+  ],
+  "escenas": [
+    {
+      "pieza": "MundoCorte",
+      "narracion": "¿Cómo aguanta la Torre *Latino* los temblores?",
+      "props": {
+        "superficie": "ciudad",
+        "cielo": "dia",
+        "niveles": 6,
+        "camara": [
+          {
+            "en": 0,
+            "x": 540,
+            "y": 700,
+            "zoom": 1.8
+          },
+          {
+            "en": 1,
+            "x": 540,
+            "y": 900,
+            "zoom": 1.2
+          }
+        ],
+        "rotulo": {
+          "texto": "44 pisos",
+          "detalle": "1956",
+          "en": 0.3
+        }
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "La Ciudad de México está sobre un viejo *lago*: el suelo es blando.",
+      "props": {
+        "modo": "versus",
+        "items": [
+          {
+            "icono": "water-wave",
+            "texto": "lago"
+          },
+          {
+            "icono": "cityscape",
+            "texto": "CDMX hoy"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "Por eso la torre se apoya en *361* pilotes de concreto.",
+      "props": {
+        "numero": 361,
+        "sufijo": " pilotes",
+        "texto": "bajo la torre"
+      }
+    },
+    {
+      "pieza": "MundoCorte",
+      "narracion": "Bajan *33 metros* hasta llegar a suelo firme.",
+      "props": {
+        "superficie": "ciudad",
+        "cielo": "dia",
+        "niveles": 6,
+        "camara": [
+          {
+            "en": 0,
+            "x": 540,
+            "y": 1700,
+            "zoom": 1.1
+          },
+          {
+            "en": 1,
+            "x": 540,
+            "y": 1800,
+            "zoom": 0.7
+          }
+        ],
+        "rotulo": {
+          "texto": "33 m",
+          "detalle": "suelo firme",
+          "en": 0.4
+        }
+      }
+    },
+    {
+      "pieza": "LineaTiempo",
+      "narracion": "Aguantó el gran sismo de *1957* casi sin daños.",
+      "props": {
+        "titulo": "Sismos",
+        "momentos": [
+          {
+            "fecha": "1956",
+            "texto": "Se inaugura"
+          },
+          {
+            "fecha": "1957",
+            "texto": "Sismo: aguanta"
+          },
+          {
+            "fecha": "1985",
+            "texto": "Sismo: aguanta"
+          }
+        ],
+        "tono": "verde"
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Y también el de *1985*, que tiró cientos de edificios.",
+      "props": {
+        "personajes": [
+          {
+            "cabello": "chino",
+            "ropa": "#3a86ff",
+            "pose": "sorpresa",
+            "expresion": "sorprendido"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Sigue para más datos de *México*.",
+      "props": {
+        "modo": "centro",
+        "items": [
+          {
+            "icono": "bandera:mx",
+            "texto": "México"
+          }
+        ]
+      }
+    }
+  ]
+}

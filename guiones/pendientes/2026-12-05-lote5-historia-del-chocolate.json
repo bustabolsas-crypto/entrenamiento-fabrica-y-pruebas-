@@ -1,0 +1,151 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "vangogh",
+  "titulo": "El chocolate era una bebida amarga",
+  "gancho": "¿Sabías que el chocolate era una bebida amarga?",
+  "descripcionPost": "Mayas y mexicas tomaban cacao con agua y chile, sin azúcar; las semillas servían como moneda. En 1528 llegó a España, se endulzó con azúcar y en 1847 J. S. Fry hizo la primera barra para comer.",
+  "hashtags": [
+    "datoscuriosos",
+    "sabiasque",
+    "historia",
+    "mexico",
+    "chocolate"
+  ],
+  "escenas": [
+    {
+      "pieza": "Objetos",
+      "narracion": "¿Sabías que el *chocolate* era una bebida amarga?",
+      "props": {
+        "modo": "centro",
+        "items": [
+          {
+            "icono": "chocolate",
+            "texto": "amargo"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Mundo3D",
+      "narracion": "En México crecía el árbol del *cacao*.",
+      "props": {
+        "escenario": "bosque",
+        "camara": "orbita",
+        "personajes": [
+          {
+            "modelo": "blocky_q",
+            "x": 0.5,
+            "z": 0.8,
+            "anim": "saludar",
+            "dice": "¡Cacao!"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "LineaTiempo",
+      "narracion": "Los mayas ya tomaban *cacao* hace más de 2,500 años.",
+      "props": {
+        "titulo": "El cacao",
+        "momentos": [
+          {
+            "fecha": "-500",
+            "texto": "Bebida maya"
+          },
+          {
+            "fecha": "1400",
+            "texto": "Moneda mexica"
+          },
+          {
+            "fecha": "1528",
+            "texto": "Llega a España"
+          }
+        ],
+        "tono": "ambar"
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Lo tomaban con agua y *chile*, sin nada de azúcar.",
+      "props": {
+        "modo": "fila",
+        "items": [
+          {
+            "icono": "agua",
+            "texto": "agua"
+          },
+          {
+            "icono": "chile",
+            "texto": "chile"
+          },
+          {
+            "icono": "candy",
+            "texto": "sin azúcar",
+            "tachado": true
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Con *100* semillas de cacao se compraba un guajolote.",
+      "props": {
+        "modo": "versus",
+        "items": [
+          {
+            "icono": "semilla",
+            "texto": "100 semillas"
+          },
+          {
+            "icono": "turkey",
+            "texto": "1 guajolote"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "LineaTiempo",
+      "narracion": "En *España* le pusieron azúcar y se volvió moda.",
+      "props": {
+        "titulo": "Se endulza",
+        "momentos": [
+          {
+            "fecha": "1528",
+            "texto": "Llega a España"
+          },
+          {
+            "fecha": "1600",
+            "texto": "Moda en Europa"
+          },
+          {
+            "fecha": "1847",
+            "texto": "Primera barra"
+          }
+        ],
+        "tono": "verde"
+      }
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "Y en *1847* hicieron la primera barra para comer.",
+      "props": {
+        "numero": 1847,
+        "texto": "primera barra (J. S. Fry)"
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Sigue para más *historia* de México.",
+      "props": {
+        "personajes": [
+          {
+            "cabello": "chino",
+            "ropa": "#8b5a2b",
+            "pose": "saludar",
+            "expresion": "feliz"
+          }
+        ]
+      }
+    }
+  ]
+}

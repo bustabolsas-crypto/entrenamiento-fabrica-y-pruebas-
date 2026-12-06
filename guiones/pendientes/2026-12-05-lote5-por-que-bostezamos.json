@@ -1,0 +1,146 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "vectorial",
+  "titulo": "¿Por qué bostezar se contagia?",
+  "gancho": "¿Por qué si alguien bosteza, tú también?",
+  "descripcionPost": "Una explicación con más apoyo es que bostezar enfría el cerebro (Gallup, 2007). El contagio se liga a la empatía: es más fuerte con familiares y amigos (Norscia y Palagi, 2011). Hasta leer sobre bostezos puede provocarlo.",
+  "hashtags": [
+    "datoscuriosos",
+    "sabiasque",
+    "cuerpo",
+    "cerebro",
+    "curiosidades"
+  ],
+  "escenas": [
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "¿Por qué si alguien *bosteza*, tú también?",
+      "props": {
+        "personajes": [
+          {
+            "cabello": "picos",
+            "colorCabello": "#3b2416",
+            "ropa": "#ef4444",
+            "pose": "sorpresa",
+            "expresion": "cansado"
+          },
+          {
+            "cabello": "coleta",
+            "colorCabello": "#a0522d",
+            "ropa": "#22c55e",
+            "pose": "normal",
+            "expresion": "sorprendido",
+            "x": 0.7
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "FichaEspecie",
+      "narracion": "Una idea es que bostezar *enfría* tu cerebro.",
+      "props": {
+        "icono": "cerebro",
+        "nombre": "Tu cerebro",
+        "items": [
+          {
+            "texto": "se enfría",
+            "x": 0.5,
+            "y": 0.3,
+            "palabra": "enfría"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Entra aire fresco y la sangre se *refresca*.",
+      "props": {
+        "modo": "fila",
+        "items": [
+          {
+            "icono": "leaf-fluttering-in-wind",
+            "texto": "aire fresco"
+          },
+          {
+            "icono": "thermometer",
+            "texto": "baja"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Y se contagia más con la gente que *quieres*.",
+      "props": {
+        "personajes": [
+          {
+            "cabello": "picos",
+            "colorCabello": "#3b2416",
+            "ropa": "#ef4444",
+            "pose": "saludar",
+            "expresion": "cansado",
+            "camina": "der"
+          },
+          {
+            "cabello": "coleta",
+            "colorCabello": "#a0522d",
+            "ropa": "#22c55e",
+            "pose": "normal",
+            "expresion": "cansado",
+            "x": 0.7
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Con familia y amigos pasa *más* que con extraños.",
+      "props": {
+        "modo": "versus",
+        "items": [
+          {
+            "icono": "people-hugging",
+            "texto": "Familia: más"
+          },
+          {
+            "icono": "busts-in-silhouette",
+            "texto": "Extraños: menos"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "Un bostezo dura unos *6* segundos.",
+      "props": {
+        "numero": 6,
+        "sufijo": " segundos",
+        "texto": "por bostezo"
+      }
+    },
+    {
+      "pieza": "MascotaHabla",
+      "narracion": "Tanto, que leer sobre bostezos ya te hizo *bostezar*.",
+      "props": {
+        "texto": "¿Ya bostezaste? 😴",
+        "pose": "senalar",
+        "expresion": "feliz"
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Sigue para más datos del *cuerpo*.",
+      "props": {
+        "personajes": [
+          {
+            "cabello": "coleta",
+            "colorCabello": "#a0522d",
+            "ropa": "#22c55e",
+            "pose": "saludar",
+            "expresion": "feliz"
+          }
+        ]
+      }
+    }
+  ]
+}

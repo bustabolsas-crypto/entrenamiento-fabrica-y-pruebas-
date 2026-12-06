@@ -1,0 +1,130 @@
+{
+  "cuenta": "prueba_datos_que_no_sabias",
+  "estilo": "psicodelico",
+  "titulo": "¿Por qué se infla el pan?",
+  "gancho": "¿Qué hace que el pan se infle?",
+  "descripcionPost": "La levadura (Saccharomyces cerevisiae) es un hongo que se come el azúcar de la masa y suelta CO₂; el gluten atrapa esas burbujas y el pan se infla. En el horno, el calor las agranda y mata la levadura. Un gramo de levadura tiene unos 10 mil millones de células.",
+  "hashtags": [
+    "datoscuriosos",
+    "sabiasque",
+    "pan",
+    "cocina",
+    "ciencia"
+  ],
+  "escenas": [
+    {
+      "pieza": "Objetos",
+      "narracion": "¿Qué hace que el *pan* se infle?",
+      "props": {
+        "modo": "centro",
+        "items": [
+          {
+            "icono": "pan",
+            "efecto": "crece",
+            "texto": "¿por qué crece?"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Microbios",
+      "narracion": "Adentro de la masa viven millones de *levaduras*.",
+      "props": {
+        "criatura": "levadura",
+        "dentro": "masa",
+        "cantidad": 14,
+        "come": false,
+        "suelta": "nada",
+        "texto": "× 10 mil millones"
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "Son hongos diminutos que se *comen* el azúcar.",
+      "props": {
+        "modo": "fila",
+        "items": [
+          {
+            "icono": "mushroom",
+            "texto": "hongo"
+          },
+          {
+            "icono": "candy",
+            "texto": "azúcar"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "Microbios",
+      "narracion": "Y al comer sueltan *gas*: burbujas de CO₂.",
+      "props": {
+        "criatura": "levadura",
+        "dentro": "masa",
+        "cantidad": 8,
+        "come": true,
+        "suelta": "burbujas",
+        "texto": "CO₂"
+      }
+    },
+    {
+      "pieza": "LineaTiempo",
+      "narracion": "Los egipcios ya hacían pan inflado hace *5,000* años.",
+      "props": {
+        "titulo": "El pan",
+        "momentos": [
+          {
+            "fecha": "-3000",
+            "texto": "Pan egipcio"
+          },
+          {
+            "fecha": "1857",
+            "texto": "Pasteur: levadura"
+          },
+          {
+            "fecha": "Hoy",
+            "texto": "Tu bolillo"
+          }
+        ],
+        "tono": "ambar"
+      }
+    },
+    {
+      "pieza": "Dato",
+      "narracion": "Un gramo de levadura tiene unos *10 mil millones* de células.",
+      "props": {
+        "numero": 10,
+        "sufijo": " mil millones",
+        "texto": "de células en 1 gramo"
+      }
+    },
+    {
+      "pieza": "Objetos",
+      "narracion": "En el horno el calor *agranda* las burbujas.",
+      "props": {
+        "modo": "centro",
+        "items": [
+          {
+            "icono": "pan",
+            "efecto": "vapor",
+            "texto": "horno"
+          }
+        ]
+      }
+    },
+    {
+      "pieza": "EscenaPersonajes",
+      "narracion": "Sigue para más ciencia de la *cocina*.",
+      "props": {
+        "personajes": [
+          {
+            "cabello": "chino",
+            "ropa": "#f4a261",
+            "pose": "saludar",
+            "expresion": "feliz"
+          }
+        ]
+      }
+    }
+  ]
+}

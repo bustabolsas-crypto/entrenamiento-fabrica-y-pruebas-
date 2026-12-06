@@ -1,0 +1,22 @@
+{
+  "id": "OlaCorte",
+  "tipo": "escenarios",
+  "estilo": "cualquiera",
+  "lugares": [
+    "mar"
+  ],
+  "descripcion": "El mar cortado de lado para ver cómo se mueve una ola: el viento hace olitas, cada gota da vueltas en su lugar (la boya sube y baja sin avanzar), el fondo de la playa frena la ola, la cresta se adelanta, se enrosca y revienta; y una ola gigante junto a un faro para dar escala.",
+  "usarPara": "Videos de olas, mareas, surf, tsunamis, playas. Momentos: viento, circulos, orilla, rompe, gigante.",
+  "props": {
+    "momento": "viento | circulos | orilla | rompe | gigante",
+    "texto": "opcional: placa arriba (ej. \"26 m\")",
+    "hora": "opcional: dia | atardecer | noche"
+  },
+  "ejemplo": {
+    "momento": "circulos"
+  },
+  "sfx": [
+    "olas"
+  ],
+  "subtitulosY": 1430
+}

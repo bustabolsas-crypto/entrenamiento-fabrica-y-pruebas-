@@ -99,6 +99,7 @@ import { RadioBarco } from '../escenarios/RadioBarco';
 import { CurvaHorizonte } from '../escenarios/CurvaHorizonte';
 import { CorteMar } from '../escenarios/CorteMar';
 import { Toma3D } from '../escenarios/Toma3D';
+import { OlaCorte } from '../escenarios/OlaCorte';
 import { CitaCuaderno } from '../estilos/documental/CitaCuaderno';
 // Diagramas vistos desde arriba (caricatura plana)
 import { DiagramaCenital } from '../estilos/diagramas/DiagramaCenital';
@@ -185,6 +186,7 @@ export const PIEZAS: Record<string, ComponentType<any>> = {
   CurvaHorizonte,
   CorteMar,
   Toma3D,
+  OlaCorte,
   CitaCuaderno,
   DiagramaCenital,
   Microbios,

@@ -28,7 +28,7 @@ export const Toma3D: React.FC<Props> = ({ duracionFrames = 120, toma, luz = 'dia
   const [datos, setDatos] = useState<Datos | null>(null);
   const [handle] = useState(() => delayRender(`Toma3D ${toma}`));
   useEffect(() => {
-    fetch(staticFile(`tomas3d/${toma}.json`)).then((r) => r.json()).then((d) => { setDatos(d); continueRender(handle); })
+    fetch(staticFile(`tomas3d/${toma}.json`)).then((r) => (r.ok ? r.json() : null)).then((d) => { setDatos(d); continueRender(handle); })
       .catch(() => continueRender(handle));
   }, [toma, handle]);
   const clipFrames = datos?.frames ?? 120;
@@ -36,11 +36,11 @@ export const Toma3D: React.FC<Props> = ({ duracionFrames = 120, toma, luz = 'dia
   const vel = Math.min(1, clipFrames / Math.max(1, duracionFrames));
   const p = Math.min(1, (f * vel) / clipFrames);
   const pos = (nombre: string): [number, number] | null => {
-    const a = datos?.inicio.puntos[nombre], b = datos?.fin.puntos[nombre];
+    const a = datos?.inicio?.puntos?.[nombre], b = datos?.fin?.puntos?.[nombre];
     if (!a || !b) return null;
     return [(a[0] + (b[0] - a[0]) * p) * W, (a[1] + (b[1] - a[1]) * p) * H];
   };
-  const rio = (datos?.inicio.rio ?? []).map((a, i) => { const b = datos!.fin.rio[i] ?? a; return [(a[0] + (b[0] - a[0]) * p) * W, (a[1] + (b[1] - a[1]) * p) * H]; });
+  const rio = (datos?.inicio?.rio ?? []).map((a, i) => { const b = datos?.fin?.rio?.[i] ?? a; return [(a[0] + (b[0] - a[0]) * p) * W, (a[1] + (b[1] - a[1]) * p) * H]; });
   const enRio = (t: number): [number, number] | null => {
     if (rio.length < 2) return null;
     const x = t * (rio.length - 1), i = Math.min(rio.length - 2, Math.floor(x)), u = x - i;

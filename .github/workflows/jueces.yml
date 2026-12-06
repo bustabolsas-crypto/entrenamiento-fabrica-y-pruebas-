@@ -1,0 +1,51 @@
+name: Jueces de calidad (Gemini)
+# Calibración de los 3 jueces (ver CALIDAD-AUTOMATICA.md): Gemini ve cada video completo
+# y contesta la misma lista de preguntas que Claude y el Medidor. Resultado: artifact jueces-gemini.
+on:
+  workflow_dispatch:
+    inputs:
+      videos:
+        description: "nombre=id de asset de la bandeja, separados por coma"
+        default: "nudos=838013902,horizonte-v8=840401323,horizonte-v9=840531649,barco-v7=840394966,barco-v9=840531366,olas-v3=840394619,olas-v9=840530755,luna-v6=840401605,luna-v9=840531060,mayday-v7=840394463,salado3d-v2=840395309"
+      referencias:
+        description: "Incluir videos de referencia (rama calibracion del privado)"
+        default: "si"
+      modelo:
+        description: "Modelo de Gemini"
+        default: "gemini-flash-latest"
+jobs:
+  gemini:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "fabrica/calidad\ncontenido/calidad\npackage.json" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Bajar videos de la bandeja
+        env: { T: "${{ secrets.BANDEJA_TOKEN }}" }
+        run: |
+          mkdir -p cal
+          IFS=',' read -ra L <<< "${{ inputs.videos }}"
+          for par in "${L[@]}"; do
+            n="${par%%=*}"; id="${par##*=}"
+            curl -sfL -H "Authorization: Bearer $T" -H "Accept: application/octet-stream" \
+              "https://api.github.com/repos/bustabolsas-crypto/proyectos-video-v2/releases/assets/$id" -o "cal/$n.mp4" && echo "ok $n"
+          done
+      - name: Bajar referencias
+        if: inputs.referencias == 'si'
+        uses: actions/checkout@v4
+        with:
+          repository: bustabolsas-crypto/proyectos-video-v2
+          ref: calibracion
+          token: ${{ secrets.BANDEJA_TOKEN }}
+          path: refs
+      - name: Juez Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_MODELO_JUEZ: ${{ inputs.modelo }}
+        run: |
+          ls cal refs 2>/dev/null
+          node fabrica/calidad/juez-gemini.js cal/*.mp4 $(ls refs/*.mp4 2>/dev/null) | tee jueces-gemini.jsonl
+      - uses: actions/upload-artifact@v4
+        with: { name: jueces-gemini, path: jueces-gemini.jsonl }

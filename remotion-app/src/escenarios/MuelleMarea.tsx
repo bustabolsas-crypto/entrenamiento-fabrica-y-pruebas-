@@ -41,7 +41,7 @@ export const MuelleMarea: React.FC<Props> = ({ duracionFrames = 120, hora = 'noc
         <defs>
           <linearGradient id="mmAgua" x1="0" x2="0" y1="0" y2="1">
             <stop offset="0" stopColor={hora === 'noche' ? '#2a3170' : '#7a3a6e'} stopOpacity={0.92} />
-            <stop offset="1" stopColor={hora === 'noche' ? '#070a1f' : '#1c0f33'} stopOpacity={1} />
+            <stop offset="1" stopColor={hora === 'noche' ? '#141d55' : '#2a1748'} stopOpacity={1} />
           </linearGradient>
           <linearGradient id="mmMadera" x1="0" x2="1"><stop offset="0" stopColor="#6b4220" /><stop offset="1" stopColor="#3a2412" /></linearGradient>
         </defs>
@@ -104,6 +104,35 @@ export const MuelleMarea: React.FC<Props> = ({ duracionFrames = 120, hora = 'noc
         {/* agua de enfrente: tapa la parte de abajo de postes y regla */}
         <polygon points={`0,${H} ${puntos.join(' ')} ${W},${H}`} fill="url(#mmAgua)" />
         <polyline points={puntos.join(' ')} fill="none" stroke="#ffffff" strokeOpacity={0.5} strokeWidth={4 * k} />
+        {/* fondo vivo bajo el muelle (base 10: la parte de abajo nunca vacía ni quieta): arena, rocas, algas que se mecen,
+            peces que cruzan y burbujas. Va debajo de las charcas y no tapa la regla. */}
+        <path d={`M0 ${H * 0.87} Q${W * 0.2} ${H * 0.845} ${W * 0.42} ${H * 0.865} T${W * 0.8} ${H * 0.855} T${W} ${H * 0.87} L${W} ${H} L0 ${H} Z`} fill="#6b6a8f" opacity={0.75} />
+        <path d={`M0 ${H * 0.91} Q${W * 0.25} ${H * 0.89} ${W * 0.5} ${H * 0.905} T${W} ${H * 0.895} L${W} ${H} L0 ${H} Z`} fill="#55547a" />
+        {[[0.1, 0.89, 70], [0.32, 0.905, 44], [0.76, 0.885, 80], [0.93, 0.905, 48]].map(([x, y, r], i) => (
+          <ellipse key={`roca${i}`} cx={W * x} cy={H * y} rx={r * k} ry={r * 0.6 * k} fill={i % 2 ? '#3f3d5e' : '#35334f'} />
+        ))}
+        {[0.05, 0.19, 0.36, 0.53, 0.67, 0.84, 0.97].map((x, i) => {
+          const alto = (140 + (i * 53) % 110) * k, mec = Math.sin(f / (18 + i * 3) + i) * 18 * k, base = H * (0.885 + (i % 3) * 0.012);
+          return <path key={`alga${i}`} d={`M${W * x} ${base} Q${W * x + mec} ${base - alto * 0.5} ${W * x + mec * 1.6} ${base - alto}`} stroke={i % 2 ? '#2f9e6a' : '#3cb371'} strokeWidth={12 * k} fill="none" strokeLinecap="round" opacity={0.85} />;
+        })}
+        {[0, 1, 2, 3, 4].map((i) => {
+          const dir = i % 2 ? -1 : 1, vel = (1.4 + (i % 3) * 0.6) * k, y0 = H * (0.76 + (i % 4) * 0.03);
+          const x0 = ((f * vel * 3 + i * 397) % (W + 400)) - 200;
+          const x = dir > 0 ? x0 : W - x0, y = y0 + Math.sin(f / 12 + i) * 10 * k, t = (30 + (i % 3) * 10) * k;
+          const col = ['#ffb347', '#ff7f6e', '#ffd166', '#7ee0c3', '#90caf9'][i];
+          return (
+            <g key={`pez${i}`} transform={`translate(${x} ${y}) scale(${dir} 1)`} opacity={0.9}>
+              <ellipse cx={0} cy={0} rx={t} ry={t * 0.55} fill={col} />
+              <polygon points={`${-t * 0.9},0 ${-t * 1.6},${-t * 0.5} ${-t * 1.6},${t * 0.5}`} fill={col} transform={`rotate(${Math.sin(f / 4 + i) * 12} ${-t * 0.9} 0)`} />
+              <circle cx={t * 0.5} cy={-t * 0.12} r={t * 0.12} fill="#1b1b2f" />
+            </g>
+          );
+        })}
+        {Array.from({ length: 8 }).map((_, i) => {
+          const ciclo = 150 + (i % 4) * 40, t = (f + i * 37) % ciclo, x = W * (0.05 + ((i * 0.137) % 0.9)) + Math.sin((f + i * 11) / 9) * 8 * k;
+          const y = H * 0.88 - (t / ciclo) * (H * 0.12);
+          return <circle key={`burb${i}`} cx={x} cy={y} r={(5 + (i % 3) * 3) * k} fill="none" stroke="#d6f0ff" strokeWidth={2 * k} opacity={0.5} />;
+        })}
         {charcas && [0.18, 0.5, 0.82].map((cxf, i) => {
           // rocas en primer plano con charcas que se van secando (el mar ya no sube a llenarlas)
           const cx = W * cxf, cy = H * (0.64 + (i % 2) * 0.04), seca = interpolate(f, [0, duracionFrames], [1, 0.15], { extrapolateRight: 'clamp' });

@@ -56,6 +56,32 @@ export const OlaCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'cir
     return { d: d + ` L0 ${H} Z`, cx, alto, adelanto };
   };
 
+
+  // vida del fondo de arena (7 dic: la mitad de abajo quedaba vacía): capas de arena, algas que se mecen, conchas,
+  // estrellas de mar, piedras, un cangrejito que camina y burbujas. yAt(x) = altura de la arena en x.
+  const vidaArena = (yAt: (x: number) => number) => (
+    <g>
+      {[0.12, 0.24, 0.36].map((q, i) => <path key={`capa${i}`} d={`M0 ${yAt(0) + H * q} Q${W * 0.5} ${yAt(W * 0.5) + H * q - 30 * k} ${W} ${yAt(W) + H * q}`} stroke="#c9a565" strokeWidth={10 * k} fill="none" opacity={0.6} />)}
+      {[0.08, 0.3, 0.55, 0.78, 0.93].map((x, i) => {
+        const bx = W * x, by = yAt(bx) + 6 * k, mec = Math.sin(f / (16 + i * 3) + i) * 16 * k, alto = (120 + (i * 37) % 70) * k;
+        return <path key={`alga${i}`} d={`M${bx} ${by} Q${bx + mec} ${by - alto / 2} ${bx + mec * 1.6} ${by - alto}`} stroke={i % 2 ? '#2f9e44' : '#40c057'} strokeWidth={12 * k} fill="none" strokeLinecap="round" />;
+      })}
+      {[[0.18, '#ff8fa3'], [0.66, '#ffb347'], [0.88, '#ff7f6e']].map(([x, c], i) => {
+        const sx = W * (x as number), sy = yAt(sx) + 60 * k;
+        return <path key={`est${i}`} transform={`translate(${sx} ${sy}) scale(${1.3 * k}) rotate(${i * 20})`} d="M 0 -24 L 7 -8 L 24 -7 L 11 4 L 15 22 L 0 12 L -15 22 L -11 4 L -24 -7 L -7 -8 Z" fill={c as string} />;
+      })}
+      {[0.42, 0.72].map((x, i) => { const cx = W * x, cy = yAt(cx) + 110 * k; return <path key={`con${i}`} d={`M${cx - 26 * k} ${cy} Q${cx} ${cy - 44 * k} ${cx + 26 * k} ${cy} Z`} fill="#fff1dc" />; })}
+      {[0.03, 0.6].map((x, i) => { const cx = W * x, cy = yAt(cx) + 20 * k; return <ellipse key={`pie${i}`} cx={cx} cy={cy} rx={70 * k} ry={34 * k} fill="#8d8d8d" />; })}
+      {(() => { const cx = W * (0.15 + ((f * 1.2) % (W * 0.7)) / W), cy = yAt(cx) + 150 * k, pata = Math.sin(f / 3) * 6 * k; return (
+        <g>
+          <ellipse cx={cx} cy={cy} rx={34 * k} ry={22 * k} fill="#e8590c" />
+          {[-1, 1].map((sg) => <g key={sg}><line x1={cx + sg * 24 * k} y1={cy} x2={cx + sg * 46 * k} y2={cy + 18 * k + pata * sg} stroke="#e8590c" strokeWidth={6 * k} /><circle cx={cx + sg * 40 * k} cy={cy - 26 * k} r={10 * k} fill="#e8590c" /></g>)}
+          <circle cx={cx - 8 * k} cy={cy - 22 * k} r={5 * k} fill="#111" /><circle cx={cx + 8 * k} cy={cy - 22 * k} r={5 * k} fill="#111" />
+        </g>
+      ); })()}
+    </g>
+  );
+
   const sol = { x: W * 0.78, y: H * 0.12 };
 
   return (
@@ -154,6 +180,7 @@ export const OlaCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'cir
               <path d={o.d} fill="url(#ocAgua)" />
               <path d={fondo + ` L${W} ${H} Z`} fill="#d8b77a" />
               <path d={fondo} stroke="#b08a4a" strokeWidth={6 * k} fill="none" />
+              {vidaArena(fondoY)}
               {/* espuma en la cresta cuando ya se adelanta */}
               {o.adelanto > 50 * k && Array.from({ length: 10 }).map((_, i) => (
                 <circle key={i} cx={o.cx - o.adelanto + Math.sin(i * 2 + t * 8) * 30 * k} cy={nivel - o.alto + (i % 4) * 14 * k} r={(10 + (i % 3) * 6) * k} fill="#ffffff" opacity={0.85} />
@@ -175,6 +202,7 @@ export const OlaCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'cir
               <path d={`M${W} ${H} L${W} ${base} C${cx + 260 * k} ${base} ${cx + 60 * k} ${base - alto} ${labio.x + 60 * k} ${base - alto - 10 * k}
                 Q${labio.x - 40 * k} ${base - alto + 20 * k} ${labio.x} ${labio.y} Q${labio.x + 120 * k} ${labio.y - 40 * k} ${cx - 40 * k} ${base} L0 ${base + 60 * k} L0 ${H} Z`} fill="url(#ocAgua)" />
               <rect x={0} y={H * 0.68} width={W} height={H * 0.32} fill="#d8b77a" />
+              {vidaArena(() => H * 0.68)}
               {caida > 0 && Array.from({ length: 22 }).map((_, i) => {
                 const a = (i / 22) * Math.PI * 2, r = (40 + 160 * caida) * k * (0.5 + 0.5 * Math.abs(Math.sin(i * 7)));
                 return <circle key={i} cx={labio.x + Math.cos(a) * r} cy={Math.min(base + 40 * k, labio.y + Math.sin(a) * r * 0.6)} r={(14 + (i % 4) * 8) * k * caida} fill="#ffffff" opacity={0.9} />;

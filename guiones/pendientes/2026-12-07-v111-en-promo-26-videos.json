@@ -1,0 +1,316 @@
+{
+ "cuenta": "prueba_facts_you_didnt_know",
+ "estilo": "cartoon",
+ "titulo": "26 videos in 25 minutes",
+ "gancho": "Today I made 26 animated videos… in 25 minutes.",
+ "descripcionPost": "Everything is made with code: an AI agent writes the script, the computer draws it and adds voice, music and captions. That's how this channel's videos are made. To learn how, the Video Factory course is in the profile link. Earnings are not guaranteed.",
+ "hashtags": [
+  "ai",
+  "aivideo",
+  "claude",
+  "contentcreator",
+  "sidehustle"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Today I made *26 animated videos*… in 25 minutes.",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "videos",
+     "icono": "fluent:clapper-board",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop",
+     "cifra": {
+      "a": 26,
+      "unidad": " videos"
+     }
+    },
+    {
+     "en": "minutes",
+     "icono": "fluent:stopwatch",
+     "x": 780,
+     "y": 840,
+     "tamano": 140,
+     "entra": "pop",
+     "texto": "25 min"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "I can't draw. I can't ~edit~.",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "normal",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "draw",
+     "icono": "fluent:artist-palette",
+     "x": 700,
+     "y": 560,
+     "tamano": 130,
+     "entra": "pop"
+    },
+    {
+     "en": "edit",
+     "icono": "fluent:film-frames",
+     "x": 860,
+     "y": 600,
+     "tamano": 130,
+     "entra": "pop"
+    },
+    {
+     "en": "edit",
+     "icono": "fluent:cross-mark",
+     "x": 780,
+     "y": 840,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ],
+   "giro": "edit"
+  },
+  {
+   "pieza": "TerminalComando",
+   "narracion": "I type the idea to an AI agent on my *computer*.",
+   "props": {
+    "comando": "claude \"make a video about why ships float\"",
+    "acento": "violeta",
+    "respuestas": [
+     "writing script…",
+     "script ready ✓"
+    ],
+    "titulo": "Terminal"
+   },
+   "apariciones": [
+    {
+     "en": "computer",
+     "icono": "fluent:laptop",
+     "x": 540,
+     "y": 1250,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "It writes the *script*, and the computer draws everything with code.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "page-facing-up",
+      "texto": "script",
+      "palabra": "script"
+     },
+     {
+      "icono": "laptop",
+      "texto": "code",
+      "palabra": "draws",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "code",
+     "icono": "fluent:gear",
+     "x": 540,
+     "y": 330,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "It adds the *voice*, music and captions on its own.",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "fluent:headphone"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "voice",
+     "icono": "fluent:microphone",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "music",
+     "icono": "fluent:musical-notes",
+     "x": 780,
+     "y": 760,
+     "tamano": 130,
+     "entra": "pop"
+    },
+    {
+     "en": "captions",
+     "icono": "fluent:speech-balloon",
+     "x": 780,
+     "y": 940,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "voice",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "VentanaApp",
+   "narracion": "And in the cloud, *20 videos* render at the same time.",
+   "props": {
+    "titulo": "video-factory",
+    "url": "github.com/actions",
+    "acento": "violeta",
+    "contador": {
+     "hasta": 26,
+     "etiqueta": "videos ready"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "cloud",
+     "icono": "fluent:cloud",
+     "x": 540,
+     "y": 330,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "You just ~check~ them and post them.",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "check",
+     "icono": "fluent:eyes",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "post",
+     "icono": "fluent:mobile-phone",
+     "x": 780,
+     "y": 820,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "check"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Want to learn how? The course is in the *profile*.",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "course",
+     "icono": "fluent:graduation-cap",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "salon",
+ "protagonista": [
+  "video",
+  "clapper"
+ ],
+ "idioma": "en"
+}

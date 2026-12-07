@@ -1,0 +1,350 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "26 videos en 25 minutos",
+ "gancho": "Hoy hice 26 videos animados… en 25 minutos.",
+ "descripcionPost": "Todo hecho con código: un agente de IA escribe el guion, la computadora dibuja, pone voz, música y subtítulos. Así hicimos los videos de esta cuenta. Si quieres aprender a hacerlo, el curso Fábrica de Videos está en el link del perfil. No se garantizan ganancias.",
+ "hashtags": [
+  "ia",
+  "videosconia",
+  "claude",
+  "tiktok",
+  "emprender"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Hoy hice *26 videos* animados… en 25 minutos.",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "videos",
+     "icono": "fluent:clapper-board",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop",
+     "cifra": {
+      "a": 26,
+      "unidad": " videos"
+     }
+    },
+    {
+     "en": "minutos",
+     "icono": "fluent:stopwatch",
+     "x": 780,
+     "y": 840,
+     "tamano": 140,
+     "entra": "pop",
+     "texto": "25 min"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "No sé dibujar. No sé ~editar~.",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "normal",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "dibujar",
+     "icono": "fluent:artist-palette",
+     "x": 700,
+     "y": 560,
+     "tamano": 130,
+     "entra": "pop"
+    },
+    {
+     "en": "editar",
+     "icono": "fluent:film-frames",
+     "x": 860,
+     "y": 600,
+     "tamano": 130,
+     "entra": "pop"
+    },
+    {
+     "en": "editar",
+     "icono": "fluent:cross-mark",
+     "x": 780,
+     "y": 840,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ],
+   "giro": "editar"
+  },
+  {
+   "pieza": "TerminalComando",
+   "narracion": "Le escribo la idea a un agente de IA en mi *computadora*.",
+   "props": {
+    "comando": "claude \"haz un video de por qué flotan los barcos\"",
+    "acento": "violeta",
+    "respuestas": [
+     "escribiendo guion…",
+     "guion listo ✓"
+    ],
+    "titulo": "Terminal"
+   },
+   "apariciones": [
+    {
+     "en": "idea",
+     "icono": "fluent:light-bulb",
+     "x": 540,
+     "y": 330,
+     "tamano": 120,
+     "entra": "pop"
+    },
+    {
+     "en": "computadora",
+     "icono": "fluent:laptop",
+     "x": 540,
+     "y": 1250,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Él escribe el *guion*, y la computadora lo dibuja todo con código.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "page-facing-up",
+      "texto": "guion",
+      "palabra": "guion"
+     },
+     {
+      "icono": "laptop",
+      "texto": "código",
+      "palabra": "dibuja",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "código",
+     "icono": "fluent:gear",
+     "x": 540,
+     "y": 330,
+     "tamano": 120,
+     "entra": "pop"
+    },
+    {
+     "en": "todo",
+     "icono": "fluent:artist-palette",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Le pone *voz*, música y subtítulos solita.",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "fluent:headphone"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "voz",
+     "icono": "fluent:microphone",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "música",
+     "icono": "fluent:musical-notes",
+     "x": 780,
+     "y": 760,
+     "tamano": 130,
+     "entra": "pop"
+    },
+    {
+     "en": "subtítulos",
+     "icono": "fluent:speech-balloon",
+     "x": 780,
+     "y": 940,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "voz",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "VentanaApp",
+   "narracion": "Y en la nube se hacen *20 videos* al mismo tiempo.",
+   "props": {
+    "titulo": "fabrica-de-videos",
+    "url": "github.com/actions",
+    "acento": "violeta",
+    "contador": {
+     "hasta": 26,
+     "etiqueta": "videos listos"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "nube",
+     "icono": "fluent:cloud",
+     "x": 540,
+     "y": 330,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Tú solo los ~revisas~ y los subes.",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "revisas",
+     "icono": "fluent:eyes",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "subes",
+     "icono": "fluent:mobile-phone",
+     "x": 780,
+     "y": 820,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "revisas"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Si quieres aprender a hacer esto, el curso está en el *perfil*.",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "aprender",
+     "icono": "fluent:books",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "curso",
+     "icono": "fluent:graduation-cap",
+     "x": 780,
+     "y": 840,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "perfil",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 600,
+      "y": 800
+     }
+    }
+   ]
+  }
+ ],
+ "lugar": "salon",
+ "protagonista": [
+  "video",
+  "clapper"
+ ]
+}

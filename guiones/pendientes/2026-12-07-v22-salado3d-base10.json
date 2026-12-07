@@ -1,0 +1,309 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "kurzgesagt",
+ "titulo": "¿Por qué el mar es salado y los ríos no?",
+ "protagonista": [
+  "mar",
+  "sal"
+ ],
+ "lugar": "costa",
+ "descripcionPost": "Los ríos arrastran sal de las rocas al mar; el agua se evapora y la sal se queda. Cada litro de mar trae unos 35 gramos; si regaras toda esa sal sobre los continentes, haría una capa de unos 150 metros. Fuente: NOAA y USGS.",
+ "hashtags": [
+  "datoscuriosos",
+  "mar",
+  "sabiasque",
+  "ciencia",
+  "naturaleza"
+ ],
+ "gancho": "¿Por qué el mar es salado y los ríos no?",
+ "escenas": [
+  {
+   "pieza": "Toma3D",
+   "narracion": "¿Por qué el *mar* es salado y los ríos no?",
+   "props": {
+    "toma": "costa-lejos",
+    "luz": "dia",
+    "efectos": [
+     "sal-rio",
+     "sal-mar"
+    ],
+    "placas": [
+     {
+      "texto": "río: dulce",
+      "en": "valle"
+     },
+     {
+      "texto": "mar: salado",
+      "en": "playa",
+      "dy": 0.04
+     }
+    ]
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "mar",
+     "icono": "fluent:water-wave",
+     "x": 780,
+     "y": 520,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "ríos",
+     "icono": "fluent:droplet",
+     "x": 300,
+     "y": 520,
+     "tamano": 150,
+     "entra": "cae"
+    }
+   ]
+  },
+  {
+   "pieza": "Toma3D",
+   "narracion": "La lluvia va *gastando* las rocas poquito a poquito.",
+   "props": {
+    "toma": "costa-roca",
+    "luz": "dia",
+    "efectos": [
+     "lluvia"
+    ]
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "gastando",
+     "icono": "fluent:cloud-with-rain",
+     "x": 760,
+     "y": 450,
+     "tamano": 180,
+     "entra": "cae"
+    },
+    {
+     "en": "rocas",
+     "icono": "fluent:rock",
+     "x": 300,
+     "y": 760,
+     "tamano": 170,
+     "entra": "sube"
+    }
+   ]
+  },
+  {
+   "pieza": "Toma3D",
+   "narracion": "Y les arranca *sal*, que se va con el agua.",
+   "props": {
+    "toma": "costa-montana",
+    "luz": "dia",
+    "efectos": [
+     "lluvia",
+     "sal-roca"
+    ]
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "sal",
+     "texto": "sal",
+     "x": 820,
+     "y": 1120,
+     "entra": "pop",
+     "tamano": 170
+    }
+   ]
+  },
+  {
+   "pieza": "Toma3D",
+   "narracion": "Los ríos llevan esa sal hasta el *mar*.",
+   "props": {
+    "toma": "costa-rio",
+    "luz": "dia",
+    "efectos": [
+     "sal-rio"
+    ]
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "ríos",
+     "icono": "fluent:droplet",
+     "x": 300,
+     "y": 520,
+     "tamano": 140,
+     "entra": "cae"
+    },
+    {
+     "en": "mar",
+     "icono": "fluent:water-wave",
+     "x": 780,
+     "y": 520,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Toma3D",
+   "narracion": "~Pero~ el mar no tiene *salida*: su agua solo se va al cielo.",
+   "props": {
+    "toma": "costa-mar",
+    "luz": "dia",
+    "efectos": [
+     "vapor"
+    ]
+   },
+   "camara": "fija",
+   "giro": "Pero",
+   "apariciones": [
+    {
+     "en": "salida",
+     "icono": "fluent:cross-mark",
+     "x": 780,
+     "y": 480,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "cielo",
+     "icono": "fluent:cloud",
+     "x": 300,
+     "y": 420,
+     "tamano": 180,
+     "entra": "sube"
+    }
+   ]
+  },
+  {
+   "pieza": "Toma3D",
+   "narracion": "El sol la *evapora*… pero la sal se queda.",
+   "props": {
+    "toma": "costa-superficie",
+    "luz": "dia",
+    "efectos": [
+     "evapora"
+    ]
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "queda",
+     "texto": "la sal se queda",
+     "x": 540,
+     "y": 1120,
+     "entra": "pop",
+     "etiqueta": {
+      "color": "#f59e0b"
+     },
+     "tamano": 170
+    }
+   ]
+  },
+  {
+   "pieza": "Toma3D",
+   "narracion": "Hoy cada litro de mar trae unos *35 gramos* de sal.",
+   "props": {
+    "toma": "costa-lejos",
+    "luz": "dia",
+    "efectos": [
+     "sal-mar"
+    ],
+    "placas": [
+     {
+      "texto": "35 g por litro",
+      "en": "playa",
+      "dy": 0.04
+     }
+    ]
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "gramos",
+     "icono": "fluent:salt",
+     "x": 760,
+     "y": 560,
+     "tamano": 170,
+     "entra": "cae",
+     "cifra": {
+      "a": 35,
+      "unidad": " g"
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Toma3D",
+   "narracion": "Y así lleva *millones* de años, sin parar.",
+   "props": {
+    "toma": "costa-desembocadura",
+    "luz": "dia",
+    "efectos": [
+     "sal-rio"
+    ]
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "millones",
+     "texto": "millones de años",
+     "x": 540,
+     "y": 1120,
+     "entra": "pop",
+     "tamano": 170
+    }
+   ]
+  },
+  {
+   "pieza": "Toma3D",
+   "narracion": "Si la regaras sobre la tierra, haría una capa de *150 metros*.",
+   "props": {
+    "toma": "costa-llanura",
+    "luz": "dia",
+    "efectos": [
+     "capa"
+    ],
+    "placas": [
+     {
+      "texto": "capa de 150 m",
+      "en": "valle"
+     }
+    ]
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "capa",
+     "icono": "fluent:straight-ruler",
+     "x": 760,
+     "y": 520,
+     "tamano": 160,
+     "entra": "sube",
+     "texto": "150 m"
+    }
+   ]
+  },
+  {
+   "pieza": "Toma3D",
+   "props": {
+    "toma": "costa-lejos",
+    "luz": "dia",
+    "efectos": [
+     "sal-rio",
+     "sal-mar"
+    ]
+   },
+   "narracion": "Así que el mar es salado… porque es donde termina la sal de *todas* las rocas.",
+   "apariciones": [
+    {
+     "en": "rocas",
+     "texto": "sal de las rocas",
+     "x": 540,
+     "y": 1120,
+     "entra": "pop",
+     "tamano": 170
+    }
+   ]
+  }
+ ],
+ "estiloSubtitulos": "bloque"
+}

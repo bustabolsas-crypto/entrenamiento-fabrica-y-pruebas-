@@ -305,7 +305,7 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
   if (guion.lugar) escenas.forEach((e, i) => {
     if (i === 0 || i === escenas.length - 1) return;
     const p = e.props || {};
-    if (p.jalon || p.luna === 'se-va' || p.satelite || p.bandera || p.titulo) return;
+    if (p.jalon || p.luna === 'se-va' || p.satelite || p.bandera || p.titulo || p.nube?.cara || p.avion?.cara || p.caraLuna) return; // con protagonista con cara la escena ya muestra algo
     const n = (e.narracion || '').toLowerCase();
     const relleno = (e.pieza === 'MarAtardecer' && !/barco|vela|gale[oó]n|ship|sail|boat/.test(n)) || (e.pieza === 'CieloNubes' && !/avi[oó]n|nube|cielo|plane|cloud|sky/.test(n));
     if (relleno) falla('paisaje-relleno', T(`El paisaje de siempre (${e.pieza}) tapa lo que dice la voz: "${(e.narracion || '').slice(0, 60)}". Muestra eso (otra toma con un objeto, una placa, el evento) o, si no existe la pieza, va a piezas-faltantes.`, `The usual scenery (${e.pieza}) covers what the voice says. Show it (another shot with an object, a plaque, the event) or, if the piece doesn't exist, it goes to missing pieces.`), i + 1, true);

@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-07T08:21:49.212Z",
+  "generado": "2026-12-07T08:39:07.997Z",
   "piezas": [
     {
       "tipo": "cine",
@@ -1176,12 +1176,13 @@
       "usarPara": "Explicar sistemas, ciudades, negocios, logística, cadenas de suministro, \"cómo funciona X\", mapas de una empresa.",
       "props": {
         "tamano": "opcional, tamaño de la isla en cuadros, 4 a 8",
-        "elementos": "[{tipo?: edificio|casa|torre|fabrica|arbol|cubo, x: 0 a tamano-1, y: 0 a tamano-1, alto?: 1 a 8, color?: hex, etiqueta?: máx 18}] de 1 a 16",
+        "elementos": "[{tipo?: edificio|casa|torre|fabrica|arbol|cubo, x: 0 a tamano-1, y: 0 a tamano-1, alto?: 1 a 8, color?: hex, etiqueta?: máx 18, cara?: feliz|triste|asustado|orgulloso (el objeto es el PROTAGONISTA)}] de 1 a 16",
         "conexiones": "opcional, [[índice, índice], ...] líneas animadas entre elementos",
         "isla": "opcional boolean",
         "cielo": "opcional, hex",
         "titulo": "opcional, máx 24",
-        "yaVisibles": "opcional: cuántos de los primeros elementos ya estaban en la escena anterior (aparecen sin animarse)"
+        "yaVisibles": "opcional: cuántos de los primeros elementos ya estaban en la escena anterior (aparecen sin animarse)",
+        "zoom": "opcional, 1 a 1.6: agranda la isla para que llene la pantalla"
       },
       "ejemplo": {
         "titulo": "Cómo llega tu pedido",

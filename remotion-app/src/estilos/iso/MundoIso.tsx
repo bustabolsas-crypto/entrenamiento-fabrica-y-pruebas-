@@ -7,7 +7,7 @@
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { SANS } from '../../fuentes';
 
-interface Elemento { tipo?: 'edificio' | 'casa' | 'torre' | 'fabrica' | 'arbol' | 'cubo'; x: number; y: number; alto?: number; color?: string; etiqueta?: string }
+interface Elemento { tipo?: 'edificio' | 'casa' | 'torre' | 'fabrica' | 'arbol' | 'cubo'; x: number; y: number; alto?: number; color?: string; etiqueta?: string; cara?: 'feliz' | 'triste' | 'asustado' | 'orgulloso' | boolean }
 interface Props {
   tamano?: number;
   elementos?: Elemento[];
@@ -15,6 +15,7 @@ interface Props {
   isla?: boolean;
   cielo?: string;
   titulo?: string;
+  zoom?: number; // agranda la isla (1.3-1.5 con pocos elementos para que llene la pantalla)
   yaVisibles?: number; // los primeros N elementos ya estaban (de la escena anterior): aparecen sin animarse
   duracionFrames: number;
 }
@@ -30,7 +31,7 @@ const sombra = (hex: string, f: number) => {
   return `rgb(${c((n >> 16) & 255)},${c((n >> 8) & 255)},${c(n & 255)})`;
 };
 
-export const MundoIso = ({ tamano = 6, elementos = [], conexiones = [], isla = true, cielo = '#cfe8ff', titulo, yaVisibles = 0, duracionFrames }: Props) => {
+export const MundoIso = ({ tamano = 6, elementos = [], conexiones = [], isla = true, cielo = '#cfe8ff', titulo, yaVisibles = 0, duracionFrames, zoom = 1 }: Props) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const salida = 1 /* sin oscurecer al final: el corte a la siguiente escena lo hace Escena */;
@@ -65,7 +66,7 @@ export const MundoIso = ({ tamano = 6, elementos = [], conexiones = [], isla = t
       {[0, 1, 2].map((i) => <div key={i} style={{ position: 'absolute', left: ((i * 420 + frame * (0.4 + i * 0.2)) % 1500) - 300, top: 200 + i * 140, width: 240, height: 70, borderRadius: 50, background: '#ffffffcc' }} />)}
       {titulo ? <div style={{ position: 'absolute', top: 170, left: 60, right: 60, textAlign: 'center', fontFamily: SANS, fontWeight: 900, fontSize: 78, color: '#1f2a44', lineHeight: 1 }}>{titulo}</div> : null}
       <svg width={1080} height={1920} viewBox="-540 -760 1080 1920" style={{ position: 'absolute', inset: 0 }}>
-        <g transform={`translate(0 ${flota - (N * TH) / 2 - 40}) scale(${0.9 * Math.min(1, 6 / N)})`}>
+        <g transform={`translate(0 ${flota - (N * TH) / 2 - 40}) scale(${0.9 * Math.min(1, 6 / N) * zoom})`}>
           {/* isla: suelo con pasto y tierra debajo */}
           {isla ? (() => {
             const [ax, ay] = p(0, 0); const [bx, by] = p(N, 0); const [cx, cy] = p(N, N); const [dx, dy] = p(0, N);
@@ -132,6 +133,25 @@ export const MundoIso = ({ tamano = 6, elementos = [], conexiones = [], isla = t
               <g key={i}>
                 {onda > 0 && onda < 1 ? <ellipse cx={ox} cy={oy} rx={TW * 0.3 + onda * TW * 0.9} ry={TH * 0.3 + onda * TH * 0.9} fill="none" stroke="#ffffff" strokeWidth={6} opacity={1 - onda} /> : null}
                 {figura}
+                {e.cara && g > 0.9 ? (() => {
+                  // cara en el frente: el objeto es PROTAGONISTA (ojos que parpadean y miran, boca según la emoción)
+                  const exp = e.cara === true ? 'feliz' : e.cara;
+                  const [fx, fy] = p(e.x + 0.5, e.y + 0.85, h * 0.55);
+                  const u = TW / 100, parp = ((frame + 9) % 93) < 4 ? 0.15 : 1, susto = exp === 'asustado';
+                  return (
+                    <g>
+                      {[-1, 1].map((sg) => (
+                        <g key={sg}>
+                          <ellipse cx={fx + sg * 14 * u} cy={fy - 6 * u} rx={9 * u} ry={9 * u * parp * (susto ? 1.2 : 1)} fill="#fff" stroke="#1f2a44" strokeWidth={2.5} />
+                          {parp > 0.5 ? <circle cx={fx + sg * 14 * u + Math.sin(frame / 30) * 2 * u} cy={fy - 5 * u} r={(susto ? 3 : 4.5) * u} fill="#1f2a44" /> : null}
+                          <line x1={fx + sg * 14 * u - 8 * u} y1={fy - 19 * u + (exp === 'triste' ? sg * 3 * u : 0)} x2={fx + sg * 14 * u + 8 * u} y2={fy - 19 * u - (exp === 'triste' ? sg * 3 * u : exp === 'orgulloso' ? -sg * 3 * u : 0)} stroke="#1f2a44" strokeWidth={3} strokeLinecap="round" />
+                        </g>
+                      ))}
+                      {susto ? <ellipse cx={fx} cy={fy + 12 * u} rx={5 * u} ry={7 * u} fill="#5a1f1f" stroke="#1f2a44" strokeWidth={2} />
+                        : <path d={`M${fx - 11 * u} ${fy + 8 * u} Q${fx} ${fy + (exp === 'triste' ? 2 : 18) * u} ${fx + 11 * u} ${fy + 8 * u}`} stroke="#1f2a44" strokeWidth={3} fill="none" strokeLinecap="round" />}
+                    </g>
+                  );
+                })() : null}
                 {e.etiqueta && g > 0.9 ? (
                   <foreignObject x={lx - 150} y={ly - 70} width={300} height={60}>
                     <div style={{ display: 'flex', justifyContent: 'center' }}>

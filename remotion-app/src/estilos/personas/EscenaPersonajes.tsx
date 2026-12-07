@@ -17,7 +17,7 @@ interface Props {
   look?: Trazo;
   colorFondo?: string;
   lugar?: string;
-  fondoIA?: string; // imagen de public/fondos-ia (ej. "cocina-1"): fondo con mucho detalle hecho con IA gratis (sd-turbo), con zoom lento
+  fondoIA?: string; // imagen de public/fondos-ia (ej. "cocina-1"): fondo con mucho detalle hecho con IA gratis (sd-turbo), con zoom lento. Ya viene desenfocado en el jpg: un blur de CSS hacía el render 4 veces más lento
   lejos?: { icono?: string; iconoSvg?: string };
   camino?: boolean;
   plano?: 'abierto' | 'normal';
@@ -136,7 +136,7 @@ export const EscenaPersonajes = ({ personajes, globo, titulo, look = 'vectorial'
       <AbsoluteFill style={{ transform: plano === 'abierto' ? 'translateY(-460px)' : undefined }}>
         {fondoIA ? (
           <AbsoluteFill>
-            <Img src={staticFile(`fondos-ia/${fondoIA}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.04 + avance * 0.06})`, filter: 'blur(1.5px) saturate(0.95)' }} />
+            <Img src={staticFile(`fondos-ia/${fondoIA}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.04 + avance * 0.06})`, filter: undefined }} />
             <AbsoluteFill style={{ background: 'linear-gradient(transparent 62%, rgba(0,0,0,0.35))' }} />
           </AbsoluteFill>
         ) : lugar ? <FondoLugar lugar={lugar} lejosSvg={lejos?.iconoSvg} camino={camino} hora={hora} /> : <FondoPersonas look={look} color={colorFondo} />}

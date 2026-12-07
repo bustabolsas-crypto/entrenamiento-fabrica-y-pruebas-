@@ -1,0 +1,296 @@
+{
+ "cuenta": "prueba_facts_you_didnt_know",
+ "estilo": "cartoon",
+ "titulo": "How much does a cloud weigh?",
+ "gancho": "That fluffy cloud weighs about as much as 100 elephants.",
+ "descripcionPost": "A cumulus cloud about 1 cubic kilometer holds roughly half a gram of water per cubic meter: about 500 tons, around 100 elephants. It stays up because the droplets are tiny and rising warm air holds them. Source: USGS.",
+ "hashtags": [
+  "clouds",
+  "weather",
+  "science",
+  "funfacts",
+  "didyouknow"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "CieloNubes",
+   "narracion": "That fluffy cloud weighs about as much as *100 elephants*.",
+   "props": {
+    "hora": "dia",
+    "nube": {
+     "cara": "feliz",
+     "y": 0.42
+    }
+   },
+   "apariciones": [
+    {
+     "en": "elephants",
+     "icono": "fluent:elephant",
+     "x": 300,
+     "y": 1250,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "elephants",
+     "icono": "fluent:elephant",
+     "x": 540,
+     "y": 1270,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "elephants",
+     "icono": "fluent:elephant",
+     "x": 780,
+     "y": 1250,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Wait, how? It's just floating up there, all ~calm~.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "confundido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "floating",
+     "icono": "fluent:cloud",
+     "x": 780,
+     "y": 520,
+     "tamano": 190,
+     "entra": "pop"
+    }
+   ],
+   "giro": "calm"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "A normal cloud is about *1 kilometer* on each side.",
+   "props": {
+    "modo": "centro",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "cloud",
+      "texto": "1 km × 1 km × 1 km",
+      "palabra": "kilometer",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "cloud",
+     "icono": "fluent:straight-ruler",
+     "x": 540,
+     "y": 1250,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "And every cubic meter holds about *half a gram* of water.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "pensando",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "fluent:droplet"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "meter",
+     "icono": "fluent:package",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "1 m³"
+    },
+    {
+     "en": "gram",
+     "icono": "fluent:droplet",
+     "x": 780,
+     "y": 820,
+     "tamano": 120,
+     "entra": "pop",
+     "texto": "0.5 g"
+    }
+   ]
+  },
+  {
+   "pieza": "CieloNubes",
+   "narracion": "Add it all up: about *500 tons* of water.",
+   "props": {
+    "hora": "dia",
+    "nube": {
+     "cara": "sorprendido",
+     "y": 0.42,
+     "gotitas": true
+    }
+   },
+   "apariciones": [
+    {
+     "en": "tons",
+     "icono": "fluent:balance-scale",
+     "x": 540,
+     "y": 1250,
+     "tamano": 170,
+     "entra": "pop",
+     "cifra": {
+      "a": 500,
+      "unidad": " t"
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "So why doesn't it fall? The droplets are ~tiny~.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "droplets",
+     "icono": "fluent:droplet",
+     "x": 780,
+     "y": 540,
+     "tamano": 80,
+     "entra": "pop"
+    },
+    {
+     "en": "tiny",
+     "icono": "fluent:microscope",
+     "x": 780,
+     "y": 800,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "giro": "tiny"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "And *warm* rising air keeps pushing them up.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "warm",
+     "icono": "fluent:thermometer",
+     "x": 780,
+     "y": 880,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "up",
+     "icono": "fluent:up-arrow",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "sube"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "up",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 600
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "CieloNubes",
+   "narracion": "So every cloud is basically a *lake* floating over your head.",
+   "props": {
+    "hora": "dia",
+    "nube": {
+     "cara": "feliz",
+     "y": 0.42,
+     "llueve": true
+    }
+   },
+   "apariciones": [
+    {
+     "en": "lake",
+     "icono": "fluent:water-wave",
+     "x": 540,
+     "y": 1250,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "campo",
+ "protagonista": [
+  "cloud"
+ ],
+ "idioma": "en"
+}

@@ -67,10 +67,8 @@
       "audiencia": "Público general curioso, 16 a 40 años.",
       "tono": "Curioso, narrativa estilo documental, ritmo rápido.",
       "voces": [
-        "dalia",
         "jorge",
-        "alonso",
-        "paloma"
+        "dalia"
       ],
       "musica": [
         "curiosa",
@@ -703,6 +701,94 @@
         "historias"
       ],
       "activa": true
+    },
+    "prueba_cripto_historias": {
+      "handle": "@por_definir",
+      "activa": false,
+      "plataformas": [
+        "tiktok",
+        "instagram"
+      ],
+      "nicho": "Historias de criptomonedas: quién las inventó, por qué subió o se desplomó una, estafas famosas. Cierra con el curso de cripto.",
+      "audiencia": "Jóvenes y adultos de México y Latinoamérica que quieren entender el dinero.",
+      "tono": "Curioso, claro, sin prometer dinero.",
+      "voces": [
+        "jorge",
+        "paloma",
+        "alonso"
+      ],
+      "musica": [
+        "lofi",
+        "corporativa"
+      ],
+      "cta": "El curso está en el link del perfil",
+      "videosPorDia": 10,
+      "marca": false,
+      "reglas": [
+        "Nunca decir compra, vende ni prometer ganancias.",
+        "Cifras solo de noticias reales con fecha."
+      ],
+      "estilos": {
+        "noticias": 2,
+        "pizarron": 2,
+        "techui": 1,
+        "cinetico": 1,
+        "isometrico": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "finanzas",
+        "curso"
+      ],
+      "objetivo": "curso",
+      "vende": {
+        "tipo": "curso",
+        "curso": "cripto"
+      }
+    },
+    "prueba_bolsa_historias": {
+      "handle": "@por_definir",
+      "activa": false,
+      "plataformas": [
+        "tiktok",
+        "instagram"
+      ],
+      "nicho": "Historias de la bolsa: la acción que más subió y por qué, empresas que quebraron, crisis famosas. Cierra con el curso de bolsa.",
+      "audiencia": "Jóvenes y adultos de México y Latinoamérica que quieren entender el dinero.",
+      "tono": "Curioso, claro, sin prometer dinero.",
+      "voces": [
+        "jorge",
+        "paloma",
+        "alonso"
+      ],
+      "musica": [
+        "lofi",
+        "corporativa"
+      ],
+      "cta": "El curso está en el link del perfil",
+      "videosPorDia": 10,
+      "marca": false,
+      "reglas": [
+        "Nunca decir compra, vende ni prometer ganancias.",
+        "Cifras solo de noticias reales con fecha."
+      ],
+      "estilos": {
+        "noticias": 2,
+        "pizarron": 2,
+        "techui": 1,
+        "cinetico": 1,
+        "isometrico": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "finanzas",
+        "curso"
+      ],
+      "objetivo": "curso",
+      "vende": {
+        "tipo": "curso",
+        "curso": "bolsa"
+      }
     }
   }
 }

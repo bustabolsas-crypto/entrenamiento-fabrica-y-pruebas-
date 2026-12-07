@@ -1,0 +1,325 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Por qué el pulpo tiene tres corazones?",
+ "gancho": "El pulpo tiene tres corazones… y uno se apaga cuando nada.",
+ "descripcionPost": "El pulpo tiene 3 corazones: dos mandan la sangre a las branquias y uno al resto del cuerpo. Su sangre es azul por la hemocianina, que usa cobre en vez de hierro. Cuando nada, el corazón principal se detiene; por eso prefiere arrastrarse. Fuente: Smithsonian Ocean.",
+ "hashtags": [
+  "pulpo",
+  "animales",
+  "mar",
+  "datoscuriosos",
+  "sabiasque"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "El pulpo tiene *tres* corazones… y uno se ~apaga~ cuando nada.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "pulpo",
+     "icono": "fluent:octopus",
+     "x": 780,
+     "y": 1100,
+     "tamano": 220,
+     "entra": "sube"
+    },
+    {
+     "en": "corazones",
+     "icono": "fluent:red-heart",
+     "x": 700,
+     "y": 560,
+     "tamano": 110,
+     "entra": "pop"
+    },
+    {
+     "en": "corazones",
+     "icono": "fluent:red-heart",
+     "x": 860,
+     "y": 560,
+     "tamano": 110,
+     "entra": "pop"
+    },
+    {
+     "en": "corazones",
+     "icono": "fluent:red-heart",
+     "x": 780,
+     "y": 700,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ],
+   "giro": "apaga"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Dos corazones mandan la sangre a las *branquias*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#c5f6fa,#e3fafc)",
+    "items": [
+     {
+      "icono": "red-heart",
+      "texto": "2 corazones"
+     },
+     {
+      "icono": "fish",
+      "texto": "branquias",
+      "palabra": "branquias"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "sangre",
+     "icono": "fluent:drop-of-blood",
+     "x": 540,
+     "y": 330,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Y el tercero la manda a *todo* el cuerpo.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#e3fafc,#f8f9fa)",
+    "items": [
+     {
+      "icono": "anatomical-heart",
+      "texto": "1 corazón",
+      "palabra": "tercero",
+      "efecto": "crece"
+     },
+     {
+      "icono": "octopus",
+      "texto": "resto",
+      "palabra": "cuerpo"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y su sangre no es roja: es ~azul~.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "sangre",
+     "icono": "fluent:drop-of-blood",
+     "x": 700,
+     "y": 600,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "azul",
+     "icono": "fluent:blue-circle",
+     "x": 860,
+     "y": 600,
+     "tamano": 140,
+     "entra": "crece"
+    }
+   ],
+   "giro": "azul"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Porque usa *cobre* para cargar el oxígeno, no hierro.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#d0ebff,#e7f5ff)",
+    "items": [
+     {
+      "icono": "coin",
+      "texto": "cobre",
+      "palabra": "cobre",
+      "efecto": "crece"
+     },
+     {
+      "icono": "nut-and-bolt",
+      "texto": "hierro"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "oxígeno",
+     "icono": "fluent:bubbles",
+     "x": 540,
+     "y": 330,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Lo raro: cuando *nada*, el corazón principal se detiene.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "nada",
+     "icono": "fluent:octopus",
+     "x": 780,
+     "y": 1150,
+     "tamano": 200,
+     "entra": "desliza-izq"
+    },
+    {
+     "en": "detiene",
+     "icono": "fluent:pause-button",
+     "x": 780,
+     "y": 600,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "detiene",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 650
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Por eso se cansa rápido y prefiere *arrastrarse* por el fondo.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "cansa",
+     "icono": "fluent:tired-face",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "arrastrarse",
+     "icono": "fluent:octopus",
+     "x": 780,
+     "y": 1150,
+     "tamano": 200,
+     "entra": "desliza-der"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Tres corazones, sangre azul… el pulpo es ~casi~ un extraterrestre.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "extraterrestre",
+     "icono": "fluent:alien",
+     "x": 780,
+     "y": 600,
+     "tamano": 180,
+     "entra": "crece"
+    },
+    {
+     "en": "pulpo",
+     "icono": "fluent:octopus",
+     "x": 780,
+     "y": 1150,
+     "tamano": 200,
+     "entra": "pop"
+    }
+   ],
+   "giro": "casi"
+  }
+ ],
+ "lugar": "muelle",
+ "protagonista": [
+  "pulpo",
+  "octopus"
+ ]
+}

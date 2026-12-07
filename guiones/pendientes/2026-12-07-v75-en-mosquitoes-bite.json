@@ -1,0 +1,319 @@
+{
+ "cuenta": "prueba_facts_you_didnt_know",
+ "estilo": "cartoon",
+ "titulo": "Why do mosquitoes bite you more?",
+ "gancho": "If mosquitoes bite you more… it's not in your head.",
+ "descripcionPost": "Mosquitoes find people by the CO₂ we breathe out, body heat and skin smell. A 2022 study (Rockefeller University) found people with more of certain acids on their skin attracted up to 100 times more mosquitoes, and it stayed that way over time.",
+ "hashtags": [
+  "mosquitoes",
+  "science",
+  "humanbody",
+  "funfacts",
+  "didyouknow"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "If mosquitoes bite ~you~ more… it's not in your head.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "enojado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "mosquitoes",
+     "icono": "fluent:mosquito",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "mosquitoes",
+     "icono": "fluent:mosquito",
+     "x": 880,
+     "y": 660,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ],
+   "giro": "you"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "First they find you by the *air* you breathe out.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "normal",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "air",
+     "icono": "fluent:dashing-away",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "breathe",
+     "icono": "fluent:face-exhaling",
+     "x": 780,
+     "y": 820,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "They sense *carbon dioxide* from several meters away.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#e5dbff,#f3f0ff)",
+    "items": [
+     {
+      "icono": "dashing-away",
+      "texto": "CO₂",
+      "palabra": "carbon"
+     },
+     {
+      "icono": "mosquito",
+      "texto": "follow it",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "meters",
+     "icono": "fluent:straight-ruler",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Then they follow your *heat* and your skin's smell.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "heat",
+     "icono": "fluent:thermometer",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "smell",
+     "icono": "fluent:nose",
+     "x": 780,
+     "y": 820,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "smell",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "A *2022* study found the mosquito ~magnets~.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "page-facing-up",
+      "texto": "2022"
+     },
+     {
+      "icono": "magnet",
+      "texto": "magnets",
+      "palabra": "magnets",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "study",
+     "icono": "fluent:microscope",
+     "x": 540,
+     "y": 330,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ],
+   "giro": "magnets"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "People with more of certain skin acids attracted up to *100 times* more.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "acids",
+     "icono": "fluent:test-tube",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "times",
+     "icono": "fluent:mosquito",
+     "x": 780,
+     "y": 840,
+     "tamano": 160,
+     "entra": "pop",
+     "cifra": {
+      "a": 100,
+      "unidad": "x"
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "And the bad news: that ~doesn't change~ over time.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "normal",
+      "expresion": "triste",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "time",
+     "icono": "fluent:calendar",
+     "x": 780,
+     "y": 600,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "giro": "doesn't change"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "If you're a mosquito magnet… you're one *for life*. Sorry.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "magnet",
+     "icono": "fluent:magnet",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "life",
+     "icono": "fluent:infinity",
+     "x": 780,
+     "y": 820,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "recamara",
+ "protagonista": [
+  "mosquito"
+ ],
+ "idioma": "en"
+}

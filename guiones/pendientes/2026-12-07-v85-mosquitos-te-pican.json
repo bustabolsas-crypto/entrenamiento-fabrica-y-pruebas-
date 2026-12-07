@@ -1,0 +1,318 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Por qué los mosquitos te pican más a ti?",
+ "gancho": "Si los mosquitos te pican más a ti… no es tu imaginación.",
+ "descripcionPost": "Los mosquitos encuentran a la gente por el CO₂ que exhalamos, el calor y el olor de la piel. Un estudio de 2022 (Rockefeller University) encontró que las personas con más ciertos ácidos en la piel atraen hasta 100 veces más mosquitos, y eso no cambia con el tiempo.",
+ "hashtags": [
+  "mosquitos",
+  "ciencia",
+  "cuerpohumano",
+  "datoscuriosos",
+  "sabiasque"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Si los mosquitos te pican más a ~ti~… no es tu imaginación.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "enojado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "mosquitos",
+     "icono": "fluent:mosquito",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "mosquitos",
+     "icono": "fluent:mosquito",
+     "x": 880,
+     "y": 660,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ],
+   "giro": "ti"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Te encuentran primero por el *aire* que sueltas al respirar.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "normal",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "aire",
+     "icono": "fluent:dashing-away",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "respirar",
+     "icono": "fluent:face-exhaling",
+     "x": 780,
+     "y": 820,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Detectan el *dióxido de carbono* desde varios metros.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#e5dbff,#f3f0ff)",
+    "items": [
+     {
+      "icono": "dashing-away",
+      "texto": "CO₂",
+      "palabra": "dióxido"
+     },
+     {
+      "icono": "mosquito",
+      "texto": "lo siguen",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "metros",
+     "icono": "fluent:straight-ruler",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Luego siguen tu *calor* y el olor de tu piel.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "calor",
+     "icono": "fluent:thermometer",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "olor",
+     "icono": "fluent:nose",
+     "x": 780,
+     "y": 820,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "olor",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Un estudio de *2022* encontró a los ~imanes~ de mosquitos.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "page-facing-up",
+      "texto": "2022"
+     },
+     {
+      "icono": "magnet",
+      "texto": "imanes",
+      "palabra": "imanes",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "estudio",
+     "icono": "fluent:microscope",
+     "x": 540,
+     "y": 330,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ],
+   "giro": "imanes"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Personas con más ciertos ácidos en la piel atraen hasta *100 veces* más.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "ácidos",
+     "icono": "fluent:test-tube",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "veces",
+     "icono": "fluent:mosquito",
+     "x": 780,
+     "y": 840,
+     "tamano": 160,
+     "entra": "pop",
+     "cifra": {
+      "a": 100,
+      "unidad": "x"
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y lo peor: eso ~no cambia~ con los años.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "normal",
+      "expresion": "triste",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "años",
+     "icono": "fluent:calendar",
+     "x": 780,
+     "y": 600,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "giro": "no cambia"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Si eres imán de mosquitos… lo vas a ser *siempre*. Lo siento.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "imán",
+     "icono": "fluent:magnet",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "siempre",
+     "icono": "fluent:infinity",
+     "x": 780,
+     "y": 820,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "recamara",
+ "protagonista": [
+  "mosquito"
+ ]
+}

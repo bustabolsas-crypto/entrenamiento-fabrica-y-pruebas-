@@ -1,0 +1,286 @@
+{
+ "cuenta": "prueba_facts_you_didnt_know",
+ "estilo": "cartoon",
+ "titulo": "Why doesn't the ocean freeze?",
+ "gancho": "Water freezes at 0 degrees… the ocean doesn't.",
+ "descripcionPost": "Fresh water freezes at 0 °C (32 °F), but seawater, because of the salt, only freezes at about -1.9 °C (28.4 °F). The ocean is also huge and always moving, and when it does freeze, most of the salt is pushed out: sea ice is almost fresh water. Source: NOAA.",
+ "hashtags": [
+  "ocean",
+  "science",
+  "ice",
+  "funfacts",
+  "didyouknow"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Water freezes at *0 degrees*… the ocean ~doesn't~.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "degrees",
+     "icono": "fluent:thermometer",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "0 °C"
+    },
+    {
+     "en": "ocean",
+     "icono": "fluent:water-wave",
+     "x": 780,
+     "y": 1150,
+     "tamano": 200,
+     "entra": "pop"
+    }
+   ],
+   "giro": "doesn't"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "*Salt* gets in the way: water can't line up into ice.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "salt",
+      "texto": "salt",
+      "palabra": "Salt",
+      "efecto": "crece"
+     },
+     {
+      "icono": "ice",
+      "texto": "ice"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "way",
+     "icono": "fluent:no-entry",
+     "x": 540,
+     "y": 330,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Seawater only freezes at about *minus 1.9 degrees*.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "fluent:thermometer"
+      },
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "degrees",
+     "icono": "fluent:thermometer",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop",
+     "texto": "-1.9 °C"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Plus, the ocean is ~huge~ and never stops moving.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "huge",
+     "icono": "fluent:globe-showing-americas",
+     "x": 780,
+     "y": 560,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "moving",
+     "icono": "fluent:water-wave",
+     "x": 780,
+     "y": 1150,
+     "tamano": 180,
+     "entra": "desliza-izq"
+    }
+   ],
+   "giro": "huge"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "And when it finally freezes, something weird happens: the salt gets pushed *out*.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "freezes",
+     "icono": "fluent:ice",
+     "x": 780,
+     "y": 540,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "salt",
+     "icono": "fluent:salt",
+     "x": 780,
+     "y": 800,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "salt",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Sea ice is almost *fresh* water.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "fluent:ice"
+      },
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "fresh",
+     "icono": "fluent:droplet",
+     "x": 780,
+     "y": 600,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "So near the poles, chunks of ocean float around ~without salt~.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "poles",
+     "icono": "fluent:penguin",
+     "x": 780,
+     "y": 1100,
+     "tamano": 190,
+     "entra": "pop"
+    },
+    {
+     "en": "float",
+     "icono": "fluent:ice",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "giro": "without salt"
+  }
+ ],
+ "lugar": "muelle",
+ "protagonista": [
+  "ocean",
+  "ice"
+ ],
+ "idioma": "en"
+}

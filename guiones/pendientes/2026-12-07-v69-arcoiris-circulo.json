@@ -1,0 +1,295 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Por qué el arcoíris es curvo?",
+ "gancho": "El arcoíris no es un arco… es un círculo completo.",
+ "descripcionPost": "Cada gota de lluvia rebota la luz con un ángulo de unos 42 grados respecto a la sombra de tu cabeza. Todas las gotas a ese ángulo forman un círculo; desde el piso el suelo tapa la mitad de abajo. Desde un avión se puede ver el círculo completo. Fuente: NOAA.",
+ "hashtags": [
+  "arcoiris",
+  "ciencia",
+  "luz",
+  "datoscuriosos",
+  "sabiasque"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "El arcoíris no es un arco… es un ~círculo~ completo.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "arcoíris",
+     "icono": "fluent:rainbow",
+     "x": 780,
+     "y": 560,
+     "tamano": 240,
+     "entra": "crece"
+    },
+    {
+     "en": "círculo",
+     "icono": "fluent:red-circle",
+     "x": 780,
+     "y": 860,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "círculo"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Cada gota de lluvia regresa la luz con un ángulo de *42 grados*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "droplet",
+      "texto": "gota"
+     },
+     {
+      "icono": "triangular-ruler",
+      "texto": "42°",
+      "palabra": "grados",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "luz",
+     "icono": "fluent:sun",
+     "x": 540,
+     "y": 330,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Todas las gotas a ese ángulo forman un *anillo* alrededor de tu sombra.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "anillo",
+     "icono": "fluent:ring",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "sombra",
+     "icono": "fluent:bust-in-silhouette",
+     "x": 780,
+     "y": 820,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "anillo",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 650
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Pero el ~piso~ te tapa la mitad de abajo.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "piso",
+     "icono": "fluent:herb",
+     "x": 780,
+     "y": 1100,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "mitad",
+     "icono": "fluent:down-arrow",
+     "x": 780,
+     "y": 700,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ],
+   "giro": "piso"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Desde un *avión* sí se puede ver el círculo entero.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#d0ebff,#e7f5ff)",
+    "items": [
+     {
+      "icono": "airplane",
+      "texto": "avión",
+      "palabra": "avión"
+     },
+     {
+      "icono": "red-circle",
+      "texto": "círculo completo",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CieloNubes",
+   "narracion": "Y siempre sale del lado ~contrario~ al Sol.",
+   "props": {
+    "hora": "dia",
+    "avion": {
+     "cara": "feliz"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "Sol",
+     "icono": "fluent:sun",
+     "x": 300,
+     "y": 400,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "contrario",
+     "icono": "fluent:left-right-arrow",
+     "x": 540,
+     "y": 1250,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "contrario"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Por eso nunca llegas a la *punta*: se mueve contigo.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "punta",
+     "icono": "fluent:pot-of-food",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "contigo",
+     "icono": "fluent:person-walking",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Cada quien ve su ~propio~ arcoíris. El tuyo es solo tuyo.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "arcoíris",
+     "icono": "fluent:rainbow",
+     "x": 780,
+     "y": 600,
+     "tamano": 230,
+     "entra": "pop"
+    }
+   ],
+   "giro": "propio"
+  }
+ ],
+ "lugar": "campo",
+ "protagonista": [
+  "arcoiris",
+  "arcoíris"
+ ]
+}

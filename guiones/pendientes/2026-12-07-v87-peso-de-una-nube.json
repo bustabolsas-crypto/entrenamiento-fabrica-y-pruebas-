@@ -1,0 +1,296 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Cuánto pesa una nube?",
+ "gancho": "Esa nube que ves tan ligera… pesa como 100 elefantes.",
+ "descripcionPost": "Una nube cúmulo de 1 kilómetro cúbico tiene medio gramo de agua por metro cúbico: unas 500 toneladas, como 100 elefantes. No se cae porque las gotas son diminutas y el aire caliente que sube las sostiene. Fuente: USGS.",
+ "hashtags": [
+  "nubes",
+  "clima",
+  "ciencia",
+  "datoscuriosos",
+  "sabiasque"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "CieloNubes",
+   "narracion": "Esa nube que ves tan ligera… pesa como *100 elefantes*.",
+   "props": {
+    "hora": "dia",
+    "nube": {
+     "cara": "feliz",
+     "y": 0.42
+    }
+   },
+   "apariciones": [
+    {
+     "en": "elefantes",
+     "icono": "fluent:elephant",
+     "x": 300,
+     "y": 1250,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "elefantes",
+     "icono": "fluent:elephant",
+     "x": 540,
+     "y": 1270,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "elefantes",
+     "icono": "fluent:elephant",
+     "x": 780,
+     "y": 1250,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "¿Cómo? Si está flotando ahí ~tranquila~.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "confundido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "flotando",
+     "icono": "fluent:cloud",
+     "x": 780,
+     "y": 520,
+     "tamano": 190,
+     "entra": "pop"
+    }
+   ],
+   "giro": "tranquila"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Una nube normal mide como *1 kilómetro* de cada lado.",
+   "props": {
+    "modo": "centro",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "cloud",
+      "texto": "1 km × 1 km × 1 km",
+      "palabra": "kilómetro",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "nube",
+     "icono": "fluent:straight-ruler",
+     "x": 540,
+     "y": 1250,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y en cada metro cúbico hay como *medio gramo* de agua.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "pensando",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "fluent:droplet"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "metro",
+     "icono": "fluent:package",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "1 m³"
+    },
+    {
+     "en": "gramo",
+     "icono": "fluent:droplet",
+     "x": 780,
+     "y": 820,
+     "tamano": 120,
+     "entra": "pop",
+     "texto": "0.5 g"
+    }
+   ]
+  },
+  {
+   "pieza": "CieloNubes",
+   "narracion": "Súmalo todo: unas *500 toneladas* de agua.",
+   "props": {
+    "hora": "dia",
+    "nube": {
+     "cara": "sorprendido",
+     "y": 0.42,
+     "gotitas": true
+    }
+   },
+   "apariciones": [
+    {
+     "en": "toneladas",
+     "icono": "fluent:balance-scale",
+     "x": 540,
+     "y": 1250,
+     "tamano": 170,
+     "entra": "pop",
+     "cifra": {
+      "a": 500,
+      "unidad": " t"
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "¿Y por qué no se cae? Porque las gotas son ~diminutas~.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "gotas",
+     "icono": "fluent:droplet",
+     "x": 780,
+     "y": 540,
+     "tamano": 80,
+     "entra": "pop"
+    },
+    {
+     "en": "diminutas",
+     "icono": "fluent:microscope",
+     "x": 780,
+     "y": 800,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "giro": "diminutas"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y el aire *caliente* que sube las va empujando hacia arriba.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "caliente",
+     "icono": "fluent:thermometer",
+     "x": 780,
+     "y": 880,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "arriba",
+     "icono": "fluent:up-arrow",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "sube"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "arriba",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 600
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "CieloNubes",
+   "narracion": "Así que cada nube es un *lago* flotando sobre tu cabeza.",
+   "props": {
+    "hora": "dia",
+    "nube": {
+     "cara": "feliz",
+     "y": 0.42,
+     "llueve": true
+    }
+   },
+   "apariciones": [
+    {
+     "en": "lago",
+     "icono": "fluent:water-wave",
+     "x": 540,
+     "y": 1250,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "campo",
+ "protagonista": [
+  "nube",
+  "cloud"
+ ]
+}

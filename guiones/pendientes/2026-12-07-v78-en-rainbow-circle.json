@@ -1,0 +1,295 @@
+{
+ "cuenta": "prueba_facts_you_didnt_know",
+ "estilo": "cartoon",
+ "titulo": "Why are rainbows curved?",
+ "gancho": "A rainbow isn't an arch… it's a full circle.",
+ "descripcionPost": "Each raindrop sends sunlight back at about 42 degrees from the shadow of your head. All the drops at that angle form a circle, and the ground blocks the bottom half. From a plane you can sometimes see the whole circle. Source: NOAA.",
+ "hashtags": [
+  "rainbow",
+  "science",
+  "light",
+  "funfacts",
+  "didyouknow"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "A rainbow isn't an arch… it's a full ~circle~.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "rainbow",
+     "icono": "fluent:rainbow",
+     "x": 780,
+     "y": 560,
+     "tamano": 240,
+     "entra": "crece"
+    },
+    {
+     "en": "circle",
+     "icono": "fluent:red-circle",
+     "x": 780,
+     "y": 860,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "circle"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Each raindrop sends light back at about *42 degrees*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "droplet",
+      "texto": "raindrop"
+     },
+     {
+      "icono": "triangular-ruler",
+      "texto": "42°",
+      "palabra": "degrees",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "light",
+     "icono": "fluent:sun",
+     "x": 540,
+     "y": 330,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "All the drops at that angle make a *ring* around your shadow.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "ring",
+     "icono": "fluent:ring",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "shadow",
+     "icono": "fluent:bust-in-silhouette",
+     "x": 780,
+     "y": 820,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "ring",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 650
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "But the ~ground~ blocks the bottom half.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "ground",
+     "icono": "fluent:herb",
+     "x": 780,
+     "y": 1100,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "half",
+     "icono": "fluent:down-arrow",
+     "x": 780,
+     "y": 700,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ],
+   "giro": "ground"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "From a *plane*, you can see the whole circle.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#d0ebff,#e7f5ff)",
+    "items": [
+     {
+      "icono": "airplane",
+      "texto": "plane",
+      "palabra": "plane"
+     },
+     {
+      "icono": "red-circle",
+      "texto": "full circle",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CieloNubes",
+   "narracion": "And it always shows up ~opposite~ the Sun.",
+   "props": {
+    "hora": "dia",
+    "avion": {
+     "cara": "feliz"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "Sun",
+     "icono": "fluent:sun",
+     "x": 300,
+     "y": 400,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "opposite",
+     "icono": "fluent:left-right-arrow",
+     "x": 540,
+     "y": 1250,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "opposite"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "That's why you never reach the *end*: it moves with you.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "end",
+     "icono": "fluent:pot-of-food",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "moves",
+     "icono": "fluent:person-walking",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Everyone sees their ~own~ rainbow. Yours is only yours.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "rainbow",
+     "icono": "fluent:rainbow",
+     "x": 780,
+     "y": 600,
+     "tamano": 230,
+     "entra": "pop"
+    }
+   ],
+   "giro": "own"
+  }
+ ],
+ "lugar": "campo",
+ "protagonista": [
+  "rainbow"
+ ],
+ "idioma": "en"
+}

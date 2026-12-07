@@ -1,0 +1,328 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Por qué los flamencos son rosas?",
+ "gancho": "Los flamencos nacen grises… ¿entonces por qué son rosas?",
+ "descripcionPost": "Los flamencos nacen grises o blancos. Se vuelven rosas por los carotenoides (los mismos pigmentos de la zanahoria) que vienen en las algas y camarones que comen. Si dejan de comerlos, se van poniendo pálidos. Fuente: National Geographic.",
+ "hashtags": [
+  "flamencos",
+  "animales",
+  "datoscuriosos",
+  "sabiasque",
+  "naturaleza"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Los flamencos nacen ~grises~… ¿entonces por qué son rosas?",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "grises",
+     "icono": "fluent:baby-chick",
+     "x": 780,
+     "y": 650,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "rosas",
+     "icono": "fluent:flamingo",
+     "x": 780,
+     "y": 900,
+     "tamano": 220,
+     "entra": "crece"
+    }
+   ],
+   "giro": "grises"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "El secreto está en lo que *comen*.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "secreto",
+     "icono": "fluent:magnifying-glass-tilted-left",
+     "x": 780,
+     "y": 550,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "comen",
+     "icono": "fluent:shrimp",
+     "x": 780,
+     "y": 820,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Comen *algas* y camaroncitos llenos de un pigmento.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "herb",
+      "texto": "algas",
+      "palabra": "algas"
+     },
+     {
+      "icono": "shrimp",
+      "texto": "camarones",
+      "palabra": "camaroncitos"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "pigmento",
+     "icono": "fluent:artist-palette",
+     "x": 540,
+     "y": 1250,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Se llaman *carotenoides*: los mismos de la zanahoria.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#ffe3ec,#fff0f5)",
+    "items": [
+     {
+      "icono": "carrot",
+      "texto": "zanahoria",
+      "palabra": "zanahoria"
+     },
+     {
+      "icono": "flamingo",
+      "texto": "carotenoides",
+      "palabra": "carotenoides",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "mismos",
+     "icono": "fluent:heavy-equals-sign",
+     "x": 540,
+     "y": 330,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Su hígado los convierte en color y los manda a las *plumas*.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "feather"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "hígado",
+     "icono": "fluent:anatomical-heart",
+     "x": 780,
+     "y": 520,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "plumas",
+     "icono": "fluent:feather",
+     "x": 780,
+     "y": 800,
+     "tamano": 170,
+     "entra": "cae"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "plumas",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 750
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Mientras más camarones comen, más ~fuerte~ es su rosa.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "camarones",
+     "icono": "fluent:shrimp",
+     "x": 700,
+     "y": 560,
+     "tamano": 130,
+     "entra": "pop"
+    },
+    {
+     "en": "camarones",
+     "icono": "fluent:shrimp",
+     "x": 860,
+     "y": 620,
+     "tamano": 130,
+     "entra": "pop"
+    },
+    {
+     "en": "rosa",
+     "icono": "fluent:flamingo",
+     "x": 780,
+     "y": 880,
+     "tamano": 230,
+     "entra": "crece"
+    }
+   ],
+   "giro": "fuerte"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y si dejan de comerlos… se van poniendo *pálidos*.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "pálidos",
+     "icono": "fluent:white-circle",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "dejan",
+     "icono": "fluent:cross-mark",
+     "x": 780,
+     "y": 850,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "O sea: los flamencos son rosas literalmente por lo que *comen*.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "rosas",
+     "icono": "fluent:flamingo",
+     "x": 780,
+     "y": 620,
+     "tamano": 220,
+     "entra": "pop"
+    },
+    {
+     "en": "comen",
+     "icono": "fluent:fork-and-knife",
+     "x": 780,
+     "y": 900,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "playa",
+ "protagonista": [
+  "flamenco",
+  "flamingo"
+ ]
+}

@@ -1,0 +1,323 @@
+{
+ "cuenta": "prueba_facts_you_didnt_know",
+ "estilo": "cartoon",
+ "titulo": "Why does toast land butter-side down?",
+ "gancho": "You drop your toast… and it ALWAYS lands butter-side down.",
+ "descripcionPost": "It's not bad luck, it's table height. From about 75 cm (2.5 ft), toast only has time for half a turn before it hits the floor, so the butter ends up down. Physicist Robert Matthews worked it out in 1995. A table about 3 meters tall would let it flip all the way.",
+ "hashtags": [
+  "toast",
+  "physics",
+  "funfacts",
+  "didyouknow",
+  "murphyslaw"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "You drop your toast… and it ~always~ lands butter-side down.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "toast",
+     "icono": "fluent:bread",
+     "x": 780,
+     "y": 620,
+     "tamano": 180,
+     "entra": "cae"
+    },
+    {
+     "en": "butter",
+     "icono": "fluent:butter",
+     "x": 780,
+     "y": 880,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "always"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "It's not bad luck. It's *physics*.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "luck",
+     "icono": "fluent:four-leaf-clover",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "physics",
+     "icono": "fluent:triangular-ruler",
+     "x": 780,
+     "y": 820,
+     "tamano": 160,
+     "entra": "crece"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "A table is about *75 centimeters* tall.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "chair",
+      "texto": "table"
+     },
+     {
+      "icono": "straight-ruler",
+      "texto": "75 cm",
+      "palabra": "centimeters",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "table",
+     "icono": "fluent:bread",
+     "x": 540,
+     "y": 330,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "The toast starts spinning off the edge… but it falls ~fast~.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "spinning",
+     "icono": "fluent:counterclockwise-arrows-button",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "fast",
+     "icono": "fluent:high-voltage",
+     "x": 780,
+     "y": 820,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "fast",
+   "tomas": [
+    {
+     "en": "spinning",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "It only has time for *half a turn*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#fff3bf,#fff9db)",
+    "items": [
+     {
+      "icono": "bread",
+      "texto": "up"
+     },
+     {
+      "icono": "butter",
+      "texto": "½ turn",
+      "palabra": "turn",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "time",
+     "icono": "fluent:stopwatch",
+     "x": 540,
+     "y": 330,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "A physicist named *Robert Matthews* worked it out in 1995.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "fluent:page-facing-up"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "physicist",
+     "icono": "fluent:scientist",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "1995",
+     "icono": "fluent:calendar",
+     "x": 780,
+     "y": 830,
+     "tamano": 130,
+     "entra": "pop",
+     "texto": "1995"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "To land butter-up, your table would need to be about *3 meters* tall.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "table",
+     "icono": "fluent:straight-ruler",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "meters",
+     "icono": "fluent:giraffe",
+     "x": 780,
+     "y": 860,
+     "tamano": 190,
+     "entra": "pop",
+     "texto": "3 m"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "So it's not the universe against you… it's your ~table~.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "universe",
+     "icono": "fluent:milky-way",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "table",
+     "icono": "fluent:bread",
+     "x": 780,
+     "y": 830,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "giro": "table"
+  }
+ ],
+ "lugar": "cocina",
+ "protagonista": [
+  "toast",
+  "bread"
+ ],
+ "idioma": "en"
+}

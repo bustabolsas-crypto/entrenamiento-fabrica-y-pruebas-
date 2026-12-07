@@ -1,0 +1,313 @@
+{
+ "cuenta": "prueba_facts_you_didnt_know",
+ "estilo": "cartoon",
+ "titulo": "Why do your fingers wrinkle in water?",
+ "gancho": "Wrinkly fingers in the bath are NOT from soaking up water.",
+ "descripcionPost": "Water wrinkles are controlled by your nervous system: blood vessels in the fingertips shrink and the skin folds. Fingers with a cut nerve don't wrinkle. A 2013 study (Kareklas, Newcastle University) found wrinkly fingers grip wet objects better. It takes about 5 minutes.",
+ "hashtags": [
+  "humanbody",
+  "science",
+  "funfacts",
+  "didyouknow",
+  "weirdfacts"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Wrinkly fingers in water are ~not~ from soaking up water.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "fingers",
+     "icono": "fluent:raised-hand",
+     "x": 780,
+     "y": 600,
+     "tamano": 180,
+     "entra": "pop"
+    },
+    {
+     "en": "water",
+     "icono": "fluent:droplet",
+     "x": 780,
+     "y": 860,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ],
+   "giro": "not"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "It's your *brain* giving the order.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "brain",
+     "icono": "fluent:brain",
+     "x": 780,
+     "y": 560,
+     "tamano": 170,
+     "entra": "crece"
+    },
+    {
+     "en": "order",
+     "icono": "fluent:high-voltage",
+     "x": 780,
+     "y": 820,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Your nerves make the tiny blood vessels in your fingertips *shrink*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "high-voltage",
+      "texto": "nerves"
+     },
+     {
+      "icono": "drop-of-blood",
+      "texto": "shrink",
+      "palabra": "shrink",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "fingertips",
+     "icono": "fluent:index-pointing-up",
+     "x": 540,
+     "y": 330,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "So the skin on top folds into *wrinkles*.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "pensando",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "fluent:raised-hand"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "wrinkles",
+     "icono": "fluent:magnifying-glass-tilted-left",
+     "x": 780,
+     "y": 600,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "wrinkles",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 650,
+      "y": 650
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "The proof: if a finger's nerve is cut, that finger does ~not~ wrinkle.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "nerve",
+     "icono": "fluent:scissors",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "finger",
+     "icono": "fluent:cross-mark",
+     "x": 780,
+     "y": 820,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ],
+   "giro": "not"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "A *2013* study figured out what they're for.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#d3f9d8,#ebfbee)",
+    "items": [
+     {
+      "icono": "page-facing-up",
+      "texto": "study"
+     },
+     {
+      "icono": "calendar",
+      "texto": "2013",
+      "palabra": "2013"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "for",
+     "icono": "fluent:red-question-mark",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Wrinkly fingers grip wet things ~better~. Like tire treads.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "grip",
+     "icono": "fluent:fish",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "tire",
+     "icono": "fluent:wheel",
+     "x": 780,
+     "y": 830,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "giro": "better"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "It takes about *5 minutes*. Your body puts on its rain tires.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "minutes",
+     "icono": "fluent:stopwatch",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "5 min"
+    },
+    {
+     "en": "rain",
+     "icono": "fluent:cloud-with-rain",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "playa",
+ "protagonista": [
+  "fingers",
+  "hand"
+ ],
+ "idioma": "en"
+}

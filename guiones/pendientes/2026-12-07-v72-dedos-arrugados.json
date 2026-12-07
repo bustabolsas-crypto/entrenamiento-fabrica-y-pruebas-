@@ -1,0 +1,312 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Por qué se te arrugan los dedos en el agua?",
+ "gancho": "Los dedos arrugados en el agua NO son porque absorben agua.",
+ "descripcionPost": "Las arrugas de los dedos en el agua las ordena el sistema nervioso: los vasos se encogen y la piel se arruga. Si el nervio del dedo está cortado, no se arrugan. Un estudio de 2013 (Kareklas, Universidad de Newcastle) encontró que con dedos arrugados agarramos mejor objetos mojados. Tarda unos 5 minutos.",
+ "hashtags": [
+  "cuerpohumano",
+  "ciencia",
+  "datoscuriosos",
+  "sabiasque",
+  "curiosidades"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Los dedos arrugados en el agua ~no~ son porque absorben agua.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "dedos",
+     "icono": "fluent:raised-hand",
+     "x": 780,
+     "y": 600,
+     "tamano": 180,
+     "entra": "pop"
+    },
+    {
+     "en": "agua",
+     "icono": "fluent:droplet",
+     "x": 780,
+     "y": 860,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ],
+   "giro": "no"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Es tu *cerebro* el que da la orden.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "cerebro",
+     "icono": "fluent:brain",
+     "x": 780,
+     "y": 560,
+     "tamano": 170,
+     "entra": "crece"
+    },
+    {
+     "en": "orden",
+     "icono": "fluent:high-voltage",
+     "x": 780,
+     "y": 820,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Los nervios hacen que los vasos de la punta se *encojan*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "high-voltage",
+      "texto": "nervios"
+     },
+     {
+      "icono": "drop-of-blood",
+      "texto": "se encogen",
+      "palabra": "encojan",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "punta",
+     "icono": "fluent:index-pointing-up",
+     "x": 540,
+     "y": 330,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y la piel de arriba se dobla en *arrugas*.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "pensando",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "fluent:raised-hand"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "arrugas",
+     "icono": "fluent:magnifying-glass-tilted-left",
+     "x": 780,
+     "y": 600,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "arrugas",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 650,
+      "y": 650
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "La prueba: si el nervio de un dedo está cortado, ese dedo ~no~ se arruga.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "nervio",
+     "icono": "fluent:scissors",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "dedo",
+     "icono": "fluent:cross-mark",
+     "x": 780,
+     "y": 820,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ],
+   "giro": "no"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Un estudio de *2013* encontró para qué sirven.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#d3f9d8,#ebfbee)",
+    "items": [
+     {
+      "icono": "page-facing-up",
+      "texto": "estudio"
+     },
+     {
+      "icono": "calendar",
+      "texto": "2013",
+      "palabra": "2013"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "sirven",
+     "icono": "fluent:red-question-mark",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Con dedos arrugados agarras ~mejor~ las cosas mojadas. Como llantas.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "agarras",
+     "icono": "fluent:fish",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "llantas",
+     "icono": "fluent:wheel",
+     "x": 780,
+     "y": 830,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "giro": "mejor"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y tarda como *5 minutos* en el agua. Tu cuerpo se pone sus llantas de lluvia.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "minutos",
+     "icono": "fluent:stopwatch",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "5 min"
+    },
+    {
+     "en": "lluvia",
+     "icono": "fluent:cloud-with-rain",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "playa",
+ "protagonista": [
+  "dedos",
+  "mano"
+ ]
+}

@@ -27,9 +27,9 @@ jobs:
     steps:
       - name: Instalar stable-diffusion.cpp + modelos
         run: |
-          url=$(curl -s https://api.github.com/repos/leejet/stable-diffusion.cpp/releases/latest | jq -r '.assets[].browser_download_url' | grep -iE 'linux' | grep -iE 'x86_64|x64' | grep -viE 'cuda|vulkan|rocm|sycl' | head -1)
+          url=$(curl -s https://api.github.com/repos/leejet/stable-diffusion.cpp/releases/latest | jq -r '.assets[].browser_download_url' | grep -iE 'linux' | grep -iE 'avx2|x64|ubuntu' | grep -viE 'cuda|vulkan|rocm|sycl' | head -1)
           curl -sfL "$url" -o sd.zip && unzip -q -o sd.zip -d sd
-          SD=$(find sd -type f \( -name 'sd' -o -name 'sd-cli' \) | head -1); chmod +x "$SD"; echo "SD=$SD" >> $GITHUB_ENV
+          SD=$(find sd -type f \( -name 'sd' -o -name 'sd-cli' \) | head -1); chmod +x "$SD"; echo "SD=$PWD/$SD" >> $GITHUB_ENV; echo "LD_LIBRARY_PATH=$PWD/$(dirname $SD):$LD_LIBRARY_PATH" >> $GITHUB_ENV; find sd -maxdepth 2 -type f | head
           curl -sfL https://huggingface.co/stabilityai/sd-turbo/resolve/main/sd_turbo.safetensors -o modelo.safetensors
           curl -sfL https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth -o esrgan.pth || true
           ls -la *.safetensors *.pth
@@ -53,7 +53,7 @@ jobs:
             /usr/bin/time -f "$L-$s tardó %e s" $SD -m modelo.safetensors $UP \
               -p "flat vector illustration, ${P[$L]}, empty scene, no people, clean shapes, soft pastel colors, kurzgesagt style, highly detailed background, vertical composition" \
               -n "text, letters, words, numbers, people, person, animal, photo, realistic, blurry, watermark, logo" \
-              --steps 4 --cfg-scale 1.0 -W 512 -H 896 -s $((s*17)) -o out/fondo-$L-$s.png 2>&1 | grep -E "tardó|rror" | tail -2
+              --steps 4 --cfg-scale 1.0 -W 512 -H 896 -s $((s*17)) -o out/fondo-$L-$s.png 2>&1 | tail -4
           done
           ls -la out
       - name: Ajustar a 1080x1920 y subir a la bandeja

@@ -16,7 +16,8 @@
     "lejos": "opcional {icono: palabra} algo en el horizonte (una fábrica, un castillo, una montaña). Solo con lugar.",
     "camino": "opcional true: un camino que se va al fondo (profundidad). Solo con lugar.",
     "fuga": "opcional {tipo: tubo|cerca|via, lado?: izq|der|centro, color?, delante?: bool, huecos?: bool (vía/riel con huecos entre tramos), torcida?: bool (la vía se dobla), movil?: {icono (ej. \"train\", \"car\"), en?: segundo, dura?: segundos} algo que viene por la vía desde el fondo hacia la cámara} algo largo que se va al fondo (perspectiva). Mejor con lugar: campo.",
-    "plano": "opcional: abierto (personajes chiquitos: se ve el lugar, el tubo, la fábrica) | normal. Alterna: toma abierta para ubicar, normal para las caras."
+    "plano": "opcional: abierto (personajes chiquitos: se ve el lugar, el tubo, la fábrica) | normal. Alterna: toma abierta para ubicar, normal para las caras.",
+    "fondoIA": "opcional: cocina-1 | cocina-2 | salon-2 | mar-1 | mar-2 — fondo con mucho detalle (IA gratis) en vez del dibujo del lugar; deja \"lugar\" igual para las reglas"
   },
   "ejemplo": {
     "titulo": "200 de IQ",

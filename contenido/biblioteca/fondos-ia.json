@@ -1,0 +1,44 @@
+{
+ "fondos": [
+  {
+   "id": "cocina-1",
+   "archivo": "remotion-app/public/fondos-ia/cocina-1.jpg",
+   "lugar": "cocina",
+   "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
+   "revisado": "Claude: aprobado"
+  },
+  {
+   "id": "cocina-2",
+   "archivo": "remotion-app/public/fondos-ia/cocina-2.jpg",
+   "lugar": "cocina",
+   "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
+   "revisado": "Claude: aprobado"
+  },
+  {
+   "id": "salon-2",
+   "archivo": "remotion-app/public/fondos-ia/salon-2.jpg",
+   "lugar": "salon",
+   "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
+   "revisado": "Claude: aprobado"
+  },
+  {
+   "id": "mar-1",
+   "archivo": "remotion-app/public/fondos-ia/mar-1.jpg",
+   "lugar": "mar",
+   "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
+   "revisado": "Claude: aprobado"
+  },
+  {
+   "id": "mar-2",
+   "archivo": "remotion-app/public/fondos-ia/mar-2.jpg",
+   "lugar": "mar",
+   "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
+   "revisado": "Claude: aprobado"
+  }
+ ],
+ "rechazados": {
+  "cielo-1": "varios soles",
+  "cielo-2": "varios soles",
+  "salon-1": "escritorios flotando"
+ }
+}

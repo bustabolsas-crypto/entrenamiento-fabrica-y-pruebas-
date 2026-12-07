@@ -1,7 +1,7 @@
 /* EscenaPersonajes — De 1 a 3 personas en escena, con pose y cara; pueden caminar y una puede hablar con globo.
  * Sirve para historias, "¿qué pasaría si?", POVs, conversaciones. El look (vectorial, cartoon, kurzgesagt, comic) lo pone el estilo.
  */
-import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { type PersonaProps, type Trazo } from '../../personajes/Persona';
 import { Figura } from '../../personajes/Figura';
 import { FondoPersonas } from './fondos';
@@ -17,6 +17,7 @@ interface Props {
   look?: Trazo;
   colorFondo?: string;
   lugar?: string;
+  fondoIA?: string; // imagen de public/fondos-ia (ej. "cocina-1"): fondo con mucho detalle hecho con IA gratis (sd-turbo), con zoom lento
   lejos?: { icono?: string; iconoSvg?: string };
   camino?: boolean;
   plano?: 'abierto' | 'normal';
@@ -119,7 +120,7 @@ const acomodar = (lista: Personaje[], plano: 'abierto' | 'normal', puerta?: Prop
   return res;
 };
 
-export const EscenaPersonajes = ({ personajes, globo, titulo, look = 'vectorial', colorFondo, lugar, lejos, camino, fuga, puerta, hora, plano = 'normal', duracionFrames }: Props) => {
+export const EscenaPersonajes = ({ personajes, globo, titulo, look = 'vectorial', colorFondo, lugar, fondoIA, lejos, camino, fuga, puerta, hora, plano = 'normal', duracionFrames }: Props) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const salida = 1; // sin desvanecer: los cortes los hace la transición (antes se oscurecía cada toma al final)
@@ -133,7 +134,12 @@ export const EscenaPersonajes = ({ personajes, globo, titulo, look = 'vectorial'
   return (
     <AbsoluteFill style={{ opacity: salida, overflow: 'hidden' }}>
       <AbsoluteFill style={{ transform: plano === 'abierto' ? 'translateY(-460px)' : undefined }}>
-        {lugar ? <FondoLugar lugar={lugar} lejosSvg={lejos?.iconoSvg} camino={camino} hora={hora} /> : <FondoPersonas look={look} color={colorFondo} />}
+        {fondoIA ? (
+          <AbsoluteFill>
+            <Img src={staticFile(`fondos-ia/${fondoIA}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.04 + avance * 0.06})`, filter: 'blur(1.5px) saturate(0.95)' }} />
+            <AbsoluteFill style={{ background: 'linear-gradient(transparent 62%, rgba(0,0,0,0.35))' }} />
+          </AbsoluteFill>
+        ) : lugar ? <FondoLugar lugar={lugar} lejosSvg={lejos?.iconoSvg} camino={camino} hora={hora} /> : <FondoPersonas look={look} color={colorFondo} />}
         {fuga && !fuga.delante ? <Fuga {...fuga} /> : null}
       </AbsoluteFill>
       {puerta ? <Puerta {...puerta} pared={(lugar === 'recamara' && hora === 'dia' ? '#a8c5e6' : PARED_LUGAR[lugar ?? '']) ?? '#f2e6d0'} capa="atras" duracionFrames={duracionFrames} /> : null}

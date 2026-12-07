@@ -39,15 +39,16 @@ export const AcertijoReglas = ({ titulo, filas = [], duracionFrames }: { titulo:
   return (
     <AbsoluteFill style={{ background: FONDO }}>
       <Estrellas f={f} />
-      <div style={{ position: 'absolute', left: 70, right: 70, top: 330, padding: '64px 50px 80px', borderRadius: 40, background: 'linear-gradient(180deg,#f4f1e8,#d9d4c4)',
+      <div style={{ position: 'absolute', left: 70, right: 70, top: 280, height: 1020, display: 'flex', flexDirection: 'column', padding: '64px 50px 60px', borderRadius: 40, background: 'linear-gradient(180deg,#f4f1e8,#d9d4c4)',
         border: '10px solid #3a3a52', boxShadow: '0 40px 80px rgba(0,0,0,.55), inset 0 4px 0 #fff', transform: `translateY(${(1 - entra) * 900}px) rotate(${(1 - entra) * -6}deg)` }}>
         <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 84, color: '#22223a', textAlign: 'center', textTransform: 'uppercase', marginBottom: 50, lineHeight: 1 }}>{titulo}</div>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-evenly' }}>
         {filas.map((r, i) => {
           const s = spring({ frame: f - 10 - i * paso, fps, config: { damping: 12, stiffness: 150 } });
           const s2 = spring({ frame: f - 10 - i * paso - 12, fps, config: { damping: 13 } });
           const col = r.color ?? (i % 2 ? '#e8262e' : '#1faa59');
           return (
-            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 26, marginTop: 44, opacity: s, transform: `translateX(${(1 - s) * -200}px)` }}>
+            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 26, marginTop: 40 + Math.max(0, 4 - filas.length) * 70, opacity: s, transform: `translateX(${(1 - s) * -200}px)` }}>
               <div style={{ background: col, color: '#fff', fontFamily: SANS, fontWeight: 900, fontSize: 62, padding: '18px 34px', borderRadius: 999, border: '7px solid #22223a', textTransform: 'uppercase' }}>{r.etiqueta}</div>
               <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 76, color: '#22223a' }}>→</div>
               <div style={{ opacity: s2, transform: `scale(${0.6 + s2 * 0.4})`, display: 'flex', alignItems: 'center', gap: 16 }}>
@@ -57,6 +58,7 @@ export const AcertijoReglas = ({ titulo, filas = [], duracionFrames }: { titulo:
             </div>
           );
         })}
+        </div>
       </div>
     </AbsoluteFill>
   );
@@ -121,6 +123,17 @@ export const RespondeComentario = ({ texto, cartel, duracionFrames }: { texto?: 
         <span style={{ fontSize: 300 }}>❤️</span>
         <span style={{ fontFamily: SANS, fontWeight: 900, fontSize: 90, color: '#fff', marginLeft: 10, verticalAlign: 'top', opacity: interpolate(f - duracionFrames * 0.45, [0, 20], [1, 0.2], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }), position: 'relative', top: -interpolate(f - duracionFrames * 0.45, [0, 30], [0, 60], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) }}>+1</span>
       </div>
+      {!cartel ? (
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 1020, height: 300 }}>
+          {[0, 1, 2, 3, 4].map((i) => {
+            const t = ((f + i * 22) % 110) / 110;
+            return <div key={i} style={{ position: 'absolute', left: 140 + i * 170, top: 260 - t * 300, opacity: Math.sin(t * Math.PI), fontSize: 90, transform: `scale(${0.8 + 0.4 * Math.sin(t * Math.PI)})` }}>💬</div>;
+          })}
+          <div style={{ position: 'absolute', left: 0, right: 0, top: 180, textAlign: 'center', fontFamily: SANS, fontWeight: 900, fontSize: 70, color: '#ffd23f', textShadow: '0 0 24px #ffd23f' }}>
+            {Math.round(interpolate(f, [0, duracionFrames], [3, 47], { extrapolateRight: 'clamp' }))} 💬
+          </div>
+        </div>
+      ) : null}
       {cartel ? (
         <div style={{ position: 'absolute', left: 120, right: 120, top: 1050, borderRadius: 30, overflow: 'hidden', border: '8px solid #fff', transform: `scale(${cart}) rotate(${(1 - cart) * 8}deg)`, boxShadow: '0 30px 60px rgba(0,0,0,.5)' }}>
           <div style={{ background: '#e8262e', color: '#fff', fontFamily: SANS, fontWeight: 900, fontSize: 52, textAlign: 'center', padding: '18px 10px', textTransform: 'uppercase' }}>{T.respuesta ?? 'Respuesta'}</div>

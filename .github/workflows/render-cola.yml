@@ -63,6 +63,7 @@ jobs:
           COLA_GUIONES: "0"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # revisor visual + juez de calidad (los guiones los escribe Claude)
           JUEZ_ANCLA: refs/b10-2.mp4
+          CALIDAD_GEMINI: '0' # sin saldo en Gemini (7 dic): califican el juez local y Claude
         run: |
           set -o pipefail
           mkdir -p output

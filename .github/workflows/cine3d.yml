@@ -1,0 +1,133 @@
+name: Cine 3D (Blender en GitHub)
+
+# Botón manual: pestaña "Actions" → "Cine 3D (Blender en GitHub)" → "Run workflow".
+# Reparte las escenas 3D en varias compus de GitHub al mismo tiempo (una por escena),
+# y al final otra compu junta todo con voz, música y subtítulos. El MP4 queda para descargar.
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: "Ruta del guion dentro del repo"
+        default: "guiones/pruebas/bloques/en-este-pueblo.json"
+        required: true
+      voz:
+        description: "¿Con voz? (si / no)"
+        default: "si"
+      calidad:
+        description: "Resolución del 3D: 0.5 = rápido, 0.75 = bien, 1 = máxima (más lento)"
+        default: "0.5"
+      muestras:
+        description: "Muestras de luz (12 rápido, 24 bonito)"
+        default: "12"
+      tema:
+        description: "Tema para que la agencia (Gemini) escriba el guion. Vacío = usa el guion de arriba"
+        default: ""
+      cuenta:
+        description: "Cuenta para el guion de la agencia"
+        default: "datos_que_no_sabias"
+
+env:
+  CINE_MOTOR: cycles
+  CINE_ESCALA: ${{ github.event.inputs.calidad }}
+  CINE_MUESTRAS: ${{ github.event.inputs.muestras }}
+  VOZ_FLAG: ${{ github.event.inputs.voz == 'no' && '--sin-voz' || '' }}
+
+jobs:
+  escenas:
+    name: Contar escenas 3D
+    runs-on: ubuntu-latest
+    outputs:
+      lista: ${{ steps.lista.outputs.lista }}
+      guion: ${{ steps.guion.outputs.guion }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: npm ci
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Guion
+        id: guion
+        run: |
+          cp "${{ github.event.inputs.guion }}" guion-agencia.json
+          echo "guion=guion-agencia.json" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: guion, path: guion-agencia.json, retention-days: 7 }
+      - id: lista
+        run: |
+          node fabrica/producir.js guion-agencia.json $VOZ_FLAG --cine-lista lista.json
+          echo "lista=$(cat lista.json)" >> "$GITHUB_OUTPUT"
+
+  render3d:
+    name: Escena 3D ${{ matrix.escena }}
+    needs: escenas
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        escena: ${{ fromJson(needs.escenas.outputs.lista) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: npm ci
+      - run: pip install -r requirements.txt bpy
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1
+      - name: Modelos 3D gratis (se guardan en caché)
+        uses: actions/cache@v4
+        with:
+          path: contenido/modelos-cine
+          key: modelos-cine-${{ hashFiles('herramientas/bajar-modelos-cine.js') }}
+      - run: npm run modelos-cine
+      - uses: actions/download-artifact@v4
+        with: { name: guion }
+      - name: Renderizar la escena en Blender
+        run: node fabrica/producir.js guion-agencia.json $VOZ_FLAG --cine-escena ${{ matrix.escena }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cine-${{ matrix.escena }}
+          path: .trabajo-cine/
+          include-hidden-files: true
+          retention-days: 2
+
+  video:
+    name: Juntar el video
+    needs: render3d
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: npm ci
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cine-*
+          merge-multiple: true
+          path: .trabajo-cine
+      - name: Música (se genera una vez y se guarda en caché)
+        uses: actions/cache@v4
+        with:
+          path: remotion-app/public/musica
+          key: musica-${{ hashFiles('herramientas/generar-musica.py') }}
+      - run: npm run musica
+      - uses: actions/download-artifact@v4
+        with: { name: guion }
+      - name: Juntar todo (las escenas 3D ya están hechas)
+        run: node fabrica/producir.js guion-agencia.json $VOZ_FLAG --hilos 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            output/**/*.mp4
+            guion-agencia.json
+          retention-days: 7

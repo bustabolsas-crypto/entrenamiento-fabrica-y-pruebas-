@@ -56,6 +56,7 @@ const tomaMundo = (e) => {
   const plano = (obj) => (!obj ? 'sin' : (obj.escala ?? 1.6) >= 2 ? 'cerca' : (obj.escala ?? 1.6) <= 0.9 ? 'lejos' : 'medio');
   if (e.pieza === 'MarAtardecer') return `MarAtardecer (${p.titulo ? 'titulo' : p.jalon ? `jalon${p.jalon.aleja ? ' aleja' : ''}` : p.luna === 'se-va' ? 'luna se va' : p.satelite ? 'satelite' : p.bandera ? 'bandera' : `barco ${plano(p.barco)}`})`;
   // cine 2D (historias A/B): cada modo del celular, cada mapa y cada expresión es otra toma
+  if (e.pieza === 'Cine3D') return `Cine3D (${typeof p.camara === 'string' ? p.camara : p.camara?.tipo ?? '-'} ${(p.actores || []).map((a) => a.id + ':' + (a.anim ?? '')).join('+')})`;
   if (e.pieza === 'CelularCine') return `CelularCine (${p.modo ?? 'chat'} ${p.contacto ?? ''} ${p.hora ?? ''})`;
   if (e.pieza === 'MapaNoche') return `MapaNoche (${p.pin ?? 'pregunta'} ${JSON.stringify(p.ruta ?? null)})`;
   if (e.pieza === 'PersonaCine') return `PersonaCine (${p.expresion ?? ''} ${p.sostiene ?? ''})`;
@@ -75,6 +76,7 @@ const novedadesPropias = (e) => {
   if (e?.pieza === 'MapaNoche') return rot + 2 + (p.carro === false ? 0 : 1);
   if (e?.pieza === 'PersonaCine') return rot + (p.sostiene ? 1 : 0);
   if (e?.pieza === 'EleccionAB') return 3;
+  if (e?.pieza === 'Cine3D') return rot + (p.actores || []).reduce((n, a) => n + 1 + (a.ir ? 1 : 0) + (a.anim_final ? 1 : 0) + (a.acciones || []).length, 0) + (p.tomas || []).length;
   if (e?.pieza === 'AcertijoReglas') return (p.filas || []).length * 2;
   if (e?.pieza === 'CuentaRegresiva') return Math.min(5, p.segundos ?? 5) + (p.pista ? 1 : 0);
   if (e?.pieza === 'RespondeComentario') return 2 + (p.cartel ? 1 : 0);
@@ -230,7 +232,7 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
     // con un solo mundo (guion.lugar) la variedad la dan las tomas, no las piezas: cambiar de pieza rompería el mundo
     const enMundo = guion.lugar && (escenas.some((e) => lugarDeEscena(e) === guion.lugar) || escenas.every((e) => e.props?.lugar === guion.lugar));
     // historias con personajes (7 dic, Marcelo): cada lugar dibujado cuenta como otra toma; obligar a 5 piezas metía diapositivas
-    const conPersonajes = escenas.filter((e) => e.pieza === 'EscenaPersonajes').length >= escenas.length * 0.5 || guion.estilo === 'cine2d';
+    const conPersonajes = escenas.filter((e) => e.pieza === 'EscenaPersonajes').length >= escenas.length * 0.5 || ['cine2d', 'cine3d'].includes(guion.estilo);
     const tipos = enMundo || conPersonajes ? new Set(ids).size : new Set(escenas.map((e) => e.pieza)).size;
     if (!monitos && tipos < LIMITES.minPiezasCorto) falla('poca-variedad', T(`Solo usa ${tipos} piezas distintas (mínimo ${LIMITES.minPiezasCorto}). Cada video debe verse distinto al anterior.`, `It only uses ${tipos} different pieces (min ${LIMITES.minPiezasCorto}). Each video should look different from the last.`));
     // el protagonista (pulpo, teclado, Tierra…) tiene que aparecer: guion.protagonista = ['pulpo'] o se busca en el título

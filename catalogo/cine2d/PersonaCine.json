@@ -7,7 +7,7 @@
   "props": {
     "persona": "opcional: {piel, pelo, peinado: largo|corto, ropa} (fíjalo en el guion y repítelo igual en todas las escenas)",
     "expresion": "opcional: preocupada | seria | asustada | decidida | neutral",
-    "sostiene": "opcional: celular | llaves | null",
+    "sostiene": "opcional: celular | llaves | oreja (celular en la oreja, para llamadas) | null",
     "mirar": "opcional: -1 a 1",
     "rotulo": "opcional"
   },

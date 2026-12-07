@@ -20,8 +20,7 @@ const azar = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453
 export const CapaCine = ({ f, luz = 0.5 }: { f: number; luz?: number }) => (
   <>
     <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0,0,0,.72) 100%)', pointerEvents: 'none' }} />
-    <AbsoluteFill style={{ pointerEvents: 'none', opacity: 0.045, mixBlendMode: 'overlay',
-      backgroundImage: `repeating-radial-gradient(circle at ${(f * 37) % 100}% ${(f * 53) % 100}%, #fff 0 1px, transparent 1px 3px)` }} />
+    {/* (el grano de película se quitó: hacía rayas sobre las caras) */}
     <AbsoluteFill style={{ pointerEvents: 'none', background: `radial-gradient(circle at 50% 30%, rgba(255,138,61,${0.08 + 0.04 * Math.sin(f / 25) * luz}), transparent 60%)` }} />
   </>
 );
@@ -258,8 +257,8 @@ export const MapaNoche = ({ ruta = [[180, 1500], [180, 1000], [540, 1000], [540,
 /* ================= PERSONA DIBUJADA CON LUZ ================= */
 type Expr = 'preocupada' | 'seria' | 'asustada' | 'decidida' | 'neutral';
 interface PersonaDef { piel?: string; pelo?: string; peinado?: 'largo' | 'corto' | 'chongo'; ropa?: string; edad?: 'adulta' | 'joven' }
-interface PropsPersona { persona?: PersonaDef; expresion?: Expr; sostiene?: 'celular' | 'llaves' | null; rotulo?: string; mirar?: number; lado?: number; duracionFrames: number }
-export const Persona2D = ({ p, expresion = 'neutral', sostiene, mirar = 0, f }: { p: PersonaDef; expresion?: Expr; sostiene?: 'celular' | 'llaves' | null; mirar?: number; f: number }) => {
+interface PropsPersona { persona?: PersonaDef; expresion?: Expr; sostiene?: 'celular' | 'llaves' | 'oreja' | null; rotulo?: string; mirar?: number; lado?: number; duracionFrames: number }
+export const Persona2D = ({ p, expresion = 'neutral', sostiene, mirar = 0, f }: { p: PersonaDef; expresion?: Expr; sostiene?: 'celular' | 'llaves' | 'oreja' | null; mirar?: number; f: number }) => {
   const piel = p.piel ?? '#d9a07a', pelo = p.pelo ?? '#2a1a14', ropa = p.ropa ?? '#4a5a7a';
   const resp = Math.sin(f / 22) * 4;
   const parp = (f % 110) > 104 ? 0.12 : 1;
@@ -286,7 +285,8 @@ export const Persona2D = ({ p, expresion = 'neutral', sostiene, mirar = 0, f }: 
         {/* cuello */}
         <path d="M -62 120 L -66 280 Q 0 320 66 280 L 62 120 Z" fill={piel} />
         <path d="M -62 170 Q 0 230 62 170 L 62 120 L -62 120 Z" fill={sombra} />
-        {/* cabeza */}
+        {/* cabeza (se mueve tantito: respira, voltea) */}
+        <g transform={`rotate(${Math.sin(f / 37) * 2.2 + mirar * 3} 0 100) translate(${Math.sin(f / 53) * 5} 0)`}>
         <ellipse cx="0" cy="-60" rx="185" ry="230" fill="url(#cp-piel)" />
         <ellipse cx="0" cy="-60" rx="185" ry="230" fill="url(#cp-luz)" />
         <ellipse cx="-188" cy="-40" rx="26" ry="50" fill={piel} /><ellipse cx="188" cy="-40" rx="26" ry="50" fill={piel} />
@@ -306,8 +306,16 @@ export const Persona2D = ({ p, expresion = 'neutral', sostiene, mirar = 0, f }: 
         {/* pelo de enfrente */}
         <path d={largo ? `M -195 -110 Q -200 -320 0 -305 Q 200 -320 195 -110 Q 150 -250 20 -232 Q -90 -250 -150 -150 Q -170 -20 ${-200 + meneo * 0.5} 120 Z` : 'M -190 -90 Q -200 -320 0 -300 Q 200 -320 190 -90 Q 150 -240 0 -220 Q -150 -240 -190 -90 Z'} fill="url(#cp-pelo)" />
         <path d="M -60 -290 Q 20 -300 110 -260" fill="none" stroke="rgba(255,200,150,.25)" strokeWidth={10} strokeLinecap="round" />
+        </g>
         {/* mano con objeto */}
-        {sostiene ? (
+        {sostiene === 'oreja' ? (
+          <g transform={`translate(200 ${-20 + resp * 0.3}) rotate(-12)`}>
+            <rect x={-40} y={-120} width={80} height={170} rx={18} fill="#141010" stroke="#3a2c25" strokeWidth={6} />
+            <ellipse cx={10} cy={70} rx={62} ry={74} fill={piel} />
+            <ellipse cx={-6} cy={84} rx={50} ry={50} fill={sombra} />
+            <path d="M 30 140 Q 80 320 120 520" stroke={ropa} strokeWidth={110} strokeLinecap="round" fill="none" />
+          </g>
+        ) : sostiene ? (
           <g transform={`translate(150 ${470 + resp})`}>
             {sostiene === 'celular' ? <><rect x={-60} y={-150} width={120} height={230} rx={22} fill="#141010" stroke="#3a2c25" strokeWidth={6} /><rect x={-48} y={-136} width={96} height={190} rx={14} fill={`rgba(255,138,61,${0.5 + 0.3 * Math.sin(f / 8)})`} /></>
               : <g><circle cx={0} cy={-120} r={30} fill="none" stroke="#c9b27a" strokeWidth={10} /><rect x={-10} y={-100} width={20} height={90} rx={6} fill="#c9b27a" transform={`rotate(${Math.sin(f / 10) * 8} 0 -120)`} /></g>}
@@ -364,7 +372,7 @@ export const EleccionAB = ({ persona = {}, a, b, parte, duracionFrames }: { pers
       <div style={{ width: 230, height: 230, margin: '0 auto', borderRadius: '50%', border: `10px solid ${NAR}`, background: 'rgba(20,12,9,.85)', display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontFamily: SANS, fontWeight: 900, fontSize: 140, color: NAR2, boxShadow: `0 0 60px rgba(255,138,61,.5)` }}>{letra}</div>
       <div style={{ marginTop: 18, display: 'inline-flex', alignItems: 'center', gap: 10, padding: '12px 20px', borderRadius: 16, background: 'rgba(20,12,9,.9)', border: `4px solid ${NAR}`,
-        fontFamily: SANS, fontWeight: 900, fontSize: 44, color: '#fff', textTransform: 'uppercase', lineHeight: 1.05 }}>
+        fontFamily: SANS, fontWeight: 900, fontSize: 38, color: '#fff', textTransform: 'uppercase', lineHeight: 1.05 }}>
         {o.iconoSvg ? <Icono svg={o.iconoSvg} tamano={60} /> : null}{o.texto}
       </div>
     </div>
@@ -375,8 +383,8 @@ export const EleccionAB = ({ persona = {}, a, b, parte, duracionFrames }: { pers
       <div style={{ position: 'absolute', left: 0, top: 160, width: 1080, height: 1500, transform: `scale(${interpolate(f, [0, duracionFrames], [1.1, 1.15])})`, transformOrigin: '50% 30%' }}>
         <Persona2D p={persona} expresion="decidida" sostiene="llaves" f={f} />
       </div>
-      <Circulo o={a} letra="A" x={190} s={sa} />
-      <Circulo o={b} letra="B" x={890} s={sb} />
+      <Circulo o={a} letra="A" x={210} s={sa} />
+      <Circulo o={b} letra="B" x={870} s={sb} />
       <div style={{ position: 'absolute', left: 0, right: 0, top: 130, display: 'flex', justifyContent: 'center', transform: `scale(${sp})` }}>
         <div style={{ padding: '18px 36px', borderRadius: 18, border: `5px solid ${NAR}`, background: 'rgba(30,18,12,.92)', fontFamily: SANS, fontWeight: 900, fontSize: 52, color: NAR2, textTransform: 'uppercase' }}>{parte ?? T.parte2 ?? 'Parte 2'}</div>
       </div>

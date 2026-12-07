@@ -12,7 +12,8 @@
     "luna": "opcional: true (Luna llena alta) | false (sin Luna)",
     "marea": "opcional: normal | tercio",
     "etiqueta": "opcional, máx 12: texto de la placa en lugar de los metros",
-    "animales": "opcional: true → cangrejos en el muelle y peces que saltan"
+    "animales": "opcional: true → cangrejos en el muelle y peces que saltan",
+    "caraLuna": "opcional (de noche con luna): feliz | triste | asustado | sorprendido | orgulloso | dormido — la Luna con ojos y boca, es la PROTAGONISTA (triste cuando se va)"
   },
   "ejemplo": {
     "hora": "noche",

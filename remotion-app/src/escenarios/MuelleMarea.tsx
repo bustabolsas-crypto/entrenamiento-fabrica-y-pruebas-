@@ -12,13 +12,14 @@ type Props = {
   cuenta?: string;
   hora?: 'atardecer' | 'noche' | 'dia';
   luna?: boolean | 'se-va';
+  caraLuna?: boolean | 'feliz' | 'triste' | 'asustado' | 'sorprendido' | 'orgulloso' | 'dormido';
   marea?: 'normal' | 'tercio' | 'cae'; // cae: empieza normal y se encoge a un tercio (la Luna se va)
   charcas?: boolean; // rocas con charcas de marea en primer plano que se secan, con un cangrejo
   etiqueta?: string; // placa en lo alto del poste, ej. "marea alta"
   animales?: boolean;
 };
 
-export const MuelleMarea: React.FC<Props> = ({ duracionFrames = 120, hora = 'noche', luna, marea = 'normal', etiqueta, animales = false, charcas = false }) => {
+export const MuelleMarea: React.FC<Props> = ({ duracionFrames = 120, hora = 'noche', luna, marea = 'normal', etiqueta, animales = false, charcas = false, caraLuna }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const k = W / 1080;
@@ -35,7 +36,7 @@ export const MuelleMarea: React.FC<Props> = ({ duracionFrames = 120, hora = 'noc
 
   return (
     <AbsoluteFill style={{ overflow: 'hidden' }}>
-      <MarAtardecer duracionFrames={duracionFrames} hora={hora} horizonte={0.5} luna={luna} />
+      <MarAtardecer duracionFrames={duracionFrames} hora={hora} horizonte={0.5} luna={luna} caraLuna={caraLuna} />
       <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
         <defs>
           <linearGradient id="mmAgua" x1="0" x2="0" y1="0" y2="1">

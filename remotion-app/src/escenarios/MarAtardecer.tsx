@@ -3,6 +3,7 @@
  * → olas que se mueven → barco de vela opcional que cruza → etiquetas con números DENTRO de la escena.
  * Todo sale de useCurrentFrame(): nada de Math.random() sin semilla. Sirve vertical y horizontal. */
 import React from 'react';
+import { Cara, type Emocion } from '../components/Cara';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 
 type Etiqueta = { texto: string; sub?: string; x?: number; y?: number; desde?: number };
@@ -18,7 +19,8 @@ type Props = {
   titulo?: { texto: string; claves?: string[]; y?: number }; // título que brilla en el cielo (gancho o cierre sin fondo negro)
   jalon?: { texto?: string; aleja?: boolean }; // de noche con Luna: línea Luna→mar con placa (ej. "384,000 km") y el agua que se levanta;
   // aleja: la Luna se va alejando despacito (para "se aleja 3.8 cm al año")
-  luna?: boolean | 'se-va'; // 'se-va': la Luna se desvanece durante la escena (el evento se VE).
+  luna?: boolean | 'se-va';
+  caraLuna?: boolean | Emocion; // la Luna es PROTAGONISTA: ojos y boca (triste cuando se va) // 'se-va': la Luna se desvanece durante la escena (el evento se VE).
   // de noche: true = Luna llena alta con cráteres; false = noche sin Luna (sin astro). Sin poner: el astro de siempre en el horizonte
 };
 
@@ -104,7 +106,7 @@ const Barco: React.FC<{ escala: number }> = ({ escala }) => (
   </svg>
 );
 
-export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte = 0.52, hora = 'atardecer', barco, etiquetas = [], satelite, bandera, titulo, luna, jalon }) => {
+export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte = 0.52, hora = 'atardecer', barco, etiquetas = [], satelite, bandera, titulo, luna, jalon, caraLuna }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const P = PALETAS[hora] ?? PALETAS.atardecer;
@@ -152,9 +154,10 @@ export const MarAtardecer: React.FC<Props> = ({ duracionFrames = 120, horizonte 
       <div style={{ position: 'absolute', left: solX - solR, top: solY - solR, width: solR * 2, height: solR * 2, borderRadius: '50%',
         background: esLuna ? 'radial-gradient(circle at 40% 38%, #ffffff 0%, #e9ecf7 55%, #b9c0dc 100%)' : `radial-gradient(circle at 50% 45%, #ffffff 0%, ${P.sol} 45%, ${P.halo} 100%)`, boxShadow: `0 0 ${solR}px ${P.halo}` }}>
         {esLuna && [[0.3, 0.35, 0.16], [0.62, 0.58, 0.22], [0.45, 0.72, 0.1], [0.7, 0.3, 0.09]].map(([x, y, r], i) => (
-          <div key={i} style={{ position: 'absolute', left: (x - r) * solR * 2, top: (y - r) * solR * 2, width: r * solR * 4, height: r * solR * 4, borderRadius: '50%', background: 'rgba(140,150,185,0.45)' }} />
+          <div key={i} style={{ position: 'absolute', left: (x - r) * solR * 2, top: (y - r) * solR * 2, width: r * solR * 4, height: r * solR * 4, borderRadius: '50%', background: caraLuna ? 'rgba(140,150,185,0.18)' : 'rgba(140,150,185,0.45)' }} />
         ))}
       </div>
+      {esLuna && caraLuna && <Cara cx={solX} cy={solY} r={solR} exp={caraLuna} />}
       </div>)}
       {/* franjas de nubes delante del sol */}
       {[0, 1, 2].map((k) => (

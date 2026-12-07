@@ -13,7 +13,8 @@
     "bandera": "opcional, máx 22: texto pintado en un banderín que ondea desde el mástil (números dentro de un objeto); necesita barco",
     "titulo": "opcional: {texto: máx 5 palabras, claves?: [palabras en dorado], y?: 0 a 1} título que brilla en el cielo (cierre o gancho)",
     "jalon": "opcional, de noche con luna:true: {texto, aleja} → línea Luna→mar con placa (ej. 384,000 km), el agua se levanta; aleja: la Luna se va alejando",
-    "luna": "opcional, de noche: true | false | 'se-va' (se desvanece y la noche se oscurece)"
+    "luna": "opcional, de noche: true | false | 'se-va' (se desvanece y la noche se oscurece)",
+    "caraLuna": "opcional (de noche con luna): feliz | triste | asustado | sorprendido | orgulloso | dormido — la Luna con ojos y boca, es la PROTAGONISTA (triste cuando se va)"
   },
   "ejemplo": {
     "hora": "atardecer",

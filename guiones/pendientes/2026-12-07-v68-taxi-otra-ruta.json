@@ -1,0 +1,197 @@
+{
+ "cuenta": "prueba_historias_ab",
+ "estilo": "cine2d",
+ "titulo": "¿Qué harías si tu hija tomó otra ruta?",
+ "gancho": "Tu hija de 16 pidió un taxi a las 11 de la noche… y el taxi tomó otra ruta.",
+ "descripcionPost": "Historia de ficción. ¿Qué harías tú: A o B? Comenta y en la parte 2 te digo qué hizo ella y qué recomiendan los expertos en seguridad.",
+ "hashtags": [
+  "quéharías",
+  "historias",
+  "AoB",
+  "suspenso",
+  "parte1"
+ ],
+ "lugar": "casa de noche",
+ "escenas": [
+  {
+   "pieza": "CelularCine",
+   "narracion": "Tu hija de 16 pidió un taxi a las *11 de la noche* para volver a casa.",
+   "props": {
+    "modo": "chat",
+    "contacto": "Vale",
+    "hora": "23:02",
+    "mensajes": [
+     {
+      "de": "otro",
+      "texto": "Ya pedí el taxi ma 🚕",
+      "hora": "23:02"
+     },
+     {
+      "de": "yo",
+      "texto": "Avísame cuando llegues",
+      "hora": "23:02"
+     },
+     {
+      "de": "otro",
+      "texto": "Sí, 12 minutos",
+      "hora": "23:03"
+     }
+    ],
+    "rotulo": "11 de la noche"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "MapaNoche",
+   "narracion": "El viaje debía durar *12 minutos*.",
+   "props": {
+    "ruta": [
+     [
+      180,
+      1440
+     ],
+     [
+      180,
+      1000
+     ],
+     [
+      540,
+      1000
+     ]
+    ],
+    "pin": "casa",
+    "rotulo": "12 minutos"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "MapaNoche",
+   "narracion": "Pero a los 20 minutos, el carro va por una calle que *no conoces*.",
+   "props": {
+    "ruta": [
+     [
+      180,
+      1440
+     ],
+     [
+      180,
+      1000
+     ],
+     [
+      900,
+      1000
+     ],
+     [
+      900,
+      100
+     ]
+    ],
+    "pin": "pregunta",
+    "rotulo": "20 min · otra ruta"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Le marcas. *No contesta*.",
+   "props": {
+    "modo": "llamada",
+    "contacto": "Vale",
+    "llamadas": 6,
+    "hora": "23:24",
+    "rotulo": "No contesta"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Le escribes. El mensaje llega… pero no lo *lee*.",
+   "props": {
+    "modo": "chat",
+    "contacto": "Vale",
+    "hora": "23:26",
+    "mensajes": [
+     {
+      "de": "yo",
+      "texto": "¿Dónde estás?",
+      "hora": "23:25"
+     },
+     {
+      "de": "yo",
+      "texto": "Contéstame por favor",
+      "hora": "23:26"
+     }
+    ],
+    "rotulo": "No lo lee"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Tú sigues viendo su *ubicación*: el carro sigue avanzando.",
+   "props": {
+    "modo": "ubicacion",
+    "contacto": "Vale",
+    "compartida": true,
+    "hora": "23:27",
+    "nota": "A 4 km de la casa",
+    "rotulo": "Sigue avanzando"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PersonaCine",
+   "narracion": "Tu esposo está fuera de la ciudad. Estás *sola*, con las llaves en la mano.",
+   "props": {
+    "persona": {
+     "piel": "#d9a07a",
+     "pelo": "#2a1a14",
+     "peinado": "largo",
+     "ropa": "#4a5a7a"
+    },
+    "expresion": "asustada",
+    "sostiene": "llaves",
+    "rotulo": "Estás sola"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EleccionAB",
+   "narracion": "Tienes dos opciones. *A*: llamar al 911 y dar la ubicación. *B*: subirte al carro y seguirla tú.",
+   "props": {
+    "persona": {
+     "piel": "#d9a07a",
+     "pelo": "#2a1a14",
+     "peinado": "largo",
+     "ropa": "#4a5a7a"
+    },
+    "a": {
+     "texto": "Llamar al 911",
+     "icono": "fluent:telephone-receiver"
+    },
+    "b": {
+     "texto": "Ir a buscarla",
+     "icono": "fluent:automobile"
+    },
+    "parte": "Parte 2: qué hizo"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PersonaCine",
+   "narracion": "¿Qué harías tú? Comenta *A* o *B*.",
+   "props": {
+    "persona": {
+     "piel": "#d9a07a",
+     "pelo": "#2a1a14",
+     "peinado": "largo",
+     "ropa": "#4a5a7a"
+    },
+    "expresion": "decidida",
+    "sostiene": "celular",
+    "rotulo": "¿A o B?"
+   },
+   "apariciones": []
+  }
+ ]
+}

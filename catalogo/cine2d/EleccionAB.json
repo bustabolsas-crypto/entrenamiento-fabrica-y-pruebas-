@@ -1,0 +1,35 @@
+{
+  "id": "EleccionAB",
+  "tipo": "cine2d",
+  "estilo": "cine2d",
+  "descripcion": "Cierre de la historia: la persona al centro, dos círculos A y B con su opción (ícono + texto corto) y el cartel 'Parte 2'.",
+  "usarPara": "La última escena de una historia A/B: la gente comenta A o B.",
+  "props": {
+    "persona": "opcional: la misma de PersonaCine",
+    "a": "{texto (máx 14), icono?}",
+    "b": "{texto (máx 14), icono?}",
+    "parte": "opcional, ej. 'Parte 2: qué hizo'"
+  },
+  "ejemplo": {
+    "a": {
+      "texto": "Llamar al 911",
+      "icono": "telephone-receiver"
+    },
+    "b": {
+      "texto": "Ir a buscarla",
+      "icono": "automobile"
+    },
+    "parte": "Parte 2: qué hizo"
+  },
+  "sfx": [
+    {
+      "efecto": "impacto",
+      "frame": 8
+    },
+    {
+      "efecto": "impacto",
+      "frame": 20
+    }
+  ],
+  "subtitulosY": 1560
+}

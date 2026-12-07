@@ -1,0 +1,150 @@
+{
+ "cuenta": "prueba_historias_ab",
+ "estilo": "cine2d",
+ "titulo": "¿Le darías el código a tu banco?",
+ "gancho": "A tu papá le llegó un mensaje del banco… y ya dio el código.",
+ "descripcionPost": "Historia de ficción. ¿Qué harías tú: A o B? Comenta y en la parte 2 te digo qué hizo y qué recomiendan los bancos.",
+ "hashtags": [
+  "quéharías",
+  "estafas",
+  "AoB",
+  "historias",
+  "parte1"
+ ],
+ "lugar": "casa de noche",
+ "escenas": [
+  {
+   "pieza": "CelularCine",
+   "narracion": "A tu papá le llegó un mensaje del *banco*… y ya dio el código.",
+   "props": {
+    "modo": "notificacion",
+    "contacto": "Banco",
+    "hora": "19:40",
+    "mensajes": [
+     {
+      "texto": "Su cuenta será bloqueada. Confirme el código que le enviamos."
+     }
+    ],
+    "rotulo": "Ya dio el código"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Le llamaron diciendo que eran del área de *seguridad*.",
+   "props": {
+    "modo": "llamada",
+    "contacto": "Seguridad Banco",
+    "llamadas": 1,
+    "hora": "19:41",
+    "rotulo": "Muy amables"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Le pidieron el código *de 6 números* para \"proteger\" su cuenta.",
+   "props": {
+    "modo": "chat",
+    "contacto": "Banco",
+    "hora": "19:42",
+    "mensajes": [
+     {
+      "de": "otro",
+      "texto": "Tu código es 482 913",
+      "hora": "19:42"
+     },
+     {
+      "de": "yo",
+      "texto": "482913",
+      "hora": "19:43"
+     }
+    ],
+    "rotulo": "6 números"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Cinco minutos después, llega otra notificación: un *retiro*.",
+   "props": {
+    "modo": "notificacion",
+    "contacto": "Banco",
+    "hora": "19:48",
+    "mensajes": [
+     {
+      "texto": "Transferencia enviada: $18,500"
+     }
+    ],
+    "rotulo": "Un retiro"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PersonaCine",
+   "narracion": "Tu papá te enseña el celular. Está *pálido*.",
+   "props": {
+    "persona": {
+     "piel": "#c58c66",
+     "pelo": "#1a1210",
+     "peinado": "corto",
+     "ropa": "#5b4636"
+    },
+    "expresion": "asustada",
+    "sostiene": "celular",
+    "rotulo": "Está pálido"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Y el teléfono vuelve a sonar: el mismo número de *seguridad*.",
+   "props": {
+    "modo": "llamada",
+    "contacto": "Seguridad Banco",
+    "llamadas": 2,
+    "hora": "19:50",
+    "rotulo": "Otra vez"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EleccionAB",
+   "narracion": "Opción *A*: contestar y pedirles que regresen el dinero. Opción *B*: colgar y llamar al número de atrás de la tarjeta.",
+   "props": {
+    "persona": {
+     "piel": "#c58c66",
+     "pelo": "#1a1210",
+     "peinado": "corto",
+     "ropa": "#5b4636"
+    },
+    "a": {
+     "texto": "Contestar",
+     "icono": "fluent:telephone-receiver"
+    },
+    "b": {
+     "texto": "Llamar al banco",
+     "icono": "fluent:credit-card"
+    },
+    "parte": "Parte 2: qué hizo"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PersonaCine",
+   "narracion": "¿Qué harías tú? Comenta *A* o *B*.",
+   "props": {
+    "persona": {
+     "piel": "#c58c66",
+     "pelo": "#1a1210",
+     "peinado": "corto",
+     "ropa": "#5b4636"
+    },
+    "expresion": "decidida",
+    "sostiene": "celular",
+    "rotulo": "¿A o B?"
+   },
+   "apariciones": []
+  }
+ ]
+}

@@ -16,7 +16,7 @@ export const PALABRAS_POR_SEGUNDO = 2.7; // voz de Edge a +5%
 export const PIEZAS_TEXTO = new Set(['TextoCinetico', 'Dato', 'HookTexto', 'StatBig', 'CifraNeon', 'TarjetaTitulo', 'TituloCapitulo', 'Declaracion', 'Portada', 'Lista', 'QuoteEditorial', 'ListaNumerada']);
 // Piezas con movimiento propio (cámara 3D, cosas que se dibujan o recorren): aguantan tomas más largas
 export const TOMAS_POR_CAMARA = new Set(['Mundo3D', 'MundoIso', 'Recorrido', 'Cine3D']);
-export const PIEZAS_DINAMICAS = new Set(['Toma3D', 'OlaCorte', 'MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'PopaBarco', 'ManoCuerda', 'DiagramaCenital', 'Cine3D', 'Mundo3D', 'MundoCorte', 'MundoIso', 'CorteTierra', 'Recorrido', 'QuePrefieres', 'CitaCuaderno', 'PizarronClase', 'TerminalComando', 'GraficaLinea', 'BarrasDuelo', 'OrbitaAgentes', 'VentanaApp', 'Objetos', 'EscenaPersonajes', 'FichaEspecie', 'MockupWhatsApp', 'NotificationStack', 'ReciboAnimado', 'VinetaComic', 'Microbios', 'MapaNoticia', 'FlechaCambio', 'LineaTiempo', 'UltimaHora', 'EscenaMonitos', 'FinalYT', 'Producto', 'AcertijoReglas', 'CuentaRegresiva', 'RespondeComentario']);
+export const PIEZAS_DINAMICAS = new Set(['CelularCine', 'MapaNoche', 'PersonaCine', 'EleccionAB', 'Toma3D', 'OlaCorte', 'MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'PopaBarco', 'ManoCuerda', 'DiagramaCenital', 'Cine3D', 'Mundo3D', 'MundoCorte', 'MundoIso', 'CorteTierra', 'Recorrido', 'QuePrefieres', 'CitaCuaderno', 'PizarronClase', 'TerminalComando', 'GraficaLinea', 'BarrasDuelo', 'OrbitaAgentes', 'VentanaApp', 'Objetos', 'EscenaPersonajes', 'FichaEspecie', 'MockupWhatsApp', 'NotificationStack', 'ReciboAnimado', 'VinetaComic', 'Microbios', 'MapaNoticia', 'FlechaCambio', 'LineaTiempo', 'UltimaHora', 'EscenaMonitos', 'FinalYT', 'Producto', 'AcertijoReglas', 'CuentaRegresiva', 'RespondeComentario']);
 // Piezas que MUESTRAN cosas (lugares, objetos, personajes): al menos la mitad del video debería ser de estas
 export const PIEZAS_VISUALES = new Set(['MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'CieloNubes', 'PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', ...PIEZAS_DINAMICAS, 'EdificioSilueta', 'Periodico', 'Personaje', 'ReporteLupa', 'MascotaHabla', 'PhoneTilt', 'PolaroidCierre', 'AbanicoTarjetas', 'Testimonio', 'FuenteNoticia']);
 
@@ -55,6 +55,10 @@ const tomaMundo = (e) => {
   // el tamaño del protagonista también es otra toma: barco/avión de cerca (escala ≥ 2) ≠ lejos ≠ sin barco
   const plano = (obj) => (!obj ? 'sin' : (obj.escala ?? 1.6) >= 2 ? 'cerca' : (obj.escala ?? 1.6) <= 0.9 ? 'lejos' : 'medio');
   if (e.pieza === 'MarAtardecer') return `MarAtardecer (${p.titulo ? 'titulo' : p.jalon ? `jalon${p.jalon.aleja ? ' aleja' : ''}` : p.luna === 'se-va' ? 'luna se va' : p.satelite ? 'satelite' : p.bandera ? 'bandera' : `barco ${plano(p.barco)}`})`;
+  // cine 2D (historias A/B): cada modo del celular, cada mapa y cada expresión es otra toma
+  if (e.pieza === 'CelularCine') return `CelularCine (${p.modo ?? 'chat'} ${p.contacto ?? ''} ${p.hora ?? ''})`;
+  if (e.pieza === 'MapaNoche') return `MapaNoche (${p.pin ?? 'pregunta'} ${JSON.stringify(p.ruta ?? null)})`;
+  if (e.pieza === 'PersonaCine') return `PersonaCine (${p.expresion ?? ''} ${p.sostiene ?? ''})`;
   if (e.pieza === 'CieloNubes') return `CieloNubes (${p.titulo ? 'titulo' : p.letrero ? 'letrero' : p.altura ?? 'alto'} avion ${plano(p.avion)})`;
   return null;
 };
@@ -64,7 +68,19 @@ export const esQuieta = (e) => PIEZAS_TEXTO.has(e.pieza) || (e.pieza === 'Objeto
   (e.pieza === 'EscenaPersonajes' && !(e.props?.personajes || []).some((p) => p?.camina || p?.caminando || p?.accion || ['saludar', 'celebrar', 'sorpresa', 'levantar'].includes(p?.pose)));
 
 // Cuántas cosas nuevas trae una escena (base 10: algo nuevo cada ~1 s)
-export const novedadesDe = (e) => 1 + (Array.isArray(e?.tomas) ? e.tomas.length : 0) + (Array.isArray(e?.apariciones) ? e.apariciones.length : 0) + (Array.isArray(e?.stickers) ? e.stickers.length : 0);
+const novedadesPropias = (e) => {
+  const p = e?.props || {};
+  const rot = p.rotulo ? 1 : 0;
+  if (e?.pieza === 'CelularCine') return rot + ({ chat: (p.mensajes || []).length, llamada: 3, ubicacion: 1 + (p.nota ? 1 : 0), marcar: String(p.numero ?? '911').length, notificacion: 1 }[p.modo ?? 'chat'] ?? 0);
+  if (e?.pieza === 'MapaNoche') return rot + 2 + (p.carro === false ? 0 : 1);
+  if (e?.pieza === 'PersonaCine') return rot + (p.sostiene ? 1 : 0);
+  if (e?.pieza === 'EleccionAB') return 3;
+  if (e?.pieza === 'AcertijoReglas') return (p.filas || []).length * 2;
+  if (e?.pieza === 'CuentaRegresiva') return Math.min(5, p.segundos ?? 5) + (p.pista ? 1 : 0);
+  if (e?.pieza === 'RespondeComentario') return 2 + (p.cartel ? 1 : 0);
+  return 0;
+};
+export const novedadesDe = (e) => 1 + novedadesPropias(e) + (Array.isArray(e?.tomas) ? e.tomas.length : 0) + (Array.isArray(e?.apariciones) ? e.apariciones.length : 0) + (Array.isArray(e?.stickers) ? e.stickers.length : 0);
 // Escena viva: al menos una novedad cada ~2.2 s
 const esViva = (e) => novedadesDe(e) >= 2 && ((e?.narracion || '').split(/\s+/).filter(Boolean).length / 2.7) / novedadesDe(e) <= 2.2;
 
@@ -84,7 +100,7 @@ export const LIMITES = {
 // El monito y el pizarrón PRESENTAN (hablan, escriben): no cuentan como "mostrar la cosa"
 export const PIEZAS_PRESENTADOR = new Set(['MascotaHabla', 'PizarronClase']);
 // Piezas que ENSEÑAN la cosa de la que se habla (objeto, animal, lugar, gente haciendo algo)
-export const PIEZAS_MUESTRAN = new Set(['Toma3D', 'OlaCorte', 'MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'CieloNubes', 'PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', 'Objetos', 'FichaEspecie', 'Microbios', 'CorteTierra', 'Recorrido', 'DiagramaCenital', 'MundoCorte',
+export const PIEZAS_MUESTRAN = new Set(['CelularCine', 'MapaNoche', 'PersonaCine', 'EleccionAB', 'Toma3D', 'OlaCorte', 'MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'CieloNubes', 'PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', 'Objetos', 'FichaEspecie', 'Microbios', 'CorteTierra', 'Recorrido', 'DiagramaCenital', 'MundoCorte',
   'MundoIso', 'Mundo3D', 'Cine3D', 'EscenaPersonajes', 'VinetaComic', 'MapaNoticia', 'Producto', 'QuePrefieres', 'EscenaMonitos', 'PhoneTilt',
   'MockupWhatsApp', 'EdificioSilueta', 'ClipJuego']);
 
@@ -214,7 +230,7 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
     // con un solo mundo (guion.lugar) la variedad la dan las tomas, no las piezas: cambiar de pieza rompería el mundo
     const enMundo = guion.lugar && (escenas.some((e) => lugarDeEscena(e) === guion.lugar) || escenas.every((e) => e.props?.lugar === guion.lugar));
     // historias con personajes (7 dic, Marcelo): cada lugar dibujado cuenta como otra toma; obligar a 5 piezas metía diapositivas
-    const conPersonajes = escenas.filter((e) => e.pieza === 'EscenaPersonajes').length >= escenas.length * 0.5;
+    const conPersonajes = escenas.filter((e) => e.pieza === 'EscenaPersonajes').length >= escenas.length * 0.5 || guion.estilo === 'cine2d';
     const tipos = enMundo || conPersonajes ? new Set(ids).size : new Set(escenas.map((e) => e.pieza)).size;
     if (!monitos && tipos < LIMITES.minPiezasCorto) falla('poca-variedad', T(`Solo usa ${tipos} piezas distintas (mínimo ${LIMITES.minPiezasCorto}). Cada video debe verse distinto al anterior.`, `It only uses ${tipos} different pieces (min ${LIMITES.minPiezasCorto}). Each video should look different from the last.`));
     // el protagonista (pulpo, teclado, Tierra…) tiene que aparecer: guion.protagonista = ['pulpo'] o se busca en el título

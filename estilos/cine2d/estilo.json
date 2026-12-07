@@ -1,0 +1,33 @@
+{
+  "id": "cine2d",
+  "nombre": "Cine 2D",
+  "descripcion": "Historias tensas tipo '¿qué harías?': oscuro, luz cálida naranja, grano de película. El celular, el mapa y la persona cuentan la historia; al final, opción A u opción B.",
+  "subtitulos": "bloque",
+  "colorSubtitulos": "#ffb067",
+  "transiciones": [
+    "corte",
+    "corte",
+    "corte",
+    "zoom"
+  ],
+  "camaras": [
+    "empuje",
+    "fija"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.1,
+    "volumen": 0.4,
+    "sticker": "click"
+  },
+  "propsPorDefecto": {},
+  "piezas": [
+    "CelularCine",
+    "MapaNoche",
+    "PersonaCine",
+    "EleccionAB"
+  ],
+  "efectos": [],
+  "onomatopeyas": false,
+  "palabrasPorToma": 6
+}

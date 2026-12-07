@@ -6,7 +6,7 @@
   "usarPara": "El momento de pensar en un acertijo: '¿qué hace el personaje?'. Dura lo que dure la narración; segundos = 5 normalmente.",
   "props": {
     "pregunta": "texto (máx 30)",
-    "segundos": "número (3-10)",
+    "segundos": "opcional: número (3-10)",
     "pista": "opcional, texto (máx 30)"
   },
   "ejemplo": {

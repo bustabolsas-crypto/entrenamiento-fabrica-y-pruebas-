@@ -1,0 +1,24 @@
+{
+  "id": "MapaNoche",
+  "tipo": "cine2d",
+  "estilo": "cine2d",
+  "descripcion": "Calles vistas desde arriba de noche: casas con ventanas encendidas, farolas, un carro con faros recorre una ruta naranja y aparece un pin (?, casa o !).",
+  "usarPara": "Mostrar dónde está alguien, una ruta rara, que alguien se desvió.",
+  "props": {
+    "ruta": "opcional: lista de puntos [x,y] (x en 180/540/900, y en 100/560/1000/1440)",
+    "pin": "opcional: pregunta | casa | alerta",
+    "carro": "opcional: true/false",
+    "rotulo": "opcional (2-4 palabras)"
+  },
+  "ejemplo": {
+    "pin": "pregunta",
+    "rotulo": "Otra ruta"
+  },
+  "sfx": [
+    {
+      "efecto": "deslizar",
+      "frame": 0
+    }
+  ],
+  "subtitulosY": 1560
+}

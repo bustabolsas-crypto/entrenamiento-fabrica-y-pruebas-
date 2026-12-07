@@ -1,0 +1,26 @@
+{
+  "id": "PersonaCine",
+  "tipo": "cine2d",
+  "estilo": "cine2d",
+  "descripcion": "Medio cuerpo de una persona dibujada con luz cálida y sombras suaves, en un cuarto oscuro con ventana; parpadea, respira y mira. Puede sostener el celular o las llaves.",
+  "usarPara": "La cara de quien decide en la historia: preocupada, seria, asustada, decidida.",
+  "props": {
+    "persona": "opcional: {piel, pelo, peinado: largo|corto, ropa} (fíjalo en el guion y repítelo igual en todas las escenas)",
+    "expresion": "opcional: preocupada | seria | asustada | decidida | neutral",
+    "sostiene": "opcional: celular | llaves | null",
+    "mirar": "opcional: -1 a 1",
+    "rotulo": "opcional"
+  },
+  "ejemplo": {
+    "persona": {
+      "piel": "#d9a07a",
+      "pelo": "#2a1a14",
+      "peinado": "largo",
+      "ropa": "#4a5a7a"
+    },
+    "expresion": "preocupada",
+    "sostiene": "celular"
+  },
+  "sfx": [],
+  "subtitulosY": 1560
+}

@@ -1,0 +1,32 @@
+{
+  "id": "CelularCine",
+  "tipo": "cine2d",
+  "estilo": "cine2d",
+  "descripcion": "Celular a pantalla completa con estilo de cine (oscuro, luz naranja): chat que se va llenando, llamada con contador de llamadas, ubicación compartida (interruptor), marcar un número o notificación en la pantalla bloqueada. Cartel naranja opcional.",
+  "usarPara": "Mostrar la prueba de una historia: mensajes, llamadas sin contestar, ubicación, llamar al 911.",
+  "props": {
+    "modo": "opcional: chat | llamada | ubicacion | marcar | notificacion",
+    "contacto": "opcional: nombre (máx 16)",
+    "mensajes": "opcional: para chat/notificacion: lista de {de: yo|otro, texto (máx 50), hora?}",
+    "llamadas": "opcional: para llamada: número final",
+    "numero": "opcional: para marcar, ej. 911",
+    "compartida": "opcional: para ubicacion: true/false",
+    "nota": "opcional: para ubicacion: texto chico",
+    "hora": "opcional: hora del celular, ej. 23:47",
+    "rotulo": "opcional, cartel naranja (2-4 palabras)"
+  },
+  "ejemplo": {
+    "modo": "llamada",
+    "contacto": "Mi hija",
+    "llamadas": 9,
+    "hora": "23:52",
+    "rotulo": "No contesta"
+  },
+  "sfx": [
+    {
+      "efecto": "notificacion",
+      "frame": 10
+    }
+  ],
+  "subtitulosY": 1560
+}

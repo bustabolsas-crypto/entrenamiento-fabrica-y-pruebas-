@@ -26,6 +26,9 @@ const normalizar = (s) =>
   String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ]/g, '');
 
 /** "Pasa las *trescientas mil*." -> { limpia: "Pasa las trescientas mil.", enfasis: [["trescientas","mil"]] } (frases) */
+// Sonidos de ambiente (suenan de fondo en cada escena): bajitos para que nunca tapen la voz (error real barco v13: las olas casi tapaban la voz)
+const AMBIENTE = new Set(['olas', 'viento', 'lluvia', 'ambiente', 'mar', 'ciudad', 'bosque', 'fuego']);
+
 export const prepararNarracion = (texto) => {
   const enfasis = [];
   const peligro = []; // ~palabra~ = peligro / giro (rojo en los subtítulos "bloque", base 10)
@@ -104,7 +107,7 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
     if (i > 0 && transicion !== 'corte' && sfxCfg.transicion) agregar(sfxCfg.transicion, 0, sfxCfg.volumenTransicion ?? 0.3);
 
     // Efectos que trae la pieza por defecto (ficha del catálogo)
-    if (!g.sinSfxPieza) for (const s0 of fichas[e.pieza]?.sfx || []) { const s = typeof s0 === 'string' ? { efecto: s0 } : s0; agregar(s.efecto, s.frame ?? 0, s.volumen); } // las fichas pueden traer solo el nombre (error real: salía "undefined" y no sonaba nada)
+    if (!g.sinSfxPieza) for (const s0 of fichas[e.pieza]?.sfx || []) { const s = typeof s0 === 'string' ? { efecto: s0 } : s0; agregar(s.efecto, s.frame ?? 0, s.volumen ?? (AMBIENTE.has(s.efecto) ? 0.06 : undefined)); } // las fichas pueden traer solo el nombre (error real: salía "undefined" y no sonaba nada)
 
     // Efectos pedidos en el guion: en un segundo exacto o cuando la voz dice una palabra
     for (const s of g.sfx || []) {

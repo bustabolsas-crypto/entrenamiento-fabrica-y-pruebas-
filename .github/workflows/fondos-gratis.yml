@@ -50,10 +50,11 @@ jobs:
           L="${{ matrix.lugar }}"; mkdir -p out
           UP=""; [ -s esrgan.pth ] && UP="--upscale-model esrgan.pth"
           for s in $(seq 1 ${{ inputs.semillas }}); do
-            /usr/bin/time -f "$L-$s tardó %e s" $SD -m modelo.safetensors $UP \
+            /usr/bin/time -f "$L-$s tardó %e s" $SD -m modelo.safetensors \
               -p "flat vector illustration, ${P[$L]}, empty scene, no people, clean shapes, soft pastel colors, kurzgesagt style, highly detailed background, vertical composition" \
               -n "text, letters, words, numbers, people, person, animal, photo, realistic, blurry, watermark, logo" \
               --steps 4 --cfg-scale 1.0 -W 512 -H 896 -s $((s*17)) -o out/fondo-$L-$s.png 2>&1 | tail -4
+            [ -n "$UP" ] && ($SD -M upscale $UP -i out/fondo-$L-$s.png -o out/fondo-$L-$s.png 2>&1 | tail -2 || true)
           done
           ls -la out
       - name: Ajustar a 1080x1920 y subir a la bandeja

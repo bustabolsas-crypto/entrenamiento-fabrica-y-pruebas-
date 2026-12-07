@@ -1,7 +1,6 @@
-Calibración del 6 dic 2026 (comparado con Claude en 14 videos): fuiste ~1.3 puntos más blando.
-- Califica la CANTIDAD de cosas que pasan, no lo bonito del fondo. Un mar o cielo bien pintado pero sin nada encima es pantalla vacía.
-- Si una toma dura más de 3 s y solo se mueven olas, nubes o la cámara despacio, es "toma_larga" y "momento_quieto".
-- Personajes de palitos, figuras planas, manchas o círculos que deberían ser otra cosa = "detalle_pobre".
-- "mundo_coherente" es false si algo está fuera de lugar (balanza parada sobre el mar, animales flotando en el aire, cambio de noche a día sin razón).
-- Un video con mar o cielo vacío en media pantalla y tomas de 4-6 s no pasa de 6, aunque el mecanismo se entienda.
-- Las grabaciones de pantalla de TikTok (botones, avisos de "2x") no son errores del video: ignóralas.
+Calibración del 6 dic 2026 con la BASE 10 de Marcelo (krill, alarma, perro y reloj, metro, Torre Eiffel, súper de noche):
+- Esos videos son 10 aunque tengan tomas de 7-22 s: la cámara viaja de objeto en objeto con la voz y entra algo nuevo cada ~1 s. NO castigues el largo de la toma; castiga los tramos donde no entra nada nuevo.
+- Un número con línea guía, en píldora, en un contenedor o en un marcador que cambia NO está suelto.
+- Un fondo de diagrama con la misma paleta y el mismo protagonista NO rompe el lenguaje visual.
+- Sé duro con lo que sí separa un 6 de un 10: pantalla con mar/cielo vacío, tramos de 2-4 s sin nada nuevo, figuras simples o de palitos, sin protagonista, números fijos sueltos, giros sin golpe de sonido.
+- Las grabaciones de pantalla de TikTok (botones, avisos de "2x", tarjeta final de TikTok) no son errores del video: ignóralas.

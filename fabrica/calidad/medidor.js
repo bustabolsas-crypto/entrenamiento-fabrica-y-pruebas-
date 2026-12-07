@@ -49,6 +49,12 @@ const silenciosDe = (video) => {
   return { sinAudio: !/Audio:/.test(txt), huecos: ini.map((s, i) => ({ desde: s, dura: fin[i] ?? null })) };
 };
 
+/** Volumen integrado (LUFS). Base 10: -20 a -11. */
+const volumenDe = (video) => {
+  const m = stderrDe(['-i', video, '-af', 'ebur128', '-vn']).match(/I:\s+(-?[\d.]+) LUFS/g);
+  return m ? Number(m[m.length - 1].match(/-?[\d.]+/)[0]) : null;
+};
+
 const media = (a) => a.reduce((s, v) => s + v, 0) / Math.max(1, a.length);
 
 /** Detalle de una franja (cuánta "textura" hay): promedio de diferencias entre pixeles vecinos. */
@@ -73,7 +79,7 @@ const diferencia = (a, b, alto, saltar = null) => {
 };
 
 /** Mide un video. opciones.franjaSubs: [desde, hasta] en fracción de alto, se ignora para "quieto" y "vacío". */
-export const medir = (video, { recorte = [0, 0], franjaSubs = [0.62, 0.82] } = {}) => {
+export const medir = (video, { recorte = [0, 0], franjaSubs = [0.62, 0.82], cola = 0 } = {}) => {
   const dur = duracionDe(video);
   const { lista, alto } = cuadros(video, recorte);
   // Cortes: los fuertes de ffmpeg + los "suaves" (cambio de encuadre dentro del mismo mundo):
@@ -103,6 +109,11 @@ export const medir = (video, { recorte = [0, 0], franjaSubs = [0.62, 0.82] } = {
     if (max < UMBRAL_QUIETO) quietos.push(+(i / FPS).toFixed(1));
   }
   const fracQ = (u) => +(maxVentana.filter((m) => m < u).length / Math.max(1, maxVentana.length)).toFixed(2);
+  // Cámara muerta: racha más larga de cuadros seguidos donde casi nada se mueve (sin contar subtítulos)
+  let racha = 0, rachaMax = 0;
+  for (let i = 1; i < lista.length; i++) {
+    if (diferencia(lista[i - 1], lista[i], alto, franjaSubs) < 0.6) { racha++; rachaMax = Math.max(rachaMax, racha); } else racha = 0;
+  }
   // Cambio por segundo (qué tan seguido pasa algo nuevo)
   const cambioSeg = [];
   for (let s = 0; s + 1 < lista.length / FPS; s++) cambioSeg.push(diferencia(lista[s * FPS], lista[Math.min(lista.length - 1, (s + 1) * FPS)], alto, franjaSubs));
@@ -117,7 +128,7 @@ export const medir = (video, { recorte = [0, 0], franjaSubs = [0.62, 0.82] } = {
   const fracOscuro = media(brillos.map((b) => (b < 38 ? 1 : 0)));
 
   const audio = silenciosDe(video);
-  const huecos = audio.huecos.filter((h) => h.desde > 0.3 && h.desde < dur - 0.6);
+  const huecos = audio.huecos.filter((h) => h.desde > 0.3 && h.desde < dur - cola - 0.6 && (h.dura ?? 0) > 1.0); // base 10: silencios ≤ 0.9 s están bien
 
   const medidas = {
     duracion: +dur.toFixed(1),
@@ -135,15 +146,17 @@ export const medir = (video, { recorte = [0, 0], franjaSubs = [0.62, 0.82] } = {
     detalleAbajo: +media(abajo).toFixed(2),
     brilloMedio: +media(brillos).toFixed(1),
     fracOscuro: +fracOscuro.toFixed(2),
+    rachaQuieta: +(rachaMax / FPS).toFixed(1),
+    lufs: volumenDe(video),
     huecosAudio: huecos.length,
     sinAudio: audio.sinAudio,
   };
 
   // Respuestas a las preguntas medibles (mismas ids que preguntas.js)
   const respuestas = {
-    toma_larga: medidas.fracTomasLargas > 0.25,
-    momento_quieto: medidas.fracQuieto > 0.06,
-    mitad_vacia: medidas.detalleAbajo < 10 || Math.max(medidas.fracVacioAbajo, medidas.fracVacioArriba) > 0.5,
+    nada_nuevo_2s: medidas.fracQuieto > 0.05, // base 10: 0.01-0.04
+    camara_muerta: medidas.rachaQuieta > 1.0,
+    mitad_vacia: medidas.detalleAbajo < 10, // base 10: ≥ 10.5
     oscuro: medidas.fracOscuro > 0.2,
     audio_hueco: medidas.huecosAudio > 0,
   };
@@ -155,7 +168,7 @@ export const medir = (video, { recorte = [0, 0], franjaSubs = [0.62, 0.82] } = {
 };
 
 // Lo que el calificador local usa para predecir la calificación (se aprende de Claude/Gemini).
-export const RASGOS = ['segPorToma', 'fracQuieto', 'cambioMedio', 'detalleAbajo', 'detalleArriba', 'fracOscuro', 'huecosAudio'];
+export const RASGOS = ['fracQuieto', 'rachaQuieta', 'cambioMedio', 'detalleAbajo', 'detalleArriba', 'fracOscuro', 'huecosAudio'];
 const MODELO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../contenido/calidad/modelo-local.json');
 
 /** Calificación local: modelo aprendido (jueces.js entrenar) o, si no hay, una fórmula a mano. */
@@ -166,7 +179,8 @@ export const calificacionLocal = (m) => {
     return +Math.min(10, Math.max(1, c)).toFixed(1);
   }
   let c = 10;
-  c -= Math.min(3, Math.max(0, m.segPorToma - 2.2) * 1.0);
+  c -= Math.min(3, Math.max(0, 20 - m.cambioMedio) * 0.3);
+  c -= Math.min(1.5, Math.max(0, m.rachaQuieta - 1) * 0.8);
   c -= Math.min(2.5, Math.max(0, 14 - (m.detalleArriba + m.detalleAbajo) / 2) * 0.3);
   c -= Math.min(1.5, m.fracQuieto * 6);
   c -= Math.min(1.5, m.fracOscuro * 4);
@@ -179,9 +193,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const args = process.argv.slice(2);
   const i = args.indexOf('--recorte');
   const recorte = i >= 0 ? args[i + 1].split(',').map(Number) : [0, 0];
+  const ic = args.indexOf('--cola'); // segundos finales que no son del video (tarjeta de TikTok)
+  const cola = ic >= 0 ? Number(args[ic + 1]) : 0;
   const videos = args.filter((a, k) => a.endsWith('.mp4') && (i < 0 || k !== i + 1));
   for (const v of videos) {
-    const r = medir(v, { recorte });
+    const r = medir(v, { recorte, cola });
     if (args.includes('--json')) console.log(JSON.stringify({ video: path.basename(v), juez: 'local', ...r }));
     else console.log(`${path.basename(v)}  local=${r.calificacion}  ${JSON.stringify(r.medidas)}`);
   }

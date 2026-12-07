@@ -33,7 +33,7 @@ export const calificar = async (video, { gemini = process.env.CALIDAD_GEMINI !==
     try {
       const { juzgarConGemini } = await import('./juez-gemini.js');
       const g = await juzgarConGemini(video);
-      jueces.gemini = { calificacion: g.calificacion, respuestas: g.respuestas, problemas: g.problemas, lo_mejor: g.lo_mejor, tokens: g.tokens };
+      jueces.gemini = { calificacion: g.calificacion, respuestas: g.respuestas, problemas: g.problemas, falta_para_10: g.falta_para_10, lo_mejor: g.lo_mejor, tokens: g.tokens };
     } catch (e) { jueces.gemini = { error: String(e.message).slice(0, 160) }; }
   }
   const notas = Object.values(jueces).map((j) => j.calificacion).filter((n) => typeof n === 'number');
@@ -46,6 +46,7 @@ export const calificar = async (video, { gemini = process.env.CALIDAD_GEMINI !==
     errores: guiaDeErrores(jueces),
     faltaPara10: [
       ...guiaDeErrores(jueces),
+      ...(jueces.gemini?.falta_para_10 ?? []),
       ...(jueces.gemini?.problemas ?? []).map((p) => `${p.segundo ?? '?'}s: ${p.que}`),
     ],
     jueces,

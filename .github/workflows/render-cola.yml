@@ -66,7 +66,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p output
-          node fabrica/fabrica.js --solo-render --parte ${{ matrix.parte }}/${{ needs.plan.outputs.total }} --hilos 4 2>&1 | tee output/registro.txt
+          node fabrica/fabrica.js --solo-render --sin-revision-visual --parte ${{ matrix.parte }}/${{ needs.plan.outputs.total }} --hilos 4 2>&1 | tee output/registro.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -20,7 +20,7 @@ jobs:
       - id: p
         run: |
           N=$(ls guiones/pendientes/*.json 2>/dev/null | wc -l)
-          P=$(( N < 15 ? N : 15 ))
+          P=$(( N < 20 ? N : 20 ))
           echo "total=$P" >> "$GITHUB_OUTPUT"
           if [ "$P" -eq 0 ]; then echo 'partes=[]' >> "$GITHUB_OUTPUT"; else echo "partes=$(seq -s, 1 $P | sed 's/^/[/;s/$/]/')" >> "$GITHUB_OUTPUT"; fi
           echo "$N guiones en $P máquinas"

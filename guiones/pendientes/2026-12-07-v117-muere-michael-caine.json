@@ -1,0 +1,159 @@
+{
+ "cuenta": "prueba_noticias_del_dia",
+ "estilo": "noticias",
+ "titulo": "Murió Michael Caine a los 93 años",
+ "gancho": "Murió Michael Caine, uno de los actores británicos más queridos.",
+ "descripcionPost": "Sir Michael Caine murió en Londres, su ciudad natal, a los 93 años, según Euronews (1 de diciembre de 2026). Fue uno de los actores británicos más queridos de su generación. Fuente: Euronews.",
+ "hashtags": [
+  "michaelcaine",
+  "cine",
+  "noticias",
+  "actores",
+  "hollywood"
+ ],
+ "fuentes": [
+  {
+   "medio": "Euronews",
+   "fecha": "1 DIC 2026",
+   "link": "https://es.euronews.com/2026/12/01"
+  }
+ ],
+ "escenas": [
+  {
+   "pieza": "UltimaHora",
+   "narracion": "Murió *Michael Caine*, uno de los actores británicos más queridos.",
+   "props": {
+    "titular": "Adiós a una leyenda",
+    "lugar": "Londres",
+    "fecha": "1 DIC 2026",
+    "pais": "gb",
+    "cinta": [
+     "93 años",
+     "actor británico"
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "actores",
+     "icono": "fluent:clapper-board",
+     "x": 540,
+     "y": 1250,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "CifraNeon",
+   "narracion": "Tenía *93 años*.",
+   "props": {
+    "numero": 93,
+    "sufijo": " AÑOS",
+    "detalle": "Sir Michael Caine",
+    "tono": "azul"
+   },
+   "apariciones": [
+    {
+     "en": "años",
+     "icono": "fluent:hourglass-done",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "MapaNoticia",
+   "narracion": "Murió en *Londres*, la ciudad donde nació.",
+   "props": {
+    "paises": [
+     "gb"
+    ],
+    "pin": "gb",
+    "titulo": "Londres"
+   },
+   "apariciones": [
+    {
+     "en": "Londres",
+     "icono": "bandera:gb",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Euronews lo describe como uno de los actores más *queridos* de su generación.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#f3f0ff,#f8f9fa)",
+    "items": [
+     {
+      "icono": "film-projector",
+      "texto": "actor"
+     },
+     {
+      "icono": "red-heart",
+      "texto": "querido",
+      "palabra": "queridos",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Euronews",
+     "icono": "fluent:newspaper",
+     "x": 540,
+     "y": 330,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Por su carrera lo nombraron *Sir* en el Reino Unido.",
+   "props": {
+    "modo": "centro",
+    "colorFondo": "linear-gradient(#fff3bf,#fff9db)",
+    "items": [
+     {
+      "icono": "crown",
+      "texto": "Sir",
+      "palabra": "Sir",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Reino",
+     "icono": "bandera:gb",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "FuenteNoticia",
+   "narracion": "Fuente: *Euronews*, en pantalla.",
+   "props": {
+    "fuentes": [
+     {
+      "medio": "Euronews",
+      "fecha": "1 DIC 2026",
+      "link": "https://es.euronews.com/2026/12/01"
+     }
+    ],
+    "tono": "azul"
+   },
+   "apariciones": []
+  }
+ ]
+}

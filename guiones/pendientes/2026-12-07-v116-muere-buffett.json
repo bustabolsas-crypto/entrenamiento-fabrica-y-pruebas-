@@ -1,0 +1,264 @@
+{
+ "cuenta": "prueba_noticias_del_dia",
+ "estilo": "noticias",
+ "titulo": "Murió Warren Buffett a los 96 años",
+ "gancho": "Murió Warren Buffett, el inversionista más famoso del mundo.",
+ "descripcionPost": "Warren Buffett murió el martes 1 de diciembre de 2026 a los 96 años, informó Berkshire Hathaway. Nació el 30 de agosto de 1930 en Omaha. Convirtió una fábrica textil en uno de los conglomerados más grandes de EE. UU. Bloomberg calculaba su fortuna en unos 160,000 millones de dólares. Fuentes: Telemundo, Publimetro, Bloomberg.",
+ "hashtags": [
+  "warrenbuffett",
+  "noticias",
+  "bolsa",
+  "berkshire",
+  "finanzas"
+ ],
+ "fuentes": [
+  {
+   "medio": "Telemundo / Berkshire Hathaway",
+   "fecha": "1 DIC 2026",
+   "link": "https://www.telemundo.com/noticias/noticias-telemundo/estados-unidos/muere-warren-buffett-el-legendario-inversor-y-filantropo-conocido-como-rcna612269"
+  },
+  {
+   "medio": "Publimetro",
+   "fecha": "1 DIC 2026",
+   "link": "https://www.publimetro.com.mx/noticias/2026/12/01/muere-warren-buffett-fortuna-legado/"
+  },
+  {
+   "medio": "El Mundo (Bloomberg)",
+   "fecha": "DIC 2026",
+   "link": "https://diario.elmundo.sv/economia/fallece-warren-buffett-el-oraculo-de-omaha-legendario-inversionista-de-wall-street"
+  }
+ ],
+ "escenas": [
+  {
+   "pieza": "UltimaHora",
+   "narracion": "Murió *Warren Buffett*, el inversionista más famoso del mundo.",
+   "props": {
+    "titular": "Adiós al Oráculo",
+    "lugar": "Omaha, EE. UU.",
+    "fecha": "1 DIC 2026",
+    "pais": "us",
+    "cinta": [
+     "96 años",
+     "Berkshire Hathaway lo confirmó"
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Buffett",
+     "icono": "fluent:old-man",
+     "x": 540,
+     "y": 1250,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "MapaNoticia",
+   "narracion": "Tenía *96 años*. Lo confirmó su empresa, Berkshire Hathaway.",
+   "props": {
+    "paises": [
+     "us"
+    ],
+    "pin": "us",
+    "titulo": "Omaha, Nebraska"
+   },
+   "apariciones": [
+    {
+     "en": "años",
+     "icono": "fluent:hourglass-done",
+     "x": 540,
+     "y": 1250,
+     "tamano": 130,
+     "entra": "pop",
+     "texto": "96 años"
+    },
+    {
+     "en": "empresa",
+     "icono": "fluent:office-building",
+     "x": 540,
+     "y": 330,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "LineaTiempo",
+   "narracion": "Nació en *Omaha* en 1930 y compró su primera acción de niño.",
+   "props": {
+    "momentos": [
+     {
+      "fecha": "1930",
+      "texto": "nace en Omaha"
+     },
+     {
+      "fecha": "1942",
+      "texto": "primera acción"
+     },
+     {
+      "fecha": "1965",
+      "texto": "toma Berkshire"
+     },
+     {
+      "fecha": "2026",
+      "texto": "muere a los 96"
+     }
+    ],
+    "titulo": "Su vida",
+    "tono": "azul"
+   },
+   "apariciones": [
+    {
+     "en": "Omaha",
+     "icono": "fluent:house",
+     "x": 540,
+     "y": 330,
+     "tamano": 110,
+     "entra": "pop"
+    },
+    {
+     "en": "acción",
+     "icono": "fluent:page-facing-up",
+     "x": 540,
+     "y": 1250,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Convirtió una vieja *fábrica textil* en uno de los gigantes de Estados Unidos.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#e7f5ff,#f8f9fa)",
+    "items": [
+     {
+      "icono": "factory",
+      "texto": "textil",
+      "palabra": "textil"
+     },
+     {
+      "icono": "office-building",
+      "texto": "gigante",
+      "palabra": "gigantes",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Estados",
+     "icono": "bandera:us",
+     "x": 540,
+     "y": 330,
+     "tamano": 110,
+     "entra": "pop"
+    },
+    {
+     "en": "gigantes",
+     "icono": "fluent:chart-increasing",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "CifraNeon",
+   "narracion": "Según Bloomberg, su fortuna era de unos *160,000 millones* de dólares.",
+   "props": {
+    "numero": 160000,
+    "prefijo": "$",
+    "sufijo": " MILLONES",
+    "detalle": "fortuna (Bloomberg)",
+    "lluvia": true,
+    "tono": "verde"
+   },
+   "apariciones": [
+    {
+     "en": "Bloomberg",
+     "icono": "fluent:newspaper",
+     "x": 540,
+     "y": 330,
+     "tamano": 110,
+     "entra": "pop"
+    },
+    {
+     "en": "fortuna",
+     "icono": "fluent:money-bag",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Y prometió donar casi toda su fortuna a la *caridad*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#d3f9d8,#ebfbee)",
+    "items": [
+     {
+      "icono": "money-bag",
+      "texto": "fortuna"
+     },
+     {
+      "icono": "red-heart",
+      "texto": "donar",
+      "palabra": "caridad",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "prometió",
+     "icono": "fluent:handshake",
+     "x": 540,
+     "y": 330,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "FuenteNoticia",
+   "narracion": "Su consejo más famoso: invertir con *paciencia*. Fuentes en pantalla.",
+   "props": {
+    "fuentes": [
+     {
+      "medio": "Telemundo / Berkshire Hathaway",
+      "fecha": "1 DIC 2026",
+      "link": "https://www.telemundo.com/noticias/noticias-telemundo/estados-unidos/muere-warren-buffett-el-legendario-inversor-y-filantropo-conocido-como-rcna612269"
+     },
+     {
+      "medio": "Publimetro",
+      "fecha": "1 DIC 2026",
+      "link": "https://www.publimetro.com.mx/noticias/2026/12/01/muere-warren-buffett-fortuna-legado/"
+     },
+     {
+      "medio": "El Mundo (Bloomberg)",
+      "fecha": "DIC 2026",
+      "link": "https://diario.elmundo.sv/economia/fallece-warren-buffett-el-oraculo-de-omaha-legendario-inversionista-de-wall-street"
+     }
+    ],
+    "tono": "azul"
+   },
+   "apariciones": [
+    {
+     "en": "paciencia",
+     "icono": "fluent:hourglass-done",
+     "x": 540,
+     "y": 1250,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ]
+  }
+ ]
+}

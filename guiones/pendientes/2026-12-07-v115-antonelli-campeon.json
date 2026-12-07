@@ -1,0 +1,243 @@
+{
+ "cuenta": "prueba_noticias_del_dia",
+ "estilo": "noticias",
+ "titulo": "El campeón más joven de la Fórmula 1",
+ "gancho": "Un piloto de 20 años se coronó campeón de la Fórmula 1… en México.",
+ "descripcionPost": "Andrea Kimi Antonelli (Mercedes) se coronó campeón del mundo de Fórmula 1 2026 al terminar tercero en el Gran Premio de la Ciudad de México, con 20 años y 68 días: el campeón más joven de la historia. Rompió la marca de Sebastian Vettel (23 años y 134 días, 2010) y aseguró el título con cuatro carreras de anticipación. Fuentes: Telemundo, El Economista, EFE.",
+ "hashtags": [
+  "f1",
+  "formula1",
+  "antonelli",
+  "noticias",
+  "gpmexico"
+ ],
+ "fuentes": [
+  {
+   "medio": "Telemundo Deportes",
+   "fecha": "1 NOV 2026",
+   "link": "https://www.telemundo.com/deportes/mas-deporte/kimi-antonelli-hace-historia-se-corona-en-mexico-como-el-campeon-mas-j-rcna606908"
+  },
+  {
+   "medio": "El Economista",
+   "fecha": "2 NOV 2026",
+   "link": "https://eleconomista.com.ar/deportes/kimi-antonelli-records-historia-joven-heredo-lugar-hamilton-n99384"
+  },
+  {
+   "medio": "Emisoras Unidas (EFE)",
+   "fecha": "1 NOV 2026",
+   "link": "https://emisorasunidas.com/deportes/2026/11/01/historico-andrea-kimi-antonelli-es-campeon-de-la-formula-1/?amp=1"
+  }
+ ],
+ "escenas": [
+  {
+   "pieza": "UltimaHora",
+   "narracion": "Un piloto de *20 años* se coronó campeón de la Fórmula 1… en México.",
+   "props": {
+    "titular": "Campeón récord",
+    "lugar": "Ciudad de México",
+    "fecha": "1 NOV 2026",
+    "pais": "mx",
+    "cinta": [
+     "Mercedes",
+     "Autódromo Hermanos Rodríguez"
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "piloto",
+     "icono": "fluent:racing-car",
+     "x": 540,
+     "y": 1250,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "campeón",
+     "icono": "fluent:trophy",
+     "x": 540,
+     "y": 330,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Se llama *Andrea Kimi Antonelli*, es italiano y corre para Mercedes.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#e7f5ff,#f8f9fa)",
+    "items": [
+     {
+      "icono": "bandera:it",
+      "texto": "Italia"
+     },
+     {
+      "icono": "racing-car",
+      "texto": "Mercedes",
+      "palabra": "Mercedes",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Antonelli",
+     "icono": "fluent:trophy",
+     "x": 540,
+     "y": 330,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "MapaNoticia",
+   "narracion": "Le bastó terminar *tercero* en el Gran Premio de México.",
+   "props": {
+    "paises": [
+     "mx"
+    ],
+    "pin": "mx",
+    "titulo": "GP de México"
+   },
+   "apariciones": [
+    {
+     "en": "tercero",
+     "icono": "fluent:3rd-place-medal",
+     "x": 540,
+     "y": 1250,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "CifraNeon",
+   "narracion": "Tenía 20 años y *68 días*: el campeón más joven de la historia.",
+   "props": {
+    "numero": 20,
+    "sufijo": " AÑOS",
+    "detalle": "y 68 días",
+    "tono": "verde"
+   },
+   "apariciones": [
+    {
+     "en": "historia",
+     "icono": "fluent:scroll",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    },
+    {
+     "en": "días",
+     "icono": "fluent:calendar",
+     "x": 540,
+     "y": 330,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "FlechaCambio",
+   "narracion": "Rompió el récord de *Sebastian Vettel*, que fue campeón con 23 años en 2010.",
+   "props": {
+    "antes": {
+     "valor": 23,
+     "etiqueta": "VETTEL 2010"
+    },
+    "despues": {
+     "valor": 20,
+     "etiqueta": "ANTONELLI 2026"
+    },
+    "que": "EDAD DEL CAMPEÓN",
+    "sufijo": " años"
+   },
+   "apariciones": [
+    {
+     "en": "Vettel",
+     "icono": "fluent:racing-car",
+     "x": 540,
+     "y": 330,
+     "tamano": 110,
+     "entra": "pop"
+    },
+    {
+     "en": "2010",
+     "icono": "fluent:calendar",
+     "x": 540,
+     "y": 1250,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Y aseguró el título con *cuatro carreras* de anticipación.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#d3f9d8,#ebfbee)",
+    "items": [
+     {
+      "icono": "trophy",
+      "texto": "título",
+      "palabra": "título",
+      "efecto": "crece"
+     },
+     {
+      "icono": "chequered-flag",
+      "texto": "+4 carreras",
+      "palabra": "carreras"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "aseguró",
+     "icono": "fluent:check-mark-button",
+     "x": 540,
+     "y": 330,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "FuenteNoticia",
+   "narracion": "Llegó para ocupar el lugar de *Lewis Hamilton*. Fuentes en pantalla.",
+   "props": {
+    "fuentes": [
+     {
+      "medio": "Telemundo Deportes",
+      "fecha": "1 NOV 2026",
+      "link": "https://www.telemundo.com/deportes/mas-deporte/kimi-antonelli-hace-historia-se-corona-en-mexico-como-el-campeon-mas-j-rcna606908"
+     },
+     {
+      "medio": "El Economista",
+      "fecha": "2 NOV 2026",
+      "link": "https://eleconomista.com.ar/deportes/kimi-antonelli-records-historia-joven-heredo-lugar-hamilton-n99384"
+     },
+     {
+      "medio": "Emisoras Unidas (EFE)",
+      "fecha": "1 NOV 2026",
+      "link": "https://emisorasunidas.com/deportes/2026/11/01/historico-andrea-kimi-antonelli-es-campeon-de-la-formula-1/?amp=1"
+     }
+    ],
+    "tono": "verde"
+   },
+   "apariciones": [
+    {
+     "en": "Hamilton",
+     "icono": "fluent:racing-car",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  }
+ ]
+}

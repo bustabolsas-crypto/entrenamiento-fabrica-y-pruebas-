@@ -1,0 +1,463 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "isometrico",
+ "titulo": "¿Por qué el tinaco va en la azotea?",
+ "lugar": "isla",
+ "protagonista": [
+  "tinaco",
+  "agua"
+ ],
+ "descripcionPost": "Un tinaco común guarda 1,100 litros y cada litro de agua pesa 1 kg: 1,100 kg sobre el techo. Va arriba para que el agua baje sola por gravedad: cada metro de altura da ~0.1 kg/cm² de presión. Por eso en pisos altos sale más débil.",
+ "hashtags": [
+  "datoscuriosos",
+  "casa",
+  "agua",
+  "sabiasque",
+  "mexico"
+ ],
+ "gancho": "Encima de tu casa hay algo que pesa como un coche.",
+ "estiloSubtitulos": "bloque",
+ "escenas": [
+  {
+   "pieza": "MundoIso",
+   "narracion": "Encima de tu casa hay algo que pesa como un *coche*. ¿Sabes qué es?",
+   "props": {
+    "tamano": 5,
+    "elementos": [
+     {
+      "tipo": "casa",
+      "x": 2,
+      "y": 2,
+      "etiqueta": "Tu casa"
+     }
+    ],
+    "yaVisibles": 0,
+    "titulo": "¿Qué hay arriba?"
+   },
+   "apariciones": [
+    {
+     "en": "coche",
+     "icono": "fluent:automobile",
+     "x": 820,
+     "y": 420,
+     "tamano": 180,
+     "entra": "desliza-der"
+    }
+   ],
+   "encuadre": {
+    "zoom": 1.5,
+    "x": 540,
+    "y": 900
+   }
+  },
+  {
+   "pieza": "MundoIso",
+   "narracion": "El *tinaco*: un tinaco común guarda *1,100* litros de agua.",
+   "props": {
+    "tamano": 5,
+    "elementos": [
+     {
+      "tipo": "casa",
+      "x": 2,
+      "y": 2,
+      "etiqueta": "Tu casa"
+     },
+     {
+      "tipo": "torre",
+      "x": 2,
+      "y": 1,
+      "alto": 2,
+      "color": "#222222",
+      "etiqueta": "Tinaco"
+     }
+    ],
+    "yaVisibles": 1
+   },
+   "tomas": [
+    {
+     "en": "litros",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 540,
+      "y": 800
+     }
+    }
+   ],
+   "apariciones": [
+    {
+     "en": "litros",
+     "icono": "fluent:potable-water",
+     "x": 820,
+     "y": 420,
+     "tamano": 160,
+     "entra": "pop",
+     "cifra": {
+      "a": 1100,
+      "unidad": " L"
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Dato",
+   "giro": "kilo",
+   "narracion": "Cada litro de agua pesa un ~kilo~: 1,100 kilos arriba.",
+   "props": {
+    "numero": 1100,
+    "sufijo": " kg",
+    "texto": "en tu azotea"
+   },
+   "apariciones": [
+    {
+     "en": "litro",
+     "icono": "fluent:potable-water",
+     "x": 540,
+     "y": 330,
+     "tamano": 160,
+     "entra": "cae"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Lo mismo que pesa un *coche* chico, encima de tu cabeza.",
+   "props": {
+    "modo": "versus",
+    "items": [
+     {
+      "icono": "automobile",
+      "texto": "coche chico",
+      "palabra": "coche"
+     },
+     {
+      "icono": "potable-water",
+      "texto": "tinaco lleno"
+     }
+    ],
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)"
+   },
+   "apariciones": [
+    {
+     "en": "cabeza",
+     "icono": "fluent:balance-scale",
+     "x": 540,
+     "y": 330,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "MundoIso",
+   "giro": "sola",
+   "narracion": "¿Por qué tan *arriba*? Para que el agua baje ~sola~, sin motor.",
+   "props": {
+    "tamano": 5,
+    "elementos": [
+     {
+      "tipo": "casa",
+      "x": 2,
+      "y": 2,
+      "etiqueta": "Tu casa"
+     },
+     {
+      "tipo": "torre",
+      "x": 2,
+      "y": 1,
+      "alto": 2,
+      "color": "#222222",
+      "etiqueta": "Tinaco"
+     },
+     {
+      "tipo": "cubo",
+      "x": 1,
+      "y": 3,
+      "color": "#90e0ef",
+      "etiqueta": "Regadera"
+     }
+    ],
+    "yaVisibles": 2,
+    "conexiones": [
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "regadera",
+     "icono": "fluent:shower",
+     "x": 820,
+     "y": 420,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ],
+   "encuadre": {
+    "zoom": 1.5,
+    "x": 540,
+    "y": 900
+   }
+  },
+  {
+   "pieza": "TextoCinetico",
+   "narracion": "Entre más alto el tinaco, más *fuerza*: 0.1 kilos por cada metro.",
+   "props": {
+    "frase": "más altura, más presión",
+    "claves": [
+     "altura",
+     "presión"
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "metro",
+     "icono": "fluent:potable-water",
+     "x": 540,
+     "y": 1250,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "1 m = 0.1 kg/cm²"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Por eso en la planta *alta* el agua sale más débil: está más cerca del tinaco.",
+   "props": {
+    "personajes": [
+     {
+      "piel": "morena",
+      "cabello": "chino",
+      "ropa": "#4ea8de",
+      "pose": "sostener",
+      "expresion": "confundido",
+      "x": 0.5,
+      "sostiene": {
+       "icono": "shower"
+      }
+     }
+    ],
+    "titulo": "Planta alta"
+   },
+   "apariciones": [
+    {
+     "en": "débil",
+     "icono": "fluent:droplet",
+     "x": 830,
+     "y": 560,
+     "tamano": 120,
+     "entra": "cae"
+    }
+   ]
+  },
+  {
+   "pieza": "MundoIso",
+   "narracion": "Abajo está la *cisterna*: la bomba sube el agua una vez, y luego baja ~solita~.",
+   "props": {
+    "tamano": 5,
+    "elementos": [
+     {
+      "tipo": "casa",
+      "x": 2,
+      "y": 2,
+      "etiqueta": "Tu casa"
+     },
+     {
+      "tipo": "torre",
+      "x": 2,
+      "y": 1,
+      "alto": 2,
+      "color": "#222222",
+      "etiqueta": "Tinaco"
+     },
+     {
+      "tipo": "cubo",
+      "x": 3,
+      "y": 3,
+      "color": "#4ea8de",
+      "etiqueta": "Cisterna"
+     }
+    ],
+    "yaVisibles": 2,
+    "conexiones": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "bomba",
+     "icono": "fluent:light-bulb",
+     "x": 820,
+     "y": 420,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "giro": "solita",
+   "encuadre": {
+    "zoom": 1.5,
+    "x": 540,
+    "y": 900
+   }
+  },
+  {
+   "pieza": "MundoIso",
+   "narracion": "Con 1,100 litros te alcanza para unos *110 minutos* de regadera.",
+   "props": {
+    "tamano": 5,
+    "elementos": [
+     {
+      "tipo": "casa",
+      "x": 2,
+      "y": 2,
+      "etiqueta": "Tu casa"
+     },
+     {
+      "tipo": "torre",
+      "x": 2,
+      "y": 1,
+      "alto": 2,
+      "color": "#222222",
+      "etiqueta": "Tinaco"
+     },
+     {
+      "tipo": "cubo",
+      "x": 3,
+      "y": 3,
+      "color": "#4ea8de",
+      "etiqueta": "Cisterna"
+     }
+    ],
+    "yaVisibles": 3,
+    "conexiones": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "litros",
+     "icono": "fluent:potable-water",
+     "x": 820,
+     "y": 420,
+     "tamano": 150,
+     "entra": "pop",
+     "cifra": {
+      "a": 1100,
+      "unidad": " L"
+     }
+    },
+    {
+     "en": "minutos",
+     "icono": "fluent:hourglass-done",
+     "x": 820,
+     "y": 700,
+     "tamano": 150,
+     "entra": "pop",
+     "cifra": {
+      "a": 110,
+      "unidad": " min"
+     }
+    }
+   ],
+   "encuadre": {
+    "zoom": 1.5,
+    "x": 540,
+    "y": 900
+   }
+  },
+  {
+   "pieza": "MundoIso",
+   "narracion": "Las torres de agua de las ciudades hacen *lo mismo*, en gigante. Revisa tu *azotea*.",
+   "props": {
+    "tamano": 5,
+    "elementos": [
+     {
+      "tipo": "casa",
+      "x": 2,
+      "y": 2,
+      "etiqueta": "Tu casa"
+     },
+     {
+      "tipo": "torre",
+      "x": 2,
+      "y": 1,
+      "alto": 2,
+      "color": "#222222",
+      "etiqueta": "Tinaco"
+     },
+     {
+      "tipo": "cubo",
+      "x": 3,
+      "y": 3,
+      "color": "#4ea8de",
+      "etiqueta": "Cisterna"
+     },
+     {
+      "tipo": "torre",
+      "x": 4,
+      "y": 0,
+      "alto": 7,
+      "color": "#4ea8de",
+      "etiqueta": "Torre de agua"
+     },
+     {
+      "tipo": "edificio",
+      "x": 0,
+      "y": 0,
+      "alto": 4
+     },
+     {
+      "tipo": "arbol",
+      "x": 0,
+      "y": 4
+     }
+    ],
+    "yaVisibles": 3,
+    "conexiones": [
+     [
+      3,
+      0
+     ]
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "azotea",
+     "icono": "fluent:house",
+     "x": 820,
+     "y": 420,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "gigante",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 700,
+      "y": 700
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,404 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "comic",
+ "titulo": "¿Por qué los pilotos dicen Roger?",
+ "lugar": "comic",
+ "protagonista": [
+  "piloto",
+  "radio"
+ ],
+ "descripcionPost": "En Morse, 'recibido' se mandaba con la letra R. En la radio de voz de la Segunda Guerra la R se deletreaba 'Roger'. En 1956 la R pasó a ser 'Romeo', pero Roger se quedó. Wilco = will comply (lo haré).",
+ "hashtags": [
+  "datoscuriosos",
+  "aviones",
+  "pilotos",
+  "sabiasque",
+  "historia"
+ ],
+ "gancho": "¿Por qué los pilotos dicen Roger?",
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "piloto": {
+   "piel": "media",
+   "cabello": "corto",
+   "colorCabello": "#2b1b12",
+   "ropa": "#1d3557",
+   "pantalon": "#1d3557",
+   "gorra": "#1d3557",
+   "nombre": "Piloto"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "VinetaComic",
+   "giro": "Roger",
+   "narracion": "¿Por qué los pilotos dicen *Roger* por la radio?",
+   "props": {
+    "vinetas": [
+     {
+      "texto": "Cabina, 10,000 m",
+      "personajes": [
+       {
+        "elenco": "piloto",
+        "pose": "senalar",
+        "expresion": "feliz"
+       }
+      ],
+      "globo": "¡Roger!"
+     },
+     {
+      "personajes": [
+       {
+        "piel": "clara",
+        "cabello": "largo",
+        "ropa": "#e63946",
+        "pose": "pensar",
+        "expresion": "confundido"
+       }
+      ],
+      "globo": "¿Quién es Roger?"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "radio",
+     "icono": "fluent:radio",
+     "x": 880,
+     "y": 300,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Spoiler: Roger no es *nadie*. No es un nombre.",
+   "props": {
+    "personajes": [
+     {
+      "elenco": "piloto",
+      "pose": "cruzados",
+      "expresion": "riendo",
+      "x": 0.5
+     }
+    ],
+    "titulo": "¿Roger quién?"
+   },
+   "apariciones": [
+    {
+     "en": "nadie",
+     "icono": "fluent:cross-mark",
+     "x": 830,
+     "y": 560,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "VinetaComic",
+   "narracion": "Antes, los mensajes viajaban en *código Morse*: puntos y rayas.",
+   "props": {
+    "vinetas": [
+     {
+      "texto": "1920, mucho antes",
+      "personajes": [
+       {
+        "elenco": "piloto",
+        "pose": "normal",
+        "expresion": "neutral"
+       }
+      ],
+      "onomatopeya": "¡BIP-BIP!"
+     },
+     {
+      "texto": "· — ·  =  R",
+      "onomatopeya": "· — ·",
+      "personajes": [
+       {
+        "piel": "oscura",
+        "cabello": "calvo",
+        "ropa": "#2a9d8f",
+        "pose": "normal",
+        "expresion": "neutral",
+        "sostiene": {
+         "icono": "headphone"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Morse",
+     "icono": "fluent:satellite-antenna",
+     "x": 880,
+     "y": 320,
+     "tamano": 150,
+     "entra": "sube"
+    }
+   ]
+  },
+  {
+   "pieza": "Dato",
+   "narracion": "Para decir *recibido*, mandaban solo una letra: la *R*.",
+   "props": {
+    "numero": 1,
+    "sufijo": " letra",
+    "texto": "R"
+   },
+   "apariciones": [
+    {
+     "en": "recibido",
+     "icono": "fluent:check-mark-button",
+     "x": 540,
+     "y": 330,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "VinetaComic",
+   "giro": "fatal",
+   "narracion": "Pero con la radio de voz, una R solita se oía ~fatal~.",
+   "props": {
+    "vinetas": [
+     {
+      "personajes": [
+       {
+        "elenco": "piloto",
+        "pose": "senalar",
+        "expresion": "neutral"
+       }
+      ],
+      "globo": "¡R!"
+     },
+     {
+      "personajes": [
+       {
+        "piel": "oscura",
+        "cabello": "calvo",
+        "ropa": "#2a9d8f",
+        "pose": "sorpresa",
+        "expresion": "confundido",
+        "sostiene": {
+         "icono": "headphone"
+        }
+       }
+      ],
+      "onomatopeya": "¿¿EH??"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "fatal",
+     "icono": "fluent:ear",
+     "x": 880,
+     "y": 330,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "fatal",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 540,
+      "y": 1100
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "TextoCinetico",
+   "narracion": "En la Segunda Guerra, la R se deletreaba *Roger*.",
+   "props": {
+    "frase": "Able, Baker, Charlie… ROGER",
+    "claves": [
+     "ROGER"
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Guerra",
+     "icono": "fluent:airplane",
+     "x": 540,
+     "y": 330,
+     "tamano": 170,
+     "entra": "desliza-der"
+    }
+   ]
+  },
+  {
+   "pieza": "VinetaComic",
+   "giro": "Romeo",
+   "narracion": "En 1956 la R cambió a ~Romeo~… pero Roger ya *no se fue*.",
+   "props": {
+    "vinetas": [
+     {
+      "texto": "1956: R de Romeo",
+      "personajes": [
+       {
+        "piel": "clara",
+        "cabello": "picos",
+        "ropa": "#e9c46a",
+        "pose": "senalar",
+        "expresion": "feliz"
+       }
+      ],
+      "globo": "¡Romeo!"
+     },
+     {
+      "personajes": [
+       {
+        "elenco": "piloto",
+        "pose": "cruzados",
+        "expresion": "enojado"
+       }
+      ],
+      "globo": "Roger. Y punto."
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "1956",
+     "icono": "fluent:hourglass-done",
+     "x": 880,
+     "y": 320,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "fue",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 540,
+      "y": 1000
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y si dicen *Wilco*, quiere decir: entendido y *lo hago*.",
+   "props": {
+    "personajes": [
+     {
+      "elenco": "piloto",
+      "pose": "saludar",
+      "expresion": "feliz",
+      "x": 0.5
+     }
+    ],
+    "globo": {
+     "de": 0,
+     "texto": "Wilco: lo haré"
+    },
+    "titulo": "WILCO"
+   },
+   "apariciones": [
+    {
+     "en": "hago",
+     "icono": "fluent:flexed-biceps",
+     "x": 830,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "giro": "mal",
+   "narracion": "Ojo: *over* es te toca, y *out* es terminé. Over and out está ~mal~.",
+   "props": {
+    "modo": "versus",
+    "items": [
+     {
+      "icono": "speech-balloon",
+      "texto": "OVER",
+      "palabra": "over"
+     },
+     {
+      "icono": "cross-mark",
+      "texto": "OUT",
+      "palabra": "out"
+     }
+    ],
+    "colorFondo": "#f7c948"
+   },
+   "apariciones": [
+    {
+     "en": "mal",
+     "icono": "fluent:cross-mark",
+     "x": 540,
+     "y": 330,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "out",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 780,
+      "y": 900
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "VinetaComic",
+   "narracion": "Así que cuando un piloto dice *Roger*… solo está diciendo: *recibido*.",
+   "props": {
+    "vinetas": [
+     {
+      "personajes": [
+       {
+        "elenco": "piloto",
+        "pose": "saludar",
+        "expresion": "feliz"
+       }
+      ],
+      "globo": "¡Roger!"
+     },
+     {
+      "texto": "Roger = recibido",
+      "onomatopeya": "¡R!",
+      "personajes": [
+       {
+        "piel": "oscura",
+        "cabello": "calvo",
+        "ropa": "#2a9d8f",
+        "pose": "celebrar",
+        "expresion": "feliz"
+       }
+      ]
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "recibido",
+     "icono": "fluent:check-mark-button",
+     "x": 880,
+     "y": 320,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  }
+ ]
+}

@@ -245,7 +245,7 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
 
   // 4e-gancho. Abrir con la toma general del mundo cuando el video explica algo (error real, lote del mar: 4 de 5 abrían con el
   // mismo galeón). Los primeros segundos van con la escena de mecanismo más viva.
-  if (guion.lugar && /^¿?\s*(por qu[eé]|c[oó]mo|qu[eé] pasar[ií]a|qu[eé] tan)/i.test(guion.titulo || '') && ['MarAtardecer', 'CieloNubes'].includes(escenas[0]?.pieza) && escenas[0]?.props?.luna !== 'se-va' && !escenas[0]?.props?.jalon) {
+  if (guion.lugar && /^¿?\s*(por qu[eé]|c[oó]mo|qu[eé] pasar[ií]a|qu[eé] tan)/i.test(guion.titulo || '') && ['MarAtardecer', 'CieloNubes'].includes(escenas[0]?.pieza) && escenas[0]?.props?.luna !== 'se-va' && !escenas[0]?.props?.jalon && !escenas[0]?.props?.avion?.cara && !escenas[0]?.props?.caraLuna) {
     falla('gancho-generico', T('El gancho abre con el paisaje general del mundo. Abre con la escena de mecanismo más viva (corte, primer plano, objeto en acción).', 'The hook opens on the generic scenery. Open on the most alive mechanism scene.'), 1, true);
   }
   // 4e-quieta. Misma toma (pieza + encuadre) varias escenas seguidas = 7-12 s sin cambiar de imagen (error real, lote del mar)

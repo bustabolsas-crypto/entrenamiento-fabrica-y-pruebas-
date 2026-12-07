@@ -10,7 +10,8 @@ type Props = {
   cuenta?: string;
   hora?: 'dia' | 'atardecer';
   altura?: 'alto' | 'bajo'; // alto: encima de las nubes; bajo: se ve el suelo con campos y ciudad
-  avion?: boolean | { desde?: number; hasta?: number; y?: number; escala?: number };
+  avion?: boolean | { desde?: number; hasta?: number; y?: number; escala?: number; cara?: boolean | 'feliz' | 'asustado' | 'frio' | 'orgulloso' };
+  // cara: el avión es el PROTAGONISTA (ojos en la cabina que parpadean y boca según la emoción; 'frio' tirita)
   letrero?: string; // texto en el letrero que remolca el avión, ej. "900 km/h"
   titulo?: { texto: string; claves?: string[]; y?: number };
 };
@@ -38,7 +39,11 @@ const Nube: React.FC<{ ancho: number; semilla: number; color: string; sombra: st
   );
 };
 
-const Avion: React.FC<{ escala: number }> = ({ escala }) => (
+const Avion: React.FC<{ escala: number; cara?: boolean | string; f?: number }> = ({ escala, cara, f = 0 }) => {
+  const exp = cara === true ? 'feliz' : cara;
+  const parp = ((f + 7) % 89) < 4 ? 0.15 : 1;
+  const tirita = exp === 'frio' ? Math.sin(f * 1.7) * 1.2 : 0;
+  return (
   <svg width={320 * escala} height={140 * escala} viewBox="0 0 320 140" style={{ overflow: 'visible' }}>
     <defs>
       <linearGradient id="cnFuselaje" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#c9d3e0" /></linearGradient>
@@ -49,15 +54,31 @@ const Avion: React.FC<{ escala: number }> = ({ escala }) => (
     <path d="M20 70 Q20 52 50 50 L270 50 Q300 50 305 30 L315 30 L310 72 Q300 90 270 90 L50 90 Q20 88 20 70 Z" fill="url(#cnFuselaje)" stroke="#8a97ab" strokeWidth={2} />
     {/* ventanas */}
     {Array.from({ length: 9 }).map((_, i) => <circle key={i} cx={80 + i * 20} cy={64} r={4} fill="#3b5b8a" />)}
-    <path d="M30 64 Q34 56 46 56 L46 66 Z" fill="#3b5b8a" />
+    {!exp && <path d="M30 64 Q34 56 46 56 L46 66 Z" fill="#3b5b8a" />}
     {/* franja */}
     <rect x={40} y={76} width={250} height={6} fill="#2741ff" />
     {/* ala de adelante */}
     <path d="M140 74 L190 128 L215 128 L190 74 Z" fill="#dfe6f0" stroke="#8a97ab" strokeWidth={2} />
     {/* turbina */}
     <rect x={160} y={96} width={40} height={16} rx={8} fill="#8a97ab" />
+    {exp && (
+      <g transform={`translate(${tirita} 0)`}>
+        {[40, 62].map((x, i) => (
+          <g key={i}>
+            <ellipse cx={x} cy={63} rx={9} ry={(exp === 'asustado' ? 11 : 9) * parp} fill="#ffffff" stroke="#1c2330" strokeWidth={2} />
+            {parp > 0.5 && <circle cx={x - 3} cy={64} r={exp === 'asustado' ? 3 : 4.5} fill="#1c2330" />}
+            <line x1={x - 8} y1={exp === 'asustado' ? 48 : 52} x2={x + 8} y2={exp === 'orgulloso' ? (i ? 54 : 50) : exp === 'frio' ? (i ? 50 : 54) : exp === 'asustado' ? 48 : 52} stroke="#1c2330" strokeWidth={2.5} strokeLinecap="round" />
+          </g>
+        ))}
+        {exp === 'asustado' ? <ellipse cx={50} cy={80} rx={5} ry={6} fill="#5a1f1f" />
+          : exp === 'frio' ? <path d="M40 80 l4 -3 l4 3 l4 -3 l4 3 l4 -3" stroke="#1c2330" strokeWidth={2} fill="none" />
+          : <path d="M40 78 Q50 86 60 78" stroke="#1c2330" strokeWidth={2.5} fill="none" strokeLinecap="round" />}
+        {exp === 'frio' && <text x={-4} y={40} fontSize={18} fill="#7fd3ff" fontWeight={900}>❄</text>}
+      </g>
+    )}
   </svg>
-);
+  );
+};
 
 export const CieloNubes: React.FC<Props> = ({ duracionFrames = 120, hora = 'dia', altura = 'alto', avion, letrero, titulo }) => {
   const f = useCurrentFrame();
@@ -128,7 +149,7 @@ export const CieloNubes: React.FC<Props> = ({ duracionFrames = 120, hora = 'dia'
               {letrero}
             </div>
           )}
-          <div style={{ position: 'absolute', left: aX, top: aY, transform: `rotate(${Math.sin(f / 25) * 1.5}deg)` }}><Avion escala={aEsc} /></div>
+          <div style={{ position: 'absolute', left: aX, top: aY, transform: `rotate(${Math.sin(f / 25) * 1.5}deg)` }}><Avion escala={aEsc} cara={a?.cara} f={f} /></div>
         </>
       )}
       {/* título en el cielo */}

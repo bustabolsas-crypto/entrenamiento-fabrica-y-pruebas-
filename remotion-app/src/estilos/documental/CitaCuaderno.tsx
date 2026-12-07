@@ -6,7 +6,7 @@ import { Papel, TINTA, ROJO } from './base';
 import { MANO, SERIF } from '../../fuentes';
 import { useT } from '../../idioma';
 
-interface Props { cita: string; fuente: string; anio?: string | number; resaltar?: string[]; duracionFrames: number }
+interface Props { cita: string; fuente: string; anio?: string | number; resaltar?: string[] | string; duracionFrames: number }
 
 const limpiar = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]/g, '');
 
@@ -19,7 +19,7 @@ export const CitaCuaderno = ({ cita, fuente, anio, resaltar = [], duracionFrames
   const totalLetras = cita.length;
   // Se escribe en la primera mitad de la escena
   const letras = interpolate(frame, [8, Math.max(20, duracionFrames * 0.55)], [0, totalLetras], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const claves = new Set(resaltar.flatMap((r) => r.split(/\s+/)).map(limpiar));
+  const claves = new Set((Array.isArray(resaltar) ? resaltar : [resaltar]).filter(Boolean).flatMap((r) => String(r).split(/\s+/)).map(limpiar)); // el revisor a veces lo deja como texto
   const finEscrito = Math.max(20, duracionFrames * 0.55);
   let cuenta = 0;
 

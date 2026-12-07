@@ -69,6 +69,27 @@
    "lugar": "cielo-solo",
    "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
    "revisado": "Claude: aprobado"
+  },
+  {
+   "id": "playa-1",
+   "archivo": "remotion-app/public/fondos-ia/playa-1.jpg",
+   "lugar": "playa",
+   "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
+   "revisado": "Claude: aprobado"
+  },
+  {
+   "id": "faro-3",
+   "archivo": "remotion-app/public/fondos-ia/faro-3.jpg",
+   "lugar": "faro",
+   "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
+   "revisado": "Claude: aprobado"
+  },
+  {
+   "id": "muelle-noche-2",
+   "archivo": "remotion-app/public/fondos-ia/muelle-noche-2.jpg",
+   "lugar": "muelle-noche",
+   "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
+   "revisado": "Claude: aprobado"
   }
  ],
  "rechazados": {
@@ -78,6 +99,12 @@
   "cabina-1": "tablero repetido raro",
   "azotea-2": "sin tinaco claro",
   "cielo-solo-1": "plano",
-  "cielo-solo-3": "nubes amontonadas"
+  "cielo-solo-3": "nubes amontonadas",
+  "faro-1": "dos faros",
+  "faro-2": "tres faros",
+  "muelle-noche-1": "dos lunas",
+  "muelle-noche-3": "dos lunas",
+  "playa-2": "sombrilla flotando",
+  "playa-3": "sombrilla flotando"
  }
 }

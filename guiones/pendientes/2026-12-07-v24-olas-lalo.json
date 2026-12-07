@@ -1,0 +1,313 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "kurzgesagt",
+ "lugar": "mar",
+ "titulo": "¿Por qué rompen las olas?",
+ "gancho": "¿Por qué las olas rompen al llegar a la playa?",
+ "descripcionPost": "En una ola el agua casi no viaja: cada gota da vueltas en su lugar y lo que avanza es la energía. Al llegar a la playa el fondo frena la parte de abajo; la ola crece y rompe cuando su altura es como 0.8 veces la profundidad. Sebastian Steudtner surfeó en Nazaré (Portugal) una ola de 26.2 m en 2020 (récord Guinness).",
+ "hashtags": [
+  "datoscuriosos",
+  "sabiasque",
+  "olas",
+  "mar",
+  "surf"
+ ],
+ "escenas": [
+  {
+   "pieza": "OlaCorte",
+   "narracion": "Las olas cruzan océanos enteros… ¿por qué *rompen* justo al llegar a la playa?",
+   "props": {
+    "hora": "dia",
+    "momento": "rompe"
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "océanos",
+     "icono": "fluent:globe-showing-americas",
+     "x": 220,
+     "y": 1150,
+     "tamano": 200,
+     "entra": "pop"
+    },
+    {
+     "en": "playa",
+     "icono": "fluent:beach-with-umbrella",
+     "x": 860,
+     "y": 1150,
+     "tamano": 200,
+     "entra": "sube"
+    }
+   ]
+  },
+  {
+   "pieza": "OlaCorte",
+   "narracion": "~Pero~ el agua no viaja: cada gota da *vueltas* en su lugar.",
+   "props": {
+    "hora": "dia",
+    "momento": "circulos"
+   },
+   "camara": "fija",
+   "giro": "Pero",
+   "apariciones": [
+    {
+     "en": "gota",
+     "icono": "fluent:droplet",
+     "x": 250,
+     "y": 1120,
+     "tamano": 170,
+     "entra": "cae"
+    },
+    {
+     "en": "vueltas",
+     "icono": "fluent:counterclockwise-arrows-button",
+     "x": 820,
+     "y": 1120,
+     "tamano": 180,
+     "entra": "crece"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Mira la boya: sube y baja, pero no *avanza*.",
+   "props": {
+    "lugar": "mar",
+    "fondoIA": "playa-1",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "escala": 1.15,
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3
+     }
+    ]
+   },
+   "camara": "empuje",
+   "apariciones": [
+    {
+     "en": "sube",
+     "icono": "fluent:up-arrow",
+     "x": 780,
+     "y": 1120,
+     "tamano": 170,
+     "entra": "sube"
+    },
+    {
+     "en": "baja",
+     "icono": "fluent:down-arrow",
+     "x": 780,
+     "y": 1120,
+     "tamano": 170,
+     "entra": "cae"
+    },
+    {
+     "en": "avanza",
+     "texto": "no avanza",
+     "x": 800,
+     "y": 1120,
+     "entra": "pop",
+     "etiqueta": {
+      "color": "#ef4444"
+     },
+     "tamano": 170
+    }
+   ]
+  },
+  {
+   "pieza": "OlaCorte",
+   "narracion": "Al llegar a la playa, el fondo *frena* la parte de abajo.",
+   "props": {
+    "hora": "dia",
+    "momento": "orilla"
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "fondo",
+     "texto": "fondo",
+     "x": 300,
+     "y": 1120,
+     "entra": "pop",
+     "etiqueta": {
+      "color": "#c9a26b"
+     },
+     "tamano": 170
+    }
+   ]
+  },
+  {
+   "pieza": "OlaCorte",
+   "narracion": "Arriba sigue rápida y la ola *crece*…",
+   "props": {
+    "hora": "dia",
+    "momento": "orilla"
+   },
+   "camara": "empuje",
+   "encuadre": {
+    "tipo": "medio",
+    "x": 540,
+    "y": 750
+   },
+   "apariciones": [
+    {
+     "en": "rápida",
+     "icono": "fluent:fast-forward-button",
+     "x": 260,
+     "y": 1150,
+     "tamano": 170,
+     "entra": "desliza-izq"
+    },
+    {
+     "en": "crece",
+     "icono": "fluent:up-arrow",
+     "x": 820,
+     "y": 1150,
+     "tamano": 170,
+     "entra": "sube"
+    }
+   ]
+  },
+  {
+   "pieza": "OlaCorte",
+   "narracion": "…rompe cuando mide como *0.8* de la profundidad.",
+   "props": {
+    "hora": "dia",
+    "momento": "rompe"
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "0.8",
+     "icono": "fluent:straight-ruler",
+     "x": 820,
+     "y": 1150,
+     "tamano": 180,
+     "entra": "cae",
+     "cifra": {
+      "de": 0,
+      "a": 0.8,
+      "unidad": "× fondo",
+      "decimales": 1
+     },
+     "etiqueta": {
+      "dy": 160
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "OlaCorte",
+   "narracion": "La cresta se adelanta, se enrosca… y se *cae*.",
+   "props": {
+    "hora": "dia",
+    "momento": "rompe"
+   },
+   "camara": "empuje",
+   "encuadre": {
+    "tipo": "medio",
+    "x": 500,
+    "y": 800
+   },
+   "apariciones": [
+    {
+     "en": "cae",
+     "icono": "fluent:water-wave",
+     "x": 540,
+     "y": 1120,
+     "tamano": 200,
+     "entra": "cae"
+    }
+   ]
+  },
+  {
+   "pieza": "OlaCorte",
+   "narracion": "En Nazaré, Portugal, surfearon una ola…",
+   "props": {
+    "hora": "dia",
+    "momento": "gigante",
+    "texto": "26 m · Nazaré"
+   },
+   "camara": "alejar",
+   "apariciones": [
+    {
+     "en": "Nazaré",
+     "texto": "Nazaré, Portugal",
+     "x": 300,
+     "y": 1150,
+     "entra": "desliza-izq"
+    }
+   ]
+  },
+  {
+   "pieza": "OlaCorte",
+   "narracion": "…de *26 metros*: más alta que el faro.",
+   "props": {
+    "hora": "dia",
+    "momento": "gigante",
+    "texto": "26 m"
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "26",
+     "icono": "fluent:person-surfing",
+     "x": 820,
+     "y": 1120,
+     "tamano": 200,
+     "entra": "sube",
+     "cifra": {
+      "de": 0,
+      "a": 26,
+      "unidad": "m"
+     },
+     "etiqueta": {
+      "dy": -160
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "props": {
+    "lugar": "mar",
+    "fondoIA": "playa-1",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "escala": 1.15,
+      "pose": "saludar",
+      "expresion": "feliz",
+      "x": 0.3
+     }
+    ]
+   },
+   "narracion": "Así que una ola no es agua que viaja… es *energía* que pasa por el agua.",
+   "apariciones": [
+    {
+     "en": "energía",
+     "icono": "fluent:high-voltage",
+     "x": 540,
+     "y": 1120,
+     "tamano": 200,
+     "entra": "crece"
+    }
+   ]
+  }
+ ],
+ "protagonista": [
+  "ola"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  }
+ }
+}

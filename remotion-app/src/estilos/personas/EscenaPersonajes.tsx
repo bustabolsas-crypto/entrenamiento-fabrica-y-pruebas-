@@ -22,7 +22,7 @@ interface Props {
   camino?: boolean;
   plano?: 'abierto' | 'normal';
   puerta?: { lado?: 'izq' | 'der'; abierta?: boolean; cierra?: boolean; color?: string };
-  hora?: 'dia' | 'noche';
+  hora?: 'dia' | 'noche' | 'tarde';
   fuga?: { tipo?: 'tubo' | 'cerca' | 'via'; lado?: 'izq' | 'der' | 'centro'; color?: string; delante?: boolean; huecos?: boolean; torcida?: boolean; movil?: { icono?: string; iconoSvg?: string; en?: number; dura?: number } };
   duracionFrames: number;
 }

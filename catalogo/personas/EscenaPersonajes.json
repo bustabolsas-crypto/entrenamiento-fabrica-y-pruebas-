@@ -11,7 +11,7 @@
     "colorFondo": "opcional, hex",
     "look": "opcional: vectorial | cartoon | kurzgesagt | comic (normalmente lo pone el estilo)",
     "lugar": "opcional: campo (colinas, montañas, árboles, granero, cerca) | pueblo (casas de colores con banderitas) | ciudad (edificios y calle) | salon (salón de CLASES con pizarrón) | cocina (estufa con horno, refri, alacenas) | recamara (cama al centro, de noche) | playa | noche (campo de noche). Sin lugar = fondo del look.",
-    "hora": "opcional: dia | noche. Solo recamara (por defecto de noche): de día si la historia pasa de día, para que no cambie de noche a día entre escenas seguidas.",
+    "hora": "opcional: dia | noche | tarde. tarde = luz de atardecer en lugares de afuera (úsala si la voz habla del atardecer). dia/noche: recamara (por defecto de noche): de día si la historia pasa de día, para que no cambie de noche a día entre escenas seguidas.",
     "puerta": "opcional {lado?: izq|der, abierta?: bool (por defecto true), color?: hex} una puerta grande en la orilla con el pasillo iluminado atrás: para \"cruzó la puerta\", \"entró\", \"salió\". Si un personaje tiene camina hacia ese lado, llega hasta adentro del marco (cruza la puerta). Mejor en interiores (recamara, cocina, salon).",
     "lejos": "opcional {icono: palabra} algo en el horizonte (una fábrica, un castillo, una montaña). Solo con lugar.",
     "camino": "opcional true: un camino que se va al fondo (profundidad). Solo con lugar.",

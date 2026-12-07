@@ -273,12 +273,21 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
     }
   }
 
+  // 4e-hora. La voz habla del atardecer o de la noche y el dibujo es de mediodía (cielo azul, 7 dic).
+  escenas.forEach((e, i) => {
+    if (e.pieza !== 'EscenaPersonajes' || !e.props?.lugar || ['salon', 'cocina', 'recamara', 'cabina', 'noche'].includes(e.props.lugar)) return;
+    const n = (e.narracion || '').toLowerCase();
+    const pide = /atardecer|puesta de sol|sunset|anochec/.test(n) ? 'tarde' : /\bde noche\b|\bat night\b/.test(n) ? 'noche' : null;
+    if (pide && e.props.hora !== pide && !(pide === 'tarde' && e.props.hora === 'noche'))
+      falla('hora-no-cuadra', T(`Escena ${i + 1}: la voz habla de ${pide === 'tarde' ? 'atardecer' : 'noche'} pero el lugar está de día. Pon "hora": "${pide}".`, `Scene ${i + 1}: the voice talks about ${pide === 'tarde' ? 'sunset' : 'night'} but the place is in daylight. Set "hora": "${pide}".`), i + 1, true);
+  });
+
   // 4e-cuatro. Pocas novedades (base 10, 6 dic: algo nuevo cada 1-1.5 s; el largo de la toma NO importa si van entrando cosas).
   // Novedades de una escena = la escena misma + sus "tomas" (corte o viaje) + "apariciones" + stickers. Más de 2.2 s por novedad = flojo.
   {
     const flojas = escenas.map((e, i) => ({ i, seg: palabras(e.narracion || '').length / PALABRAS_POR_SEGUNDO, n: novedadesDe(e) }))
       .filter((x) => x.seg / x.n > 2.2 && x.seg > 2.5);
-    if (flojas.length) falla('pocas-novedades', T(`${flojas.length} escena(s) con menos de una cosa nueva cada 2 s (escenas ${flojas.map((x) => x.i + 1).join(', ')}). Agrega "apariciones" (algo que entra en una palabra) o "tomas" (corte o viaje de cámara a otro objeto).`, `${flojas.length} scene(s) with less than one new thing every 2 s (scenes ${flojas.map((x) => x.i + 1).join(', ')}). Add "apariciones" (something that enters on a word) or "tomas" (cut or camera travel).`), flojas[0].i + 1, process.env.REGLA_RITMO === 'grave');
+    if (flojas.length) falla('pocas-novedades', T(`${flojas.length} escena(s) con menos de una cosa nueva cada 2 s (escenas ${flojas.map((x) => x.i + 1).join(', ')}). Agrega "apariciones" (algo que entra en una palabra) o "tomas" (corte o viaje de cámara a otro objeto).`, `${flojas.length} scene(s) with less than one new thing every 2 s (scenes ${flojas.map((x) => x.i + 1).join(', ')}). Add "apariciones" (something that enters on a word) or "tomas" (cut or camera travel).`), flojas[0].i + 1, flojas.length >= 3 || process.env.REGLA_RITMO === 'grave');
   }
 
   // 4e-giros. Un giro cada 15-25 s (base 10, 6 dic). Giro = "pero", "y aun así", "el problema", ~tildes~ o "giro" en la escena.

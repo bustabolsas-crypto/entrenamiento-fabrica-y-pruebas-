@@ -120,7 +120,7 @@ const Mar = ({ f, y, color = '#2f9ee0', oscuro = '#1f7fbf', h = 260 }: { f: numb
   </g>
 );
 
-export const FondoLugar = ({ lugar = 'campo', lejosSvg, camino, hora }: { lugar?: Lugar | string; lejosSvg?: string; camino?: boolean; hora?: 'dia' | 'noche' }) => {
+export const FondoLugar = ({ lugar = 'campo', lejosSvg, camino, hora }: { lugar?: Lugar | string; lejosSvg?: string; camino?: boolean; hora?: 'dia' | 'noche' | 'tarde' }) => {
   const f = useCurrentFrame();
   const lejos = lejosSvg ? (
     <image href={`data:image/svg+xml;utf8,${encodeURIComponent(lejosSvg.replaceAll('currentColor', L))}`} x={455 + Math.sin(f / 80) * 6} y={930} width={170} height={170} />
@@ -505,6 +505,20 @@ export const FondoLugar = ({ lugar = 'campo', lejosSvg, camino, hora }: { lugar?
         {escena}
         {lejos}
         {camino ? <Camino /> : null}
+        {hora === 'tarde' ? (
+          // atardecer: cielo naranja-rosa arriba (se desvanece hacia el horizonte) y luz cálida en todo lo demás
+          <g>
+            <defs>
+              <linearGradient id="cielo-tarde" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#ff5e62" stopOpacity="0.9" />
+                <stop offset="0.6" stopColor="#ff9966" stopOpacity="0.75" />
+                <stop offset="1" stopColor="#ffc371" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <rect width="1080" height="1000" fill="url(#cielo-tarde)" />
+            <rect width="1080" height="2420" fill="#ffb27a" opacity={0.28} style={{ mixBlendMode: 'multiply' }} />
+          </g>
+        ) : null}
       </svg>
     </AbsoluteFill>
   );

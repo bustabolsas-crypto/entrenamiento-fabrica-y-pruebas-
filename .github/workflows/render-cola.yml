@@ -48,10 +48,21 @@ jobs:
           path: remotion-app/public/musica
           key: musica-${{ hashFiles('herramientas/generar-musica.py') }}
       - run: npm run musica
+      - name: Video BASE 10 para el juez (vara de calificación, ver CALIDAD-AUTOMATICA.md)
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: bustabolsas-crypto/proyectos-video-v2
+          ref: calibracion
+          token: ${{ secrets.BANDEJA_TOKEN }}
+          path: refs
+          sparse-checkout: b10-2.mp4
+          sparse-checkout-cone-mode: false
       - name: Hacer los videos (parte ${{ matrix.parte }} de ${{ needs.plan.outputs.total }})
         env:
           COLA_GUIONES: "0"
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # solo para el revisor visual (los guiones los escribe Claude)
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # revisor visual + juez de calidad (los guiones los escribe Claude)
+          JUEZ_ANCLA: refs/b10-2.mp4
         run: |
           set -o pipefail
           mkdir -p output

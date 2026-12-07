@@ -4,3 +4,4 @@ Calibración del 6 dic 2026 con la BASE 10 de Marcelo (krill, alarma, perro y re
 - Un fondo de diagrama con la misma paleta y el mismo protagonista NO rompe el lenguaje visual.
 - Sé duro con lo que sí separa un 6 de un 10: pantalla con mar/cielo vacío, tramos de 2-4 s sin nada nuevo, figuras simples o de palitos, sin protagonista, números fijos sueltos, giros sin golpe de sonido.
 - Las grabaciones de pantalla de TikTok (botones, avisos de "2x", tarjeta final de TikTok) no son errores del video: ignóralas.
+- Cuando venga un VIDEO A de referencia: es UNA forma de 10, no la única. Hay 10 de infografía, de casa con cámara que viaja, de caricatura con personaje, de multitudes. Compara el NIVEL (ritmo, riqueza del dibujo, datos vivos, sonido, guion), nunca el estilo ni el tema.

@@ -1,0 +1,89 @@
+name: Fondos gratis (IA local en CPU)
+# Genera fondos verticales SIN personas ni texto con stable-diffusion.cpp (gratis, en las máquinas de GitHub),
+# los agranda con Real-ESRGAN, los sube a la bandeja privada como fondo-<lugar>-<semilla>.png y Gemini los califica.
+# Claude los revisa después; solo los aprobados entran a la biblioteca.
+on:
+  workflow_dispatch:
+    inputs:
+      lugares: { description: "lugares separados por coma (vacío = todos)", default: "" }
+      semillas: { description: "cuántas variantes por lugar", default: "3" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { lista: "${{ steps.p.outputs.lista }}" }
+    steps:
+      - id: p
+        run: |
+          todos='["cocina","mar","recamara","calle","salon","oficina","bosque","ciudad-noche","supermercado","cielo"]'
+          if [ -n "${{ inputs.lugares }}" ]; then todos=$(echo '"${{ inputs.lugares }}"' | jq -c 'split(",")'); fi
+          echo "lista=$todos" >> $GITHUB_OUTPUT
+  generar:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { lugar: "${{ fromJson(needs.plan.outputs.lista) }}" }
+    steps:
+      - name: Instalar stable-diffusion.cpp + modelos
+        run: |
+          url=$(curl -s https://api.github.com/repos/leejet/stable-diffusion.cpp/releases/latest | jq -r '.assets[].browser_download_url' | grep -iE 'linux' | grep -iE 'x86_64|x64' | grep -viE 'cuda|vulkan|rocm|sycl' | head -1)
+          curl -sfL "$url" -o sd.zip && unzip -q -o sd.zip -d sd
+          SD=$(find sd -type f \( -name 'sd' -o -name 'sd-cli' \) | head -1); chmod +x "$SD"; echo "SD=$SD" >> $GITHUB_ENV
+          curl -sfL https://huggingface.co/stabilityai/sd-turbo/resolve/main/sd_turbo.safetensors -o modelo.safetensors
+          curl -sfL https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth -o esrgan.pth || true
+          ls -la *.safetensors *.pth
+      - name: Generar
+        run: |
+          declare -A P=(
+            [cocina]="cozy home kitchen interior, refrigerator, stove, cabinets, window, plants"
+            [mar]="underwater ocean scene, coral reef, seaweed, sunlight rays from the surface, sandy bottom"
+            [recamara]="cozy bedroom interior at night, bed, nightstand lamp, window with moon, bookshelf"
+            [calle]="small town street with colorful houses, sidewalk, trees, street lamp, blue sky"
+            [salon]="school classroom interior, desks, green chalkboard, windows, plants"
+            [oficina]="modern office interior, desks with computers, plants, big windows, city view"
+            [bosque]="lush forest clearing, tall trees, mushrooms, path, sun rays"
+            [ciudad-noche]="city skyline at night, lit windows, stars, moon, street below"
+            [supermercado]="supermarket aisle with colorful shelves full of products, bright lights, perspective"
+            [cielo]="blue sky with fluffy clouds and sun, distant mountains at the bottom"
+          )
+          L="${{ matrix.lugar }}"; mkdir -p out
+          UP=""; [ -s esrgan.pth ] && UP="--upscale-model esrgan.pth"
+          for s in $(seq 1 ${{ inputs.semillas }}); do
+            /usr/bin/time -f "$L-$s tardó %e s" $SD -m modelo.safetensors $UP \
+              -p "flat vector illustration, ${P[$L]}, empty scene, no people, clean shapes, soft pastel colors, kurzgesagt style, highly detailed background, vertical composition" \
+              -n "text, letters, words, numbers, people, person, animal, photo, realistic, blurry, watermark, logo" \
+              --steps 4 --cfg-scale 1.0 -W 512 -H 896 -s $((s*17)) -o out/fondo-$L-$s.png 2>&1 | grep -E "tardó|rror" | tail -2
+          done
+          ls -la out
+      - name: Ajustar a 1080x1920 y subir a la bandeja
+        env: { GH_TOKEN: "${{ secrets.BANDEJA_TOKEN }}" }
+        run: |
+          sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true
+          for f in out/*.png; do convert "$f" -resize 1080x1920^ -gravity center -extent 1080x1920 "$f" 2>/dev/null || true; done
+          gh release upload bandeja out/*.png --repo bustabolsas-crypto/proyectos-video-v2 --clobber
+  revisar:
+    needs: generar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Gemini califica los fondos
+        env:
+          GH_TOKEN: ${{ secrets.BANDEJA_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          gh release download bandeja --repo bustabolsas-crypto/proyectos-video-v2 --pattern "fondo-*.png" --dir img
+          cat > r.mjs <<'EOF'
+          import fs from 'fs';
+          const P = `Eres director de arte de videos de divulgación en TikTok (caricatura 2D plana tipo Kurzgesagt, vertical 1080x1920).
+          Califica esta imagen del 1 al 10 como FONDO (sin personajes; los personajes se dibujan encima): limpieza, estilo plano, detalle,
+          errores (texto deformado, objetos rotos o derretidos, aspecto de foto), y si se puede usar tal cual.
+          Responde SOLO JSON: {"calificacion": n, "usable": true|false, "problemas": "corto"}`;
+          for (const f of fs.readdirSync('img').sort()) {
+            const parts = [{ text: P }, { inline_data: { mime_type: 'image/png', data: fs.readFileSync('img/' + f).toString('base64') } }];
+            const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${process.env.GEMINI_API_KEY}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }) });
+            const d = await r.json();
+            console.log('FONDO', f, (d.candidates?.[0]?.content?.parts?.[0]?.text ?? '').replace(/\s+/g, ' '));
+          }
+          EOF
+          node r.mjs

@@ -300,6 +300,12 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
       falla('hora-no-cuadra', T(`Escena ${i + 1}: la voz habla de ${pide === 'tarde' ? 'atardecer' : 'noche'} pero el lugar está de día. Pon "hora": "${pide}".`, `Scene ${i + 1}: the voice talks about ${pide === 'tarde' ? 'sunset' : 'night'} but the place is in daylight. Set "hora": "${pide}".`), i + 1, true);
   });
 
+  // 4e-pizarrón (7 dic, Marcelo: "es el mismo pizarrón"): el salón de clases solo para temas de escuela, máximo 2 escenas
+  {
+    const enSalon = escenas.filter((e) => e.pieza === 'EscenaPersonajes' && e.props?.lugar === 'salon').length;
+    if (enSalon >= 3) falla('mucho-salon', T(`${enSalon} escenas en el salón (pizarrón): se ve siempre igual. Usa ciudad, pueblo, azotea, cocina, playa… y el salón solo si el tema es de escuela.`, `${enSalon} scenes in the classroom: it always looks the same. Use other places.`), undefined, true);
+  }
+
   // 4e-cuatro. Pocas novedades (base 10, 6 dic: algo nuevo cada 1-1.5 s; el largo de la toma NO importa si van entrando cosas).
   // Novedades de una escena = la escena misma + sus "tomas" (corte o viaje) + "apariciones" + stickers. Más de 2.2 s por novedad = flojo.
   {

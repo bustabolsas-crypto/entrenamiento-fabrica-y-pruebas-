@@ -1,0 +1,296 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "Empezamos sin saber programar",
+ "gancho": "Hace unos meses no sabíamos programar… y hoy tenemos una fábrica de videos.",
+ "descripcionPost": "Empezamos desde cero: sin saber programar, editar ni dibujar. Con un agente de IA aprendimos a armar un programa que convierte una idea en un video terminado. El curso Fábrica de Videos enseña ese camino paso a paso; link en el perfil. No se garantizan ganancias.",
+ "hashtags": [
+  "ia",
+  "aprender",
+  "programacion",
+  "emprender",
+  "videosconia"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Hace unos meses no sabíamos ~programar~… y hoy tenemos una fábrica de videos.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "programar",
+     "icono": "fluent:keyboard",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "fábrica",
+     "icono": "fluent:factory",
+     "x": 780,
+     "y": 840,
+     "tamano": 170,
+     "entra": "crece"
+    }
+   ],
+   "giro": "programar"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Queríamos cuentas de videos, pero editar uno tomaba *horas*.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "triste",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "editar",
+     "icono": "fluent:film-frames",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "horas",
+     "icono": "fluent:hourglass-done",
+     "x": 780,
+     "y": 820,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y pagarle a un animador no salía ni de ~chiste~.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "normal",
+      "expresion": "triste",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "animador",
+     "icono": "fluent:artist",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "chiste",
+     "icono": "fluent:money-with-wings",
+     "x": 780,
+     "y": 820,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "chiste"
+  },
+  {
+   "pieza": "TerminalComando",
+   "narracion": "Así que le preguntamos a una IA: ¿y si lo *programamos*?",
+   "props": {
+    "comando": "claude \"ayúdame a hacer videos con código\"",
+    "acento": "violeta",
+    "respuestas": [
+     "claro, empecemos por instalar Node…"
+    ],
+    "titulo": "Terminal"
+   },
+   "apariciones": [
+    {
+     "en": "IA",
+     "icono": "fluent:robot",
+     "x": 540,
+     "y": 1250,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Paso a paso: primero un video *feo*… luego uno decente…",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "pile-of-poo",
+      "texto": "video 1",
+      "palabra": "feo"
+     },
+     {
+      "icono": "thumbs-up",
+      "texto": "video 20",
+      "palabra": "decente",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Paso",
+     "icono": "fluent:footprints",
+     "x": 540,
+     "y": 330,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Hoy el programa hace *personajes*, mundos, voz y música solo.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "personajes",
+     "icono": "fluent:people-holding-hands",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "música",
+     "icono": "fluent:musical-notes",
+     "x": 780,
+     "y": 820,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y lo mejor: lo puedes aprender ~tú~ también, desde cero.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "aprender",
+     "icono": "fluent:books",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "cero",
+     "icono": "fluent:keycap-0",
+     "x": 780,
+     "y": 820,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ],
+   "giro": "tú"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "El curso *Fábrica de Videos* está en el link del perfil.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "curso",
+     "icono": "fluent:graduation-cap",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "recamara",
+ "protagonista": [
+  "fábrica",
+  "factory"
+ ]
+}

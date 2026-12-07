@@ -1,0 +1,328 @@
+{
+ "cuenta": "prueba_facts_you_didnt_know",
+ "estilo": "cartoon",
+ "titulo": "Why are flamingos pink?",
+ "gancho": "Flamingos are born gray… so why are they pink?",
+ "descripcionPost": "Flamingo chicks hatch gray or white. They turn pink from carotenoids (the same pigments in carrots) in the algae and brine shrimp they eat. If they stop eating them, they slowly fade. Source: National Geographic.",
+ "hashtags": [
+  "flamingos",
+  "animals",
+  "funfacts",
+  "didyouknow",
+  "nature"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Flamingos are born ~gray~… so why are they pink?",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "gray",
+     "icono": "fluent:baby-chick",
+     "x": 780,
+     "y": 650,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "pink",
+     "icono": "fluent:flamingo",
+     "x": 780,
+     "y": 900,
+     "tamano": 220,
+     "entra": "crece"
+    }
+   ],
+   "giro": "gray"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "The secret is what they *eat*.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "eat",
+     "icono": "fluent:shrimp",
+     "x": 780,
+     "y": 820,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "secret",
+     "icono": "fluent:red-question-mark",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "They eat *algae* and tiny shrimp full of a pigment.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "herb",
+      "texto": "algae",
+      "palabra": "algae"
+     },
+     {
+      "icono": "shrimp",
+      "texto": "shrimp",
+      "palabra": "shrimp"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "pigment",
+     "icono": "fluent:artist-palette",
+     "x": 540,
+     "y": 1250,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "It's called *carotenoids*: the same stuff in carrots.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#ffe3ec,#fff0f5)",
+    "items": [
+     {
+      "icono": "carrot",
+      "texto": "carrot",
+      "palabra": "carrots"
+     },
+     {
+      "icono": "flamingo",
+      "texto": "carotenoids",
+      "palabra": "carotenoids",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "same",
+     "icono": "fluent:heavy-equals-sign",
+     "x": 540,
+     "y": 330,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Their liver turns it into color and sends it to the *feathers*.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "feather"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "liver",
+     "icono": "fluent:anatomical-heart",
+     "x": 780,
+     "y": 520,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "feathers",
+     "icono": "fluent:feather",
+     "x": 780,
+     "y": 800,
+     "tamano": 170,
+     "entra": "cae"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "feathers",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 750
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "The more shrimp they eat, the ~brighter~ the pink.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "shrimp",
+     "icono": "fluent:shrimp",
+     "x": 700,
+     "y": 560,
+     "tamano": 130,
+     "entra": "pop"
+    },
+    {
+     "en": "shrimp",
+     "icono": "fluent:shrimp",
+     "x": 860,
+     "y": 620,
+     "tamano": 130,
+     "entra": "pop"
+    },
+    {
+     "en": "pink",
+     "icono": "fluent:flamingo",
+     "x": 780,
+     "y": 880,
+     "tamano": 230,
+     "entra": "crece"
+    }
+   ],
+   "giro": "brighter"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "And if they stop eating them… they slowly turn *pale*.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "pale",
+     "icono": "fluent:white-circle",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "stop",
+     "icono": "fluent:cross-mark",
+     "x": 780,
+     "y": 850,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "So flamingos are pink, literally, because of their *lunch*.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "pink",
+     "icono": "fluent:flamingo",
+     "x": 780,
+     "y": 620,
+     "tamano": 220,
+     "entra": "pop"
+    },
+    {
+     "en": "lunch",
+     "icono": "fluent:fork-and-knife",
+     "x": 780,
+     "y": 900,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "playa",
+ "protagonista": [
+  "flamingo"
+ ],
+ "idioma": "en"
+}

@@ -1,0 +1,257 @@
+{
+ "cuenta": "prueba_bolsa_historias",
+ "estilo": "cartoon",
+ "titulo": "El día que la bolsa cayó 22% en horas",
+ "gancho": "En un solo día, la bolsa cayó 22%.",
+ "descripcionPost": "El 19 de octubre de 1987, el \"Lunes Negro\", el índice Dow Jones cayó 22.6% en un solo día, la peor caída diaria de su historia. Parte del pánico lo agravaron programas de computadora que vendían solos. Aun así, el índice recuperó ese nivel en unos dos años. Esto es una historia, no un consejo de inversión.",
+ "hashtags": [
+  "bolsa",
+  "historia",
+  "1987",
+  "crisis",
+  "dinero"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "En un solo día, la bolsa cayó *22%*.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "día",
+     "icono": "fluent:sun",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "cayó",
+     "icono": "fluent:chart-decreasing",
+     "x": 780,
+     "y": 830,
+     "tamano": 170,
+     "entra": "pop",
+     "texto": "-22.6%"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Fue el *19 de octubre de 1987*: el Lunes Negro.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "calendar",
+      "texto": "19 oct 1987",
+      "palabra": "octubre"
+     },
+     {
+      "icono": "black-circle",
+      "texto": "Lunes Negro",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "La peor caída en un día de la ~historia~ del Dow Jones.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "serio",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "historia",
+     "icono": "fluent:scroll",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "giro": "historia"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y empeoró por algo nuevo: *computadoras* que vendían solas.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "computadoras",
+     "icono": "fluent:desktop-computer",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "solas",
+     "icono": "fluent:robot",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "computadoras",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 650
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Mientras más bajaba, ~más~ vendían.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#ffe3e3,#fff5f5)",
+    "items": [
+     {
+      "icono": "chart-decreasing",
+      "texto": "baja"
+     },
+     {
+      "icono": "counterclockwise-arrows-button",
+      "texto": "venden más",
+      "palabra": "vendían",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [],
+   "giro": "más"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Lo curioso: en unos *dos años* el índice ya había recuperado ese nivel.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "años",
+     "icono": "fluent:calendar",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop",
+     "texto": "~2 años"
+    },
+    {
+     "en": "recuperado",
+     "icono": "fluent:chart-increasing",
+     "x": 780,
+     "y": 830,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Quien vendió por pánico perdió; quien esperó, no. Aprende a tener plan: curso en el *perfil*.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "pánico",
+     "icono": "fluent:fearful-face",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "perfil",
+     "icono": "fluent:graduation-cap",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "ciudad",
+ "protagonista": [
+  "chart"
+ ]
+}

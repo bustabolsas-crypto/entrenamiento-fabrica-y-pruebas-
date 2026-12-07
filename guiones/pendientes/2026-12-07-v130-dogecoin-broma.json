@@ -1,0 +1,283 @@
+{
+ "cuenta": "prueba_cripto_historias",
+ "estilo": "cartoon",
+ "titulo": "La cripto que nació como broma",
+ "gancho": "Esta criptomoneda nació como una broma… y llegó a valer miles de millones.",
+ "descripcionPost": "Dogecoin la crearon en diciembre de 2013 Billy Markus y Jackson Palmer como una parodia de las criptomonedas, con la cara de un perro shiba inu de un meme. En 2021 su valor total llegó a superar los 80 mil millones de dólares, y luego cayó mucho. Esto es una historia, no un consejo de inversión.",
+ "hashtags": [
+  "dogecoin",
+  "cripto",
+  "memes",
+  "historias",
+  "datoscuriosos"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Esta criptomoneda nació como una ~broma~… y llegó a valer miles de millones.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "broma",
+     "icono": "fluent:face-with-tears-of-joy",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "millones",
+     "icono": "fluent:money-bag",
+     "x": 780,
+     "y": 840,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ],
+   "giro": "broma"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Se llama *Dogecoin*, y su cara es un perrito de un meme.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "dog-face",
+      "texto": "Doge",
+      "palabra": "Dogecoin",
+      "efecto": "crece"
+     },
+     {
+      "icono": "coin",
+      "texto": "moneda"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "meme",
+     "icono": "fluent:grinning-squinting-face",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "La hicieron dos programadores en *2013*, para burlarse de las criptos.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "programadores",
+     "icono": "fluent:technologist",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "2013",
+     "icono": "fluent:calendar",
+     "x": 780,
+     "y": 830,
+     "tamano": 130,
+     "entra": "pop",
+     "texto": "2013"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Pero internet la ~adoptó~: propinas, donaciones, memes.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "celebrar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "propinas",
+     "icono": "fluent:coin",
+     "x": 700,
+     "y": 560,
+     "tamano": 120,
+     "entra": "pop"
+    },
+    {
+     "en": "memes",
+     "icono": "fluent:dog-face",
+     "x": 860,
+     "y": 620,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "donaciones",
+     "icono": "fluent:red-heart",
+     "x": 780,
+     "y": 840,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ],
+   "giro": "adoptó"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "En *2021* llegó a valer más de 80 mil millones de dólares.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#fff3bf,#fff9db)",
+    "items": [
+     {
+      "icono": "chart-increasing",
+      "texto": "2021"
+     },
+     {
+      "icono": "money-bag",
+      "texto": "+80,000 M USD",
+      "palabra": "millones",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y después ~cayó~ fuerte. Quien compró arriba perdió mucho.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "triste",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "cayó",
+     "icono": "fluent:chart-decreasing",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ],
+   "giro": "cayó",
+   "tomas": [
+    {
+     "en": "cayó",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 650
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Un meme puede subir… y bajar igual de rápido. Entiéndelo antes de entrar: curso en el *perfil*.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "subir",
+     "icono": "fluent:up-arrow",
+     "x": 700,
+     "y": 560,
+     "tamano": 120,
+     "entra": "pop"
+    },
+    {
+     "en": "bajar",
+     "icono": "fluent:down-arrow",
+     "x": 860,
+     "y": 560,
+     "tamano": 120,
+     "entra": "pop"
+    },
+    {
+     "en": "perfil",
+     "icono": "fluent:graduation-cap",
+     "x": 780,
+     "y": 840,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "ciudad",
+ "protagonista": [
+  "dogecoin",
+  "perro"
+ ]
+}

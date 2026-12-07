@@ -64,6 +64,7 @@ import { TextoCinetico } from '../estilos/looks/TextoCinetico';
 // Estilo Pizarrón con mascota (Chispa)
 import { PizarronClase } from '../estilos/pizarron/PizarronClase';
 import { MascotaHabla } from '../estilos/pizarron/MascotaHabla';
+import { MariposaHabla } from '../estilos/documental/MariposaHabla';
 
 // Personajes 2D por partes (vectorial, cartoon, kurzgesagt, comic)
 import { EscenaPersonajes } from '../estilos/personas/EscenaPersonajes';
@@ -162,6 +163,7 @@ export const PIEZAS: Record<string, ComponentType<any>> = {
   TextoCinetico,
   PizarronClase,
   MascotaHabla,
+  MariposaHabla,
   EscenaPersonajes,
   VinetaComic,
   MundoCorte,

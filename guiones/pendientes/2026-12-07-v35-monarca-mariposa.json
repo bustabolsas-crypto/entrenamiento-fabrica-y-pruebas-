@@ -1,0 +1,442 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "documental",
+ "titulo": "La mariposa de medio gramo que cruza un continente",
+ "lugar": "mapa",
+ "protagonista": [
+  "mariposa",
+  "monarca"
+ ],
+ "descripcionPost": "La monarca (Danaus plexippus) pesa ~0.5 g y viaja hasta ~4,000 km de Canadá y EE.UU. a los bosques de oyamel de Michoacán y Edomex, llega cerca de Día de Muertos. La generación que migra vive hasta 8 meses; las de verano, semanas. Se orienta con el Sol. Fuentes: CONANP, USFWS.",
+ "hashtags": [
+  "datoscuriosos",
+  "mariposamonarca",
+  "michoacan",
+  "naturaleza",
+  "sabiasque"
+ ],
+ "gancho": "Una mariposa de medio gramo vuela 4,000 km sin mapa.",
+ "estiloSubtitulos": "bloque",
+ "escenas": [
+  {
+   "pieza": "Recorrido",
+   "narracion": "Una mariposa de medio *gramo* vuela *4,000* kilómetros… sin mapa.",
+   "props": {
+    "titulo": "La gran migración",
+    "items": [
+     {
+      "texto": "Canadá",
+      "x": 0.55,
+      "y": 0.12,
+      "icono": "maple-leaf"
+     },
+     {
+      "texto": "Estados Unidos",
+      "x": 0.45,
+      "y": 0.38
+     },
+     {
+      "texto": "Texas",
+      "x": 0.4,
+      "y": 0.58
+     },
+     {
+      "texto": "Michoacán",
+      "x": 0.35,
+      "y": 0.82,
+      "icono": "evergreen-tree"
+     }
+    ],
+    "viajero": {
+     "icono": "butterfly"
+    },
+    "distancia": "4,000 km"
+   },
+   "apariciones": [
+    {
+     "en": "gramo",
+     "icono": "fluent:butterfly",
+     "x": 700,
+     "y": 1250,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "0.5 g"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Es la mariposa *monarca*, y pesa menos que un *clip*.",
+   "props": {
+    "modo": "versus",
+    "items": [
+     {
+      "icono": "butterfly",
+      "texto": "0.5 g",
+      "palabra": "monarca"
+     },
+     {
+      "icono": "paperclip",
+      "texto": "1 g",
+      "palabra": "clip"
+     }
+    ],
+    "colorFondo": "#efe3c8"
+   },
+   "apariciones": [
+    {
+     "en": "clip",
+     "icono": "fluent:balance-scale",
+     "x": 540,
+     "y": 330,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Recorrido",
+   "narracion": "Sale de Canadá y Estados Unidos cuando empieza el *frío*.",
+   "props": {
+    "titulo": "La gran migración",
+    "items": [
+     {
+      "texto": "Canadá",
+      "x": 0.55,
+      "y": 0.12,
+      "icono": "maple-leaf"
+     },
+     {
+      "texto": "Estados Unidos",
+      "x": 0.45,
+      "y": 0.38
+     }
+    ],
+    "viajero": {
+     "icono": "butterfly"
+    }
+   },
+   "tomas": [
+    {
+     "en": "frío",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 580,
+      "y": 560
+     }
+    }
+   ],
+   "apariciones": [
+    {
+     "en": "frío",
+     "icono": "fluent:cold-face",
+     "x": 840,
+     "y": 1250,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "MariposaHabla",
+   "giro": "ninguna",
+   "narracion": "Lo más raro: ~ninguna~ de ellas ha hecho este viaje antes.",
+   "props": {
+    "texto": "¡Es mi primer viaje!",
+    "expresion": "sorprendido",
+    "fondo": "cielo",
+    "cuantas": 8
+   },
+   "apariciones": [
+    {
+     "en": "antes",
+     "icono": "fluent:compass",
+     "x": 540,
+     "y": 1250,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Recorrido",
+   "narracion": "Aun así, puede volar más de *100* kilómetros en un solo día.",
+   "props": {
+    "titulo": "La gran migración",
+    "items": [
+     {
+      "texto": "Canadá",
+      "x": 0.55,
+      "y": 0.12,
+      "icono": "maple-leaf"
+     },
+     {
+      "texto": "Estados Unidos",
+      "x": 0.45,
+      "y": 0.38
+     },
+     {
+      "texto": "Texas",
+      "x": 0.4,
+      "y": 0.58
+     }
+    ],
+    "viajero": {
+     "icono": "butterfly"
+    }
+   },
+   "tomas": [
+    {
+     "en": "día",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 500,
+      "y": 780
+     }
+    }
+   ],
+   "apariciones": [
+    {
+     "en": "100",
+     "icono": "fluent:dashing-away",
+     "x": 840,
+     "y": 1250,
+     "tamano": 150,
+     "entra": "desliza-der",
+     "cifra": {
+      "a": 100,
+      "unidad": " km/día"
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "MariposaHabla",
+   "narracion": "¿Cómo sabe a dónde ir? Se guía con el *Sol*, como una brújula.",
+   "props": {
+    "texto": "Me guío con el Sol",
+    "expresion": "feliz",
+    "fondo": "cielo",
+    "cuantas": 3
+   },
+   "apariciones": [
+    {
+     "en": "Sol",
+     "icono": "fluent:sun",
+     "x": 840,
+     "y": 1250,
+     "tamano": 190,
+     "entra": "sube"
+    },
+    {
+     "en": "brújula",
+     "icono": "fluent:compass",
+     "x": 240,
+     "y": 1250,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "FichaEspecie",
+   "giro": "8 meses",
+   "narracion": "Sus papás vivieron unas semanas. Esta generación vive hasta ~8 meses~.",
+   "props": {
+    "icono": "fluent:butterfly",
+    "nombre": "Generación Matusalén",
+    "cientifico": "Danaus plexippus",
+    "lamina": 3,
+    "items": [
+     {
+      "texto": "verano: semanas",
+      "x": 0.3,
+      "y": 0.3,
+      "palabra": "semanas"
+     },
+     {
+      "texto": "migrante: 8 meses",
+      "x": 0.7,
+      "y": 0.65,
+      "palabra": "meses"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "meses",
+     "icono": "fluent:hourglass-done",
+     "x": 840,
+     "y": 1250,
+     "tamano": 150,
+     "entra": "pop",
+     "cifra": {
+      "a": 8,
+      "unidad": " meses"
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Recorrido",
+   "narracion": "Y llega a los bosques de *Michoacán*, justo para *Día de Muertos*.",
+   "props": {
+    "titulo": "La gran migración",
+    "items": [
+     {
+      "texto": "Canadá",
+      "x": 0.55,
+      "y": 0.12,
+      "icono": "maple-leaf"
+     },
+     {
+      "texto": "Estados Unidos",
+      "x": 0.45,
+      "y": 0.38
+     },
+     {
+      "texto": "Texas",
+      "x": 0.4,
+      "y": 0.58
+     },
+     {
+      "texto": "Michoacán",
+      "x": 0.35,
+      "y": 0.82,
+      "icono": "evergreen-tree"
+     }
+    ],
+    "viajero": {
+     "icono": "butterfly"
+    },
+    "distancia": "4,000 km"
+   },
+   "tomas": [
+    {
+     "en": "Michoacán",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 420,
+      "y": 1350
+     }
+    }
+   ],
+   "apariciones": [
+    {
+     "en": "Muertos",
+     "icono": "fluent:skull",
+     "x": 840,
+     "y": 330,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "MariposaHabla",
+   "narracion": "Ahí, millones se cuelgan juntas de los *oyameles* para no congelarse.",
+   "props": {
+    "texto": "¡Aquí no nos congelamos!",
+    "expresion": "feliz",
+    "fondo": "bosque",
+    "cuantas": 25
+   },
+   "apariciones": [
+    {
+     "en": "oyameles",
+     "icono": "fluent:evergreen-tree",
+     "x": 250,
+     "y": 1250,
+     "tamano": 170,
+     "entra": "sube"
+    },
+    {
+     "en": "congelarse",
+     "icono": "fluent:ice",
+     "x": 840,
+     "y": 1250,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Dato",
+   "narracion": "Todo eso después de *4,000* kilómetros, sin haber ido *nunca*.",
+   "props": {
+    "numero": 4000,
+    "sufijo": " km",
+    "texto": "a la primera"
+   },
+   "apariciones": [
+    {
+     "en": "bosques",
+     "icono": "fluent:evergreen-tree",
+     "x": 540,
+     "y": 330,
+     "tamano": 170,
+     "entra": "sube"
+    }
+   ]
+  },
+  {
+   "pieza": "Recorrido",
+   "narracion": "Y en primavera regresan sus *bisnietas*… medio gramo, *4,000* kilómetros, sin mapa.",
+   "props": {
+    "titulo": "La gran migración",
+    "items": [
+     {
+      "texto": "Canadá",
+      "x": 0.55,
+      "y": 0.12,
+      "icono": "maple-leaf"
+     },
+     {
+      "texto": "Estados Unidos",
+      "x": 0.45,
+      "y": 0.38
+     },
+     {
+      "texto": "Texas",
+      "x": 0.4,
+      "y": 0.58
+     },
+     {
+      "texto": "Michoacán",
+      "x": 0.35,
+      "y": 0.82,
+      "icono": "evergreen-tree"
+     }
+    ],
+    "viajero": {
+     "icono": "butterfly"
+    },
+    "distancia": "4,000 km"
+   },
+   "apariciones": [
+    {
+     "en": "bisnietas",
+     "icono": "fluent:butterfly",
+     "x": 840,
+     "y": 1250,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "bisnietas",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 520,
+      "y": 500
+     }
+    }
+   ]
+  }
+ ]
+}

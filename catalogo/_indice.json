@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-07T18:07:46.291Z",
+  "generado": "2026-12-07T18:09:49.503Z",
   "piezas": [
     {
       "tipo": "cine",
@@ -721,6 +721,32 @@
         }
       ],
       "subtitulosY": 1500
+    },
+    {
+      "tipo": "documental",
+      "id": "MariposaHabla",
+      "estilo": "documental",
+      "descripcion": "Una mariposa monarca de caricatura (alas que aletean, cara que parpadea) que le habla al público con un globo. Fondo de bosque de oyameles, pradera o cielo; con cuantas > 1, más mariposas volando.",
+      "usarPara": "Cortar a otro plano en videos de animales: la protagonista explica, se asombra o pregunta. Alternar con Recorrido/FichaEspecie.",
+      "props": {
+        "texto": "opcional, máx 70 caracteres (globo)",
+        "expresion": "feliz|triste|asustado|sorprendido|orgulloso|dormido",
+        "fondo": "bosque|pradera|cielo",
+        "cuantas": "opcional, 1-30"
+      },
+      "ejemplo": {
+        "texto": "¡Nunca había venido aquí!",
+        "expresion": "sorprendido",
+        "fondo": "bosque",
+        "cuantas": 12
+      },
+      "sfx": [
+        {
+          "efecto": "pop",
+          "frame": 8
+        }
+      ],
+      "subtitulosY": 1560
     },
     {
       "tipo": "documental",

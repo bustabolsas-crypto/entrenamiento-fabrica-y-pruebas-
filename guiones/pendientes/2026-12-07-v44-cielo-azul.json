@@ -1,0 +1,280 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Por qué el cielo es azul?",
+ "gancho": "La luz del Sol es blanca… ¿entonces por qué el cielo es azul?",
+ "descripcionPost": "La luz del Sol trae todos los colores. El aire desvía mucho más la luz azul que la roja (unas 5 veces más): por eso vemos azul por todos lados. En el atardecer la luz cruza mucho más aire y el azul se pierde: quedan naranja y rojo. En Marte es al revés: cielo rojizo y atardeceres azules.",
+ "hashtags": [
+  "cielo",
+  "ciencia",
+  "datoscuriosos",
+  "sabiasque",
+  "atardecer"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "sofi": {
+   "piel": "clara",
+   "cabello": "coleta",
+   "colorCabello": "#6b3e1e",
+   "ropa": "#e76f51",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "La luz del Sol es *blanca*… ¿entonces por qué el cielo es azul?",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "blanca",
+     "icono": "fluent:sun",
+     "x": 780,
+     "y": 500,
+     "tamano": 200,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Esa luz blanca en realidad trae *todos* los colores.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "sun"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "colores",
+     "icono": "fluent:rainbow",
+     "x": 780,
+     "y": 550,
+     "tamano": 220,
+     "entra": "crece"
+    }
+   ]
+  },
+  {
+   "pieza": "CieloNubes",
+   "narracion": "Cuando entra al aire, los colores *rebotan* en el aire.",
+   "props": {
+    "hora": "dia",
+    "altura": "alto",
+    "nube": {
+     "cara": "feliz",
+     "y": 0.45
+    }
+   },
+   "apariciones": [
+    {
+     "en": "rebotan",
+     "icono": "fluent:blue-circle",
+     "x": 300,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    },
+    {
+     "en": "aire",
+     "icono": "fluent:red-circle",
+     "x": 780,
+     "y": 1250,
+     "tamano": 100,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Pero el azul rebota como *5 veces* más que el rojo.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#d0ebff,#e7f5ff)",
+    "items": [
+     {
+      "icono": "blue-circle",
+      "texto": "azul x5",
+      "palabra": "azul",
+      "efecto": "crece"
+     },
+     {
+      "icono": "red-circle",
+      "texto": "rojo x1"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Por eso el azul llega a tus ojos desde *todas* partes del cielo.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "ojos",
+     "icono": "fluent:eyes",
+     "x": 780,
+     "y": 600,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "cielo",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.25,
+      "x": 540,
+      "y": 600
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "¿Y en la tarde? La luz cruza ~mucho más~ aire y el azul se pierde en el camino.",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "tarde",
+     "icono": "fluent:sunset",
+     "x": 780,
+     "y": 600,
+     "tamano": 220,
+     "entra": "pop"
+    }
+   ],
+   "giro": "mucho"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Solo sobreviven el *naranja* y el rojo. ¡Por eso los atardeceres!",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "naranja",
+     "icono": "fluent:orange-circle",
+     "x": 700,
+     "y": 600,
+     "tamano": 120,
+     "entra": "pop"
+    },
+    {
+     "en": "rojo",
+     "icono": "fluent:red-circle",
+     "x": 860,
+     "y": 600,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Y en *Marte* es al revés: cielo rojizo… y atardeceres azules.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#ffd8a8,#fff4e6)",
+    "items": [
+     {
+      "icono": "red-circle",
+      "texto": "día en Marte"
+     },
+     {
+      "icono": "blue-circle",
+      "texto": "atardecer en Marte",
+      "palabra": "atardeceres"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Así que el cielo es azul porque el aire *rebota* el azul para todos lados.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "azul",
+     "icono": "fluent:blue-heart",
+     "x": 780,
+     "y": 550,
+     "tamano": 170,
+     "entra": "sube"
+    }
+   ]
+  }
+ ],
+ "lugar": "campo",
+ "protagonista": [
+  "cielo"
+ ]
+}

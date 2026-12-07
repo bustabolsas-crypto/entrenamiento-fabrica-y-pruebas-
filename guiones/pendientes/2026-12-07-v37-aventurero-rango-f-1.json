@@ -1,0 +1,400 @@
+{
+ "cuenta": "prueba_cosas_que_pasan",
+ "estilo": "cartoon",
+ "titulo": "El aventurero rango F · Parte 1",
+ "gancho": "En el reino de Valdoria, todos nacen con un rango. Kai nació rango F.",
+ "descripcionPost": "Parte 1 de \"El aventurero rango F\". Historia original. Sigue para la siguiente parte.",
+ "hashtags": [
+  "historia",
+  "fantasia",
+  "anime",
+  "aventura",
+  "magia"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "kai": {
+   "piel": "media",
+   "cabello": "picos",
+   "colorCabello": "#1b1b1b",
+   "ropa": "#7048e8",
+   "pantalon": "#343a40",
+   "nombre": "Kai"
+  },
+  "mira": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#e8590c",
+   "ropa": "#2f9e44",
+   "pantalon": "#343a40",
+   "nombre": "Mira"
+  },
+  "bruno": {
+   "piel": "oscura",
+   "cabello": "calvo",
+   "ropa": "#c92a2a",
+   "pantalon": "#495057",
+   "bigote": true,
+   "nombre": "Bruno"
+  },
+  "lia": {
+   "piel": "clara",
+   "cabello": "coleta",
+   "colorCabello": "#ffd43b",
+   "ropa": "#1971c2",
+   "pantalon": "#1971c2",
+   "nombre": "Lía"
+  },
+  "darek": {
+   "piel": "clara",
+   "cabello": "corto",
+   "colorCabello": "#f8f9fa",
+   "ropa": "#212529",
+   "pantalon": "#212529",
+   "nombre": "Darek"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "En el reino de Valdoria, todos nacen con un *rango*. Kai nació rango ~F~.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "normal",
+      "expresion": "triste",
+      "x": 0.35,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "rango",
+     "icono": "fluent:scroll",
+     "x": 780,
+     "y": 550,
+     "tamano": 160,
+     "entra": "pop",
+     "texto": "Rango F"
+    }
+   ],
+   "giro": "F"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "El más bajo de todos. Ni los *slimes* le tenían miedo.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "slimes",
+     "icono": "fluent:green-circle",
+     "x": 780,
+     "y": 1050,
+     "tamano": 160,
+     "entra": "salta"
+    },
+    {
+     "en": "miedo",
+     "icono": "fluent:face-with-tears-of-joy",
+     "x": 780,
+     "y": 650,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Cada mañana iba al *gremio* de aventureros por una misión.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "normal",
+      "expresion": "neutral",
+      "x": 0.3,
+      "camina": "der",
+      "escala": 1.1
+     },
+     {
+      "elenco": "lia",
+      "pose": "saludar",
+      "expresion": "feliz",
+      "x": 0.75,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "gremio",
+     "icono": "fluent:classical-building",
+     "x": 540,
+     "y": 450,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "—Para rango F solo hay una: *recoger hierbas*.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "cruzados",
+      "expresion": "enojado",
+      "x": 0.3,
+      "escala": 1.1
+     },
+     {
+      "elenco": "lia",
+      "pose": "senalar",
+      "expresion": "riendo",
+      "x": 0.75,
+      "escala": 1.1
+     }
+    ],
+    "globo": {
+     "de": 1,
+     "texto": "¿Hierbas otra vez?"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "hierbas",
+     "icono": "fluent:herb",
+     "x": 540,
+     "y": 500,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Los demás se *burlaban*: Darek, el rango A, el que más.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "normal",
+      "expresion": "triste",
+      "x": 0.3,
+      "escala": 1.1
+     },
+     {
+      "elenco": "darek",
+      "pose": "senalar",
+      "expresion": "riendo",
+      "x": 0.75,
+      "escala": 1.1
+     }
+    ],
+    "globo": {
+     "de": 1,
+     "texto": "¡Ve por tus hierbitas, F!"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "rango A",
+     "icono": "fluent:crown",
+     "x": 780,
+     "y": 450,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Kai se fue solo al bosque… y ahí, entre las raíces, vio una ~luz~.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "luz",
+     "icono": "fluent:crystal-ball",
+     "x": 780,
+     "y": 1000,
+     "tamano": 190,
+     "entra": "crece"
+    }
+   ],
+   "giro": "luz"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Era una piedra que *brillaba* como una estrella.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "gem-stone"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "brillaba",
+     "icono": "fluent:gem-stone",
+     "x": 780,
+     "y": 600,
+     "tamano": 180,
+     "entra": "pop"
+    },
+    {
+     "en": "estrella",
+     "icono": "fluent:sparkles",
+     "x": 780,
+     "y": 400,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "brillaba",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 500,
+      "y": 800
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Al tocarla, apareció un mensaje frente a sus ojos:",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "gem-stone"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "mensaje",
+     "icono": "fluent:scroll",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "«*Habilidad desbloqueada*: Aprendiz Infinito. Todo lo que hagas te dará el doble de experiencia».",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Habilidad",
+     "icono": "fluent:glowing-star",
+     "x": 780,
+     "y": 500,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "doble",
+     "icono": "fluent:chart-increasing",
+     "x": 780,
+     "y": 800,
+     "tamano": 160,
+     "entra": "pop",
+     "texto": "EXP x2"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Kai no sabía qué significaba… pero esa noche, por primera vez, *sonrió*. Continuará…",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "saludar",
+      "expresion": "feliz",
+      "x": 0.35,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Continuará",
+     "icono": "fluent:sparkles",
+     "x": 780,
+     "y": 600,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "noche",
+ "protagonista": [
+  "Kai"
+ ],
+ "serie": "El aventurero rango F",
+ "parte": 1
+}

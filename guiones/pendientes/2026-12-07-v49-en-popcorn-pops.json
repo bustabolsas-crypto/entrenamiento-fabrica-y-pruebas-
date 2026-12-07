@@ -1,0 +1,321 @@
+{
+ "cuenta": "prueba_facts_you_didnt_know",
+ "estilo": "cartoon",
+ "titulo": "Why does popcorn pop?",
+ "gancho": "A tiny corn kernel explodes and grows 40 times bigger… how?",
+ "descripcionPost": "Each kernel holds about 14% water. Heated to around 180 °C, that water turns to steam, pressure builds to about 9 atmospheres and the hull bursts: the starch puffs up to 40 times its size. Kernels that do not pop usually have a cracked hull or too little water.",
+ "hashtags": [
+  "popcorn",
+  "movies",
+  "science",
+  "funfacts",
+  "kitchen"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "sofi": {
+   "piel": "clara",
+   "cabello": "coleta",
+   "colorCabello": "#6b3e1e",
+   "ropa": "#e76f51",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "A tiny corn kernel *explodes* and grows 40 times bigger… how?",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "explodes",
+     "icono": "fluent:popcorn",
+     "x": 780,
+     "y": 600,
+     "tamano": 220,
+     "entra": "crece"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "The secret is ~inside~: every kernel carries a drop of *water*.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "pensando",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "magnifying-glass-tilted-left"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "water",
+     "icono": "fluent:droplet",
+     "x": 780,
+     "y": 600,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "inside",
+   "tomas": [
+    {
+     "en": "water",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 600,
+      "y": 800
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "About *14%* of the kernel is water.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "popcorn",
+      "texto": "kernel"
+     },
+     {
+      "icono": "droplet",
+      "texto": "14% water",
+      "palabra": "water"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Heat it to around *180 degrees* and that water turns into steam.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "degrees",
+     "icono": "fluent:fire",
+     "x": 780,
+     "y": 850,
+     "tamano": 180,
+     "entra": "sube",
+     "texto": "180 °C"
+    },
+    {
+     "en": "steam",
+     "icono": "fluent:cloud",
+     "x": 780,
+     "y": 550,
+     "tamano": 160,
+     "entra": "sube"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "The steam is trapped and pushes with *9 times* normal air pressure.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#fff3bf,#fff9db)",
+    "items": [
+     {
+      "icono": "cloud",
+      "texto": "steam"
+     },
+     {
+      "icono": "high-voltage",
+      "texto": "9 atmospheres",
+      "palabra": "pressure",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Until the shell can not take it anymore… and it ~bursts~.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "bursts",
+     "icono": "fluent:popcorn",
+     "x": 780,
+     "y": 600,
+     "tamano": 280,
+     "entra": "crece"
+    },
+    {
+     "en": "bursts",
+     "icono": "fluent:collision",
+     "x": 780,
+     "y": 450,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "giro": "bursts"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "The starch inside puffs up like foam, up to *40 times* bigger.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "foam",
+     "icono": "fluent:popcorn",
+     "x": 700,
+     "y": 700,
+     "tamano": 150,
+     "entra": "cae"
+    },
+    {
+     "en": "times",
+     "icono": "fluent:popcorn",
+     "x": 860,
+     "y": 520,
+     "tamano": 190,
+     "entra": "cae",
+     "cifra": {
+      "a": 40,
+      "unidad": "x"
+     }
+    }
+   ],
+   "tomas": [
+    {
+     "en": "times",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 750
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "And the ones that never pop? Their shell is *cracked*, so the steam leaks out.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "confundido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "cracked",
+     "icono": "fluent:popcorn",
+     "x": 780,
+     "y": 650,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "leaks",
+     "icono": "fluent:dashing-away",
+     "x": 780,
+     "y": 450,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "So every piece of popcorn is a tiny *pressure cooker*. Hungry yet?",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "popcorn"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "cooker",
+     "icono": "fluent:popcorn",
+     "x": 780,
+     "y": 600,
+     "tamano": 200,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "cocina",
+ "protagonista": [
+  "popcorn"
+ ],
+ "idioma": "en"
+}

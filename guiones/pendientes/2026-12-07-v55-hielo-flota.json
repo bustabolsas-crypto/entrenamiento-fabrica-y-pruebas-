@@ -1,0 +1,283 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Por qué el hielo flota?",
+ "gancho": "Casi todo se hunde cuando se congela… menos el agua.",
+ "descripcionPost": "Al congelarse, el agua crece cerca de 9% y queda más ligera (0.92 kg por litro). Por eso flota y por eso del iceberg solo vemos cerca del 10%. El agua a 4 °C es la más pesada y se va al fondo: así los peces sobreviven bajo un lago congelado.",
+ "hashtags": [
+  "hielo",
+  "agua",
+  "ciencia",
+  "datoscuriosos",
+  "sabiasque"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Casi todo se *hunde* cuando se congela… ~menos~ el agua.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "cup-with-straw"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "agua",
+     "icono": "fluent:ice",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ],
+   "giro": "menos"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Mira tu vaso: el *hielo* se queda arriba.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "hielo",
+     "icono": "fluent:cup-with-straw",
+     "x": 780,
+     "y": 650,
+     "tamano": 220,
+     "entra": "pop"
+    },
+    {
+     "en": "arriba",
+     "icono": "fluent:ice",
+     "x": 780,
+     "y": 400,
+     "tamano": 120,
+     "entra": "cae"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "hielo",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 650,
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Al congelarse, el agua *crece*: ocupa como un 9% más.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "droplet",
+      "texto": "1 litro"
+     },
+     {
+      "icono": "ice",
+      "texto": "1.09 litros",
+      "palabra": "crece",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Pesa lo mismo, pero en más espacio: queda más *ligera*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#d0ebff,#e7f5ff)",
+    "items": [
+     {
+      "icono": "ice",
+      "texto": "0.92 kg/L",
+      "palabra": "ligera"
+     },
+     {
+      "icono": "droplet",
+      "texto": "1 kg/L"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Por eso de un *iceberg* solo vemos como el 10%. ¡El resto está escondido!",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "iceberg",
+     "icono": "fluent:snow-capped-mountain",
+     "x": 780,
+     "y": 750,
+     "tamano": 260,
+     "entra": "pop"
+    },
+    {
+     "en": "10%",
+     "icono": "fluent:eyes",
+     "x": 780,
+     "y": 450,
+     "tamano": 130,
+     "entra": "pop",
+     "texto": "solo 10%"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y eso salva a los ~peces~: el agua a 4 grados es la más pesada y se va al fondo.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "peces",
+     "icono": "fluent:fish",
+     "x": 760,
+     "y": 1150,
+     "tamano": 170,
+     "entra": "desliza-izq"
+    },
+    {
+     "en": "grados",
+     "icono": "fluent:thermometer",
+     "x": 760,
+     "y": 700,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "4 °C"
+    }
+   ],
+   "giro": "peces"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Arriba se congela, pero abajo los peces siguen *nadando*.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "congela",
+     "icono": "fluent:ice",
+     "x": 760,
+     "y": 650,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "nadando",
+     "icono": "fluent:tropical-fish",
+     "x": 760,
+     "y": 1150,
+     "tamano": 170,
+     "entra": "desliza-der"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Así que tu hielo flota porque el agua es *rara*… y gracias a eso hay vida en los lagos.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "cup-with-straw"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "lagos",
+     "icono": "fluent:fish",
+     "x": 780,
+     "y": 650,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "cocina",
+ "protagonista": [
+  "hielo"
+ ]
+}

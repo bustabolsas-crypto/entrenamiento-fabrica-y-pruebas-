@@ -1,0 +1,308 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Por qué nos da hipo?",
+ "gancho": "Un señor tuvo hipo durante 68 años… ¿qué es el hipo?",
+ "descripcionPost": "El hipo es un espasmo del diafragma: jala aire de golpe y la glotis se cierra enseguida, y eso hace el \"hic\". Charles Osborne tuvo hipo de 1922 a 1990, unos 68 años (récord Guinness). Los bebés ya tienen hipo dentro de la panza.",
+ "hashtags": [
+  "hipo",
+  "cuerpohumano",
+  "datoscuriosos",
+  "sabiasque",
+  "curiosidades"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "sofi": {
+   "piel": "clara",
+   "cabello": "coleta",
+   "colorCabello": "#6b3e1e",
+   "ropa": "#e76f51",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Un señor tuvo *hipo* durante 68 años… ¿qué es el hipo?",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "hipo",
+     "icono": "fluent:face-with-open-mouth",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "años",
+     "icono": "fluent:hourglass-done",
+     "x": 780,
+     "y": 850,
+     "tamano": 140,
+     "entra": "pop",
+     "cifra": {
+      "a": 68,
+      "unidad": " años"
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Abajo de tus pulmones hay un músculo: el *diafragma*.",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "pulmones",
+     "icono": "fluent:lungs",
+     "x": 780,
+     "y": 550,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "diafragma",
+     "icono": "fluent:down-arrow",
+     "x": 780,
+     "y": 800,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "diafragma",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Cuando respiras, baja *suavecito*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "lungs",
+      "texto": "inhalas"
+     },
+     {
+      "icono": "down-arrow",
+      "texto": "baja suave",
+      "palabra": "suavecito"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Pero a veces se ~brinca~ de golpe y jala aire sin avisar.",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "golpe",
+     "icono": "fluent:high-voltage",
+     "x": 780,
+     "y": 650,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "giro": "brinca"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Y enseguida se cierra la *garganta*… ¡hic!",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#fff3bf,#fff9db)",
+    "items": [
+     {
+      "icono": "high-voltage",
+      "texto": "aire de golpe"
+     },
+     {
+      "icono": "speech-balloon",
+      "texto": "¡hic!",
+      "palabra": "garganta",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Pasa cuando comes rápido, tomas refresco o te ríes *mucho*.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "riendo",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "refresco",
+     "icono": "fluent:cup-with-straw",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "rápido",
+     "icono": "fluent:hamburger",
+     "x": 780,
+     "y": 850,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Charles Osborne tuvo hipo de *1922 a 1990*: ¡unos 68 años!",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "1990",
+     "icono": "fluent:trophy",
+     "x": 780,
+     "y": 650,
+     "tamano": 170,
+     "entra": "pop",
+     "texto": "récord Guinness"
+    },
+    {
+     "en": "Osborne",
+     "icono": "fluent:calendar",
+     "x": 780,
+     "y": 900,
+     "tamano": 140,
+     "entra": "pop",
+     "texto": "1922 → 1990 · 68 años"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y los bebés ya tienen hipo ~antes~ de nacer.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "baby"
+      },
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "bebés",
+     "icono": "fluent:baby",
+     "x": 780,
+     "y": 650,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ],
+   "giro": "antes"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Así que el hipo es tu diafragma *brincando*… y casi siempre se quita solo.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "solo",
+     "icono": "fluent:check-mark-button",
+     "x": 780,
+     "y": 600,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "pueblo",
+ "protagonista": [
+  "hipo"
+ ]
+}

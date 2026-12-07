@@ -1,0 +1,284 @@
+{
+ "cuenta": "prueba_facts_you_didnt_know",
+ "estilo": "cartoon",
+ "titulo": "Why does ice float?",
+ "gancho": "Almost everything sinks when it freezes… except water.",
+ "descripcionPost": "When water freezes it expands about 9% and becomes lighter (0.92 kg per liter). That is why it floats, and why we only see about 10% of an iceberg. Water at 4 °C is the heaviest and sinks, so fish survive under frozen lakes.",
+ "hashtags": [
+  "ice",
+  "water",
+  "science",
+  "funfacts",
+  "didyouknow"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Almost everything *sinks* when it freezes… ~except~ water.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "cup-with-straw"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "water",
+     "icono": "fluent:ice",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ],
+   "giro": "except"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Look at your glass: the *ice* stays on top.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "ice",
+     "icono": "fluent:cup-with-straw",
+     "x": 780,
+     "y": 650,
+     "tamano": 220,
+     "entra": "pop"
+    },
+    {
+     "en": "top",
+     "icono": "fluent:ice",
+     "x": 780,
+     "y": 400,
+     "tamano": 120,
+     "entra": "cae"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "ice",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 650,
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "When water freezes, it *grows*: about 9% bigger.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "droplet",
+      "texto": "1 liter"
+     },
+     {
+      "icono": "ice",
+      "texto": "1.09 liters",
+      "palabra": "grows",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Same weight, more space: so it gets *lighter*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#d0ebff,#e7f5ff)",
+    "items": [
+     {
+      "icono": "ice",
+      "texto": "0.92 kg/L",
+      "palabra": "lighter"
+     },
+     {
+      "icono": "droplet",
+      "texto": "1 kg/L"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "That is why we only see about 10% of an *iceberg*. The rest is hiding!",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "iceberg",
+     "icono": "fluent:snow-capped-mountain",
+     "x": 780,
+     "y": 750,
+     "tamano": 260,
+     "entra": "pop"
+    },
+    {
+     "en": "see",
+     "icono": "fluent:eyes",
+     "x": 780,
+     "y": 450,
+     "tamano": 130,
+     "entra": "pop",
+     "texto": "only 10%"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "And it saves the ~fish~: water at 4 degrees is the heaviest, so it sinks to the bottom.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "fish",
+     "icono": "fluent:fish",
+     "x": 760,
+     "y": 1150,
+     "tamano": 170,
+     "entra": "desliza-izq"
+    },
+    {
+     "en": "degrees",
+     "icono": "fluent:thermometer",
+     "x": 760,
+     "y": 700,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "4 °C"
+    }
+   ],
+   "giro": "fish"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "The top freezes, but down below the fish keep *swimming*.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "freezes",
+     "icono": "fluent:ice",
+     "x": 760,
+     "y": 650,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "swimming",
+     "icono": "fluent:tropical-fish",
+     "x": 760,
+     "y": 1150,
+     "tamano": 170,
+     "entra": "desliza-der"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "So your ice floats because water is *weird*… and that weirdness keeps lakes alive.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "cup-with-straw"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "lakes",
+     "icono": "fluent:fish",
+     "x": 780,
+     "y": 650,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "cocina",
+ "protagonista": [
+  "ice"
+ ],
+ "idioma": "en"
+}

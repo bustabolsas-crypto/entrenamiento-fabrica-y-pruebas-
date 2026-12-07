@@ -1,0 +1,397 @@
+{
+ "cuenta": "prueba_cosas_que_pasan",
+ "estilo": "cartoon",
+ "titulo": "El aventurero rango F · Parte 2",
+ "gancho": "Al día siguiente, Kai fue por sus hierbas como siempre… pero algo era distinto.",
+ "descripcionPost": "Parte 2 de \"El aventurero rango F\". Historia original. Sigue para la siguiente parte.",
+ "hashtags": [
+  "historia",
+  "fantasia",
+  "anime",
+  "aventura",
+  "magia"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "kai": {
+   "piel": "media",
+   "cabello": "picos",
+   "colorCabello": "#1b1b1b",
+   "ropa": "#7048e8",
+   "pantalon": "#343a40",
+   "nombre": "Kai"
+  },
+  "mira": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#e8590c",
+   "ropa": "#2f9e44",
+   "pantalon": "#343a40",
+   "nombre": "Mira"
+  },
+  "bruno": {
+   "piel": "oscura",
+   "cabello": "calvo",
+   "ropa": "#c92a2a",
+   "pantalon": "#495057",
+   "bigote": true,
+   "nombre": "Bruno"
+  },
+  "lia": {
+   "piel": "clara",
+   "cabello": "coleta",
+   "colorCabello": "#ffd43b",
+   "ropa": "#1971c2",
+   "pantalon": "#1971c2",
+   "nombre": "Lía"
+  },
+  "darek": {
+   "piel": "clara",
+   "cabello": "corto",
+   "colorCabello": "#f8f9fa",
+   "ropa": "#212529",
+   "pantalon": "#212529",
+   "nombre": "Darek"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Al día siguiente, Kai fue por sus hierbas como siempre… pero algo era *distinto*.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "normal",
+      "expresion": "pensando",
+      "x": 0.3,
+      "camina": "der",
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "hierbas",
+     "icono": "fluent:herb",
+     "x": 780,
+     "y": 1050,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Cada hierba que cortaba le daba *experiencia*.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "hoja"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "experiencia",
+     "icono": "fluent:chart-increasing",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop",
+     "texto": "+10 EXP"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y de pronto: ¡*nivel 2*!",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "nivel",
+     "icono": "fluent:glowing-star",
+     "x": 780,
+     "y": 550,
+     "tamano": 190,
+     "entra": "pop",
+     "cifra": {
+      "a": 2,
+      "de": 1,
+      "unidad": ""
+     },
+     "texto": "Nivel"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Nivel 3, nivel 4… al atardecer ya iba en el ~nivel 9~.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "celebrar",
+      "expresion": "riendo",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "nivel",
+     "icono": "fluent:chart-increasing",
+     "x": 780,
+     "y": 600,
+     "tamano": 180,
+     "entra": "pop",
+     "cifra": {
+      "a": 9,
+      "de": 3,
+      "unidad": ""
+     }
+    },
+    {
+     "en": "3",
+     "icono": "fluent:glowing-star",
+     "x": 780,
+     "y": 900,
+     "tamano": 130,
+     "entra": "pop",
+     "texto": "Nivel 3 · 4 · 9"
+    }
+   ],
+   "giro": "nivel"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Entonces salió un *lobo gris* de entre los árboles.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "lobo",
+     "icono": "fluent:wolf",
+     "x": 780,
+     "y": 1000,
+     "tamano": 280,
+     "entra": "desliza-izq"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Antes, Kai habría corrido. Pero ahora sus pies eran ~rápidos~.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "normal",
+      "expresion": "enojado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "rápidos",
+     "icono": "fluent:dashing-away",
+     "x": 780,
+     "y": 650,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "giro": "rápidos"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Esquivó la mordida… y con su espada de madera, ¡*zas*!",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "levantar",
+      "expresion": "enojado",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "espada"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "zas",
+     "icono": "fluent:crossed-swords",
+     "x": 780,
+     "y": 600,
+     "tamano": 190,
+     "entra": "pop"
+    },
+    {
+     "en": "mordida",
+     "icono": "fluent:wolf",
+     "x": 860,
+     "y": 1050,
+     "tamano": 220,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "zas",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 500,
+      "y": 800
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "El lobo huyó. Y Kai subió al *nivel 12*.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "nivel",
+     "icono": "fluent:glowing-star",
+     "x": 780,
+     "y": 600,
+     "tamano": 180,
+     "entra": "pop",
+     "cifra": {
+      "a": 12,
+      "de": 9,
+      "unidad": ""
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "En el gremio, Lía no lo podía creer: —¿Un rango F venció a un lobo *solo*?",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     },
+     {
+      "elenco": "lia",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.75,
+      "escala": 1.1
+     }
+    ],
+    "globo": {
+     "de": 1,
+     "texto": "¡¿Tú solo?!"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "lobo",
+     "icono": "fluent:wolf",
+     "x": 540,
+     "y": 500,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Al fondo, Darek dejó de reírse. *Continuará*…",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "normal",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     },
+     {
+      "elenco": "darek",
+      "pose": "cruzados",
+      "expresion": "enojado",
+      "x": 0.75,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Continuará",
+     "icono": "fluent:sparkles",
+     "x": 540,
+     "y": 500,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "campo",
+ "protagonista": [
+  "Kai"
+ ],
+ "serie": "El aventurero rango F",
+ "parte": 2
+}

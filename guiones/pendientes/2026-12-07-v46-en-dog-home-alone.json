@@ -1,0 +1,324 @@
+{
+ "cuenta": "prueba_facts_you_didnt_know",
+ "estilo": "cartoon",
+ "titulo": "What does your dog do when you leave?",
+ "gancho": "You close the door… so what does your dog actually do?",
+ "descripcionPost": "Dogs sleep 12 to 14 hours a day. A 2011 study (Rehn & Keeling) found dogs greet you more intensely after 2 hours than after 30 minutes. They learn the sound of your car, and their nose is thousands of times better than ours.",
+ "hashtags": [
+  "dogs",
+  "pets",
+  "funfacts",
+  "didyouknow",
+  "doglover"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "sofi": {
+   "piel": "clara",
+   "cabello": "coleta",
+   "colorCabello": "#6b3e1e",
+   "ropa": "#e76f51",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "You close the door… so what does your *dog* actually do?",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "saludar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "globo": {
+     "de": 0,
+     "texto": "Be right back!"
+    },
+    "puerta": {
+     "lado": "izq"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "dog",
+     "icono": "fluent:dog",
+     "x": 780,
+     "y": 1000,
+     "tamano": 320,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "First, it stares at the *door* for a while.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "normal",
+      "expresion": "neutral",
+      "x": 0.2,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia",
+    "puerta": {
+     "lado": "izq"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "door",
+     "icono": "fluent:dog",
+     "x": 700,
+     "y": 1050,
+     "tamano": 340,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Then it does its favorite thing in the world: ~sleep~.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "sleep",
+     "icono": "fluent:dog",
+     "x": 640,
+     "y": 1100,
+     "tamano": 360,
+     "entra": "pop"
+    },
+    {
+     "en": "sleep",
+     "icono": "fluent:zzz",
+     "x": 820,
+     "y": 820,
+     "tamano": 160,
+     "entra": "sube"
+    }
+   ],
+   "giro": "sleep"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Dogs sleep *12 to 14 hours* a day. Almost double what you get!",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "dog",
+      "texto": "12-14 h"
+     },
+     {
+      "icono": "person",
+      "texto": "7-9 h"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "hours",
+     "icono": "fluent:sleeping-face",
+     "x": 540,
+     "y": 330,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "But its *nose* never rests: it smells everything happening outside.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": []
+   },
+   "apariciones": [
+    {
+     "en": "nose",
+     "icono": "fluent:dog",
+     "x": 400,
+     "y": 1100,
+     "tamano": 340,
+     "entra": "pop"
+    },
+    {
+     "en": "nose",
+     "icono": "fluent:nose",
+     "x": 760,
+     "y": 700,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "outside",
+     "icono": "fluent:cat",
+     "x": 860,
+     "y": 1000,
+     "tamano": 150,
+     "entra": "desliza-izq"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "nose",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 450,
+      "y": 900
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Its sense of smell is *thousands of times* better than yours.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#ffe8cc,#fff4e6)",
+    "items": [
+     {
+      "icono": "dog-face",
+      "texto": "300M sensors",
+      "palabra": "smell"
+     },
+     {
+      "icono": "nose",
+      "texto": "6M"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "It even learns the *sound* of your car. It knows it is you before it sees you.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": []
+   },
+   "apariciones": [
+    {
+     "en": "sound",
+     "icono": "fluent:dog",
+     "x": 360,
+     "y": 1100,
+     "tamano": 320,
+     "entra": "pop"
+    },
+    {
+     "en": "car",
+     "icono": "fluent:automobile",
+     "x": 820,
+     "y": 1150,
+     "tamano": 220,
+     "entra": "desliza-izq"
+    },
+    {
+     "en": "sound",
+     "icono": "fluent:ear",
+     "x": 760,
+     "y": 700,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "One study found something ~wild~: after *2 hours* away, your dog greets you way more than after 30 minutes.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "greets",
+     "icono": "fluent:dog",
+     "x": 760,
+     "y": 1050,
+     "tamano": 330,
+     "entra": "pop"
+    },
+    {
+     "en": "hours",
+     "icono": "fluent:hourglass-done",
+     "x": 820,
+     "y": 600,
+     "tamano": 140,
+     "entra": "pop",
+     "texto": "2 h"
+    }
+   ],
+   "giro": "wild"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "So when you walk in and it jumps all over you… it is *not* overreacting. It waited for you.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "bone"
+      },
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "overreacting",
+     "icono": "fluent:dog",
+     "x": 760,
+     "y": 1050,
+     "tamano": 340,
+     "entra": "pop"
+    },
+    {
+     "en": "waited",
+     "icono": "fluent:red-heart",
+     "x": 760,
+     "y": 650,
+     "tamano": 160,
+     "entra": "sube"
+    }
+   ]
+  }
+ ],
+ "lugar": "recamara",
+ "protagonista": [
+  "dog"
+ ],
+ "idioma": "en"
+}

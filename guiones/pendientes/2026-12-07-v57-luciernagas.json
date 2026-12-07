@@ -1,0 +1,295 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Cómo brillan las luciérnagas?",
+ "gancho": "Hay insectos que encienden su propia luz… sin quemarse.",
+ "descripcionPost": "Las luciérnagas hacen luz con una reacción química (luciferina + luciferasa + oxígeno) que casi no produce calor: es \"luz fría\". Un foco viejo convertía solo cerca del 10% de su energía en luz. Cada especie tiene su propio patrón de destellos para encontrar pareja, y algunas hembras imitan el patrón de otra especie para comérselos.",
+ "hashtags": [
+  "luciernagas",
+  "insectos",
+  "naturaleza",
+  "datoscuriosos",
+  "sabiasque"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Hay insectos que encienden su ~propia luz~… sin quemarse.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "luz",
+     "icono": "fluent:sparkles",
+     "x": 760,
+     "y": 600,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "insectos",
+     "icono": "fluent:bug",
+     "x": 860,
+     "y": 800,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ],
+   "giro": "propia"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Son las *luciérnagas*, y su luz sale de la colita.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "sparkles"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "luciérnagas",
+     "icono": "fluent:sparkles",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "luciérnagas",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 650,
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Mezclan dos sustancias con el *oxígeno* del aire.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#212a4a,#3b4a7a)",
+    "items": [
+     {
+      "icono": "test-tube",
+      "texto": "luciferina + luciferasa"
+     },
+     {
+      "icono": "wind-face",
+      "texto": "oxígeno",
+      "palabra": "oxígeno"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Y casi toda la energía se vuelve *luz*, sin calor.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#212a4a,#3b4a7a)",
+    "items": [
+     {
+      "icono": "light-bulb",
+      "texto": "foco viejo: 10% luz"
+     },
+     {
+      "icono": "sparkles",
+      "texto": "luciérnaga: luz fría",
+      "palabra": "luz",
+      "efecto": "brilla"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "¿Y para qué brillan? Para *ligar*: cada especie tiene su propio código de destellos.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "celebrar",
+      "expresion": "riendo",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "ligar",
+     "icono": "fluent:red-heart",
+     "x": 760,
+     "y": 550,
+     "tamano": 150,
+     "entra": "sube"
+    },
+    {
+     "en": "destellos",
+     "icono": "fluent:sparkles",
+     "x": 860,
+     "y": 800,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Como mensajes en morse: *largo*, corto, pausa…",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "largo",
+     "icono": "fluent:sparkles",
+     "x": 700,
+     "y": 600,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "corto",
+     "icono": "fluent:sparkles",
+     "x": 860,
+     "y": 650,
+     "tamano": 90,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "~Pero~ hay hembras tramposas que copian el código de otra especie…",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "tramposas",
+     "icono": "fluent:sparkles",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "giro": "Pero"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "…y cuando el macho llega, ¡se lo *comen*!",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "comen",
+     "icono": "fluent:face-with-open-mouth",
+     "x": 780,
+     "y": 600,
+     "tamano": 180,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Así que esa lucecita en el campo puede ser una carta de amor… o una *trampa*.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "trampa",
+     "icono": "fluent:sparkles",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "noche",
+ "protagonista": [
+  "luciérnaga",
+  "luciérnagas"
+ ]
+}

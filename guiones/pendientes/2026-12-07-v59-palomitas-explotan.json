@@ -1,0 +1,320 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Por qué explotan las palomitas?",
+ "gancho": "Un granito de maíz explota y crece 40 veces… ¿cómo?",
+ "descripcionPost": "Cada grano trae cerca de 14% de agua. Al calentarse a unos 180 °C el agua se vuelve vapor, la presión llega a unas 9 atmósferas y la cáscara revienta: el almidón se infla hasta 40 veces. Los granos sin reventar casi siempre tienen la cáscara rota o muy poca agua.",
+ "hashtags": [
+  "palomitas",
+  "cine",
+  "ciencia",
+  "datoscuriosos",
+  "cocina"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "sofi": {
+   "piel": "clara",
+   "cabello": "coleta",
+   "colorCabello": "#6b3e1e",
+   "ropa": "#e76f51",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Un granito de maíz *explota* y crece 40 veces… ¿cómo?",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "explota",
+     "icono": "fluent:popcorn",
+     "x": 780,
+     "y": 600,
+     "tamano": 220,
+     "entra": "crece"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "El secreto está ~adentro~: cada grano trae una gotita de *agua*.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "pensando",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "lupa"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "agua",
+     "icono": "fluent:droplet",
+     "x": 780,
+     "y": 600,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "adentro",
+   "tomas": [
+    {
+     "en": "agua",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 600,
+      "y": 800
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Como un *14%* del grano es agua.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "popcorn",
+      "texto": "grano"
+     },
+     {
+      "icono": "droplet",
+      "texto": "14% agua",
+      "palabra": "agua"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Al calentarlo a unos *180 grados*, esa agua se vuelve vapor.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "grados",
+     "icono": "fluent:fire",
+     "x": 780,
+     "y": 850,
+     "tamano": 180,
+     "entra": "sube",
+     "texto": "180 °C"
+    },
+    {
+     "en": "vapor",
+     "icono": "fluent:cloud",
+     "x": 780,
+     "y": 550,
+     "tamano": 160,
+     "entra": "sube"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "El vapor no puede salir y empuja con *9 veces* la presión del aire.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#fff3bf,#fff9db)",
+    "items": [
+     {
+      "icono": "cloud",
+      "texto": "vapor"
+     },
+     {
+      "icono": "high-voltage",
+      "texto": "9 atmósferas",
+      "palabra": "presión",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Hasta que la cáscara no aguanta… y ~revienta~.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "revienta",
+     "icono": "fluent:popcorn",
+     "x": 780,
+     "y": 600,
+     "tamano": 280,
+     "entra": "crece"
+    },
+    {
+     "en": "revienta",
+     "icono": "fluent:collision",
+     "x": 780,
+     "y": 450,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "giro": "revienta"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "El almidón de adentro se infla como espuma y crece hasta *40 veces*.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "infla",
+     "icono": "fluent:popcorn",
+     "x": 700,
+     "y": 700,
+     "tamano": 150,
+     "entra": "cae"
+    },
+    {
+     "en": "veces",
+     "icono": "fluent:popcorn",
+     "x": 860,
+     "y": 520,
+     "tamano": 190,
+     "entra": "cae",
+     "cifra": {
+      "a": 40,
+      "unidad": "x"
+     }
+    }
+   ],
+   "tomas": [
+    {
+     "en": "veces",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 750
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "¿Y los que no revientan? Tienen la cáscara *rota*: el vapor se escapa.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "confundido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "rota",
+     "icono": "fluent:popcorn",
+     "x": 780,
+     "y": 650,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "escapa",
+     "icono": "fluent:dashing-away",
+     "x": 780,
+     "y": 450,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Así que cada palomita es una mini *olla de presión*. ¿Ya tienes hambre?",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "palomitas"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "presión",
+     "icono": "fluent:popcorn",
+     "x": 780,
+     "y": 600,
+     "tamano": 200,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "cocina",
+ "protagonista": [
+  "palomitas"
+ ]
+}

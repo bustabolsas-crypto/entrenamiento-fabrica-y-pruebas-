@@ -1,0 +1,286 @@
+{
+ "cuenta": "prueba_facts_you_didnt_know",
+ "estilo": "cartoon",
+ "titulo": "What is brain freeze?",
+ "gancho": "Eat ice cream too fast and your head explodes. Why?",
+ "descripcionPost": "Brain freeze happens when something very cold touches the roof of your mouth. Blood vessels there tighten and then quickly widen, and a nearby nerve reads it as pain in your forehead. It usually lasts 10 to 30 seconds. Pressing your tongue on the roof of your mouth warms it up faster.",
+ "hashtags": [
+  "brainfreeze",
+  "icecream",
+  "science",
+  "funfacts",
+  "didyouknow"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "sofi": {
+   "piel": "clara",
+   "cabello": "coleta",
+   "colorCabello": "#6b3e1e",
+   "ropa": "#e76f51",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Eat ice cream too fast and… ~ouch~! Why does your head hurt?",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "ice-cream"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "cream",
+     "icono": "fluent:ice-cream",
+     "x": 780,
+     "y": 600,
+     "tamano": 190,
+     "entra": "pop"
+    },
+    {
+     "en": "ouch",
+     "icono": "fluent:collision",
+     "x": 780,
+     "y": 400,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "ouch"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "It is called *brain freeze*, but your brain is not freezing.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "confundido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "freeze",
+     "icono": "fluent:brain",
+     "x": 780,
+     "y": 600,
+     "tamano": 180,
+     "entra": "pop"
+    },
+    {
+     "en": "freezing",
+     "icono": "fluent:snowflake",
+     "x": 780,
+     "y": 850,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "It starts on the *roof* of your mouth.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "ice-cream",
+      "texto": "very cold"
+     },
+     {
+      "icono": "face-with-open-mouth",
+      "texto": "palate",
+      "palabra": "roof"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "The cold makes the blood vessels there *shrink*… then quickly open up.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#e7f5ff,#d0ebff)",
+    "items": [
+     {
+      "icono": "red-heart",
+      "texto": "shrink"
+     },
+     {
+      "icono": "red-heart",
+      "texto": "open up",
+      "palabra": "open",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [],
+   "encuadre": {
+    "tipo": "medio",
+    "x": 0.5,
+    "y": 0.45
+   }
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "A nerve nearby gets ~confused~ and sends the pain to your *forehead*.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "nerve",
+     "icono": "fluent:high-voltage",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "forehead",
+     "icono": "fluent:face-with-head-bandage",
+     "x": 780,
+     "y": 850,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "giro": "confused",
+   "tomas": [
+    {
+     "en": "forehead",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 450,
+      "y": 750
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "The good news: it only lasts about *10 to 30 seconds*.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "normal",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "seconds",
+     "icono": "fluent:hourglass-done",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop",
+     "texto": "10-30 s"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Quick fix: press your *tongue* against the roof of your mouth to warm it up.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "tongue",
+     "icono": "fluent:tongue",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "warm",
+     "icono": "fluent:fire",
+     "x": 780,
+     "y": 850,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "So brain freeze is just your mouth saying: slow down with that *ice cream*.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "ice-cream"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "cream",
+     "icono": "fluent:ice-cream",
+     "x": 780,
+     "y": 600,
+     "tamano": 190,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "pueblo",
+ "protagonista": [
+  "ice cream",
+  "brain"
+ ],
+ "idioma": "en"
+}

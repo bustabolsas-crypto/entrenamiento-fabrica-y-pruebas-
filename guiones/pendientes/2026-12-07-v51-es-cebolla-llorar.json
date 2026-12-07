@@ -1,0 +1,306 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Por qué la cebolla te hace llorar?",
+ "gancho": "La cebolla no está triste… ¿entonces por qué lloras TÚ?",
+ "descripcionPost": "Al cortar la cebolla rompes sus células y se mezclan sustancias que hacen un gas (óxido de tiopropanal). Llega a tus ojos, los irrita y tus ojos sacan lágrimas para lavarlo. Si la enfrías antes y usas un cuchillo bien afilado, sale menos gas.",
+ "hashtags": [
+  "cebolla",
+  "cocina",
+  "ciencia",
+  "datoscuriosos",
+  "tipsdecocina"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "La cebolla no está triste… ¿entonces por qué lloras *tú*?",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "triste",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "onion"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "cebolla",
+     "icono": "fluent:onion",
+     "x": 780,
+     "y": 600,
+     "tamano": 200,
+     "entra": "pop"
+    },
+    {
+     "en": "lloras",
+     "icono": "fluent:droplet",
+     "x": 780,
+     "y": 850,
+     "tamano": 110,
+     "entra": "cae"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Es una ~trampa~: la cebolla se está defendiendo.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "trampa",
+     "icono": "fluent:shield",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ],
+   "giro": "trampa"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Al cortarla rompes unas *celdas* llenas de químicos.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "kitchen-knife",
+      "texto": "cortar"
+     },
+     {
+      "icono": "onion",
+      "texto": "células rotas",
+      "palabra": "celdas"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Se mezclan y hacen un *gas* que sube directo a tu cara.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#f3f0ff,#e5dbff)",
+    "items": [
+     {
+      "icono": "test-tube",
+      "texto": "mezcla"
+     },
+     {
+      "icono": "cloud",
+      "texto": "gas",
+      "palabra": "gas",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Cuando toca tus *ojos*, se vuelve un irritante.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "ojos",
+     "icono": "fluent:eyes",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "irritante",
+     "icono": "fluent:warning",
+     "x": 780,
+     "y": 850,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "ojos",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 450,
+      "y": 750
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y tus ojos se llenan de *lágrimas* para lavarlo.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "normal",
+      "expresion": "triste",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "lágrimas",
+     "icono": "fluent:droplet",
+     "x": 720,
+     "y": 600,
+     "tamano": 100,
+     "entra": "cae"
+    },
+    {
+     "en": "lavarlo",
+     "icono": "fluent:droplet",
+     "x": 840,
+     "y": 700,
+     "tamano": 100,
+     "entra": "cae"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "~Truco~: métela al refri 30 minutos antes. El gas frío se mueve más lento.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "refri",
+     "icono": "fluent:snowflake",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "minutos",
+     "icono": "fluent:alarm-clock",
+     "x": 780,
+     "y": 850,
+     "tamano": 130,
+     "entra": "pop",
+     "texto": "30 min"
+    }
+   ],
+   "giro": "Truco"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y usa un cuchillo bien *afilado*: rompes menos células y sale menos gas.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "kitchen-knife"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "afilado",
+     "icono": "fluent:kitchen-knife",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Así que no lloras por la cebolla… lloras porque ella se *defendió*.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "defendió",
+     "icono": "fluent:onion",
+     "x": 780,
+     "y": 600,
+     "tamano": 190,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "cocina",
+ "protagonista": [
+  "cebolla"
+ ]
+}

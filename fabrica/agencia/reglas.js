@@ -213,7 +213,9 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
     if (pctPresentador > LIMITES.maxPorcentajePresentador) falla('mucho-presentador', T(`${Math.round(pctPresentador * 100)}% de las escenas son el monito o el pizarrón (máximo ${LIMITES.maxPorcentajePresentador * 100}%). Se ve como el mismo video de siempre.`, `${Math.round(pctPresentador * 100)}% of the scenes are the mascot or the board (max ${LIMITES.maxPorcentajePresentador * 100}%). It looks like the same video as always.`));
     // con un solo mundo (guion.lugar) la variedad la dan las tomas, no las piezas: cambiar de pieza rompería el mundo
     const enMundo = guion.lugar && (escenas.some((e) => lugarDeEscena(e) === guion.lugar) || escenas.every((e) => e.props?.lugar === guion.lugar));
-    const tipos = enMundo ? new Set(ids).size : new Set(escenas.map((e) => e.pieza)).size;
+    // historias con personajes (7 dic, Marcelo): cada lugar dibujado cuenta como otra toma; obligar a 5 piezas metía diapositivas
+    const conPersonajes = escenas.filter((e) => e.pieza === 'EscenaPersonajes').length >= escenas.length * 0.5;
+    const tipos = enMundo || conPersonajes ? new Set(ids).size : new Set(escenas.map((e) => e.pieza)).size;
     if (!monitos && tipos < LIMITES.minPiezasCorto) falla('poca-variedad', T(`Solo usa ${tipos} piezas distintas (mínimo ${LIMITES.minPiezasCorto}). Cada video debe verse distinto al anterior.`, `It only uses ${tipos} different pieces (min ${LIMITES.minPiezasCorto}). Each video should look different from the last.`));
     // el protagonista (pulpo, teclado, Tierra…) tiene que aparecer: guion.protagonista = ['pulpo'] o se busca en el título
     const prot = (guion.protagonista || []).map((p) => String(p).toLowerCase());

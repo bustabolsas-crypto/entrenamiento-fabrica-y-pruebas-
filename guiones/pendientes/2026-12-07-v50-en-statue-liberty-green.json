@@ -1,0 +1,273 @@
+{
+ "cuenta": "prueba_facts_you_didnt_know",
+ "estilo": "cartoon",
+ "titulo": "Why is the Statue of Liberty green?",
+ "gancho": "The Statue of Liberty was not always green. It used to be copper-colored.",
+ "descripcionPost": "The Statue of Liberty arrived in New York in 1885-86 with a shiny copper skin about 2.4 mm thick, about as thick as two pennies. Air and seawater slowly turned the copper into a green layer called patina, which took about 20 to 30 years. That patina actually protects the copper underneath.",
+ "hashtags": [
+  "statueofliberty",
+  "newyork",
+  "history",
+  "funfacts",
+  "science"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "The Statue of Liberty was not always green. It used to be ~copper~-colored.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Statue",
+     "icono": "fluent:statue-of-liberty",
+     "x": 780,
+     "y": 650,
+     "tamano": 260,
+     "entra": "pop"
+    },
+    {
+     "en": "copper",
+     "icono": "fluent:orange-circle",
+     "x": 780,
+     "y": 350,
+     "tamano": 110,
+     "entra": "pop"
+    }
+   ],
+   "giro": "copper"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "When it arrived in 1886, it was *shiny* like a new penny.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "coin"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "shiny",
+     "icono": "fluent:coin",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "1886",
+     "icono": "fluent:calendar",
+     "x": 780,
+     "y": 850,
+     "tamano": 130,
+     "entra": "pop",
+     "texto": "1886"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Its skin is copper only *2.4 millimeters* thick. Like two pennies stacked.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "statue-of-liberty",
+      "texto": "copper skin"
+     },
+     {
+      "icono": "coin",
+      "texto": "2.4 mm",
+      "palabra": "millimeters"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "But it stands by the *sea*, with salty air and rain all year.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "sea",
+     "icono": "fluent:water-wave",
+     "x": 780,
+     "y": 1100,
+     "tamano": 180,
+     "entra": "pop"
+    },
+    {
+     "en": "rain",
+     "icono": "fluent:cloud-with-rain",
+     "x": 780,
+     "y": 550,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Air and water slowly react with copper and make a green *crust*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#d3f9d8,#ebfbee)",
+    "items": [
+     {
+      "icono": "orange-circle",
+      "texto": "copper"
+     },
+     {
+      "icono": "green-circle",
+      "texto": "patina",
+      "palabra": "crust",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "That change took about *20 to 30 years*.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "years",
+     "icono": "fluent:hourglass-done",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop",
+     "texto": "20-30 years"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "years",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 750
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "People wanted to ~paint~ it… but the green crust actually *protects* it.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "protects",
+     "icono": "fluent:shield",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ],
+   "giro": "paint"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "So the green you see is not dirt. It is the statue wearing its own *armor*.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "armor",
+     "icono": "fluent:statue-of-liberty",
+     "x": 780,
+     "y": 650,
+     "tamano": 260,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "ciudad",
+ "protagonista": [
+  "statue",
+  "statue of liberty"
+ ],
+ "idioma": "en"
+}

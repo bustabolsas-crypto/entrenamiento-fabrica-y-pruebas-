@@ -1,0 +1,285 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Por qué se infla el pan?",
+ "gancho": "Dentro de tu pan viven miles de millones de bichitos.",
+ "descripcionPost": "La levadura es un hongo de una sola célula. Se come el azúcar de la masa y suelta gas (CO₂) y un poquito de alcohol. El gas queda atrapado en la masa y la infla: en 1 o 2 horas puede doblar su tamaño. En el horno la levadura muere (arriba de unos 60 °C) y el alcohol se evapora.",
+ "hashtags": [
+  "pan",
+  "cocina",
+  "ciencia",
+  "datoscuriosos",
+  "levadura"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "sofi": {
+   "piel": "clara",
+   "cabello": "coleta",
+   "colorCabello": "#6b3e1e",
+   "ropa": "#e76f51",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Dentro de tu pan viven *miles de millones* de bichitos.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "pan"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "bichitos",
+     "icono": "fluent:microbe",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Se llaman *levadura*: son hongos de una sola célula.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "pensando",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "lupa"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "levadura",
+     "icono": "fluent:microbe",
+     "x": 780,
+     "y": 600,
+     "tamano": 180,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "levadura",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 650,
+      "y": 750
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Cuando haces la masa, la levadura se come el *azúcar*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "microbe",
+      "texto": "levadura"
+     },
+     {
+      "icono": "candy",
+      "texto": "azúcar",
+      "palabra": "azúcar"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Y al comer suelta *gas*… y un poquito de alcohol.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#fff3bf,#fff9db)",
+    "items": [
+     {
+      "icono": "bubbles",
+      "texto": "gas (CO₂)",
+      "palabra": "gas",
+      "efecto": "crece"
+     },
+     {
+      "icono": "test-tube",
+      "texto": "alcohol"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Ese gas queda ~atrapado~ en la masa, como en un globo.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "globo",
+     "icono": "fluent:balloon",
+     "x": 780,
+     "y": 600,
+     "tamano": 190,
+     "entra": "crece"
+    }
+   ],
+   "giro": "atrapado"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "En una o dos horas, la masa puede *doblar* su tamaño.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "doblar",
+     "icono": "fluent:bread",
+     "x": 780,
+     "y": 650,
+     "tamano": 230,
+     "entra": "crece",
+     "texto": "x2"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "~Pero~ en el horno, arriba de 60 grados, la levadura *muere*.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "triste",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "horno",
+     "icono": "fluent:fire",
+     "x": 780,
+     "y": 850,
+     "tamano": 170,
+     "entra": "sube"
+    },
+    {
+     "en": "grados",
+     "icono": "fluent:thermometer",
+     "x": 780,
+     "y": 550,
+     "tamano": 140,
+     "entra": "pop",
+     "texto": "60 °C"
+    }
+   ],
+   "giro": "Pero"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y el alcohol se va con el calor. Solo quedan los *hoyitos* del gas.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "pan"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "hoyitos",
+     "icono": "fluent:bread",
+     "x": 780,
+     "y": 650,
+     "tamano": 200,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Así que cada hoyito de tu pan… fue una *burbuja* de un bichito. ¡Provecho!",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "burbuja",
+     "icono": "fluent:bubbles",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "cocina",
+ "protagonista": [
+  "pan"
+ ]
+}

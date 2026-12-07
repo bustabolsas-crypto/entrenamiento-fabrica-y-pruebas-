@@ -1,0 +1,266 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Qué pasa si te tragas un chicle?",
+ "gancho": "¿Un chicle se queda siete años en tu panza? Spoiler: no.",
+ "descripcionPost": "Es un mito que un chicle tragado se quede 7 años en el estómago. La goma base no se digiere, pero el cuerpo la saca en unos días como lo demás. Solo tragar muchos chicles juntos (sobre todo en niños) puede tapar el intestino. Mejor tíralo a la basura.",
+ "hashtags": [
+  "chicle",
+  "mitos",
+  "datoscuriosos",
+  "sabiasque",
+  "cuerpohumano"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "¿Un chicle se queda *siete años* en tu panza?",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "chicle",
+     "icono": "fluent:candy",
+     "x": 780,
+     "y": 500,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "años",
+     "icono": "fluent:hourglass-done",
+     "x": 780,
+     "y": 750,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "¿7 años?"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Spoiler: ~no~. Es un mito que te contaron de niño.",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "riendo",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "mito",
+     "icono": "fluent:cross-mark",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ],
+   "giro": "no"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "El chicle tiene azúcar y sabor… y una *goma* que no se digiere.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "candy",
+      "texto": "dulce"
+     },
+     {
+      "icono": "bubbles",
+      "texto": "goma base",
+      "palabra": "goma"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Tu estómago no puede *deshacerla*… pero tampoco la guarda.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "estómago",
+     "icono": "fluent:pot-of-food",
+     "x": 780,
+     "y": 650,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "estómago",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Tu cuerpo la empuja como a todo lo demás… y sale en unos *días*.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "días",
+     "icono": "fluent:calendar",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop",
+     "texto": "unos días"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "~Pero~ ojo: tragar muchos chicles juntos sí puede tapar el intestino.",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "preocupado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "muchos",
+     "icono": "fluent:candy",
+     "x": 700,
+     "y": 550,
+     "tamano": 110,
+     "entra": "cae"
+    },
+    {
+     "en": "juntos",
+     "icono": "fluent:candy",
+     "x": 860,
+     "y": 650,
+     "tamano": 110,
+     "entra": "cae"
+    },
+    {
+     "en": "tapar",
+     "icono": "fluent:warning",
+     "x": 780,
+     "y": 850,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "Pero"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Sobre todo en los niños *chiquitos*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#ffe3e3,#fff5f5)",
+    "items": [
+     {
+      "icono": "baby",
+      "texto": "niños chiquitos",
+      "palabra": "niños"
+     },
+     {
+      "icono": "warning",
+      "texto": "¡cuidado!"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Así que si te tragaste uno, *tranquilo*… pero la próxima, a la basura.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "saludar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "basura",
+     "icono": "fluent:wastebasket",
+     "x": 780,
+     "y": 700,
+     "tamano": 180,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "salon",
+ "protagonista": [
+  "chicle"
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "cuenta": "prueba_facts_you_didnt_know",
+ "estilo": "cartoon",
+ "titulo": "Why do onions make you cry?",
+ "gancho": "An onion is not sad… so why does it make YOU cry?",
+ "descripcionPost": "When you cut an onion you break its cells and release enzymes that make a gas called syn-propanethial-S-oxide. It reaches your eyes and turns into a mild irritant, so your eyes make tears to wash it away. Chilling the onion first and using a sharp knife means less gas.",
+ "hashtags": [
+  "onion",
+  "cooking",
+  "science",
+  "funfacts",
+  "kitchenhacks"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "An onion is not sad… so why does it make *you* cry?",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "triste",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "onion"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "onion",
+     "icono": "fluent:onion",
+     "x": 780,
+     "y": 600,
+     "tamano": 200,
+     "entra": "pop"
+    },
+    {
+     "en": "cry",
+     "icono": "fluent:droplet",
+     "x": 780,
+     "y": 850,
+     "tamano": 110,
+     "entra": "cae"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "It is a ~trap~. The onion is defending itself.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "trap",
+     "icono": "fluent:shield",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ],
+   "giro": "trap"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "When you cut it, you break tiny *cells* full of chemicals.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "kitchen-knife",
+      "texto": "cut"
+     },
+     {
+      "icono": "onion",
+      "texto": "broken cells",
+      "palabra": "cells"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "They mix and make a *gas* that floats right up to your face.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#f3f0ff,#e5dbff)",
+    "items": [
+     {
+      "icono": "test-tube",
+      "texto": "mix"
+     },
+     {
+      "icono": "cloud",
+      "texto": "gas",
+      "palabra": "gas",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [],
+   "encuadre": {
+    "tipo": "medio",
+    "x": 0.5,
+    "y": 0.45
+   }
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "When it touches your *eyes*, it turns into a mild irritant.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "eyes",
+     "icono": "fluent:eyes",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "irritant",
+     "icono": "fluent:warning",
+     "x": 780,
+     "y": 850,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "eyes",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 450,
+      "y": 750
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "So your eyes flood with *tears* to wash it away.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "normal",
+      "expresion": "triste",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "tears",
+     "icono": "fluent:droplet",
+     "x": 720,
+     "y": 600,
+     "tamano": 100,
+     "entra": "cae"
+    },
+    {
+     "en": "wash",
+     "icono": "fluent:droplet",
+     "x": 840,
+     "y": 700,
+     "tamano": 100,
+     "entra": "cae"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "~Trick~: chill the onion for 30 minutes first. Cold gas moves slower.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "chill",
+     "icono": "fluent:snowflake",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "minutes",
+     "icono": "fluent:alarm-clock",
+     "x": 780,
+     "y": 850,
+     "tamano": 130,
+     "entra": "pop",
+     "texto": "30 min"
+    }
+   ],
+   "giro": "Trick"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "And use a *sharp* knife: fewer broken cells, less gas.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "kitchen-knife"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "sharp",
+     "icono": "fluent:kitchen-knife",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "So you are not crying because of the onion… you are crying because it *fought back*.",
+   "props": {
+    "lugar": "cocina",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "fought",
+     "icono": "fluent:onion",
+     "x": 780,
+     "y": 600,
+     "tamano": 190,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "cocina",
+ "protagonista": [
+  "onion"
+ ],
+ "idioma": "en"
+}

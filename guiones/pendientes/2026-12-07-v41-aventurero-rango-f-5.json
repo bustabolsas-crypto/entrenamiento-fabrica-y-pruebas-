@@ -1,0 +1,469 @@
+{
+ "cuenta": "prueba_cosas_que_pasan",
+ "estilo": "cartoon",
+ "titulo": "El aventurero rango F · Parte 5",
+ "gancho": "Al día siguiente, una carta con sello real llegó al gremio.",
+ "descripcionPost": "Parte 5 de \"El aventurero rango F\". Historia original. Sigue para la siguiente parte.",
+ "hashtags": [
+  "historia",
+  "fantasia",
+  "anime",
+  "aventura",
+  "magia"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "kai": {
+   "piel": "media",
+   "cabello": "picos",
+   "colorCabello": "#1b1b1b",
+   "ropa": "#7048e8",
+   "pantalon": "#343a40",
+   "nombre": "Kai"
+  },
+  "mira": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#e8590c",
+   "ropa": "#2f9e44",
+   "pantalon": "#343a40",
+   "nombre": "Mira"
+  },
+  "bruno": {
+   "piel": "oscura",
+   "cabello": "calvo",
+   "ropa": "#c92a2a",
+   "pantalon": "#495057",
+   "bigote": true,
+   "nombre": "Bruno"
+  },
+  "lia": {
+   "piel": "clara",
+   "cabello": "coleta",
+   "colorCabello": "#ffd43b",
+   "ropa": "#1971c2",
+   "pantalon": "#1971c2",
+   "nombre": "Lía"
+  },
+  "darek": {
+   "piel": "clara",
+   "cabello": "corto",
+   "colorCabello": "#f8f9fa",
+   "ropa": "#212529",
+   "pantalon": "#212529",
+   "nombre": "Darek"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Al día siguiente, una carta con sello real llegó al *gremio*.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "envelope"
+      },
+      "escala": 1.1
+     },
+     {
+      "elenco": "lia",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.75,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "carta",
+     "icono": "fluent:envelope-with-arrow",
+     "x": 540,
+     "y": 450,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "«El *dragón* del norte despertó. Se buscan voluntarios».",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "sostener",
+      "expresion": "asustado",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "envelope"
+      },
+      "escala": 1.1
+     },
+     {
+      "elenco": "mira",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.75,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "dragón",
+     "icono": "fluent:dragon",
+     "x": 540,
+     "y": 450,
+     "tamano": 220,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Nadie levantó la mano. Ni siquiera los rango *A*.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "darek",
+      "pose": "cruzados",
+      "expresion": "preocupado",
+      "x": 0.3,
+      "escala": 1.1
+     },
+     {
+      "elenco": "lia",
+      "pose": "normal",
+      "expresion": "preocupado",
+      "x": 0.75,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "rango",
+     "icono": "fluent:crown",
+     "x": 540,
+     "y": 450,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Kai la levantó. Mira ~también~. Y Bruno, temblando, también.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "levantar",
+      "expresion": "enojado",
+      "x": 0.2,
+      "escala": 1.1
+     },
+     {
+      "elenco": "mira",
+      "pose": "levantar",
+      "expresion": "feliz",
+      "x": 0.5,
+      "escala": 1.1
+     },
+     {
+      "elenco": "bruno",
+      "pose": "levantar",
+      "expresion": "asustado",
+      "x": 0.8,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "también",
+     "icono": "fluent:raised-hand",
+     "x": 540,
+     "y": 450,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "giro": "también"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y entonces, Darek dio un paso al frente: —Yo voy con *ustedes*.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     },
+     {
+      "elenco": "darek",
+      "pose": "saludar",
+      "expresion": "neutral",
+      "x": 0.75,
+      "sostiene": {
+       "icono": "espada"
+      },
+      "escala": 1.1
+     }
+    ],
+    "globo": {
+     "de": 1,
+     "texto": "Te debo una revancha."
+    }
+   },
+   "apariciones": [
+    {
+     "en": "ustedes",
+     "icono": "fluent:handshake",
+     "x": 540,
+     "y": 450,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Cuatro aventureros. Un dragón. Y una montaña *helada* por delante.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "normal",
+      "expresion": "enojado",
+      "x": 0.15,
+      "camina": "der",
+      "escala": 1.1
+     },
+     {
+      "elenco": "mira",
+      "pose": "normal",
+      "expresion": "feliz",
+      "x": 0.38,
+      "camina": "der",
+      "escala": 1.1
+     },
+     {
+      "elenco": "bruno",
+      "pose": "normal",
+      "expresion": "asustado",
+      "x": 0.62,
+      "camina": "der",
+      "escala": 1.1
+     },
+     {
+      "elenco": "darek",
+      "pose": "normal",
+      "expresion": "neutral",
+      "x": 0.85,
+      "camina": "der",
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "montaña",
+     "icono": "fluent:snow-capped-mountain",
+     "x": 540,
+     "y": 450,
+     "tamano": 220,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Al llegar a la cima, la tierra ~tembló~.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     },
+     {
+      "elenco": "mira",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.7,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "tembló",
+     "icono": "fluent:collision",
+     "x": 540,
+     "y": 500,
+     "tamano": 190,
+     "entra": "pop"
+    }
+   ],
+   "giro": "tembló"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Dos ojos rojos se abrieron en la oscuridad. Eran del tamaño de una *casa*.",
+   "props": {
+    "lugar": "noche",
+    "personajes": []
+   },
+   "apariciones": [
+    {
+     "en": "ojos",
+     "icono": "fluent:dragon-face",
+     "x": 540,
+     "y": 700,
+     "tamano": 360,
+     "entra": "crece"
+    },
+    {
+     "en": "casa",
+     "icono": "fluent:house",
+     "x": 860,
+     "y": 1150,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "casa",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 540,
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Kai apretó su espada. Su habilidad brillaba más que *nunca*.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "levantar",
+      "expresion": "enojado",
+      "x": 0.35,
+      "sostiene": {
+       "icono": "espada"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "brillaba",
+     "icono": "fluent:glowing-star",
+     "x": 780,
+     "y": 550,
+     "tamano": 190,
+     "entra": "pop"
+    },
+    {
+     "en": "nunca",
+     "icono": "fluent:sparkles",
+     "x": 780,
+     "y": 850,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "El rango F que nadie quería… estaba a punto de pelear contra un *dragón*. Continuará…",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "kai",
+      "pose": "levantar",
+      "expresion": "enojado",
+      "x": 0.2,
+      "sostiene": {
+       "icono": "espada"
+      },
+      "escala": 1.1
+     },
+     {
+      "elenco": "mira",
+      "pose": "levantar",
+      "expresion": "enojado",
+      "x": 0.45,
+      "sostiene": {
+       "icono": "magic-wand"
+      },
+      "escala": 1.1
+     },
+     {
+      "elenco": "bruno",
+      "pose": "sostener",
+      "expresion": "enojado",
+      "x": 0.68,
+      "sostiene": {
+       "icono": "escudo"
+      },
+      "escala": 1.1
+     },
+     {
+      "elenco": "darek",
+      "pose": "levantar",
+      "expresion": "enojado",
+      "x": 0.88,
+      "sostiene": {
+       "icono": "espada"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "dragón",
+     "icono": "fluent:dragon",
+     "x": 540,
+     "y": 450,
+     "tamano": 220,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "pueblo",
+ "protagonista": [
+  "Kai"
+ ],
+ "serie": "El aventurero rango F",
+ "parte": 5
+}

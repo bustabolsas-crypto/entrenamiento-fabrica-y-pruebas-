@@ -1,0 +1,331 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Qué hace tu perro cuando no estás?",
+ "gancho": "Cierras la puerta… ¿y qué hace tu perro?",
+ "descripcionPost": "Los perros duermen entre 12 y 14 horas al día. Un estudio (Rehn y Keeling, 2011) vio que te reciben con más emoción después de 2 horas que después de 30 minutos. Reconocen el sonido de tu coche y su olfato es miles de veces mejor que el nuestro.",
+ "hashtags": [
+  "perros",
+  "mascotas",
+  "datoscuriosos",
+  "sabiasque",
+  "perrito"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "sofi": {
+   "piel": "clara",
+   "cabello": "coleta",
+   "colorCabello": "#6b3e1e",
+   "ropa": "#e76f51",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Cierras la puerta… ¿y qué hace tu *perro* cuando no estás?",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "saludar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "globo": {
+     "de": 0,
+     "texto": "¡Ahorita vengo!"
+    },
+    "puerta": {
+     "lado": "izq"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "perro",
+     "icono": "fluent:dog",
+     "x": 780,
+     "y": 1000,
+     "tamano": 320,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Lo primero: se queda viendo la *puerta* un ratito.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "normal",
+      "expresion": "neutral",
+      "x": 0.2,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia",
+    "puerta": {
+     "lado": "izq"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "puerta",
+     "icono": "fluent:dog",
+     "x": 700,
+     "y": 1050,
+     "tamano": 340,
+     "entra": "pop"
+    },
+    {
+     "en": "puerta",
+     "icono": "fluent:door",
+     "x": 300,
+     "y": 700,
+     "tamano": 200,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y luego hace su actividad favorita: ~dormir~.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "dormir",
+     "icono": "fluent:dog",
+     "x": 640,
+     "y": 1100,
+     "tamano": 360,
+     "entra": "pop"
+    },
+    {
+     "en": "dormir",
+     "icono": "fluent:zzz",
+     "x": 820,
+     "y": 820,
+     "tamano": 160,
+     "entra": "sube"
+    }
+   ],
+   "giro": "dormir"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Un perro duerme entre *12 y 14 horas* al día. ¡Casi el doble que tú!",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "dog",
+      "texto": "12-14 h"
+     },
+     {
+      "icono": "person",
+      "texto": "7-9 h"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "horas",
+     "icono": "fluent:sleeping-face",
+     "x": 540,
+     "y": 330,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Pero su *nariz* nunca descansa: huele todo lo que pasa afuera.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": []
+   },
+   "apariciones": [
+    {
+     "en": "nariz",
+     "icono": "fluent:dog",
+     "x": 400,
+     "y": 1100,
+     "tamano": 340,
+     "entra": "pop"
+    },
+    {
+     "en": "nariz",
+     "icono": "fluent:nose",
+     "x": 760,
+     "y": 700,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "afuera",
+     "icono": "fluent:cat",
+     "x": 860,
+     "y": 1000,
+     "tamano": 150,
+     "entra": "desliza-izq"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "nariz",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 450,
+      "y": 900
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Su olfato es *miles de veces* mejor que el tuyo.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#ffe8cc,#fff4e6)",
+    "items": [
+     {
+      "icono": "dog-face",
+      "texto": "300 millones de sensores",
+      "palabra": "olfato"
+     },
+     {
+      "icono": "nose",
+      "texto": "6 millones"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y aprende el *sonido* de tu coche: sabe que eres tú antes de verte.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": []
+   },
+   "apariciones": [
+    {
+     "en": "sonido",
+     "icono": "fluent:dog",
+     "x": 360,
+     "y": 1100,
+     "tamano": 320,
+     "entra": "pop"
+    },
+    {
+     "en": "coche",
+     "icono": "fluent:automobile",
+     "x": 820,
+     "y": 1150,
+     "tamano": 220,
+     "entra": "desliza-izq"
+    },
+    {
+     "en": "sonido",
+     "icono": "fluent:ear",
+     "x": 760,
+     "y": 700,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Un estudio vio algo ~curioso~: después de *2 horas* te recibe con más emoción que después de 30 minutos.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "riendo",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "emoción",
+     "icono": "fluent:dog",
+     "x": 760,
+     "y": 1050,
+     "tamano": 330,
+     "entra": "pop"
+    },
+    {
+     "en": "horas",
+     "icono": "fluent:hourglass-done",
+     "x": 820,
+     "y": 600,
+     "tamano": 140,
+     "entra": "pop",
+     "texto": "2 h"
+    }
+   ],
+   "giro": "curioso"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Así que cuando llegues y te salte encima… *no exagera*. Te estuvo esperando.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "bone"
+      },
+      "escala": 1.1
+     }
+    ],
+    "hora": "dia"
+   },
+   "apariciones": [
+    {
+     "en": "exagera",
+     "icono": "fluent:dog",
+     "x": 760,
+     "y": 1050,
+     "tamano": 340,
+     "entra": "pop"
+    },
+    {
+     "en": "esperando",
+     "icono": "fluent:red-heart",
+     "x": 760,
+     "y": 650,
+     "tamano": 160,
+     "entra": "sube"
+    }
+   ]
+  }
+ ],
+ "lugar": "casa",
+ "protagonista": [
+  "perro"
+ ]
+}

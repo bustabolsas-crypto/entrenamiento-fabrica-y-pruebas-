@@ -35,7 +35,7 @@ export const clave = (video) => String(video).replace(/\.mp4$/, '').replace(/^da
 export const comparar = (filas = leer()) => {
   const porVideo = {};
   for (const f of filas) (porVideo[clave(f.video)] ??= {})[f.juez] = f; // la última gana
-  const jueces = ['claude', 'gemini', 'local'];
+  const jueces = ['base', 'claude', 'gemini', 'local'];
   const tabla = Object.entries(porVideo).map(([video, j]) => ({ video, ...Object.fromEntries(jueces.map((k) => [k, j[k]?.calificacion ?? null])) }));
   const difPreguntas = {};
   for (const j of Object.values(porVideo)) {
@@ -86,8 +86,11 @@ export const entrenarLocal = async (filas = leer()) => {
   const { RASGOS } = await import('./medidor.js');
   const by = {};
   for (const f of filas) (by[clave(f.video)] ??= {})[f.juez] = f;
-  const datos = Object.values(by).filter((v) => v.claude?.calificacion != null && v.local?.medidas)
-    .map((v) => ({ x: RASGOS.map((r) => Number(v.local.medidas[r]) || 0), y: v.claude.calificacion }));
+  // La verdad: "base" (videos que Marcelo marcó como 10) manda sobre Claude. Las grabaciones de pantalla
+  // viejas (nombre de 8 letras hex, vistas a 2x y con la interfaz de TikTok) no sirven para aprender.
+  const datos = Object.entries(by)
+    .filter(([k, v]) => !/^[0-9a-f]{8}$/.test(k) && (v.base?.calificacion ?? v.claude?.calificacion) != null && v.local?.medidas)
+    .map(([, v]) => ({ x: RASGOS.map((r) => Number(v.local.medidas[r]) || 0), y: v.base?.calificacion ?? v.claude.calificacion }));
   const n = datos.length, k = RASGOS.length;
   const media = RASGOS.map((_, i) => datos.reduce((s, d) => s + d.x[i], 0) / n);
   const escala = RASGOS.map((_, i) => Math.sqrt(datos.reduce((s, d) => s + (d.x[i] - media[i]) ** 2, 0) / n) || 1);
@@ -124,8 +127,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.log('Agregado a', path.relative(RAIZ, ARCHIVO));
   } else {
     const { tabla, difPreguntas, errorMedio } = comparar();
-    console.log('video | claude | gemini | local');
-    for (const t of tabla) console.log(`${t.video.slice(0, 48).padEnd(48)} | ${t.claude ?? '-'} | ${t.gemini ?? '-'} | ${t.local ?? '-'}`);
+    console.log('video | base | claude | gemini | local');
+    for (const t of tabla) console.log(`${t.video.slice(0, 48).padEnd(48)} | ${t.base ?? '-'} | ${t.claude ?? '-'} | ${t.gemini ?? '-'} | ${t.local ?? '-'}`);
     console.log('\nError medio contra Claude:', errorMedio);
     const malas = Object.entries(difPreguntas).filter(([, v]) => v.distintas > v.iguales).map(([k, v]) => `${k} (${v.distintas}/${v.iguales + v.distintas})`);
     if (malas.length) console.log('Preguntas donde NO coinciden con Claude:', malas.join(', '));

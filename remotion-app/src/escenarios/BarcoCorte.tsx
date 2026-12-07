@@ -58,6 +58,35 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
         ))}
         <rect x={0} y={H * 0.7} width={W} height={H * 0.3} fill={P.agua[2]} />
         <path d={`M0 ${H * 0.7} Q${W * 0.3} ${H * 0.69} ${W * 0.6} ${H * 0.705} T${W} ${H * 0.7}`} stroke="#3a2a55" strokeWidth={6 * k} fill="none" />
+        {/* fondo vivo (base 10: la mitad de abajo nunca vacía ni quieta): arena con dunas, rocas, algas que se mecen,
+            peces que cruzan a distintas profundidades y burbujas que suben. Todo sale del frame (determinista). */}
+        <path d={`M0 ${H * 0.86} Q${W * 0.2} ${H * 0.83} ${W * 0.42} ${H * 0.855} T${W * 0.8} ${H * 0.845} T${W} ${H * 0.86} L${W} ${H} L0 ${H} Z`} fill="#c9a26b" opacity={0.55} />
+        <path d={`M0 ${H * 0.9} Q${W * 0.25} ${H * 0.875} ${W * 0.5} ${H * 0.895} T${W} ${H * 0.885} L${W} ${H} L0 ${H} Z`} fill="#a8824f" opacity={0.7} />
+        {[[0.12, 0.88, 70], [0.3, 0.9, 46], [0.78, 0.875, 82], [0.92, 0.9, 50]].map(([x, y, r], i) => (
+          <ellipse key={`roca${i}`} cx={W * x} cy={H * y} rx={r * k} ry={r * 0.6 * k} fill={i % 2 ? '#5b4a6b' : '#4a3d5c'} stroke="#2e2440" strokeWidth={3 * k} />
+        ))}
+        {[0.06, 0.2, 0.37, 0.55, 0.68, 0.86, 0.97].map((x, i) => {
+          const alto = (150 + (i * 53) % 110) * k, mec = Math.sin(f / (18 + i * 3) + i) * 18 * k, base = H * (0.875 + (i % 3) * 0.012);
+          return <path key={`alga${i}`} d={`M${W * x} ${base} Q${W * x + mec} ${base - alto * 0.5} ${W * x + mec * 1.6} ${base - alto}`} stroke={i % 2 ? '#2f9e6a' : '#3cb371'} strokeWidth={12 * k} fill="none" strokeLinecap="round" opacity={0.9} />;
+        })}
+        {[0, 1, 2, 3, 4, 5].map((i) => {
+          const dir = i % 2 ? -1 : 1, vel = (1.6 + (i % 3) * 0.7) * k, y0 = H * (0.6 + (i % 4) * 0.055);
+          const x0 = (((f * vel * 3 + i * 397) % (W + 400)) - 200) * 1;
+          const x = dir > 0 ? x0 : W - x0, y = y0 + Math.sin(f / 12 + i) * 10 * k, t = (34 + (i % 3) * 10) * k;
+          const col = ['#ffb347', '#ff7f6e', '#ffd166', '#7ee0c3', '#f4a261', '#90caf9'][i];
+          return (
+            <g key={`pez${i}`} transform={`translate(${x} ${y}) scale(${dir} 1)`} opacity={0.9}>
+              <ellipse cx={0} cy={0} rx={t} ry={t * 0.55} fill={col} />
+              <polygon points={`${-t * 0.9},0 ${-t * 1.6},${-t * 0.5} ${-t * 1.6},${t * 0.5}`} fill={col} transform={`rotate(${Math.sin(f / 4 + i) * 12} ${-t * 0.9} 0)`} />
+              <circle cx={t * 0.5} cy={-t * 0.12} r={t * 0.12} fill="#1b1b2f" />
+            </g>
+          );
+        })}
+        {Array.from({ length: 10 }).map((_, i) => {
+          const ciclo = 150 + (i % 4) * 40, t = (f + i * 37) % ciclo, x = W * (0.05 + ((i * 0.137) % 0.9)) + Math.sin((f + i * 11) / 9) * 8 * k;
+          const y = H * 0.84 - (t / ciclo) * (H * 0.84 - agua - 30 * k);
+          return <circle key={`burb${i}`} cx={x} cy={y} r={(5 + (i % 3) * 3) * k} fill="none" stroke="#d6f0ff" strokeWidth={2 * k} opacity={0.55} />;
+        })}
         {/* bloque de agua apartada (momento 'agua') */}
         {sAgua > 0 && (
           <path d={casco} transform={`translate(${-W * 0.22 * sAgua} 0)`} fill="#7fc4ff" opacity={0.28 * sAgua} stroke="#bfe3ff" strokeWidth={4 * k} strokeDasharray={`${14 * k} ${10 * k}`} />

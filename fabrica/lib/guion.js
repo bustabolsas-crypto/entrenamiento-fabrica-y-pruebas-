@@ -114,7 +114,7 @@ export const calcularTiempos = (guion, voces, { hueco = HUECO_ENTRE_ESCENAS, ind
     huecos.push(dur - habla);
     const inicio = Math.round(t * FPS);
     const fin = Math.round((t + dur) * FPS);
-    escenas.push({ pieza: e.pieza, props: e.props || {}, inicio, duracion: fin - inicio, subtitulosY: fichas[e.pieza]?.subtitulosY, sinSubtitulos: fichas[e.pieza]?.sinSubtitulos || undefined });
+    escenas.push({ pieza: e.pieza, props: e.props || {}, inicio, duracion: fin - inicio, subtitulosY: e.subtitulosY ?? guion.subtitulosY ?? fichas[e.pieza]?.subtitulosY, sinSubtitulos: fichas[e.pieza]?.sinSubtitulos || undefined }); // el guion puede mover los subtítulos a la franja libre (base 10)
     palabrasPorEscena.push(voces[i].palabras);
     for (const p of voces[i].palabras) {
       palabras.push({ ...p, inicio: +(t + p.inicio).toFixed(3), fin: +(t + p.fin).toFixed(3) });

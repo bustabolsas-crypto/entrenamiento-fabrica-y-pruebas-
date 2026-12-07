@@ -26,8 +26,15 @@ interface EscenaProps {
   tomas?: Toma[]; // cortes dentro de la escena: desde ese frame se usa otro encuadre
 }
 
-type Encuadre = { tipo?: 'general' | 'medio' | 'primerPlano'; x?: number; y?: number };
-export interface Toma { frame: number; encuadre: Encuadre | null }
+type Encuadre = { tipo?: 'general' | 'medio' | 'primerPlano'; x?: number; y?: number; zoom?: number };
+export interface Toma { frame: number; encuadre: Encuadre | null; viaje?: boolean }
+
+/** Pose de cámara de un encuadre: cuánto acerca y a qué punto mira. */
+const poseDe = (e?: Encuadre | null) => ({
+  zoom: e?.zoom ?? (e?.tipo === 'primerPlano' ? 2 : e?.tipo === 'medio' ? 1.45 : 1),
+  fx: e?.x ?? 540,
+  fy: e?.y ?? 900,
+});
 
 /* Filtros SVG que se aplican a toda la escena:
  *  pintado   trazos de óleo que "hierven" (estilo Van Gogh)
@@ -78,10 +85,16 @@ const ruido = (x: number) => Math.sin(x * 12.9898) * 43758.5453 % 1;
 export const Escena = ({ children, duracion, transicion = 'corte', camara = 'empuje', sacudidas = [], filtro, encuadre: encuadreBase, tomas = [] }: EscenaProps) => {
   const frame = useCurrentFrame();
   // Toma actual: la última que ya empezó (corte seco); antes de la primera, el encuadre de la escena
-  const tomaActual = [...tomas].reverse().find((t) => frame >= t.frame);
-  const encuadre = tomaActual ? tomaActual.encuadre ?? undefined : encuadreBase;
-  const desdeCorte = tomaActual ? frame - tomaActual.frame : 999;
   const { fps } = useVideoConfig();
+  const iToma = tomas.reduce((k, t, j) => (frame >= t.frame ? j : k), -1);
+  const tomaActual = iToma >= 0 ? tomas[iToma] : undefined;
+  const encuadre = tomaActual ? tomaActual.encuadre ?? undefined : encuadreBase;
+  // viaje: la cámara se desliza al nuevo encuadre (sin corte) en ~0.7 s; corte: salto seco con golpe
+  const desdeCorte = tomaActual && !tomaActual.viaje ? frame - tomaActual.frame : 999;
+  const previo = iToma > 0 ? tomas[iToma - 1].encuadre : encuadreBase;
+  const k = tomaActual?.viaje ? spring({ frame: frame - tomaActual.frame, fps, config: { damping: 22, stiffness: 70, mass: 1 } }) : 1;
+  const pA = poseDe(tomaActual?.viaje ? previo : encuadre), pB = poseDe(encuadre);
+  const pose = { zoom: pA.zoom + (pB.zoom - pA.zoom) * k, fx: pA.fx + (pB.fx - pA.fx) * k, fy: pA.fy + (pB.fy - pA.fy) * k };
   const p = Math.min(1, frame / DUR_TRANSICION);
   const entrada = spring({ frame, fps, config: { damping: 18, stiffness: 160, mass: 0.7 } });
   const avance = frame / Math.max(1, duracion);
@@ -100,13 +113,13 @@ export const Escena = ({ children, duracion, transicion = 'corte', camara = 'emp
   }
 
   // ── Encuadre: acercamiento a un punto (plano medio o primer plano), además del movimiento de cámara ──
-  const zoomEncuadre = encuadre?.tipo === 'primerPlano' ? 2 : encuadre?.tipo === 'medio' ? 1.45 : 1; // más cerca: las reacciones se ven en la cara (antes salía casi cuerpo entero)
+  const zoomEncuadre = pose.zoom; // medio 1.45, primer plano 2 (las reacciones se ven en la cara), o el zoom que diga el guion
   escala *= zoomEncuadre;
   const origen = '50% 50%';
-  if (encuadre && zoomEncuadre > 1) {
+  if (zoomEncuadre > 1.001) {
     // mover la toma para que lo enfocado quede al centro, sin enseñar las orillas del cuadro
-    const fx = encuadre.x ?? 540;
-    const fy = encuadre.y ?? 900;
+    const fx = pose.fx;
+    const fy = pose.fy;
     const mx = (escala - 1) * 540;
     const my = (escala - 1) * 960;
     x += Math.max(-mx, Math.min(mx, -(fx - 540) * escala));

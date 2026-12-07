@@ -62,10 +62,15 @@ const tomaMundo = (e) => {
 export const esQuieta = (e) => PIEZAS_TEXTO.has(e.pieza) || (e.pieza === 'Objetos' && (e.props?.modo ?? 'centro') === 'centro' && !(e.props?.items || []).some((it) => it?.efecto)) ||
   (e.pieza === 'EscenaPersonajes' && !(e.props?.personajes || []).some((p) => p?.camina || p?.caminando || p?.accion || ['saludar', 'celebrar', 'sorpresa', 'levantar'].includes(p?.pose)));
 
+// Cuántas cosas nuevas trae una escena (base 10: algo nuevo cada ~1 s)
+export const novedadesDe = (e) => 1 + (Array.isArray(e?.tomas) ? e.tomas.length : 0) + (Array.isArray(e?.apariciones) ? e.apariciones.length : 0) + (Array.isArray(e?.stickers) ? e.stickers.length : 0);
+// Escena viva: al menos una novedad cada ~2.2 s
+const esViva = (e) => novedadesDe(e) >= 2 && ((e?.narracion || '').split(/\s+/).filter(Boolean).length / 2.7) / novedadesDe(e) <= 2.2;
+
 export const LIMITES = {
   palabrasEstatica: 11, // ~4 s: más que eso con una pieza quieta aburre
   palabrasDinamica: 16, // ~6 s para piezas con movimiento propio
-  palabrasGancho: 13,
+  palabrasGancho: 18, // base 10 (6 dic): la primera pregunta dura ≤5 s y tiene 14-17 palabras
   maxPorcentajeTexto: 0.35,
   minPorcentajeVisual: 0.5,
   maxRepeticionesSeguidas: 2,
@@ -144,6 +149,7 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
   escenas.forEach((e, i) => {
     const n = palabras(e.narracion).length;
     const max = PIEZAS_DINAMICAS.has(e.pieza) ? LIMITES.palabrasDinamica : LIMITES.palabrasEstatica;
+    if (esViva(e)) return; // con apariciones/tomas cada ~2 s una escena larga NO se ve quieta (base 10: tomas de 7-22 s)
     if (n > max + 6) falla('escena-larga', T(`${n} palabras con la pieza ${e.pieza} (máximo ${max}). Pártela en dos escenas con imágenes distintas.`, `${n} words with the piece ${e.pieza} (max ${max}). Split it into two scenes with different images.`), i + 1);
     else if (n > max) falla('escena-larga', T(`${n} palabras con la pieza ${e.pieza} (máximo ${max}).`, `${n} words with the piece ${e.pieza} (max ${max}).`), i + 1, false);
     if (n < 2) falla('escena-vacia', T('La narración es demasiado corta.', 'The narration is too short.'), i + 1, false);
@@ -152,7 +158,7 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
   // 3. Duración total
   const totalPalabras = escenas.reduce((s, e) => s + palabras(e.narracion).length, 0);
   const segundos = totalPalabras / PALABRAS_POR_SEGUNDO;
-  const rango = { corto: [20, 50], medio: [40, 80], largo: [70, 125] }[duracion] || [20, 50];
+  const rango = { corto: [20, 62], medio: [40, 100], largo: [70, 125] }[duracion] || [20, 62]; // base 10: 39-102 s
   // YouTube largo (horizontal): de 30 s (pedazo de prueba) a 20 min
   if (guion.orientacion === 'horizontal' ? segundos > 1200 : segundos < rango[0] || segundos > rango[1]) falla('duracion', T(`Dura ~${Math.round(segundos)} s; para "${duracion}" debe estar entre ${rango[0]} y ${rango[1]} s.`, `It runs ~${Math.round(segundos)} s; a ${({ corto: 'short', medio: 'medium', largo: 'long' })[duracion] || duracion} video should be between ${rango[0]} and ${rango[1]} s.`), undefined, segundos > rango[1] + 15 || segundos < rango[0] - 8);
 
@@ -163,7 +169,8 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
   const tomaPersonajes = (e) => e.pieza === 'EscenaPersonajes' && e.props?.lugar ? `${e.pieza} (${e.props.lugar}${e.props.plano === 'abierto' ? ' abierto' : ''}${e.encuadre?.tipo ? ` ${e.encuadre.tipo}` : ''})` : null;
   // En anuncios de producto cada modo (heroe, beneficios, precio...) es otra toma
   const tomaProducto = (e) => (e.pieza === 'Producto' ? `Producto (${e.props?.modo ?? 'heroe'})` : null);
-  const ids = escenas.map((e) => tomaMundo(e) ?? tomaProducto(e) ?? (TOMAS_POR_CAMARA.has(e.pieza) && camaraDe(e.props?.camara) ? `${e.pieza} (${camaraDe(e.props.camara)})` : tomaPersonajes(e) ?? (e.encuadre?.tipo ? `${e.pieza} (${e.encuadre.tipo})` : e.pieza)));
+  const ids = escenas.map((e) => tomaMundo(e) ?? tomaProducto(e) ?? (TOMAS_POR_CAMARA.has(e.pieza) && camaraDe(e.props?.camara) ? `${e.pieza} (${camaraDe(e.props.camara)})` : tomaPersonajes(e) ?? (e.encuadre?.tipo ? `${e.pieza} (${e.encuadre.tipo})` : e.pieza)))
+    .map((x, i) => (esViva(escenas[i]) ? `${x} #${i + 1}` : x)); // escena viva (algo nuevo cada ~2 s) = otra toma aunque sea la misma pieza
   const distintas = new Set(ids).size;
   const monitos = escenas.filter((e) => e.pieza === 'EscenaMonitos').length > escenas.length / 2; // video largo de monitos: la variedad la dan fondo, plano y personajes
   if (!monitos && distintas < Math.min(LIMITES.minPiezasDistintas + 1, Math.ceil(escenas.length / 2.5))) falla('poca-variedad', T(`Solo usa ${distintas} piezas distintas en ${escenas.length} escenas.`, `It only uses ${distintas} different pieces in ${escenas.length} scenes.`));
@@ -243,7 +250,7 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
   }
   // 4e-quieta. Misma toma (pieza + encuadre) varias escenas seguidas = 7-12 s sin cambiar de imagen (error real, lote del mar)
   {
-    const clave = (e) => (tomaMundo(e) ?? e.pieza) + JSON.stringify(e.encuadre ?? null);
+    const clave = (e) => (esViva(e) ? `viva-${escenas.indexOf(e)}` : (tomaMundo(e) ?? e.pieza) + JSON.stringify(e.encuadre ?? null));
     let i0 = 0;
     for (let i = 1; i <= escenas.length; i++) {
       if (i < escenas.length && clave(escenas[i]) === clave(escenas[i0])) continue;
@@ -253,13 +260,12 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
     }
   }
 
-  // 4e-cuatro. Toma de más de 3 s (referencias del 6 dic: toma cada 2-2.5 s). Una escena larga se parte en "tomas"
-  // (cortes o cambios de encuadre dentro de la escena). Leve por ahora; grave con REGLA_TOMA_3S=grave.
+  // 4e-cuatro. Pocas novedades (base 10, 6 dic: algo nuevo cada 1-1.5 s; el largo de la toma NO importa si van entrando cosas).
+  // Novedades de una escena = la escena misma + sus "tomas" (corte o viaje) + "apariciones" + stickers. Más de 2.2 s por novedad = flojo.
   {
-    const MAX = 3.3; // s
-    const largas = escenas.map((e, i) => ({ i, seg: palabras(e.narracion || '').length / PALABRAS_POR_SEGUNDO, n: 1 + (Array.isArray(e.tomas) ? e.tomas.length : 0) }))
-      .filter((x) => x.seg / x.n > MAX);
-    if (largas.length) falla('toma-larga', T(`${largas.length} escena(s) con una sola toma de más de 3 s (escenas ${largas.map((x) => x.i + 1).join(', ')}). Parte la narración o agrega "tomas" (cortes dentro de la escena en la palabra clave).`, `${largas.length} scene(s) hold one shot for more than 3 s (scenes ${largas.map((x) => x.i + 1).join(', ')}). Split the narration or add "tomas" (cuts on the key word).`), largas[0].i + 1, process.env.REGLA_TOMA_3S === 'grave');
+    const flojas = escenas.map((e, i) => ({ i, seg: palabras(e.narracion || '').length / PALABRAS_POR_SEGUNDO, n: novedadesDe(e) }))
+      .filter((x) => x.seg / x.n > 2.2 && x.seg > 2.5);
+    if (flojas.length) falla('pocas-novedades', T(`${flojas.length} escena(s) con menos de una cosa nueva cada 2 s (escenas ${flojas.map((x) => x.i + 1).join(', ')}). Agrega "apariciones" (algo que entra en una palabra) o "tomas" (corte o viaje de cámara a otro objeto).`, `${flojas.length} scene(s) with less than one new thing every 2 s (scenes ${flojas.map((x) => x.i + 1).join(', ')}). Add "apariciones" (something that enters on a word) or "tomas" (cut or camera travel).`), flojas[0].i + 1, process.env.REGLA_RITMO === 'grave');
   }
 
   // 4e-ter. Números flotando en el mar vacío (error real, nudos v1): en un mundo, los números van dentro de objetos
@@ -284,7 +290,7 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
     if (i === 0 || i === escenas.length - 1) return;
     const nums = ((e.narracion || '').match(/\d[\d.,]*/g) || []).map((x) => x.replace(/[.,]/g, '')).filter((x) => x.length >= 2 || Number(x) > 3);
     if (!nums.length) return;
-    const enEscena = JSON.stringify(e.props || {}).replace(/[.,]/g, '');
+    const enEscena = JSON.stringify([e.props || {}, e.apariciones || []]).replace(/[.,]/g, ''); // las apariciones (cifras en píldora/objeto) también cuentan
     const faltan = nums.filter((x) => !enEscena.includes(x));
     if (faltan.length) falla('cifra-sin-objeto', T(`La voz dice ${faltan.join(', ')} pero en la escena no hay ningún objeto con ese número (solo queda en el subtítulo). Ponlo en una placa, regla, pantalla o banderín de la toma.`, `The voice says ${faltan.join(', ')} but no object in the scene shows it. Put it on a plaque, ruler, screen or pennant.`), i + 1, true);
   });
@@ -348,7 +354,8 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
   // 9. Cierre: la última escena paga la promesa o invita a algo
   const ultima = escenas[escenas.length - 1];
   if (palabras(ultima.narracion).length < 4) falla('cierre-debil', T('El cierre es muy corto: debe pagar la promesa del gancho o dejar una pregunta.', 'The ending is too short: it should pay off the hook or leave a question.'), escenas.length, false);
-  if (escenas.length >= 5 && !/síg|sig[uau]e|comenta|comparte|guarda|parte \d|p[ií]del[oa]|c[oó]mpral[oa]|link|enlace|perfil|curso|follow|comment|share|save|subscribe|\bbio\b|profile|course|part \d|\?|¿/i.test(limpio(ultima.narracion))) falla('sin-cta', T('El video termina en seco: la última frase lleva un remate, una pregunta o un CTA corto ("Síguenos para más").', 'The video ends abruptly: the last line needs a punchline, a question or a short CTA ("Follow for more").'), escenas.length, false);
+  const bucle = escenas.length >= 5 && ultima.pieza === escenas[0].pieza && JSON.stringify(ultima.props?.momento ?? null) === JSON.stringify(escenas[0].props?.momento ?? null); // cierre en bucle (base 10)
+  if (escenas.length >= 5 && !bucle && !/síg|sig[uau]e|comenta|comparte|guarda|parte \d|p[ií]del[oa]|c[oó]mpral[oa]|link|enlace|perfil|curso|follow|comment|share|save|subscribe|\bbio\b|profile|course|part \d|\?|¿/i.test(limpio(ultima.narracion))) falla('sin-cta', T('El video termina en seco: la última frase lleva un remate, una pregunta o un CTA corto ("Síguenos para más").', 'The video ends abruptly: the last line needs a punchline, a question or a short CTA ("Follow for more").'), escenas.length, false);
 
   // 10. Lo que pregunta el gancho tiene que verse en algún lado (error real: "¿por qué el pan tiene agujeritos?" y nunca salió un pan partido)
   const clave = (g.narracion || '').match(/\*([^*]+)\*/)?.[1];

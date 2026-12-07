@@ -9,7 +9,7 @@ import { tx } from '../lib/kit-idioma.js';
 import { cargarEstilo } from '../lib/estilo.js';
 import { buscarIcono } from '../lib/recursos.js';
 import { listaSfx } from '../lib/estilo.js';
-import { LIMITES, PIEZAS_DINAMICAS, palabras, repeticion } from './reglas.js';
+import { LIMITES, PIEZAS_DINAMICAS, palabras, repeticion, novedadesDe } from './reglas.js';
 
 const CAMARAS_2D = ['empuje', 'paneo-der', 'alejar', 'paneo-izq', 'flotar'];
 const CAMARAS_3D = ['orbita', 'acercar', 'lateral', 'cara', 'panoramica', 'picada', 'hombro'];
@@ -238,7 +238,8 @@ export const dirigir = (guion, { palabrasPorToma } = {}) => {
         const conRitmo = ritmo && !continua && e.pieza !== 'Cine3D' && (PIEZAS_CON_CARAS.has(e.pieza) || !PIEZAS_DINAMICAS.has(e.pieza));
         const max = conRitmo ? Math.max(5, ritmo) : PIEZAS_DINAMICAS.has(e.pieza) ? LIMITES.palabrasDinamica : LIMITES.palabrasEstatica;
         const n = palabras(e.narracion).length;
-        const partes = n > max ? partirNarracion(e.narracion, { soloNatural: conRitmo || vuelta > 0 || n <= max + 3 }) : null;
+        // escena viva (tomas/apariciones en sus palabras): no se parte, ya cambia cada ~2 s (base 10)
+        const partes = n > max && novedadesDe(e) < 3 ? partirNarracion(e.narracion, { soloNatural: conRitmo || vuelta > 0 || n <= max + 3 }) : null;
         if (!partes) { nueva.push(e); continue; }
         // los sonidos y etiquetas que van en una palabra se quedan en la toma que dice esa palabra
         const tiene = (texto, w) => palabras(texto).some((x) => x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '') === String(w).toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''));

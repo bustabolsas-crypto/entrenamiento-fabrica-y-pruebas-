@@ -185,12 +185,45 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
       for (const t of g.tomas) {
         const j = ws.findIndex((w, idx) => idx >= desde && normalizar(w.texto) === normalizar(t.en ?? ''));
         if (j < 0) { avisos.push(`Escena ${i + 1}: la toma en "${t.en}" no está en la voz; se omite`); continue; }
-        tomas.push({ frame: Math.round(ws[j].inicio * fps), encuadre: t.encuadre ?? null });
+        tomas.push({ frame: Math.round(ws[j].inicio * fps), encuadre: t.encuadre ?? null, ...(t.viaje ? { viaje: true } : {}) });
+        if (!t.viaje && sfxCfg.corte !== null) agregar(sfxCfg.corte || 'deslizar', Math.round(ws[j].inicio * fps), 0.22); // whoosh en el corte
         desde = j + 1;
       }
       if (tomas.length && ['empuje', 'acercar'].includes(camara)) camara = 'fija'; // con cortes, nada de doble zoom
     }
-    return { ...e, props, transicion, camara, sacudidas, stickers, colorSubtitulos, efectos: efectosVisuales, filtro: g.filtro ?? estilo.filtro, encuadre: g.encuadre, ...(tomas?.length ? { tomas } : {}) };
+    // Apariciones: cosas que entran al mundo cuando la voz dice una palabra (base 10: algo nuevo cada ~1 s).
+    // g.apariciones = [{ en: 'palabra', icono, texto, cifra, x, y, tamano, entra, hasta: 'palabra', sfx }]
+    let apariciones;
+    if (Array.isArray(g.apariciones) && g.apariciones.length) {
+      const ws = palabrasPorEscena[i] || [];
+      const buscar = (palabra, desde = 0) => ws.findIndex((w, idx) => idx >= desde && normalizar(w.texto) === normalizar(palabra ?? ''));
+      apariciones = [];
+      for (const a of g.apariciones) {
+        const { en, hasta, sfx: sfxA, ...resto } = a;
+        let f = 0;
+        if (typeof en === 'number') f = Math.round(en * fps);
+        else if (en) {
+          const j = buscar(en);
+          if (j < 0) { avisos.push(`Escena ${i + 1}: la aparición en "${en}" no está en la voz; se omite`); continue; }
+          f = Math.round(ws[j].inicio * fps);
+        }
+        let fh;
+        if (hasta) { const j = typeof hasta === 'number' ? -1 : buscar(hasta); fh = typeof hasta === 'number' ? Math.round(hasta * fps) : j >= 0 ? Math.round(ws[j].inicio * fps) : undefined; }
+        // Que nunca tape el subtítulo (franja de ±80 px alrededor de su altura): se corre arriba o abajo, y la etiqueta se voltea
+        const subY = e.subtitulosY ?? 1430;
+        const tam = resto.tamano ?? 220;
+        if (resto.iconoSvg !== undefined || resto.icono) {
+          const y0 = resto.y ?? 900;
+          if (Math.abs(y0 - subY) < tam / 2 + 80) resto.y = y0 < subY ? subY - tam / 2 - 85 : subY + tam / 2 + 85;
+        } else if (Math.abs((resto.y ?? 900) - subY) < 90) resto.y = (resto.y ?? 900) < subY ? subY - 95 : subY + 95;
+        const yEt = (resto.y ?? 900) + (resto.etiqueta?.dy ?? (resto.icono ? tam * 0.62 + 40 : 0));
+        if ((resto.texto || resto.cifra) && resto.icono && Math.abs(yEt - subY) < 90) resto.etiqueta = { ...(resto.etiqueta || {}), dy: -((resto.etiqueta?.dy ?? tam * 0.62 + 40)) };
+        apariciones.push({ ...resto, frame: Math.max(0, Math.min(e.duracion - 1, f)), ...(fh != null ? { hasta: fh } : {}) });
+        // cada aparición suena (base 10: un efecto cada 1.4-2 s, pegado a lo que aparece)
+        if (sfxA !== null && sfxCfg.aparicion !== null) agregar(sfxA || (a.entra === 'cae' ? 'golpe' : a.cifra ? 'tic' : sfxCfg.aparicion || 'pop'), f, a.cifra ? 0.25 : 0.3);
+      }
+    }
+    return { ...e, props, transicion, camara, sacudidas, stickers, colorSubtitulos, efectos: efectosVisuales, filtro: g.filtro ?? estilo.filtro, encuadre: g.encuadre, ...(tomas?.length ? { tomas } : {}), ...(apariciones?.length ? { apariciones } : {}) };
   });
 
   return { escenas, efectos, avisos };

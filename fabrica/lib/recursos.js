@@ -89,6 +89,7 @@ export function resolverIconos(escenas) {
   for (const e of escenas) {
     visitar(e.props);
     visitar(e.stickers);
+    visitar(e.apariciones);
   }
   if (faltan.size) {
     const archivo = path.join(RUTAS.raiz, 'piezas-faltantes/iconos.md');

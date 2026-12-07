@@ -6,6 +6,7 @@ import { PIEZAS } from './piezas/registro';
 import { Subtitulos, type Palabra, type EstiloSubtitulos } from './components/Subtitulos';
 import { Escena, type Camara, type Transicion, type Filtro, type Toma } from './components/Escena';
 import { Sticker, type StickerProps } from './components/Sticker';
+import { Apariciones, type Aparicion } from './components/Apariciones';
 import { Efectos } from './components/efectos/Efectos';
 import { getTema } from './temas';
 import { IdiomaContexto, type Idioma } from './idioma';
@@ -26,6 +27,7 @@ export interface EscenaProcesada {
   filtro?: Filtro;           // pintado | ondas | acuarela | vhs
   encuadre?: { tipo?: 'general' | 'medio' | 'primerPlano'; x?: number; y?: number };
   tomas?: Toma[];            // cortes dentro de la escena (frames relativos)
+  apariciones?: Aparicion[]; // cosas que entran al mundo en una palabra (dentro de la cámara)
 }
 
 export interface EfectoSonido {
@@ -88,6 +90,7 @@ export const VideoFabrica = ({
           <Sequence key={i} from={e.inicio} durationInFrames={e.duracion} name={`${i + 1}. ${e.pieza}`}>
             <Escena duracion={e.duracion} transicion={i === 0 ? 'corte' : e.transicion} camara={e.camara} sacudidas={e.sacudidas} filtro={e.filtro} encuadre={e.encuadre} tomas={e.tomas}>
               {Pieza ? <Pieza {...e.props} duracionFrames={e.duracion} cuenta={cuenta} /> : <PiezaFaltante id={e.pieza} />}
+              <Apariciones lista={e.apariciones} />
               <Efectos lista={e.efectos} duracion={e.duracion} />
             </Escena>
             {(e.stickers ?? []).map((st, k) => <Sticker key={k} {...st} />)}

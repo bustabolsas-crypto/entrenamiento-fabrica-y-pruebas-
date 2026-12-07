@@ -1,0 +1,92 @@
+name: Probar IA gratis (calidad de video + imágenes)
+# 1) DOVER-Mobile: califica la calidad estética y técnica de un video en CPU (gratis, ilimitado).
+# 2) stable-diffusion.cpp: genera imágenes en CPU (gratis, ilimitado) para ver cuánto tarda y cómo se ven.
+on:
+  workflow_dispatch:
+    inputs:
+      que:
+        description: "dover | imagenes | todo"
+        default: "todo"
+jobs:
+  dover:
+    if: inputs.que == 'dover' || inputs.que == 'todo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Instalar DOVER
+        run: |
+          git clone --depth 1 https://github.com/VQAssessment/DOVER.git dover
+          cd dover
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q decord einops timm scikit-video pyyaml opencv-python-headless 2>&1 | tail -2
+          pip install -q -e . 2>&1 | tail -1
+          mkdir -p pretrained_weights
+          for f in DOVER.pth DOVER-Mobile.pth; do
+            for url in "https://github.com/VQAssessment/DOVER/releases/download/v0.1.0/$f" "https://github.com/QualityAssessment/DOVER/releases/download/v0.1.0/$f" "https://huggingface.co/teowu/DOVER/resolve/main/$f"; do
+              curl -sfL "$url" -o pretrained_weights/$f && echo "ok $f de $url" && break
+            done
+          done
+          ls -la pretrained_weights
+      - name: Bajar videos
+        env: { T: "${{ secrets.BANDEJA_TOKEN }}" }
+        run: |
+          mkdir -p v
+          for par in barco-v14=844350847 refri-v14=844351107 barco-v9=840531366 luna-v9=840531060; do
+            curl -sfL -H "Authorization: Bearer $T" -H "Accept: application/octet-stream" "https://api.github.com/repos/bustabolsas-crypto/proyectos-video-v2/releases/assets/${par##*=}" -o "v/${par%%=*}.mp4"
+          done
+      - name: Videos base 10
+        uses: actions/checkout@v4
+        with:
+          repository: bustabolsas-crypto/proyectos-video-v2
+          ref: calibracion
+          token: ${{ secrets.BANDEJA_TOKEN }}
+          path: refs
+          sparse-checkout: |
+            b10-1.mp4
+            b10-2.mp4
+            b10-3.mp4
+            b10-6.mp4
+          sparse-checkout-cone-mode: false
+      - name: Calificar con DOVER (CPU)
+        run: |
+          cd dover
+          for f in ../v/*.mp4 ../refs/b10-*.mp4; do
+            echo "== $(basename $f)"
+            /usr/bin/time -f "tardó %e s" python evaluate_one_video.py -v "$f" -d cpu -f 2>&1 | grep -E "quality|score|tardó|Error" | tail -4
+          done
+
+  imagenes:
+    if: inputs.que == 'imagenes' || inputs.que == 'todo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Instalar stable-diffusion.cpp (binario oficial)
+        run: |
+          url=$(curl -s https://api.github.com/repos/leejet/stable-diffusion.cpp/releases/latest | jq -r '.assets[].browser_download_url' | grep -iE 'linux' | grep -iE 'avx2|x64|ubuntu' | grep -viE 'cuda|vulkan|rocm|sycl' | head -1)
+          echo "binario: $url"
+          curl -sfL "$url" -o sd.zip && unzip -q -o sd.zip -d sd && find sd -maxdepth 2 -type f | head
+          SD=$(find sd -type f \( -name 'sd' -o -name 'sd-cli' \) | head -1); chmod +x "$SD"; echo "SD=$SD" >> $GITHUB_ENV
+          nproc; free -g
+      - name: Bajar modelo (SD Turbo, 1-4 pasos)
+        run: |
+          curl -sfL https://huggingface.co/stabilityai/sd-turbo/resolve/main/sd_turbo.safetensors -o sd_turbo.safetensors || curl -sfL https://huggingface.co/stabilityai/sd-turbo/resolve/main/sd_turbo.safetensors?download=true -o sd_turbo.safetensors
+          ls -la sd_turbo.safetensors
+      - name: Generar imágenes de prueba
+        run: |
+          mkdir -p img
+          i=0
+          while IFS= read -r p; do
+            i=$((i+1))
+            /usr/bin/time -f "imagen $i tardó %e s" $SD -m sd_turbo.safetensors -p "$p" --steps 4 --cfg-scale 1.0 -W 512 -H 512 -s $i -o img/$i.png 2>&1 | grep -E "tardó|error|Error" | tail -2
+          done <<'EOF'
+          flat vector illustration of a cargo ship at sunset sea, cartoon, clean shapes, kurzgesagt style, no text
+          flat vector illustration of a cozy kitchen with a white refrigerator, cartoon, clean shapes, no text
+          flat vector illustration of a dog sitting next to a wall clock in a living room, cartoon, no text
+          flat vector underwater scene with fish and seaweed, cartoon, clean shapes, no text
+          EOF
+          ls -la img
+      - name: Subir a la bandeja del privado (para revisarlas)
+        env: { GH_TOKEN: "${{ secrets.BANDEJA_TOKEN }}" }
+        run: |
+          for f in img/*.png; do cp "$f" "prueba-sdturbo-$(basename $f)"; done
+          gh release upload bandeja prueba-sdturbo-*.png --repo bustabolsas-crypto/proyectos-video-v2 --clobber

@@ -18,10 +18,12 @@ type Props = {
   texto?: string;
   carga?: boolean;
   hora?: 'atardecer' | 'noche' | 'dia';
+  cara?: boolean | 'feliz' | 'asustado' | 'sorprendido' | 'orgulloso'; // el barco es el PROTAGONISTA: ojos que parpadean y miran + boca (base 10: protagonista que actúa)
+  mira?: number; // -1 izquierda … 1 derecha (a dónde miran los ojos)
 };
 const clamp = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 
-export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'empuje', texto, carga = false, hora = 'atardecer' }) => {
+export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'empuje', texto, carga = false, hora = 'atardecer', cara, mira = 0 }) => {
   const P = PALETAS[hora] ?? PALETAS.atardecer;
   const f = useCurrentFrame();
   const t = useT();
@@ -100,7 +102,30 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
           <rect x={cx + 150 * k} y={agua - 330 * k} width={46 * k} height={110 * k} fill="#c0392b" />
           <rect x={cx + 150 * k} y={agua - 340 * k} width={46 * k} height={18 * k} fill="#1c2330" />
           <rect x={cx + 90 * k} y={agua - 230 * k} width={150 * k} height={160 * k} fill="#e8ecf0" stroke="#5a6372" strokeWidth={4 * k} />
-          {[0, 1, 2].map((i) => <rect key={i} x={cx + 104 * k + i * 44 * k} y={agua - 214 * k} width={34 * k} height={26 * k} fill="#1f3550" />)}
+          {!cara && [0, 1, 2].map((i) => <rect key={i} x={cx + 104 * k + i * 44 * k} y={agua - 214 * k} width={34 * k} height={26 * k} fill="#1f3550" />)}
+          {cara && (() => {
+            // cara en la cabina: dos ojos grandes que parpadean (cada ~3 s) y miran, cejas y boca según la emoción
+            const exp = cara === true ? 'feliz' : cara;
+            const parp = ((f + 17) % 95) < 4 ? 0.12 : 1;
+            const ojoR = 30 * k, py = agua - 165 * k, mx = mira * 9 * k + Math.sin(f / 40) * 3 * k;
+            const susto = exp === 'asustado' || exp === 'sorprendido';
+            return (
+              <g>
+                {[cx + 130 * k, cx + 200 * k].map((ox, i) => (
+                  <g key={i}>
+                    <ellipse cx={ox} cy={py} rx={ojoR} ry={ojoR * parp * (susto ? 1.15 : 1)} fill="#ffffff" stroke="#1c2330" strokeWidth={4 * k} />
+                    {parp > 0.5 && <circle cx={ox + mx} cy={py + 4 * k} r={(susto ? 9 : 13) * k} fill="#1c2330" />}
+                    {parp > 0.5 && <circle cx={ox + mx + 4 * k} cy={py - 1 * k} r={4 * k} fill="#ffffff" />}
+                    <line x1={ox - 24 * k} y1={py - ojoR - (susto ? 22 : 10) * k + (exp === 'orgulloso' ? (i ? -6 : 6) * k : 0)} x2={ox + 24 * k} y2={py - ojoR - (susto ? 22 : 10) * k + (exp === 'orgulloso' ? (i ? 6 : -6) * k : 0)} stroke="#1c2330" strokeWidth={6 * k} strokeLinecap="round" />
+                  </g>
+                ))}
+                {susto
+                  ? <ellipse cx={cx + 165 * k} cy={agua - 105 * k} rx={14 * k} ry={(18 + Math.sin(f / 3) * 3) * k} fill="#5a1f1f" stroke="#1c2330" strokeWidth={4 * k} />
+                  : <path d={`M${cx + 135 * k} ${agua - 112 * k} Q${cx + 165 * k} ${agua - (exp === 'orgulloso' ? 92 : 84) * k} ${cx + 195 * k} ${agua - 112 * k}`} stroke="#1c2330" strokeWidth={6 * k} fill="none" strokeLinecap="round" />}
+                {exp === 'asustado' && <path d={`M${cx + 236 * k} ${agua - 200 * k} q${8 * k} ${16 * k} 0 ${24 * k} q${-8 * k} ${-8 * k} 0 ${-24 * k}`} fill="#7fd3ff" transform={`translate(0 ${(f % 30) * 0.6 * k})`} />}
+              </g>
+            );
+          })()}
           <path d={casco} fill="url(#bcCasco)" stroke="#2a313c" strokeWidth={5 * k} />
           <path d={casco} fill="#a8322a" clipPath="url(#bcFondo)" />
           <path d={interior} fill={luz > 0 ? '#f7e6c4' : '#1d2430'} opacity={luz > 0 ? 0.25 + 0.65 * luz : 0.85} />

@@ -11,7 +11,9 @@
     "momento": "clavo | hueco | empuje | agua",
     "texto": "opcional, máx 18: placa de latón (en el casco, el clavo o el bloque de agua)",
     "carga": "opcional: true pone contenedores en la cubierta (barcos gigantes de carga)",
-    "hora": "opcional: atardecer | dia | noche (varía la luz entre videos; la misma en todo el video)"
+    "hora": "opcional: atardecer | dia | noche (varía la luz entre videos; la misma en todo el video)",
+    "cara": "opcional: true | feliz | asustado | sorprendido | orgulloso. El barco es el protagonista: ojos que parpadean y miran, cejas y boca (úsalo en todo el video, cambiando la emoción con la historia).",
+    "mira": "opcional: -1 a 1, a dónde miran los ojos (hacia la aparición o el clavo)."
   },
   "ejemplo": {
     "momento": "empuje",

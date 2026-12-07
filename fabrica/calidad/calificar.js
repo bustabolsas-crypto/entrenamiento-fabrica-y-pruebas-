@@ -32,7 +32,11 @@ export const calificar = async (video, { gemini = process.env.CALIDAD_GEMINI !==
   if (gemini) {
     try {
       const { juzgarConGemini } = await import('./juez-gemini.js');
-      const g = await juzgarConGemini(video);
+      // Gemini varía ±1 punto entre llamadas (barco v11 8.5 vs v12 7 casi igual): se pregunta JUEZ_VECES veces (2) y se promedia
+      const veces = Math.max(1, Number(process.env.JUEZ_VECES ?? 2));
+      const lista = [];
+      for (let v = 0; v < veces; v++) { try { lista.push(await juzgarConGemini(video)); } catch (e) { if (!lista.length && v === veces - 1) throw e; } }
+      const g = { ...lista[0], calificacion: +(lista.reduce((a, x) => a + (Number(x.calificacion) || 0), 0) / lista.length).toFixed(1), tokens: lista.reduce((a, x) => a + (x.tokens || 0), 0), veces: lista.length };
       jueces.gemini = { calificacion: g.calificacion, respuestas: g.respuestas, problemas: g.problemas, falta_para_10: g.falta_para_10, lo_mejor: g.lo_mejor, tokens: g.tokens };
     } catch (e) { jueces.gemini = { error: String(e.message).slice(0, 160) }; }
   }

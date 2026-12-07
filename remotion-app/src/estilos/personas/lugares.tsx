@@ -5,8 +5,8 @@
  */
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 
-export type Lugar = 'campo' | 'pueblo' | 'ciudad' | 'salon' | 'cocina' | 'playa' | 'noche' | 'recamara' | 'muelle' | 'azotea' | 'cabina' | 'cubierta' | 'faro';
-export const LUGARES: Lugar[] = ['campo', 'pueblo', 'ciudad', 'salon', 'cocina', 'playa', 'noche', 'muelle', 'azotea', 'cabina', 'cubierta', 'faro'];
+export type Lugar = 'campo' | 'pueblo' | 'ciudad' | 'salon' | 'cocina' | 'playa' | 'noche' | 'recamara' | 'muelle' | 'azotea' | 'cabina' | 'cubierta' | 'faro' | 'puente';
+export const LUGARES: Lugar[] = ['campo', 'pueblo', 'ciudad', 'salon', 'cocina', 'playa', 'noche', 'muelle', 'azotea', 'cabina', 'cubierta', 'faro', 'puente'];
 
 const L = '#1d1712'; // contorno
 const azar = (i: number) => Math.abs(Math.sin(i * 91.7 + 3.1) * 4373.13) % 1;
@@ -442,6 +442,44 @@ export const FondoLugar = ({ lugar = 'campo', lejosSvg, camino, hora }: { lugar?
         <rect x="240" y="1080" width="780" height="110" rx="30" fill="#f8f9fa" stroke={L} strokeWidth={6} />
         <rect x="250" y="1190" width="770" height="100" fill="#8b5e3c" stroke={L} strokeWidth={6} />
         <rect x="990" y="1000" width="50" height="290" rx="16" fill="#6d3f24" stroke={L} strokeWidth={6} />
+      </g>
+    );
+  } else if (lugar === 'puente') {
+    // puente de piedra de noche sobre un río: los personajes caminan sobre la calzada; arcos con agua debajo, faroles
+    const piedra = '#8a8fa8', piedraO = '#5f6480';
+    escena = (
+      <g>
+        <Cielo arriba="#0b1233" abajo="#2b3a78" sol={false} />
+        {Array.from({ length: 46 }).map((_, i) => <circle key={i} cx={azar(i) * 1080} cy={azar(i + 3) * 820} r={2.5 + (i % 3)} fill="#fff" opacity={0.35 + 0.6 * ((Math.sin(f / 10 + i) + 1) / 2)} />)}
+        <circle cx="830" cy="250" r="78" fill="#fff4c2" stroke={L} strokeWidth={5} />
+        <circle cx="830" cy="250" r={130 + Math.sin(f / 18) * 6} fill="#fff4c222" />
+        <path d="M -20 900 Q 200 760 420 880 T 820 840 T 1100 870 L 1100 1000 L -20 1000 Z" fill="#1a2350" stroke={L} strokeWidth={5} />
+        <Mar f={f} y={980} h={1440} color="#1d3a78" oscuro="#132a5c" />
+        {[0, 1, 2].map((i) => <path key={i} d={`M ${200 + i * 340 + Math.sin(f / 20 + i) * 20} ${1060 + i * 18} l 60 0`} stroke="#fff4c2" strokeWidth={6} strokeLinecap="round" opacity={0.5} />)}
+        {/* barandal de piedra atrás */}
+        <rect x="-20" y="1040" width="1120" height="70" fill={piedraO} stroke={L} strokeWidth={5} />
+        {Array.from({ length: 12 }).map((_, i) => <rect key={i} x={-10 + i * 96} y={1040} width={88} height={34} fill={piedra} stroke={L} strokeWidth={4} rx={4} />)}
+        {/* calzada */}
+        <rect x="-20" y="1110" width="1120" height="190" fill="#a9a08a" stroke={L} strokeWidth={5} />
+        {Array.from({ length: 30 }).map((_, i) => <rect key={i} x={(i % 10) * 112 - 20 + (Math.floor(i / 10) % 2) * 56} y={1130 + Math.floor(i / 10) * 55} width={100} height={44} rx={8} fill="#bdb49c" stroke="#8a8270" strokeWidth={3} />)}
+        {/* frente del puente con arcos y el río debajo */}
+        <rect x="-20" y="1300" width="1120" height="420" fill={piedra} stroke={L} strokeWidth={5} />
+        {Array.from({ length: 14 }).map((_, i) => <rect key={i} x={(i % 7) * 160 - 20 + (Math.floor(i / 7) % 2) * 80} y={1300 + Math.floor(i / 7) * 46} width={150} height={40} fill={piedraO} opacity={0.35} />)}
+        {[60, 540, 1020].map((cx, i) => (
+          <g key={i}>
+            <path d={`M ${cx - 190} 1720 L ${cx - 190} 1520 A 190 170 0 0 1 ${cx + 190} 1520 L ${cx + 190} 1720 Z`} fill="#132a5c" stroke={L} strokeWidth={6} />
+            <path d={`M ${cx - 150} ${1640 + Math.sin(f / 12 + i) * 6} q 40 -16 80 0 q 40 16 80 0 q 40 -16 80 0`} fill="none" stroke="#ffffff88" strokeWidth={5} />
+          </g>
+        ))}
+        <Mar f={f} y={1720} h={700} color="#1d3a78" oscuro="#132a5c" />
+        {/* faroles */}
+        {[90, 990].map((x, i) => (
+          <g key={i}>
+            <rect x={x - 10} y={880} width={20} height={240} fill="#2b2b3a" stroke={L} strokeWidth={4} />
+            <rect x={x - 32} y={830} width={64} height={70} rx={10} fill="#ffd166" stroke={L} strokeWidth={5} />
+            <circle cx={x} cy={865} r={110 + Math.sin(f / 9 + i) * 8} fill="#ffd16630" />
+          </g>
+        ))}
       </g>
     );
   } else if (lugar === 'noche') {

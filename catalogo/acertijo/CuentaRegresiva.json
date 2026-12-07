@@ -1,0 +1,24 @@
+{
+  "id": "CuentaRegresiva",
+  "tipo": "acertijo",
+  "estilo": "acertijo",
+  "descripcion": "Cronómetro gigante que cuenta hacia atrás segundo a segundo (aro que se vacía, se pone rojo al final), la pregunta en neón arriba y una franja de pista que entra.",
+  "usarPara": "El momento de pensar en un acertijo: '¿qué hace el personaje?'. Dura lo que dure la narración; segundos = 5 normalmente.",
+  "props": {
+    "pregunta": "texto (máx 30)",
+    "segundos": "número (3-10)",
+    "pista": "opcional, texto (máx 30)"
+  },
+  "ejemplo": {
+    "pregunta": "¿Qué dice Platón?",
+    "segundos": 5,
+    "pista": "Prueba las dos opciones"
+  },
+  "sfx": [
+    {
+      "efecto": "reloj",
+      "frame": 0
+    }
+  ],
+  "subtitulosY": 1560
+}

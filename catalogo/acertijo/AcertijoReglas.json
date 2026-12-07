@@ -1,0 +1,35 @@
+{
+  "id": "AcertijoReglas",
+  "tipo": "acertijo",
+  "estilo": "acertijo",
+  "descripcion": "Tarjeta de reglas de un acertijo interactivo: título arriba y filas que entran una por una (etiqueta de color → resultado + ícono). Fondo de noche con estrellas.",
+  "usarPara": "Explicar las reglas del reto en un video de acertijo (\"si dices verdad → pasas; si mientes → al río\"). Máximo 4 filas.",
+  "props": {
+    "titulo": "texto corto (máx 24), ej. 'La regla del puente'",
+    "filas": "lista de {etiqueta (máx 10), color? (#hex), resultado? (máx 12), icono?}"
+  },
+  "ejemplo": {
+    "titulo": "La regla del puente",
+    "filas": [
+      {
+        "etiqueta": "Verdad",
+        "color": "#1faa59",
+        "resultado": "Pasas",
+        "icono": "bridge-at-night"
+      },
+      {
+        "etiqueta": "Mentira",
+        "color": "#e8262e",
+        "resultado": "Al río",
+        "icono": "water-wave"
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh",
+      "frame": 0
+    }
+  ],
+  "subtitulosY": 1560
+}

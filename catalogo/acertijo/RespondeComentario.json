@@ -1,0 +1,21 @@
+{
+  "id": "RespondeComentario",
+  "tipo": "acertijo",
+  "estilo": "acertijo",
+  "descripcion": "Barra de comentario que se escribe sola ('Escribe tu respuesta…'), corazón +1 y, si se pide, cartel con la respuesta.",
+  "usarPara": "Cierre de un acertijo: pedir la respuesta en comentarios, o mostrar la respuesta en la parte 2.",
+  "props": {
+    "texto": "opcional, lo que se escribe en la barra",
+    "cartel": "opcional, la respuesta en grande (máx 20)"
+  },
+  "ejemplo": {
+    "texto": "Escribe tu respuesta…"
+  },
+  "sfx": [
+    {
+      "efecto": "pop",
+      "frame": 20
+    }
+  ],
+  "subtitulosY": 1560
+}

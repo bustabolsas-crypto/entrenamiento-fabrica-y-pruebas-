@@ -1,0 +1,240 @@
+{
+ "cuenta": "prueba_acertijos",
+ "estilo": "cartoon",
+ "titulo": "Una pregunta para salvarte",
+ "gancho": "Dos puertas, dos guardias… y solo UNA pregunta.",
+ "descripcionPost": "Una puerta lleva a la salida y otra a un pozo. Un guardia siempre dice la verdad y el otro siempre miente, y no sabes cuál es cuál. Solo puedes hacer una pregunta a uno de ellos. ¿Qué preguntas? Escribe tu respuesta.",
+ "hashtags": [
+  "acertijo",
+  "logica",
+  "retomental",
+  "adivinanza",
+  "eresgenio"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "guardia": {
+   "piel": "morena",
+   "cabello": "calvo",
+   "ropa": "#8d5a3b",
+   "pantalon": "#3d2b1f"
+  },
+  "viajera": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Dos puertas, dos guardias… y solo ~UNA~ pregunta.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "guardia",
+      "pose": "cruzados",
+      "expresion": "serio",
+      "x": 0.25,
+      "escala": 1.1
+     },
+     {
+      "elenco": "guardia",
+      "pose": "cruzados",
+      "expresion": "serio",
+      "x": 0.75,
+      "escala": 1.1
+     }
+    ],
+    "puerta": {
+     "lado": "izq"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "puertas",
+     "icono": "fluent:door",
+     "x": 540,
+     "y": 520,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "UNA",
+     "icono": "fluent:red-question-mark",
+     "x": 540,
+     "y": 820,
+     "tamano": 150,
+     "entra": "crece"
+    }
+   ],
+   "giro": "UNA"
+  },
+  {
+   "pieza": "AcertijoReglas",
+   "narracion": "Una puerta te lleva a la *salida*. La otra, a un *pozo* sin fondo.",
+   "props": {
+    "titulo": "Las dos puertas",
+    "filas": [
+     {
+      "etiqueta": "Puerta 1",
+      "color": "#1faa59",
+      "resultado": "¿Salida?",
+      "icono": "fluent:door"
+     },
+     {
+      "etiqueta": "Puerta 2",
+      "color": "#e8262e",
+      "resultado": "¿Pozo?",
+      "icono": "fluent:hole"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Un guardia *siempre* dice la verdad. El otro *siempre* miente.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "guardia",
+      "pose": "saludar",
+      "expresion": "feliz",
+      "x": 0.25,
+      "escala": 1.1
+     },
+     {
+      "elenco": "guardia",
+      "pose": "cruzados",
+      "expresion": "enojado",
+      "x": 0.75,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "verdad",
+     "icono": "fluent:check-mark-button",
+     "x": 270,
+     "y": 520,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "miente",
+     "icono": "fluent:cross-mark",
+     "x": 810,
+     "y": 520,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Pero son ~idénticos~: no sabes cuál es cuál.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "guardia",
+      "pose": "normal",
+      "expresion": "neutral",
+      "x": 0.25,
+      "escala": 1.1
+     },
+     {
+      "elenco": "guardia",
+      "pose": "normal",
+      "expresion": "neutral",
+      "x": 0.75,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "idénticos",
+     "icono": "fluent:red-question-mark",
+     "x": 540,
+     "y": 600,
+     "tamano": 180,
+     "entra": "pop"
+    }
+   ],
+   "giro": "idénticos"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Puedes hacerle *una sola* pregunta a *uno* de ellos.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "viajera",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.5,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "pregunta",
+     "icono": "fluent:speech-balloon",
+     "x": 780,
+     "y": 520,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "uno",
+     "icono": "fluent:index-pointing-up",
+     "x": 300,
+     "y": 520,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "CuentaRegresiva",
+   "narracion": "¿Qué le preguntas para salir vivo?",
+   "props": {
+    "pregunta": "¿Qué le preguntas?",
+    "segundos": 5,
+    "pista": "Usa al otro guardia"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "RespondeComentario",
+   "narracion": "Escribe tu pregunta en los comentarios. En la parte dos, la respuesta.",
+   "props": {
+    "texto": "Le pregunto…"
+   },
+   "apariciones": [
+    {
+     "en": "dos",
+     "icono": "fluent:keycap-2",
+     "x": 780,
+     "y": 1250,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "noche",
+ "protagonista": [
+  "guardia",
+  "puerta"
+ ]
+}

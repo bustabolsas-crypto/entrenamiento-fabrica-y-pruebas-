@@ -83,6 +83,7 @@ import { Cine3D } from '../estilos/cine/Cine3D';
 // Bibliotecas (íconos, caras, personitas)
 import { Objetos } from '../recursos/Objetos';
 import { QuePrefieres } from '../estilos/historias/QuePrefieres';
+import { AcertijoReglas, CuentaRegresiva, RespondeComentario } from '../estilos/acertijo/Acertijo';
 // Documental de ciencia
 import { FichaEspecie } from '../estilos/documental/FichaEspecie';
 import { CorteTierra } from '../estilos/documental/CorteTierra';
@@ -172,6 +173,9 @@ export const PIEZAS: Record<string, ComponentType<any>> = {
   Cine3D,
   Objetos,
   QuePrefieres,
+  AcertijoReglas,
+  CuentaRegresiva,
+  RespondeComentario,
   FichaEspecie,
   CorteTierra,
   Recorrido,

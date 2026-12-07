@@ -1,0 +1,225 @@
+{
+ "cuenta": "prueba_acertijos",
+ "estilo": "cartoon",
+ "titulo": "Si resuelves esto, eres un genio",
+ "gancho": "Si resuelves esto, eres un genio.",
+ "descripcionPost": "El acertijo del puente: si dices la verdad, pasas; si mientes, te tiran al río. ¿Qué dices para salvarte? Es un acertijo clásico (aparece en Don Quijote, 1615). Escribe tu respuesta.",
+ "hashtags": [
+  "acertijo",
+  "retomental",
+  "logica",
+  "eresgenio",
+  "adivinanza"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "guardia": {
+   "piel": "morena",
+   "cabello": "calvo",
+   "ropa": "#8d5a3b",
+   "pantalon": "#3d2b1f"
+  },
+  "viajera": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Si resuelves esto, eres un ~genio~.",
+   "props": {
+    "lugar": "puente",
+    "personajes": [
+     {
+      "elenco": "viajera",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "genio",
+     "icono": "fluent:light-bulb",
+     "x": 780,
+     "y": 560,
+     "tamano": 200,
+     "entra": "crece"
+    },
+    {
+     "en": "esto",
+     "icono": "fluent:red-question-mark",
+     "x": 820,
+     "y": 820,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ],
+   "giro": "genio"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Llegas a un *puente* y un guardia te detiene.",
+   "props": {
+    "lugar": "puente",
+    "personajes": [
+     {
+      "elenco": "viajera",
+      "pose": "normal",
+      "expresion": "neutral",
+      "x": 0.25,
+      "escala": 1.1
+     },
+     {
+      "elenco": "guardia",
+      "pose": "cruzados",
+      "expresion": "enojado",
+      "x": 0.72,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "puente",
+     "icono": "fluent:bridge-at-night",
+     "x": 540,
+     "y": 560,
+     "tamano": 220,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Te dice: antes de pasar, vas a decir *una sola frase*.",
+   "props": {
+    "lugar": "puente",
+    "personajes": [
+     {
+      "elenco": "viajera",
+      "pose": "normal",
+      "expresion": "sorprendido",
+      "x": 0.25,
+      "escala": 1.1
+     },
+     {
+      "elenco": "guardia",
+      "pose": "senalar",
+      "expresion": "serio",
+      "x": 0.72,
+      "escala": 1.1
+     }
+    ],
+    "globo": {
+     "de": 1,
+     "texto": "¡Alto ahí!"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "frase",
+     "icono": "fluent:speech-balloon",
+     "x": 540,
+     "y": 560,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "AcertijoReglas",
+   "narracion": "Si lo que dices es *verdad*, pasas. Si es *mentira*, te tira al río.",
+   "props": {
+    "titulo": "La regla del puente",
+    "filas": [
+     {
+      "etiqueta": "Verdad",
+      "color": "#1faa59",
+      "resultado": "Pasas",
+      "icono": "fluent:bridge-at-night"
+     },
+     {
+      "etiqueta": "Mentira",
+      "color": "#e8262e",
+      "resultado": "Al río",
+      "icono": "fluent:water-wave"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y no hay otra salida: atrás de ti ya cerraron el ~camino~.",
+   "props": {
+    "lugar": "puente",
+    "personajes": [
+     {
+      "elenco": "viajera",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "camino",
+     "icono": "fluent:no-entry",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "salida",
+     "icono": "fluent:locked",
+     "x": 780,
+     "y": 850,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ],
+   "giro": "camino"
+  },
+  {
+   "pieza": "CuentaRegresiva",
+   "narracion": "¿Qué frase dices para que *no* te pueda tirar al río?",
+   "props": {
+    "pregunta": "¿Qué frase dices?",
+    "segundos": 5,
+    "pista": "Piensa qué pasa si te tira"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "RespondeComentario",
+   "narracion": "Déjala en los comentarios. Mañana te digo si acertaste.",
+   "props": {
+    "texto": "Escribe tu respuesta…"
+   },
+   "apariciones": [
+    {
+     "en": "Mañana",
+     "icono": "fluent:calendar",
+     "x": 780,
+     "y": 1250,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "puente",
+ "protagonista": [
+  "puente"
+ ]
+}

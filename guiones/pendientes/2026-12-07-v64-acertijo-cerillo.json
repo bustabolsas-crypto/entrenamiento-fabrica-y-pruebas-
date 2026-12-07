@@ -1,0 +1,205 @@
+{
+ "cuenta": "prueba_acertijos",
+ "estilo": "cartoon",
+ "titulo": "¿Qué enciendes primero?",
+ "gancho": "El 90% falla este acertijo… ¿y tú?",
+ "descripcionPost": "Entras a un cuarto oscuro con un solo cerillo. Hay una vela, una lámpara de aceite y una chimenea. ¿Qué enciendes primero? Escribe tu respuesta.",
+ "hashtags": [
+  "acertijo",
+  "adivinanza",
+  "retomental",
+  "piensa",
+  "logica"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "guardia": {
+   "piel": "morena",
+   "cabello": "calvo",
+   "ropa": "#8d5a3b",
+   "pantalon": "#3d2b1f"
+  },
+  "viajera": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Mucha gente falla este acertijo… ¿y ~tú~?",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "viajera",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "acertijo",
+     "icono": "fluent:brain",
+     "x": 780,
+     "y": 560,
+     "tamano": 190,
+     "entra": "crece"
+    },
+    {
+     "en": "tú",
+     "icono": "fluent:index-pointing-at-the-viewer",
+     "x": 780,
+     "y": 830,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "giro": "tú"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Entras a un cuarto *oscuro*. No ves nada.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "viajera",
+      "pose": "normal",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "oscuro",
+     "icono": "fluent:new-moon",
+     "x": 780,
+     "y": 560,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "En la mano tienes *un solo cerillo*.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "viajera",
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "fluent:fire"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "cerillo",
+     "icono": "fluent:fire",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "AcertijoReglas",
+   "narracion": "Hay una *vela*, una *lámpara* de aceite y una *chimenea*.",
+   "props": {
+    "titulo": "En el cuarto hay",
+    "filas": [
+     {
+      "etiqueta": "Vela",
+      "color": "#f59f00",
+      "icono": "fluent:candle"
+     },
+     {
+      "etiqueta": "Lámpara",
+      "color": "#e8590c",
+      "icono": "fluent:diya-lamp"
+     },
+     {
+      "etiqueta": "Chimenea",
+      "color": "#c92a2a",
+      "icono": "fluent:fire"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Solo tienes ~una~ oportunidad.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "viajera",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "oportunidad",
+     "icono": "fluent:keycap-1",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ],
+   "giro": "una"
+  },
+  {
+   "pieza": "CuentaRegresiva",
+   "narracion": "¿Qué enciendes primero?",
+   "props": {
+    "pregunta": "¿Qué enciendes primero?",
+    "segundos": 5,
+    "pista": "Lee otra vez la pregunta"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "RespondeComentario",
+   "narracion": "Escribe tu respuesta. Si aciertas, eres de los pocos.",
+   "props": {
+    "texto": "Primero enciendo…"
+   },
+   "apariciones": [
+    {
+     "en": "pocos",
+     "icono": "fluent:trophy",
+     "x": 780,
+     "y": 1250,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "recamara",
+ "protagonista": [
+  "cerillo"
+ ]
+}

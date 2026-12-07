@@ -643,6 +643,66 @@
         "cursos"
       ],
       "activa": false
+    },
+    "prueba_acertijos": {
+      "handle": "@acertijos.genio",
+      "plataformas": [
+        "tiktok",
+        "instagram",
+        "youtube"
+      ],
+      "nicho": "Acertijos interactivos: un reto con reglas, cuenta regresiva y la respuesta en comentarios o en la parte 2.",
+      "audiencia": "Público general 13 a 35 años.",
+      "tono": "Retador, misterioso, rápido.",
+      "voces": [
+        "jorge",
+        "dalia"
+      ],
+      "musica": [
+        "misterio",
+        "curiosa"
+      ],
+      "videosPorDia": 2,
+      "marca": false,
+      "reglas": [],
+      "estilos": {
+        "cartoon": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "acertijos"
+      ],
+      "activa": true
+    },
+    "prueba_historias_ab": {
+      "handle": "@que.harias",
+      "plataformas": [
+        "tiktok",
+        "instagram",
+        "youtube"
+      ],
+      "nicho": "Historias tensas de la vida real (ficción) que terminan en opción A u opción B; la gente vota y la parte 2 sigue la que ganó.",
+      "audiencia": "Público general 16 a 40 años.",
+      "tono": "Tenso, cinematográfico, directo.",
+      "voces": [
+        "jorge",
+        "dalia"
+      ],
+      "musica": [
+        "misterio",
+        "cinematica"
+      ],
+      "videosPorDia": 2,
+      "marca": false,
+      "reglas": [],
+      "estilos": {
+        "cine2d": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "historias"
+      ],
+      "activa": true
     }
   }
 }

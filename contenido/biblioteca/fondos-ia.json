@@ -34,11 +34,50 @@
    "lugar": "mar",
    "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
    "revisado": "Claude: aprobado"
+  },
+  {
+   "id": "azotea-1",
+   "archivo": "remotion-app/public/fondos-ia/azotea-1.jpg",
+   "lugar": "azotea",
+   "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
+   "revisado": "Claude: aprobado"
+  },
+  {
+   "id": "azotea-3",
+   "archivo": "remotion-app/public/fondos-ia/azotea-3.jpg",
+   "lugar": "azotea",
+   "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
+   "revisado": "Claude: aprobado"
+  },
+  {
+   "id": "cabina-2",
+   "archivo": "remotion-app/public/fondos-ia/cabina-2.jpg",
+   "lugar": "cabina",
+   "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
+   "revisado": "Claude: aprobado"
+  },
+  {
+   "id": "cabina-3",
+   "archivo": "remotion-app/public/fondos-ia/cabina-3.jpg",
+   "lugar": "cabina",
+   "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
+   "revisado": "Claude: aprobado"
+  },
+  {
+   "id": "cielo-solo-2",
+   "archivo": "remotion-app/public/fondos-ia/cielo-solo-2.jpg",
+   "lugar": "cielo-solo",
+   "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
+   "revisado": "Claude: aprobado"
   }
  ],
  "rechazados": {
   "cielo-1": "varios soles",
   "cielo-2": "varios soles",
-  "salon-1": "escritorios flotando"
+  "salon-1": "escritorios flotando",
+  "cabina-1": "tablero repetido raro",
+  "azotea-2": "sin tinaco claro",
+  "cielo-solo-1": "plano",
+  "cielo-solo-3": "nubes amontonadas"
  }
 }

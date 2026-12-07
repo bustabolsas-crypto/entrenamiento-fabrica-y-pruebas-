@@ -1,0 +1,532 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Por qué los pilotos dicen Roger?",
+ "lugar": "cabina",
+ "protagonista": [
+  "piloto",
+  "radio"
+ ],
+ "descripcionPost": "En Morse, 'recibido' se mandaba con la letra R. En la radio de voz de la Segunda Guerra la R se deletreaba 'Roger'. En 1956 la R pasó a ser 'Romeo', pero Roger se quedó. Wilco = will comply (lo haré). Over = te toca; out = terminé.",
+ "hashtags": [
+  "datoscuriosos",
+  "aviones",
+  "pilotos",
+  "sabiasque",
+  "historia"
+ ],
+ "gancho": "¿Por qué los pilotos dicen Roger?",
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "piloto": {
+   "piel": "media",
+   "cabello": "corto",
+   "colorCabello": "#2b1b12",
+   "ropa": "#1d3557",
+   "pantalon": "#1d3557",
+   "gorra": "#1d3557",
+   "nombre": "Capitán"
+  },
+  "copi": {
+   "piel": "clara",
+   "cabello": "coleta",
+   "colorCabello": "#c46b2d",
+   "ropa": "#1d3557",
+   "pantalon": "#1d3557",
+   "nombre": "Copiloto"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "¿Por qué los pilotos dicen *Roger* por la radio?",
+   "props": {
+    "lugar": "cabina",
+    "fondoIA": "cabina-2",
+    "personajes": [
+     {
+      "elenco": "piloto",
+      "pose": "saludar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "micrófono"
+      },
+      "escala": 1.3
+     },
+     {
+      "elenco": "copi",
+      "pose": "pensar",
+      "expresion": "confundido",
+      "x": 0.72,
+      "escala": 1.3
+     }
+    ],
+    "globo": {
+     "de": 0,
+     "texto": "¡Roger!"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "radio",
+     "icono": "fluent:radio",
+     "x": 540,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "giro": "Roger"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Su copiloto también se lo pregunta: ¿quién es ese *Roger*?",
+   "props": {
+    "lugar": "cabina",
+    "fondoIA": "cabina-2",
+    "personajes": [
+     {
+      "elenco": "piloto",
+      "pose": "cruzados",
+      "expresion": "neutral",
+      "x": 0.3,
+      "escala": 1.3
+     },
+     {
+      "elenco": "copi",
+      "pose": "senalar",
+      "expresion": "confundido",
+      "x": 0.72,
+      "piensa": {},
+      "escala": 1.3
+     }
+    ],
+    "globo": {
+     "de": 1,
+     "texto": "¿Roger?"
+    }
+   },
+   "apariciones": [],
+   "tomas": [
+    {
+     "en": "Roger",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 760,
+      "y": 800
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Spoiler: Roger no es *nadie*. No es un nombre.",
+   "props": {
+    "lugar": "cabina",
+    "fondoIA": "cabina-2",
+    "personajes": [
+     {
+      "elenco": "piloto",
+      "pose": "cruzados",
+      "expresion": "riendo",
+      "x": 0.35,
+      "escala": 1.3
+     },
+     {
+      "elenco": "copi",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.72,
+      "escala": 1.3
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "nadie",
+     "icono": "fluent:cross-mark",
+     "x": 540,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Antes, los mensajes viajaban en *código Morse*: puntos y rayas.",
+   "props": {
+    "lugar": "cabina",
+    "fondoIA": "cabina-2",
+    "personajes": [
+     {
+      "elenco": "piloto",
+      "pose": "pensar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "piensa": {
+       "icono": "radio"
+      },
+      "escala": 1.3
+     },
+     {
+      "elenco": "copi",
+      "pose": "normal",
+      "expresion": "neutral",
+      "x": 0.72,
+      "escala": 1.3
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Morse",
+     "icono": "fluent:satellite-antenna",
+     "x": 760,
+     "y": 640,
+     "tamano": 150,
+     "entra": "sube",
+     "texto": "· — ·"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Para decir *recibido*, mandaban solo una letra: la *R*.",
+   "props": {
+    "lugar": "cabina",
+    "fondoIA": "cabina-2",
+    "personajes": [
+     {
+      "elenco": "piloto",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.3
+     },
+     {
+      "elenco": "copi",
+      "pose": "normal",
+      "expresion": "feliz",
+      "x": 0.72,
+      "escala": 1.3
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "recibido",
+     "icono": "fluent:check-mark-button",
+     "x": 540,
+     "y": 600,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "R",
+     "icono": "fluent:speech-balloon",
+     "x": 760,
+     "y": 800,
+     "tamano": 170,
+     "entra": "pop",
+     "texto": "R"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "R",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Pero en la radio de voz, una R solita se oía ~fatal~.",
+   "props": {
+    "lugar": "cabina",
+    "fondoIA": "cabina-2",
+    "personajes": [
+     {
+      "elenco": "piloto",
+      "pose": "senalar",
+      "expresion": "neutral",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "micrófono"
+      },
+      "escala": 1.3
+     },
+     {
+      "elenco": "copi",
+      "pose": "sorpresa",
+      "expresion": "confundido",
+      "x": 0.72,
+      "sostiene": {
+       "icono": "audífonos"
+      },
+      "escala": 1.3
+     }
+    ],
+    "globo": {
+     "de": 1,
+     "texto": "¿¿Qué??"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "radio",
+     "icono": "fluent:radio",
+     "x": 540,
+     "y": 600,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "fatal",
+     "icono": "fluent:ear",
+     "x": 760,
+     "y": 520,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "giro": "fatal"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "En la Segunda Guerra, la R se deletreaba con una palabra: *Roger*.",
+   "props": {
+    "lugar": "cabina",
+    "fondoIA": "cabina-2",
+    "personajes": [
+     {
+      "elenco": "piloto",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.35,
+      "escala": 1.3
+     },
+     {
+      "elenco": "copi",
+      "pose": "celebrar",
+      "expresion": "feliz",
+      "x": 0.72,
+      "escala": 1.3
+     }
+    ],
+    "globo": {
+     "de": 0,
+     "texto": "R de Roger"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "Guerra",
+     "icono": "fluent:airplane",
+     "x": 540,
+     "y": 600,
+     "tamano": 160,
+     "entra": "desliza-der",
+     "texto": "1943"
+    },
+    {
+     "en": "Roger",
+     "icono": "fluent:speech-balloon",
+     "x": 760,
+     "y": 800,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "R = Roger"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "En 1956 la R cambió a ~Romeo~… pero Roger ya *no se fue*.",
+   "props": {
+    "lugar": "cabina",
+    "fondoIA": "cabina-2",
+    "personajes": [
+     {
+      "elenco": "piloto",
+      "pose": "cruzados",
+      "expresion": "enojado",
+      "x": 0.3,
+      "escala": 1.3
+     },
+     {
+      "elenco": "copi",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.72,
+      "escala": 1.3
+     }
+    ],
+    "globo": {
+     "de": 0,
+     "texto": "Roger. Y punto."
+    }
+   },
+   "apariciones": [
+    {
+     "en": "Romeo",
+     "icono": "fluent:speech-balloon",
+     "x": 760,
+     "y": 800,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "Romeo"
+    },
+    {
+     "en": "cambió",
+     "icono": "fluent:hourglass-done",
+     "x": 540,
+     "y": 600,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "1956"
+    }
+   ],
+   "giro": "Romeo"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y si dicen *Wilco*, quiere decir: entendido y *lo hago*.",
+   "props": {
+    "lugar": "cabina",
+    "fondoIA": "cabina-2",
+    "personajes": [
+     {
+      "elenco": "piloto",
+      "pose": "saludar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.3
+     },
+     {
+      "elenco": "copi",
+      "pose": "levantar",
+      "expresion": "emocionado",
+      "x": 0.72,
+      "escala": 1.3
+     }
+    ],
+    "globo": {
+     "de": 0,
+     "texto": "Wilco"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "hago",
+     "icono": "fluent:flexed-biceps",
+     "x": 540,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "hago",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 330,
+      "y": 800
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Ojo: *over* es te toca, y *out* es ya terminé. Over and out está ~mal~.",
+   "props": {
+    "lugar": "cabina",
+    "fondoIA": "cabina-2",
+    "personajes": [
+     {
+      "elenco": "piloto",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.3
+     },
+     {
+      "elenco": "copi",
+      "pose": "cruzados",
+      "expresion": "riendo",
+      "x": 0.72,
+      "escala": 1.3
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "over",
+     "icono": "fluent:speech-balloon",
+     "x": 540,
+     "y": 600,
+     "tamano": 140,
+     "entra": "pop",
+     "texto": "OVER"
+    },
+    {
+     "en": "out",
+     "icono": "fluent:cross-mark",
+     "x": 760,
+     "y": 800,
+     "tamano": 140,
+     "entra": "pop",
+     "texto": "OUT"
+    }
+   ],
+   "giro": "mal"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Así que cuando un piloto dice *Roger*… solo está diciendo: *recibido*.",
+   "props": {
+    "lugar": "cabina",
+    "fondoIA": "cabina-2",
+    "personajes": [
+     {
+      "elenco": "piloto",
+      "pose": "saludar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.3
+     },
+     {
+      "elenco": "copi",
+      "pose": "celebrar",
+      "expresion": "feliz",
+      "x": 0.72,
+      "escala": 1.3
+     }
+    ],
+    "globo": {
+     "de": 0,
+     "texto": "¡Roger!"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "recibido",
+     "icono": "fluent:check-mark-button",
+     "x": 540,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ]
+  }
+ ]
+}

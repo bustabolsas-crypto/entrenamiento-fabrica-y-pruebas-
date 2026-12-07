@@ -12,21 +12,33 @@ import { leerInstruccionesExtra } from './jueces.js';
 const MODELO = process.env.LLM_MODELO_JUEZ || 'gemini-flash-latest';
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/** Lee el video; si pesa mucho lo baja a 540 px (Gemini no necesita más). */
+const leerVideo = (video) => {
+  const datos = fs.readFileSync(video);
+  if (datos.length <= 12e6) return datos;
+  const chico = path.join(os.tmpdir(), `juez-${path.basename(video)}-${Date.now()}.mp4`);
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', video, '-vf', 'scale=540:-2', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-c:a', 'aac', '-b:a', '64k', chico]);
+  return fs.readFileSync(chico);
+};
+
 export const juzgarConGemini = async (video, { extra = leerInstruccionesExtra('gemini') } = {}) => {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('Falta GEMINI_API_KEY');
-  let datos = fs.readFileSync(video);
-  if (datos.length > 15e6) { // muy pesado para mandarlo directo: se baja a 540 px (Gemini no necesita más)
-    const chico = path.join(os.tmpdir(), `juez-${Date.now()}.mp4`);
-    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', video, '-vf', 'scale=540:-2', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-c:a', 'aac', '-b:a', '64k', chico]);
-    datos = fs.readFileSync(chico);
-  }
+  const datos = leerVideo(video);
+  // Ancla: un video BASE 10 en la misma llamada, para que compare contra el 10 real (JUEZ_ANCLA=ruta.mp4)
+  const ancla = process.env.JUEZ_ANCLA && fs.existsSync(process.env.JUEZ_ANCLA) && path.basename(process.env.JUEZ_ANCLA) !== path.basename(video)
+    ? leerVideo(process.env.JUEZ_ANCLA) : null;
   const sistema = instruccionesJuez() + (extra ? `\n\nAPRENDIDO AL COMPARAR CON OTROS JUECES (síguelo):\n${extra}` : '');
   const cuerpo = {
     systemInstruction: { parts: [{ text: sistema }] },
     contents: [{ role: 'user', parts: [
+      ...(ancla ? [
+        { text: 'VIDEO A = REFERENCIA. Este video vale 10: es la vara. No lo califiques.' },
+        { inline_data: { mime_type: 'video/mp4', data: ancla.toString('base64') } },
+        { text: 'VIDEO B = EL QUE CALIFICAS. Compáralo contra el A en ritmo, dibujo, personajes, datos y sonido.' },
+      ] : []),
       { inline_data: { mime_type: 'video/mp4', data: datos.toString('base64') } },
-      { text: 'Revisa este video completo con la lista. Sé estricto y concreto (segundos exactos).' },
+      { text: 'Revisa este video completo con la lista. Sé estricto y concreto (segundos exactos). Si no llega al nivel de la referencia, dilo en la calificación.' },
     ] }],
     generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
   };

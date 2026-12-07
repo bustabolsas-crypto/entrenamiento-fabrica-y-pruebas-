@@ -10,6 +10,9 @@ on:
       referencias:
         description: "Incluir videos de referencia (rama calibracion del privado)"
         default: "si"
+      ancla:
+        description: "Video BASE 10 que se manda junto como vara (vacío = sin ancla)"
+        default: "refs/b10-2.mp4"
       modelo:
         description: "Modelo de Gemini"
         default: "gemini-flash-latest"
@@ -45,6 +48,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LLM_MODELO_JUEZ: ${{ inputs.modelo }}
+          JUEZ_ANCLA: ${{ inputs.ancla }}
         run: |
           ls cal refs 2>/dev/null
           node fabrica/calidad/juez-gemini.js cal/*.mp4 $(ls refs/*.mp4 2>/dev/null) | tee jueces-gemini.jsonl

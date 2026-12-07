@@ -1,0 +1,363 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "kurzgesagt",
+ "titulo": "¿Por qué los barcos miden su velocidad en nudos?",
+ "protagonista": [
+  "barco",
+  "nudo",
+  "cuerda"
+ ],
+ "lugar": "mar",
+ "descripcionPost": "La velocidad de los barcos se mide con una cuerda, un reloj de arena y nudos de verdad. Fuente: NOAA y Royal Museums Greenwich.",
+ "hashtags": [
+  "datoscuriosos",
+  "barcos",
+  "historia",
+  "sabiasque",
+  "nudos"
+ ],
+ "gancho": "¿Por qué los barcos miden su velocidad en nudos?",
+ "escenas": [
+  {
+   "pieza": "ManoCuerda",
+   "narracion": "¿Por qué los barcos miden su velocidad en *nudos*?",
+   "props": {
+    "nudos": 3,
+    "reloj": false
+   },
+   "camara": "empuje",
+   "tomas": [
+    {
+     "en": "miden",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Porque antes, en el barco, la medían con *nudos* de verdad.",
+   "props": {
+    "lugar": "cubierta",
+    "personajes": [
+     {
+      "elenco": "marinero",
+      "escala": 1.15,
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "knot"
+      }
+     }
+    ]
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "nudos",
+     "icono": "fluent:knot",
+     "x": 780,
+     "y": 560,
+     "tamano": 180,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Hoy un *satélite* le dice al barco qué tan rápido va.",
+   "props": {
+    "lugar": "cubierta",
+    "personajes": [
+     {
+      "elenco": "marinero",
+      "escala": 1.15,
+      "pose": "pensar",
+      "expresion": "sorprendido",
+      "x": 0.3
+     }
+    ]
+   },
+   "camara": "alejar",
+   "apariciones": [
+    {
+     "en": "satélite",
+     "icono": "fluent:satellite",
+     "x": 780,
+     "y": 480,
+     "tamano": 180,
+     "entra": "cae"
+    }
+   ]
+  },
+  {
+   "pieza": "PopaBarco",
+   "narracion": "Pero hace cuatrocientos años solo tenían una *tabla* y una cuerda.",
+   "props": {
+    "momento": "listo",
+    "reloj": false
+   },
+   "camara": "empuje",
+   "tomas": [
+    {
+     "en": "tenían",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "PopaBarco",
+   "narracion": "La tiraban al *agua* y se quedaba atrás.",
+   "props": {
+    "momento": "tirar",
+    "reloj": false
+   },
+   "camara": "fija",
+   "tomas": [
+    {
+     "en": "y",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "ManoCuerda",
+   "narracion": "La cuerda tenía un *nudo* cada catorce metros.",
+   "props": {
+    "nudos": 2,
+    "reloj": false,
+    "marca": "14 m"
+   },
+   "camara": "fija",
+   "tomas": [
+    {
+     "en": "nudo",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "RelojArena",
+   "narracion": "Y volteaban un reloj de arena de *veintiocho* segundos.",
+   "props": {
+    "lugar": "cubierta",
+    "segundos": 28,
+    "etiqueta": "s"
+   },
+   "camara": "empuje",
+   "tomas": [
+    {
+     "en": "de",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "PopaBarco",
+   "narracion": "Contaban los nudos que se iban: uno, dos, tres, cuatro… *cinco nudos*.",
+   "props": {
+    "momento": "corre",
+    "nudos": 5,
+    "unidad": "nudos",
+    "reloj": {
+     "texto": "28 s"
+    }
+   },
+   "camara": "fija",
+   "contarEn": [
+    "uno",
+    "dos",
+    "tres",
+    "cuatro",
+    "cinco"
+   ],
+   "tomas": [
+    {
+     "en": "uno",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "PopaBarco",
+   "narracion": "Catorce metros cada veintiocho segundos es *una milla náutica* por hora.",
+   "props": {
+    "momento": "medir",
+    "marca": "14 m",
+    "reloj": {
+     "texto": "28 s"
+    },
+    "resultado": "1 nudo"
+   },
+   "camara": "empuje",
+   "encuadre": {
+    "tipo": "medio",
+    "x": 580,
+    "y": 1150
+   },
+   "tomas": [
+    {
+     "en": "es",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Un nudo son casi *dos* kilómetros por hora.",
+   "props": {
+    "lugar": "cubierta",
+    "personajes": [
+     {
+      "elenco": "marinero",
+      "escala": 1.15,
+      "pose": "sostener",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "regla"
+      }
+     }
+    ]
+   },
+   "camara": "empuje",
+   "apariciones": [
+    {
+     "en": "nudo",
+     "icono": "fluent:knot",
+     "x": 780,
+     "y": 480,
+     "tamano": 180,
+     "entra": "pop"
+    },
+    {
+     "en": "kilómetros",
+     "icono": "fluent:automobile",
+     "x": 780,
+     "y": 760,
+     "tamano": 180,
+     "entra": "pop",
+     "texto": "1.85 km/h"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Ya no hay cuerda, pero seguimos diciendo *nudos*.",
+   "props": {
+    "lugar": "cubierta",
+    "personajes": [
+     {
+      "elenco": "marinero",
+      "escala": 1.15,
+      "pose": "saludar",
+      "expresion": "riendo",
+      "x": 0.3
+     }
+    ],
+    "globo": {
+     "de": 0,
+     "texto": "¡Nudos!"
+    }
+   },
+   "camara": "alejar",
+   "apariciones": [
+    {
+     "en": "cuerda",
+     "icono": "fluent:knot",
+     "x": 780,
+     "y": 480,
+     "tamano": 180,
+     "entra": "pop"
+    },
+    {
+     "en": "nudos",
+     "icono": "fluent:satellite",
+     "x": 780,
+     "y": 760,
+     "tamano": 180,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "MarAtardecer",
+   "narracion": "Sigue para más datos del mar.",
+   "props": {
+    "barco": {
+     "desde": 0.6,
+     "hasta": 0.38,
+     "escala": 1.6
+    },
+    "titulo": {
+     "texto": "Cuerda, reloj y mar",
+     "claves": [
+      "cuerda",
+      "reloj",
+      "mar"
+     ],
+     "y": 0.16
+    }
+   },
+   "camara": "fija",
+   "tomas": [
+    {
+     "en": "datos",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  }
+ ],
+ "elenco": {
+  "marinero": {
+   "piel": "morena",
+   "cabello": "corto",
+   "colorCabello": "#1b1b1b",
+   "ropa": "#ffffff",
+   "pantalon": "#1d3557",
+   "gorra": "#1d3557",
+   "bigote": true
+  }
+ },
+ "estiloSubtitulos": "bloque"
+}

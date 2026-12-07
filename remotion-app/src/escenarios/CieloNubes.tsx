@@ -4,6 +4,7 @@
  * Todo sale de useCurrentFrame(): nada de Math.random() sin semilla. */
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Cara } from '../components/Cara';
 
 type Props = {
   duracionFrames?: number;
@@ -14,6 +15,8 @@ type Props = {
   // cara: el avión es el PROTAGONISTA (ojos en la cabina que parpadean y boca según la emoción; 'frio' tirita)
   letrero?: string; // texto en el letrero que remolca el avión, ej. "900 km/h"
   titulo?: { texto: string; claves?: string[]; y?: number };
+  // nube PROTAGONISTA (7 dic: el cielo se veía vacío): una nube grande con cara al centro que respira, flota y llueve si se pide
+  nube?: { cara?: 'feliz' | 'triste' | 'asustado' | 'sorprendido' | 'orgulloso' | 'dormido'; y?: number; escala?: number; llueve?: boolean; gotitas?: boolean };
 };
 
 const azar = (i: number) => {
@@ -80,7 +83,7 @@ const Avion: React.FC<{ escala: number; cara?: boolean | string; f?: number }> =
   );
 };
 
-export const CieloNubes: React.FC<Props> = ({ duracionFrames = 120, hora = 'dia', altura = 'alto', avion, letrero, titulo }) => {
+export const CieloNubes: React.FC<Props> = ({ duracionFrames = 120, hora = 'dia', altura = 'alto', avion, letrero, titulo, nube }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const k = W / 1080;
@@ -131,6 +134,25 @@ export const CieloNubes: React.FC<Props> = ({ duracionFrames = 120, hora = 'dia'
         if (altura === 'bajo' && y > sueloY - 40) return null;
         return <div key={`${ci}-${i}`} style={{ position: 'absolute', left: x, top: y }}><Nube ancho={ancho} semilla={ci * 10 + i} color={P.nube} sombra={P.sombra} opacidad={c.op} /></div>;
       }))}
+      {nube && (() => {
+        const e = (nube.escala ?? 1) * k, cx = W / 2, cy = H * (nube.y ?? 0.4) + Math.sin(f / 28) * 14 * k, resp = 1 + Math.sin(f / 20) * 0.02;
+        const bolas: [number, number, number][] = [[-230, 40, 140], [-110, -40, 170], [40, -80, 190], [190, -20, 160], [280, 60, 120], [0, 60, 200], [-300, 90, 100]];
+        return (
+          <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
+            <g transform={`translate(${cx} ${cy}) scale(${e * resp})`}>
+              {bolas.map(([x, y, r], i) => <circle key={`s${i}`} cx={x + 10} cy={y + 18} r={r} fill={P.sombra} opacity={0.35} />)}
+              {bolas.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#ffffff" />)}
+              <rect x={-330} y={60} width={660} height={130} rx={65} fill="#ffffff" />
+              {nube.gotitas && Array.from({ length: 30 }).map((_, i) => <circle key={`g${i}`} cx={-280 + azar(i) * 560} cy={-60 + azar(i + 9) * 220 + Math.sin(f / 10 + i) * 6} r={5 + (i % 3) * 2} fill="#74c0fc" opacity={0.8} />)}
+            </g>
+            {nube.llueve && Array.from({ length: 40 }).map((_, i) => {
+              const x = cx + (-300 + azar(i) * 600) * e, y0 = cy + 170 * e, t = ((f * 18 + i * 53) % (H * 0.6));
+              return <line key={`ll${i}`} x1={x} y1={y0 + t} x2={x - 6 * k} y2={y0 + t + 40 * k} stroke="#1c7ed6" strokeWidth={8 * k} strokeLinecap="round" opacity={0.95} />;
+            })}
+          </svg>
+        );
+      })()}
+      {nube?.cara && <Cara cx={W / 2} cy={H * (nube.y ?? 0.4) + Math.sin(f / 28) * 14 * k + 20 * k} exp={nube.cara} r={240 * (nube.escala ?? 1) * k} />}
       {/* avión con estela y, opcional, letrero remolcado */}
       {a && (
         <>

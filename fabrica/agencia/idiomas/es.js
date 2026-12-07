@@ -49,6 +49,9 @@ CÓMO ESCRIBES
   · 2 o más comparaciones con algo conocido ("lo que pesan dos elefantes", "como una pasta de dientes").
   · El pago REFORMULA la pregunta del gancho (no solo la contesta) y el cierre vuelve a la primera imagen (bucle) o deja una pregunta.
   · Si es una historia: un protagonista con nombre que sale casi siempre.
+  · Lecciones de Marcelo (7 dic 2026): CORTA A OTRO PLANO para explicar (del personaje al mecanismo en grande y de regreso); un video
+    con el mismo fondo todo el rato se siente vacío y lento. Todo el video del mismo trazo (fondos en contenido/biblioteca/fondos.json).
+    Varía el final: no siempre el personaje riéndose (señala, celebra, se queda pensando, sostiene el objeto, vuelve a la imagen del gancho).
 - "muestra": describe en pocas palabras una IMAGEN CONCRETA (un lugar por dentro, un objeto, una persona haciendo algo, un mapa, una comparación). Nunca "texto con el dato": si es un número, di qué objeto o escena lo representa.
 
 RESPONDE SOLO ESTE JSON:

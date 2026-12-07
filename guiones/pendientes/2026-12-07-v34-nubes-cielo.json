@@ -1,0 +1,450 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "kurzgesagt",
+ "titulo": "¿Cuánto pesa una nube?",
+ "lugar": "cielo",
+ "protagonista": [
+  "nube",
+  "gotitas"
+ ],
+ "descripcionPost": "Una nube cúmulo de 1 km³ guarda unas 500 toneladas de agua (USGS). No cae porque son gotitas de ~0.02 mm que caen a ~1 cm/s y el aire caliente que sube las sostiene. Un millón de gotitas forman una gota de lluvia.",
+ "hashtags": [
+  "datoscuriosos",
+  "nubes",
+  "sabiasque",
+  "ciencia",
+  "lluvia"
+ ],
+ "gancho": "Esa nube pesa unas 500 toneladas. ¿Por qué no se cae?",
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "profe": {
+   "piel": "morena",
+   "cabello": "coleta",
+   "colorCabello": "#3b2416",
+   "ropa": "#e76f51",
+   "pantalon": "#264653",
+   "lentes": true
+  }
+ },
+ "marcador": {
+  "titulo": "PESO DE LA NUBE",
+  "unidad": "toneladas",
+  "valores": [
+   {
+    "escena": 1,
+    "en": "500",
+    "valor": 500
+   }
+  ],
+  "hastaEscena": 3
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Esa *nube* pesa unas *500 toneladas*. ¿Por qué no se ~cae~?",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "profe",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "nube",
+     "icono": "fluent:cloud",
+     "x": 760,
+     "y": 420,
+     "tamano": 300,
+     "entra": "cae"
+    },
+    {
+     "en": "500",
+     "icono": "fluent:balance-scale",
+     "x": 760,
+     "y": 760,
+     "tamano": 170,
+     "entra": "pop",
+     "cifra": {
+      "a": 500,
+      "unidad": " t"
+     }
+    }
+   ],
+   "giro": "cae"
+  },
+  {
+   "pieza": "CieloNubes",
+   "narracion": "Un kilómetro cúbico de nube trae medio *gramo* de agua en cada metro cúbico.",
+   "props": {
+    "hora": "dia",
+    "altura": "bajo",
+    "titulo": {
+     "texto": "1 km³ de nube",
+     "claves": [
+      "1 km³"
+     ],
+     "y": 0.21
+    },
+    "nube": {
+     "y": 0.47,
+     "cara": "feliz"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "gramo",
+     "icono": "fluent:droplet",
+     "x": 780,
+     "y": 1150,
+     "tamano": 140,
+     "entra": "cae",
+     "texto": "0.5 g por m³"
+    }
+   ]
+  },
+  {
+   "pieza": "CieloNubes",
+   "narracion": "Eso es lo que pesan como *100 elefantes*.",
+   "props": {
+    "hora": "dia",
+    "altura": "bajo",
+    "titulo": {
+     "texto": "100 elefantes",
+     "claves": [
+      "100"
+     ],
+     "y": 0.21
+    },
+    "nube": {
+     "y": 0.47,
+     "cara": "feliz"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "Eso",
+     "icono": "fluent:elephant",
+     "x": 250,
+     "y": 1150,
+     "tamano": 190,
+     "entra": "cae"
+    },
+    {
+     "en": "pesan",
+     "icono": "fluent:elephant",
+     "x": 540,
+     "y": 1180,
+     "tamano": 210,
+     "entra": "cae"
+    },
+    {
+     "en": "elefantes",
+     "icono": "fluent:elephant",
+     "x": 830,
+     "y": 1150,
+     "tamano": 190,
+     "entra": "cae",
+     "cifra": {
+      "a": 100,
+      "unidad": ""
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "¿Y cómo algo tan pesado se queda *flotando* allá arriba?",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "profe",
+      "pose": "pensar",
+      "expresion": "confundido",
+      "x": 0.35,
+      "piensa": {
+       "icono": "nube"
+      }
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "flotando",
+     "icono": "fluent:cloud",
+     "x": 780,
+     "y": 500,
+     "tamano": 220,
+     "entra": "sube"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "flotando",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 380,
+      "y": 800
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "CieloNubes",
+   "narracion": "El truco: el agua va en gotitas *diminutas*, de 0.02 milímetros.",
+   "props": {
+    "hora": "dia",
+    "altura": "alto",
+    "titulo": {
+     "texto": "gotitas de 0.02 mm",
+     "claves": [
+      "gotitas"
+     ],
+     "y": 0.21
+    },
+    "nube": {
+     "y": 0.47,
+     "cara": "sorprendido",
+     "gotitas": true,
+     "escala": 1.15
+    }
+   },
+   "apariciones": [
+    {
+     "en": "diminutas",
+     "icono": "fluent:droplet",
+     "x": 700,
+     "y": 1150,
+     "tamano": 70,
+     "entra": "pop",
+     "texto": "0.02 mm"
+    }
+   ]
+  },
+  {
+   "pieza": "CieloNubes",
+   "narracion": "Una gotita así cae a solo *1 centímetro* por segundo.",
+   "props": {
+    "hora": "dia",
+    "altura": "alto",
+    "titulo": {
+     "texto": "1 cm por segundo",
+     "claves": [
+      "1"
+     ],
+     "y": 0.21
+    },
+    "nube": {
+     "y": 0.47,
+     "cara": "feliz",
+     "gotitas": true
+    }
+   },
+   "apariciones": [
+    {
+     "en": "cae",
+     "icono": "fluent:droplet",
+     "x": 540,
+     "y": 1150,
+     "tamano": 120,
+     "entra": "cae"
+    },
+    {
+     "en": "centímetro",
+     "icono": "fluent:hourglass-done",
+     "x": 800,
+     "y": 1150,
+     "tamano": 150,
+     "entra": "pop",
+     "cifra": {
+      "a": 1,
+      "unidad": " cm/s"
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "CieloNubes",
+   "narracion": "Pero el aire caliente sube *más rápido*. La gotita ~nunca~ llega abajo.",
+   "props": {
+    "hora": "dia",
+    "altura": "bajo",
+    "titulo": {
+     "texto": "el aire sube",
+     "claves": [
+      "el"
+     ],
+     "y": 0.21
+    },
+    "nube": {
+     "y": 0.47,
+     "cara": "feliz"
+    }
+   },
+   "apariciones": [
+    {
+     "en": "caliente",
+     "icono": "fluent:fire",
+     "x": 300,
+     "y": 1250,
+     "tamano": 170,
+     "entra": "sube"
+    },
+    {
+     "en": "rápido",
+     "icono": "fluent:up-arrow",
+     "x": 540,
+     "y": 1150,
+     "tamano": 160,
+     "entra": "sube"
+    },
+    {
+     "en": "nunca",
+     "icono": "fluent:cross-mark",
+     "x": 780,
+     "y": 1150,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "nunca",
+   "tomas": [
+    {
+     "en": "nunca",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 540,
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "CieloNubes",
+   "narracion": "Hasta que un *millón* de gotitas se juntan en una gota de lluvia.",
+   "props": {
+    "hora": "dia",
+    "altura": "alto",
+    "titulo": {
+     "texto": "1 millón = 1 gota",
+     "claves": [
+      "1"
+     ],
+     "y": 0.21
+    },
+    "nube": {
+     "y": 0.47,
+     "cara": "asustado",
+     "gotitas": true
+    }
+   },
+   "apariciones": [
+    {
+     "en": "millón",
+     "icono": "fluent:droplet",
+     "x": 700,
+     "y": 1150,
+     "tamano": 90,
+     "entra": "pop",
+     "cifra": {
+      "a": 1000000,
+      "unidad": ""
+     }
+    },
+    {
+     "en": "lluvia",
+     "icono": "fluent:droplet",
+     "x": 700,
+     "y": 1150,
+     "tamano": 200,
+     "entra": "crece",
+     "texto": "2 mm"
+    }
+   ]
+  },
+  {
+   "pieza": "CieloNubes",
+   "narracion": "Esa ya pesa demasiado, cae… y ahí es cuando ~llueve~.",
+   "props": {
+    "hora": "dia",
+    "altura": "bajo",
+    "titulo": {
+     "texto": "¡a llover!",
+     "claves": [
+      "¡a"
+     ],
+     "y": 0.21
+    },
+    "nube": {
+     "y": 0.47,
+     "cara": "feliz",
+     "llueve": true
+    }
+   },
+   "apariciones": [
+    {
+     "en": "cae",
+     "icono": "fluent:cloud-with-rain",
+     "x": 540,
+     "y": 1150,
+     "tamano": 280,
+     "entra": "cae"
+    },
+    {
+     "en": "llueve",
+     "icono": "fluent:umbrella-with-rain-drops",
+     "x": 780,
+     "y": 1150,
+     "tamano": 190,
+     "entra": "pop"
+    }
+   ],
+   "giro": "llueve"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Así que la próxima vez que veas una *nube*… pesa *500 toneladas*. ¿Lo sabías?",
+   "props": {
+    "lugar": "salon",
+    "personajes": [
+     {
+      "elenco": "profe",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "nube",
+     "icono": "fluent:cloud",
+     "x": 760,
+     "y": 420,
+     "tamano": 280,
+     "entra": "cae"
+    },
+    {
+     "en": "500",
+     "icono": "fluent:balance-scale",
+     "x": 760,
+     "y": 760,
+     "tamano": 160,
+     "entra": "pop",
+     "cifra": {
+      "a": 500,
+      "unidad": " t"
+     }
+    }
+   ]
+  }
+ ]
+}

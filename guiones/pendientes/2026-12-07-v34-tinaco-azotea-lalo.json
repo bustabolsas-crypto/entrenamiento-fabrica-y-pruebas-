@@ -1,0 +1,420 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "cartoon",
+ "titulo": "¿Por qué el tinaco va en la azotea?",
+ "lugar": "azotea",
+ "protagonista": [
+  "tinaco",
+  "agua"
+ ],
+ "descripcionPost": "Un tinaco común guarda 1,100 litros y cada litro de agua pesa 1 kg: 1,100 kg sobre el techo. Va arriba para que el agua baje sola por gravedad: cada metro de altura da ~0.1 kg/cm² de presión. Por eso en pisos altos sale más débil.",
+ "hashtags": [
+  "datoscuriosos",
+  "casa",
+  "agua",
+  "sabiasque",
+  "mexico"
+ ],
+ "gancho": "Encima de tu casa hay algo que pesa como un coche.",
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  }
+ },
+ "marcador": {
+  "titulo": "PESO EN TU TECHO",
+  "unidad": "kg",
+  "valores": [
+   {
+    "escena": 3,
+    "en": "kilo",
+    "valor": 1100
+   }
+  ],
+  "hastaEscena": 4
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Encima de tu casa hay algo que pesa como un *coche*. ¿Sabes qué es?",
+   "props": {
+    "lugar": "azotea",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.15
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "coche",
+     "icono": "fluent:automobile",
+     "x": 760,
+     "y": 420,
+     "tamano": 200,
+     "entra": "cae"
+    }
+   ],
+   "giro": "coche"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "El *tinaco*. Uno normal guarda *1,100* litros de agua.",
+   "props": {
+    "lugar": "azotea",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "cubeta"
+      },
+      "escala": 1.15
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "tinaco",
+     "icono": "fluent:potable-water",
+     "x": 760,
+     "y": 420,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "litros",
+     "icono": "fluent:droplet",
+     "x": 760,
+     "y": 700,
+     "tamano": 130,
+     "entra": "cae",
+     "cifra": {
+      "a": 1100,
+      "unidad": " L"
+     }
+    }
+   ],
+   "tomas": [
+    {
+     "en": "litros",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 600,
+      "y": 800
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Y cada litro de agua pesa un ~kilo~: 1,100 kilos sobre tu techo.",
+   "props": {
+    "lugar": "azotea",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "levantar",
+      "expresion": "asustado",
+      "x": 0.32,
+      "escala": 1.15
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "kilo",
+     "icono": "fluent:balance-scale",
+     "x": 760,
+     "y": 420,
+     "tamano": 170,
+     "entra": "cae",
+     "cifra": {
+      "a": 1100,
+      "unidad": " kg"
+     }
+    }
+   ],
+   "giro": "kilo"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "¿Y por qué tan *arriba*? Para que el agua baje ~sola~, sin motor.",
+   "props": {
+    "lugar": "azotea",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "pensar",
+      "expresion": "confundido",
+      "x": 0.32,
+      "piensa": {
+       "icono": "motor"
+      },
+      "escala": 1.15
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "arriba",
+     "icono": "fluent:up-arrow",
+     "x": 760,
+     "y": 420,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "sola",
+     "icono": "fluent:droplet",
+     "x": 760,
+     "y": 700,
+     "tamano": 130,
+     "entra": "cae"
+    }
+   ],
+   "giro": "sola"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "La *gravedad* la empuja hasta tu regadera, aunque se vaya la luz.",
+   "props": {
+    "lugar": "azotea",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.32,
+      "escala": 1.15
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "gravedad",
+     "icono": "fluent:down-arrow",
+     "x": 760,
+     "y": 420,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "regadera",
+     "icono": "fluent:shower",
+     "x": 760,
+     "y": 700,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "regadera",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 700,
+      "y": 820
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Cada metro de altura empuja el agua con *0.1 kilos* por centímetro cuadrado.",
+   "props": {
+    "lugar": "azotea",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "regla"
+      },
+      "escala": 1.15
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "metro",
+     "icono": "fluent:straight-ruler",
+     "x": 760,
+     "y": 420,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "1 m"
+    },
+    {
+     "en": "kilos",
+     "icono": "fluent:balance-scale",
+     "x": 760,
+     "y": 700,
+     "tamano": 140,
+     "entra": "pop",
+     "texto": "0.1 kg/cm²"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Por eso en la planta *alta* el agua sale más ~débil~.",
+   "props": {
+    "lugar": "azotea",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "triste",
+      "x": 0.32,
+      "sostiene": {
+       "icono": "regadera"
+      },
+      "escala": 1.15
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "débil",
+     "icono": "fluent:droplet",
+     "x": 760,
+     "y": 560,
+     "tamano": 90,
+     "entra": "cae"
+    }
+   ],
+   "giro": "débil"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Abajo está la *cisterna*: la bomba sube el agua una vez y luego baja solita.",
+   "props": {
+    "lugar": "azotea",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.15
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "cisterna",
+     "icono": "fluent:package",
+     "x": 760,
+     "y": 700,
+     "tamano": 150,
+     "entra": "sube",
+     "texto": "cisterna"
+    },
+    {
+     "en": "bomba",
+     "icono": "fluent:high-voltage",
+     "x": 760,
+     "y": 420,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "bomba",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 600,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Con 1,100 litros te alcanza para unos *110 minutos* de regadera.",
+   "props": {
+    "lugar": "azotea",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.32,
+      "escala": 1.15
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "litros",
+     "icono": "fluent:potable-water",
+     "x": 760,
+     "y": 420,
+     "tamano": 150,
+     "entra": "pop",
+     "cifra": {
+      "a": 1100,
+      "unidad": " L"
+     }
+    },
+    {
+     "en": "minutos",
+     "icono": "fluent:hourglass-done",
+     "x": 760,
+     "y": 700,
+     "tamano": 150,
+     "entra": "pop",
+     "cifra": {
+      "a": 110,
+      "unidad": " min"
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Así que ese tanque negro de tu *azotea*… pesa como un *coche*. ¿Lo sabías?",
+   "props": {
+    "lugar": "azotea",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.32,
+      "escala": 1.15
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "coche",
+     "icono": "fluent:automobile",
+     "x": 760,
+     "y": 420,
+     "tamano": 200,
+     "entra": "cae"
+    }
+   ]
+  }
+ ]
+}

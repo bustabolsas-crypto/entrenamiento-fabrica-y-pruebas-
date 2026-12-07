@@ -29,7 +29,7 @@ export const agregar = (filas) => {
 };
 
 /** Nombre corto para juntar el mismo video aunque venga con otro nombre de archivo. */
-export const clave = (video) => String(video).replace(/\.mp4$/, '').replace(/^datos_que_no_sabias--\d{4}-\d{2}-\d{2}-/, '').replace(/-WhatsApp_Video.*$/, '');
+export const clave = (video) => String(video).replace(/\.mp4$/, '').replace(/^datos_que_no_sabias--/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/-WhatsApp_Video.*$/, '');
 
 /** Última calificación de cada juez por video + diferencias por pregunta. */
 export const comparar = (filas = leer()) => {

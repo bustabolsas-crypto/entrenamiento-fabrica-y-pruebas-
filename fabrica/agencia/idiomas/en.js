@@ -62,6 +62,10 @@ HOW YOU WRITE
   · 2 or more comparisons to something familiar ("as heavy as two elephants", "like toothpaste").
   · The payoff REFRAMES the hook's question (doesn't just answer it) and the ending loops back to the first image or leaves a question.
   · If it's a story: a named hero who's on screen almost all the time.
+  · Marcelo's lessons (Dec 7 2026): CUT TO ANOTHER SHOT to explain (from the character to the mechanism up close and back); a video
+    with the same background the whole time feels empty and slow. Keep the whole video in one drawing style (backgrounds in
+    contenido/biblioteca/fondos.json). Vary the ending: not always the character laughing (point, celebrate, think, hold the object,
+    loop back to the hook image).
 - "muestra": a few words describing a CONCRETE IMAGE (a place from the inside, an object, a person doing something, a map, a side-by-side).
   Never "text with the number": if it's a number, say which object or scene represents it. Write "muestra" in English.
 

@@ -1,0 +1,411 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "kurzgesagt",
+ "titulo": "¿Qué pasaría si la Luna desapareciera?",
+ "protagonista": [
+  "luna",
+  "mar",
+  "mareas"
+ ],
+ "lugar": "mar-noche",
+ "descripcionPost": "La Luna, a 384,000 km, jala el mar y causa la mayor parte de las mareas. Sin ella, las mareas serían de un tercio y las noches mucho más oscuras. Además se aleja 3.8 cm cada año. Fuente: NASA.",
+ "hashtags": [
+  "datoscuriosos",
+  "luna",
+  "sabiasque",
+  "ciencia",
+  "mar"
+ ],
+ "gancho": "¿Qué le pasaría al mar si la Luna desapareciera?",
+ "escenas": [
+  {
+   "pieza": "MuelleMarea",
+   "narracion": "¿Qué le pasaría al *mar* si la Luna desapareciera?",
+   "props": {
+    "hora": "noche",
+    "luna": "se-va",
+    "marea": "cae",
+    "caraLuna": "triste"
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "mar",
+     "icono": "fluent:water-wave",
+     "x": 230,
+     "y": 1120,
+     "tamano": 190,
+     "entra": "sube"
+    },
+    {
+     "en": "Luna",
+     "icono": "fluent:full-moon",
+     "x": 840,
+     "y": 1120,
+     "tamano": 190,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "mar",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "MarAtardecer",
+   "narracion": "La Luna está a *384,000* kilómetros…",
+   "props": {
+    "hora": "noche",
+    "luna": true,
+    "jalon": {},
+    "caraLuna": "feliz"
+   },
+   "camara": "alejar",
+   "apariciones": [
+    {
+     "en": "384,000",
+     "icono": "fluent:full-moon",
+     "x": 540,
+     "y": 1120,
+     "tamano": 170,
+     "entra": "pop",
+     "cifra": {
+      "de": 0,
+      "a": 384000,
+      "unidad": "km"
+     },
+     "etiqueta": {
+      "dy": -150
+     }
+    }
+   ],
+   "tomas": [
+    {
+     "en": "a",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "MarAtardecer",
+   "narracion": "…~pero~ desde allá *jala* el mar y lo levanta.",
+   "props": {
+    "hora": "noche",
+    "luna": true,
+    "jalon": {},
+    "caraLuna": "orgulloso"
+   },
+   "camara": "empuje",
+   "encuadre": {
+    "tipo": "medio",
+    "x": 700,
+    "y": 800
+   },
+   "giro": "pero",
+   "apariciones": [
+    {
+     "en": "jala",
+     "icono": "fluent:magnet",
+     "x": 540,
+     "y": 1120,
+     "tamano": 200,
+     "entra": "cae"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "el",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "MuelleMarea",
+   "narracion": "Ese jalón sube y baja el agua: son las *mareas*.",
+   "props": {
+    "hora": "noche",
+    "luna": true,
+    "marea": "normal",
+    "caraLuna": "feliz"
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "sube",
+     "icono": "fluent:up-arrow",
+     "x": 240,
+     "y": 1120,
+     "tamano": 170,
+     "entra": "sube"
+    },
+    {
+     "en": "baja",
+     "icono": "fluent:down-arrow",
+     "x": 840,
+     "y": 1120,
+     "tamano": 170,
+     "entra": "cae"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "el",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Sin Luna, las noches serían mucho más *oscuras*.",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "escala": 1.15,
+      "pose": "sostener",
+      "expresion": "asustado",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "flashlight"
+      }
+     }
+    ],
+    "hora": "noche"
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "oscuras",
+     "icono": "fluent:new-moon",
+     "x": 820,
+     "y": 1120,
+     "tamano": 190,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "MuelleMarea",
+   "narracion": "Y las mareas serían de un *tercio*: casi no se moverían.",
+   "props": {
+    "hora": "noche",
+    "luna": false,
+    "marea": "tercio",
+    "caraLuna": "feliz"
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "tercio",
+     "texto": "mareas ÷ 3",
+     "x": 540,
+     "y": 1120,
+     "entra": "pop",
+     "etiqueta": {
+      "color": "#f59e0b"
+     },
+     "tamano": 170
+    }
+   ],
+   "tomas": [
+    {
+     "en": "un",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "MuelleMarea",
+   "narracion": "Las charcas de la orilla se *secarían*…",
+   "props": {
+    "hora": "noche",
+    "luna": false,
+    "marea": "tercio",
+    "charcas": true,
+    "caraLuna": "feliz"
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "secarían",
+     "icono": "fluent:sun",
+     "x": 830,
+     "y": 1120,
+     "tamano": 190,
+     "entra": "crece"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "la",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "MuelleMarea",
+   "narracion": "…y muchos *animales* que viven en ellas se perderían.",
+   "props": {
+    "hora": "noche",
+    "luna": false,
+    "marea": "tercio",
+    "charcas": true,
+    "animales": true,
+    "caraLuna": "feliz"
+   },
+   "camara": "empuje",
+   "encuadre": {
+    "tipo": "medio",
+    "x": 540,
+    "y": 1200
+   },
+   "apariciones": [
+    {
+     "en": "animales",
+     "icono": "fluent:crab",
+     "x": 250,
+     "y": 1120,
+     "tamano": 180,
+     "entra": "desliza-izq"
+    },
+    {
+     "en": "perderían",
+     "icono": "fluent:tropical-fish",
+     "x": 830,
+     "y": 1120,
+     "tamano": 170,
+     "entra": "desliza-der"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "viven",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "MarAtardecer",
+   "narracion": "Y ojo: ~hoy~ mismo se aleja *3.8 centímetros* cada año.",
+   "props": {
+    "hora": "noche",
+    "luna": true,
+    "jalon": {
+     "aleja": true
+    },
+    "caraLuna": "asustado"
+   },
+   "camara": "alejar",
+   "giro": "hoy",
+   "apariciones": [
+    {
+     "en": "3.8",
+     "icono": "fluent:straight-ruler",
+     "x": 540,
+     "y": 1120,
+     "tamano": 170,
+     "entra": "cae",
+     "cifra": {
+      "de": 0,
+      "a": 3.8,
+      "unidad": "cm/año",
+      "decimales": 1
+     },
+     "etiqueta": {
+      "dy": -150
+     }
+    }
+   ],
+   "tomas": [
+    {
+     "en": "aleja",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.2,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "props": {
+    "lugar": "muelle",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "escala": 1.15,
+      "pose": "pensar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "piensa": {
+       "icono": "luna"
+      }
+     }
+    ],
+    "hora": "noche"
+   },
+   "narracion": "Así que sin Luna, el mar casi *no se movería*.",
+   "apariciones": [
+    {
+     "en": "movería",
+     "icono": "fluent:full-moon",
+     "x": 540,
+     "y": 1120,
+     "tamano": 190,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  }
+ }
+}

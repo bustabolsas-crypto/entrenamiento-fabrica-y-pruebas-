@@ -1,0 +1,30 @@
+name: Revisar imágenes con Gemini
+# Gemini califica imágenes de prueba (de la bandeja privada) como fondos para videos 2D verticales.
+on:
+  workflow_dispatch:
+    inputs:
+      prefijo: { description: "Prefijo de los archivos en la bandeja", default: "prueba-sdturbo-" }
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bajar y revisar
+        env:
+          GH_TOKEN: ${{ secrets.BANDEJA_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          gh release download bandeja --repo bustabolsas-crypto/proyectos-video-v2 --pattern "${{ inputs.prefijo }}*" --dir img
+          cat > r.mjs <<'EOF'
+          import fs from 'fs';
+          const P = `Eres director de arte de videos de divulgación en TikTok (caricatura 2D plana tipo Kurzgesagt).
+          Califica cada imagen del 1 al 10 como FONDO o ESCENARIO para esos videos: limpieza del dibujo, estilo plano coherente,
+          errores (texto deformado, objetos rotos, anatomía rara, aspecto de foto), y si se podría usar tal cual.
+          Responde SOLO JSON: [{"imagen": n, "calificacion": n, "usable": true|false, "problemas": "corto", "lo_mejor": "corto"}]`;
+          const files = fs.readdirSync('img').sort();
+          const parts = [{ text: P }];
+          files.forEach((f, i) => { parts.push({ text: `Imagen ${i + 1}: ${f}` }); parts.push({ inline_data: { mime_type: 'image/png', data: fs.readFileSync('img/' + f).toString('base64') } }); });
+          const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${process.env.GEMINI_API_KEY}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }) });
+          const d = await r.json();
+          console.log('RESULTADO', d.candidates?.[0]?.content?.parts?.[0]?.text ?? JSON.stringify(d).slice(0, 500));
+          EOF
+          node r.mjs

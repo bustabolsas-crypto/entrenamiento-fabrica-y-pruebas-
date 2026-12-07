@@ -24,6 +24,20 @@ export const listarEstilos = () =>
 
 const normalizar = (s) =>
   String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ]/g, '');
+// la voz a veces junta un número con la palabra de al lado en un solo pedazo ("100 elefantes"): se busca también por partes
+// (error real nubes v19: las apariciones en "100" y "elefantes" se perdían)
+// índice aproximado de una palabra por su posición en la narración (para números que la voz dice con letras)
+const porPosicion = (narracion, palabra, ws) => {
+  const limpia = String(narracion || '').replace(/[*~]/g, '');
+  const k = limpia.toLowerCase().indexOf(String(palabra ?? '').toLowerCase());
+  if (k < 0 || !ws.length || !String(palabra ?? '').trim()) return -1;
+  return Math.min(ws.length - 1, Math.floor((k / Math.max(1, limpia.length)) * ws.length));
+};
+const igual = (texto, palabra) => {
+  const p = normalizar(palabra ?? '');
+  if (!p) return false;
+  return normalizar(texto) === p || String(texto).split(/[\s\u00a0]+/).some((t) => normalizar(t) === p);
+};
 
 /** "Pasa las *trescientas mil*." -> { limpia: "Pasa las trescientas mil.", enfasis: [["trescientas","mil"]] } (frases) */
 // Sonidos de ambiente (suenan de fondo en cada escena): bajitos para que nunca tapen la voz (error real barco v13: las olas casi tapaban la voz)
@@ -124,7 +138,7 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
     // Giro (base 10: cada giro lleva a la vez golpe de sonido y cambio visual): "giro": true o "giro": "palabra"
     if (g.giro) {
       const ws = palabrasPorEscena[i] || [];
-      const j = typeof g.giro === 'string' ? ws.findIndex((w) => normalizar(w.texto) === normalizar(g.giro)) : -1;
+      const j = typeof g.giro === 'string' ? ws.findIndex((w) => igual(w.texto, g.giro)) : -1;
       const fg = j >= 0 ? Math.round(ws[j].inicio * fps) : 2;
       agregar(existeSfx('braam') ? 'braam' : 'impacto', fg, 0.6);
       if (!g.sinSacudida) sacudidas.push(fg);
@@ -134,7 +148,7 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
     const stickers = (g.stickers || []).map((st) => {
       let seg = st.en ?? 0.4;
       if (st.palabra) {
-        const p = (palabrasPorEscena[i] || []).find((w) => normalizar(w.texto) === normalizar(st.palabra));
+        const p = (palabrasPorEscena[i] || []).find((w) => igual(w.texto, st.palabra));
         if (p) seg = p.inicio;
       }
       const { en, palabra, ...resto } = st;
@@ -184,7 +198,7 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
     if (Array.isArray(props?.items))
       props.items = props.items.map((it) => {
         if (!it?.palabra) return it;
-        const p = (palabrasPorEscena[i] || []).find((w) => normalizar(w.texto) === normalizar(it.palabra));
+        const p = (palabrasPorEscena[i] || []).find((w) => igual(w.texto, it.palabra));
         return p ? { ...it, aparece: p.inicio } : it;
       });
     // Conteos que van con la voz: "contarEn": ["uno", "dos", …] → frames en que se oye cada número (error real: nudos v3,
@@ -194,7 +208,7 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
       let desde = 0;
       const frames = [];
       for (const palabra of g.contarEn) {
-        const j = ws.findIndex((w, idx) => idx >= desde && normalizar(w.texto) === normalizar(palabra));
+        const j = ws.findIndex((w, idx) => idx >= desde && igual(w.texto, palabra));
         if (j < 0) { avisos.push(`Escena ${i + 1}: "${palabra}" (contarEn) no está en la voz; el conteo va parejo`); frames.length = 0; break; }
         frames.push(Math.round(ws[j].inicio * fps) + 2);
         desde = j + 1;
@@ -209,7 +223,8 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
       let desde = 0;
       tomas = [];
       for (const t of g.tomas) {
-        const j = ws.findIndex((w, idx) => idx >= desde && normalizar(w.texto) === normalizar(t.en ?? ''));
+        let j = ws.findIndex((w, idx) => idx >= desde && igual(w.texto, t.en ?? ''));
+        if (j < 0) j = porPosicion(e.narracion, t.en, ws);
         if (j < 0) { avisos.push(`Escena ${i + 1}: la toma en "${t.en}" no está en la voz; se omite`); continue; }
         tomas.push({ frame: Math.round(ws[j].inicio * fps), encuadre: t.encuadre ?? null, ...(t.viaje ? { viaje: true } : {}) });
         if (!t.viaje && sfxCfg.corte !== null) agregar(sfxCfg.corte || 'deslizar', Math.round(ws[j].inicio * fps), 0.22); // whoosh en el corte
@@ -222,14 +237,16 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
     let apariciones;
     if (Array.isArray(g.apariciones) && g.apariciones.length) {
       const ws = palabrasPorEscena[i] || [];
-      const buscar = (palabra, desde = 0) => ws.findIndex((w, idx) => idx >= desde && normalizar(w.texto) === normalizar(palabra ?? ''));
+      const buscar = (palabra, desde = 0) => ws.findIndex((w, idx) => idx >= desde && igual(w.texto, palabra ?? ''));
       apariciones = [];
       for (const a of g.apariciones) {
         const { en, hasta, sfx: sfxA, ...resto } = a;
         let f = 0;
         if (typeof en === 'number') f = Math.round(en * fps);
         else if (en) {
-          const j = buscar(en);
+          let j = buscar(en);
+          // la voz dijo el número con letras ("100" → "cien"): se ubica por su lugar en la frase en vez de perder la aparición
+          if (j < 0) j = porPosicion(e.narracion, en, ws);
           if (j < 0) { avisos.push(`Escena ${i + 1}: la aparición en "${en}" no está en la voz; se omite`); continue; }
           f = Math.round(ws[j].inicio * fps);
         }
@@ -270,7 +287,7 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
     for (const v of guion.marcador.valores) {
       const i = Math.max(0, Math.min(escenas.length - 1, (v.escena ?? 1) - 1));
       const ws = palabrasPorEscena[i] || [];
-      const j = v.en ? ws.findIndex((w) => normalizar(w.texto) === normalizar(String(v.en))) : -1;
+      const j = v.en ? ws.findIndex((w) => igual(w.texto, String(v.en))) : -1;
       if (v.en && j < 0) avisos.push(`Marcador: la palabra "${v.en}" no está en la escena ${i + 1}; va al inicio de la escena`);
       const frame = escenas[i].inicio + (j >= 0 ? Math.round(ws[j].inicio * fps) : 0);
       const previo = puntos.length ? puntos[puntos.length - 1].valor : null;

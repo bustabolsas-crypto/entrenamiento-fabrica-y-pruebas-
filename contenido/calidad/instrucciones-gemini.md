@@ -9,3 +9,6 @@ Calibración del 6 dic 2026 con la BASE 10 de Marcelo (krill, alarma, perro y re
   que "se hunde" no puede flotar a media agua; una balanza no se nivela vacía; si la voz dice que algo baja, sube o se llena, se tiene
   que VER pasar. Emojis tipo foto mezclados con dibujo plano, o el protagonista dibujado dos veces distinto, son "lenguaje_visual" false.
 - Silencios de más de 0.5 s entre frases y textos debajo de y≈1650 (los tapa la interfaz de TikTok) cuentan como fallas.
+- Calibración con MARCELO (7 dic): al barco v14 le puso 8.6 (tú 6.3) y al apagón v14 8.4 (tú 5.7). Estás ~2.3 puntos abajo de su vara
+  en videos de dibujo plano: no castigues el estilo plano ni los íconos planos por "pobres" si el mecanismo se ve, todo pasa en un
+  mundo, hay algo nuevo cada ~1-2 s y no hay errores visibles. Esos videos son 8.4-8.6: PUBLICABLES.

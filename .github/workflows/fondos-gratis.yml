@@ -49,6 +49,9 @@ jobs:
             [cabina]="airplane cockpit interior seen from behind the pilot seats, instrument panel with dials and screens, big windows showing blue sky and clouds"
             [azotea]="flat rooftop of a colorful mexican house, black water tank on the roof, clothesline, potted plants, blue sky, other houses around"
             [bosque-oyamel]="mountain fir forest in mexico, tall oyamel fir trees covered with thousands of orange monarch butterflies, soft sunlight"
+            [playa]="tropical beach seen from the sand, gentle waves, palm trees, beach umbrella, blue sea to the horizon, a few seagulls"
+            [muelle-noche]="wooden pier at night by the sea, full moon over the water, moonlight reflection, small boats, lanterns, stars"
+            [faro]="lighthouse on a rocky cliff above the sea, waves crashing on rocks, blue sky, seagulls, grass on the cliff"
             [cielo-solo]="clear blue sky with fluffy white clouds, no sun, soft gradient, vertical"
           )
           L="${{ matrix.lugar }}"; mkdir -p out

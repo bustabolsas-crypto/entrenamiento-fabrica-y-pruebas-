@@ -28,22 +28,27 @@ const normalizar = (s) =>
 /** "Pasa las *trescientas mil*." -> { limpia: "Pasa las trescientas mil.", enfasis: [["trescientas","mil"]] } (frases) */
 export const prepararNarracion = (texto) => {
   const enfasis = [];
+  const peligro = []; // ~palabra~ = peligro / giro (rojo en los subtítulos "bloque", base 10)
   for (const m of String(texto).matchAll(/\*([^*]+)\*/g)) {
     const frase = m[1].split(/\s+/).map(normalizar).filter(Boolean);
     if (frase.length) enfasis.push(frase);
   }
-  return { limpia: String(texto).replace(/\*/g, ''), enfasis };
+  for (const m of String(texto).matchAll(/~([^~]+)~/g)) {
+    const frase = m[1].split(/\s+/).map(normalizar).filter(Boolean);
+    if (frase.length) peligro.push(frase);
+  }
+  return { limpia: String(texto).replace(/[*~]/g, ''), enfasis, peligro };
 };
 
 /** Marca enfasis: true en las palabras de UNA escena donde aparece cada frase completa, en orden. */
-export const marcarEnfasis = (palabras, frases) => {
+export const marcarEnfasis = (palabras, frases, campo = 'enfasis') => {
   const out = palabras.map((p) => ({ ...p }));
   const norm = out.map((p) => normalizar(p.texto));
   let desde = 0;
   for (const frase of frases) {
     for (let i = desde; i + frase.length <= norm.length; i++) {
       if (frase.every((w, k) => norm[i + k] === w)) {
-        for (let k = 0; k < frase.length; k++) out[i + k].enfasis = true;
+        for (let k = 0; k < frase.length; k++) out[i + k][campo] = true;
         desde = i + frase.length;
         break;
       }
@@ -113,6 +118,15 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
       agregar(s.efecto, seg * fps, s.volumen);
     }
 
+    // Giro (base 10: cada giro lleva a la vez golpe de sonido y cambio visual): "giro": true o "giro": "palabra"
+    if (g.giro) {
+      const ws = palabrasPorEscena[i] || [];
+      const j = typeof g.giro === 'string' ? ws.findIndex((w) => normalizar(w.texto) === normalizar(g.giro)) : -1;
+      const fg = j >= 0 ? Math.round(ws[j].inicio * fps) : 2;
+      agregar(existeSfx('braam') ? 'braam' : 'impacto', fg, 0.6);
+      if (!g.sinSacudida) sacudidas.push(fg);
+    }
+
     // Stickers: en un segundo exacto o cuando la voz dice una palabra
     const stickers = (g.stickers || []).map((st) => {
       let seg = st.en ?? 0.4;
@@ -149,7 +163,16 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
     const colorSubtitulos = estilo.colorSubtitulosPorTono?.[g.props?.tono] ?? (estilo.colorSubtitulosPorTono && g.props?.numero < 0 ? estilo.colorSubtitulosPorTono.rojo : undefined);
 
     // Props que el estilo pone a todas las escenas (ej. look: 'bauhaus'); las del guion mandan.
-    const props = { ...(estilo.propsPorDefecto || {}), ...(e.props || {}) };
+    // Elenco fijo (base 10: el protagonista sale casi siempre y SIEMPRE igual): guion.elenco = { lalo: { cabello, ropa, gorra… } }
+    // y en cualquier prop un objeto con "elenco": "lalo" hereda ese diseño (lo que traiga la escena —pose, expresión— manda).
+    const conElenco = (v) => {
+      if (Array.isArray(v)) return v.map(conElenco);
+      if (!v || typeof v !== 'object') return v;
+      const base = typeof v.elenco === 'string' && guion.elenco?.[v.elenco] ? guion.elenco[v.elenco] : null;
+      const out = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, conElenco(x)]));
+      return base ? { ...base, ...out } : out;
+    };
+    const props = { ...(estilo.propsPorDefecto || {}), ...conElenco(e.props || {}) };
 
     // Efectos visuales: los del guion reemplazan a los del estilo; "efectosExtra" se suman.
     const efectosVisuales = [...(g.efectos ?? estilo.efectos ?? []), ...(g.efectosExtra ?? [])];
@@ -226,5 +249,28 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
     return { ...e, props, transicion, camara, sacudidas, stickers, colorSubtitulos, efectos: efectosVisuales, filtro: g.filtro ?? estilo.filtro, encuadre: g.encuadre, ...(tomas?.length ? { tomas } : {}), ...(apariciones?.length ? { apariciones } : {}) };
   });
 
-  return { escenas, efectos, avisos };
+  // Marcador del video (base 10): guion.marcador = { titulo, unidad, prefijo, valores: [{ escena: n, en: 'palabra', valor }] }
+  // → puntos con frame global. Cada cambio suena (tic al subir, golpe al caer fuerte).
+  let marcador;
+  if (guion.marcador?.valores?.length) {
+    const puntos = [];
+    for (const v of guion.marcador.valores) {
+      const i = Math.max(0, Math.min(escenas.length - 1, (v.escena ?? 1) - 1));
+      const ws = palabrasPorEscena[i] || [];
+      const j = v.en ? ws.findIndex((w) => normalizar(w.texto) === normalizar(String(v.en))) : -1;
+      if (v.en && j < 0) avisos.push(`Marcador: la palabra "${v.en}" no está en la escena ${i + 1}; va al inicio de la escena`);
+      const frame = escenas[i].inicio + (j >= 0 ? Math.round(ws[j].inicio * fps) : 0);
+      const previo = puntos.length ? puntos[puntos.length - 1].valor : null;
+      puntos.push({ frame, valor: Number(v.valor) });
+      const efecto = previo == null ? 'pop' : v.valor < previo && previo - v.valor >= 20 ? 'impacto' : 'tic';
+      if (existeSfx(efecto)) efectos.push({ archivo: `sfx/${archivoSfx(efecto)}`, frame, volumen: efecto === 'impacto' ? 0.6 : 0.3 });
+    }
+    puntos.sort((a, b) => a.frame - b.frame);
+    const { valores, hastaEscena, ...resto } = guion.marcador;
+    // hastaEscena: n → el marcador se va cuando empieza esa escena (cuando la historia ya habla de otra cosa)
+    const hasta = hastaEscena && escenas[hastaEscena - 1] ? escenas[hastaEscena - 1].inicio : undefined;
+    marcador = { ...resto, puntos, ...(hasta != null ? { hasta } : {}) };
+  }
+
+  return { escenas, efectos, avisos, ...(marcador ? { marcador } : {}) };
 };

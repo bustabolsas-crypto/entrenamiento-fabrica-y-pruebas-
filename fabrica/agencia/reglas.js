@@ -193,7 +193,7 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
 
   // 4c. Valle quieto: 3 o más escenas seguidas casi sin movimiento propio
   for (let i = 0; i + 2 < escenas.length; i++) {
-    if ([0, 1, 2].every((k) => esQuieta(escenas[i + k]))) { falla('valle-quieto', T(`Escenas ${i + 1} a ${i + 3} casi no se mueven (texto, objeto suelto o personas paradas). Mete un lugar, una acción o personajes caminando.`, `Scenes ${i + 1} to ${i + 3} barely move (text, a lone object or people standing still). Add a place, an action or characters walking.`), i + 1); break; }
+    if ([0, 1, 2].every((k) => esQuieta(escenas[i + k]) && !esViva(escenas[i + k]))) { falla('valle-quieto', T(`Escenas ${i + 1} a ${i + 3} casi no se mueven (texto, objeto suelto o personas paradas). Mete un lugar, una acción o personajes caminando.`, `Scenes ${i + 1} to ${i + 3} barely move (text, a lone object or people standing still). Add a place, an action or characters walking.`), i + 1); break; }
   }
 
   // 4d. La voz dice una cifra de pisos/niveles y la pantalla dibuja otra
@@ -211,13 +211,13 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
     const pctPresentador = escenas.filter((e) => PIEZAS_PRESENTADOR.has(e.pieza)).length / escenas.length;
     if (pctPresentador > LIMITES.maxPorcentajePresentador) falla('mucho-presentador', T(`${Math.round(pctPresentador * 100)}% de las escenas son el monito o el pizarrón (máximo ${LIMITES.maxPorcentajePresentador * 100}%). Se ve como el mismo video de siempre.`, `${Math.round(pctPresentador * 100)}% of the scenes are the mascot or the board (max ${LIMITES.maxPorcentajePresentador * 100}%). It looks like the same video as always.`));
     // con un solo mundo (guion.lugar) la variedad la dan las tomas, no las piezas: cambiar de pieza rompería el mundo
-    const enMundo = guion.lugar && escenas.some((e) => lugarDeEscena(e) === guion.lugar);
+    const enMundo = guion.lugar && (escenas.some((e) => lugarDeEscena(e) === guion.lugar) || escenas.every((e) => e.props?.lugar === guion.lugar));
     const tipos = enMundo ? new Set(ids).size : new Set(escenas.map((e) => e.pieza)).size;
     if (!monitos && tipos < LIMITES.minPiezasCorto) falla('poca-variedad', T(`Solo usa ${tipos} piezas distintas (mínimo ${LIMITES.minPiezasCorto}). Cada video debe verse distinto al anterior.`, `It only uses ${tipos} different pieces (min ${LIMITES.minPiezasCorto}). Each video should look different from the last.`));
     // el protagonista (pulpo, teclado, Tierra…) tiene que aparecer: guion.protagonista = ['pulpo'] o se busca en el título
     const prot = (guion.protagonista || []).map((p) => String(p).toLowerCase());
     if (prot.length) {
-      const sale = escenas.some((e) => (e.pieza + ' ' + JSON.stringify(e.props || {})).toLowerCase().match(new RegExp(prot.map((p) => p.replace(/[^a-z0-9ñáéíóú ]/g, '')).join('|'))));
+      const sale = escenas.some((e) => (e.pieza + ' ' + JSON.stringify([e.props || {}, e.apariciones || []])).toLowerCase().match(new RegExp(prot.map((p) => p.replace(/[^a-z0-9ñáéíóú ]/g, '')).join('|'))));
       if (!sale) falla('sin-protagonista', T(`Nunca se ve el protagonista (${prot.join(', ')}). Ponlo en pantalla (ícono en Objetos o FichaEspecie).`, `The main subject (${prot.join(', ')}) never appears. Put it on screen (icon in Objetos or FichaEspecie).`));
     } else falla('sin-protagonista', T('Falta "protagonista" en el guion: la cosa de la que trata el video (ej. ["pulpo"]), para revisar que salga en pantalla.', 'Missing "protagonista" in the script: what the video is about (e.g. ["octopus"]), to check it appears on screen.'), undefined, false);
   }
@@ -267,6 +267,21 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
       .filter((x) => x.seg / x.n > 2.2 && x.seg > 2.5);
     if (flojas.length) falla('pocas-novedades', T(`${flojas.length} escena(s) con menos de una cosa nueva cada 2 s (escenas ${flojas.map((x) => x.i + 1).join(', ')}). Agrega "apariciones" (algo que entra en una palabra) o "tomas" (corte o viaje de cámara a otro objeto).`, `${flojas.length} scene(s) with less than one new thing every 2 s (scenes ${flojas.map((x) => x.i + 1).join(', ')}). Add "apariciones" (something that enters on a word) or "tomas" (cut or camera travel).`), flojas[0].i + 1, process.env.REGLA_RITMO === 'grave');
   }
+
+  // 4e-giros. Un giro cada 15-25 s (base 10, 6 dic). Giro = "pero", "y aun así", "el problema", ~tildes~ o "giro" en la escena.
+  {
+    const GIRO = /\b(pero|aun as[ií]|sin embargo|el problema|en realidad|resulta que|lo raro|but|and yet|however|the catch|turns out|actually)\b|~/i;
+    let t = 0, ultimo = 0, peor = 0, donde = 1;
+    escenas.forEach((e, i) => {
+      if (e.giro || GIRO.test(e.narracion || '')) { if (t - ultimo > peor) { peor = t - ultimo; donde = i + 1; } ultimo = t; }
+      t += palabras(e.narracion || '').length / PALABRAS_POR_SEGUNDO;
+    });
+    if (t - ultimo > peor) { peor = t - ultimo; donde = escenas.length; }
+    if (t > 25 && peor > 26) falla('sin-giros', T(`Pasan ~${Math.round(peor)} s sin un giro (hasta la escena ${donde}). Los videos 10 meten uno cada 15-25 s: "pero…", "y aun así…", un dato que cambia todo (marca la palabra con ~tildes~).`, `~${Math.round(peor)} s go by without a twist (up to scene ${donde}). 10/10 videos add one every 15-25 s: "but…", "and yet…", a fact that flips everything (mark the word with ~tildes~).`), donde, false);
+  }
+
+  // 4e-elenco. Historias con personas: el protagonista va en "elenco" (guion) para que salga SIEMPRE igual (base 10: mismo diseño en 70-90% de las tomas)
+  if (escenas.filter((e) => e.pieza === 'EscenaPersonajes').length >= 3 && !guion.elenco) falla('sin-elenco', T('Hay 3 o más escenas con personajes y no hay "elenco": define al protagonista una vez en el guion ("elenco": {"lalo": {...}}) y en cada escena usa {"elenco": "lalo", "pose": …} para que siempre se vea igual.', 'There are 3+ scenes with characters and no "elenco": define the hero once in the script ("elenco": {"lalo": {...}}) and in each scene use {"elenco": "lalo", "pose": …} so they always look the same.'), 1, false);
 
   // 4e-ter. Números flotando en el mar vacío (error real, nudos v1): en un mundo, los números van dentro de objetos
   escenas.forEach((e, i) => {

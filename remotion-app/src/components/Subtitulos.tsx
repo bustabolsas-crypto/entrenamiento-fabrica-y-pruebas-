@@ -18,9 +18,10 @@ export interface Palabra {
   inicio: number; // segundos
   fin: number;    // segundos
   enfasis?: boolean;
+  peligro?: boolean; // ~palabra~ en la narración: rojo en el estilo 'bloque'
 }
 
-export type EstiloSubtitulos = 'karaoke' | 'editorial' | 'mayusculas' | 'minimal' | 'ninguno';
+export type EstiloSubtitulos = 'karaoke' | 'editorial' | 'mayusculas' | 'minimal' | 'bloque' | 'ninguno';
 
 interface Grupo {
   palabras: Palabra[];
@@ -33,6 +34,7 @@ const REGLAS: Record<Exclude<EstiloSubtitulos, 'ninguno'>, { maxPalabras: number
   editorial: { maxPalabras: 6, maxCaracteres: 30 },
   mayusculas: { maxPalabras: 3, maxCaracteres: 18 },
   minimal: { maxPalabras: 4, maxCaracteres: 22 },
+  bloque: { maxPalabras: 4, maxCaracteres: 22 }, // base 10: 1-4 palabras, una línea, 2 colores con significado
 };
 
 export const agruparPalabras = (palabras: Palabra[], maxPalabras = 3, maxCaracteres = 16): Grupo[] => {
@@ -101,6 +103,23 @@ export const Subtitulos = ({ palabras, estilo = 'karaoke', colorResaltado = '#fa
       </div>
     </AbsoluteFill>
   );
+
+  // ── BLOQUE (base 10, 6 dic): 1-4 palabras en una línea, MAYÚSCULAS gruesas, cambio seco por bloque (sin karaoke).
+  //    *clave* en amarillo, ~peligro~ en rojo. Letra chica y firme, sombra difusa, sin caja.
+  if (estilo === 'bloque') {
+    const pop = interpolate(frame - frameGrupo, [0, 3], [0.92, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    return contenedor(
+      grupo.palabras.map((p, i) => (
+        <span key={i} style={{
+          fontFamily: FUENTE_SANS, fontWeight: 900, fontSize: Math.min(76, Math.floor(900 / (largo * 0.7 + 1))), letterSpacing: -1, textTransform: 'uppercase', // siempre en una línea
+          margin: '0 10px', display: 'inline-block', transform: `scale(${pop})`,
+          color: p.peligro ? '#ef4444' : p.enfasis ? colorResaltado : '#ffffff',
+          textShadow: '0 5px 16px rgba(0,0,0,0.75)', WebkitTextStroke: '12px #000', paintOrder: 'stroke fill', // contorno negro grueso: se lee sobre fondos claros
+        }}>{p.texto}</span>
+      )),
+      { flexWrap: 'nowrap', whiteSpace: 'nowrap' },
+    );
+  }
 
   // ── KARAOKE ──
   if (estilo === 'karaoke') {

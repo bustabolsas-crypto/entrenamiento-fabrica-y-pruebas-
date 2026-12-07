@@ -7,6 +7,7 @@ import { Subtitulos, type Palabra, type EstiloSubtitulos } from './components/Su
 import { Escena, type Camara, type Transicion, type Filtro, type Toma } from './components/Escena';
 import { Sticker, type StickerProps } from './components/Sticker';
 import { Apariciones, type Aparicion } from './components/Apariciones';
+import { Marcador, type MarcadorProps } from './components/Marcador';
 import { Efectos } from './components/efectos/Efectos';
 import { getTema } from './temas';
 import { IdiomaContexto, type Idioma } from './idioma';
@@ -49,6 +50,7 @@ export interface VideoFabricaProps {
   colorSubtitulos?: string;
   efectos?: EfectoSonido[];
   etiqueta?: string; // ej. "PARTE 2"
+  marcador?: MarcadorProps; // estado de la historia encima de todo el video (base 10)
   duracionFrames: number;
   idioma?: Idioma; // 'en' en las cuentas en inglés: los textos fijos de las piezas salen en inglés
 }
@@ -72,6 +74,7 @@ export const VideoFabrica = ({
   colorSubtitulos,
   efectos = [],
   etiqueta,
+  marcador,
   idioma = 'es',
 }: VideoFabricaProps) => {
   const { durationInFrames, fps } = useVideoConfig();
@@ -109,6 +112,8 @@ export const VideoFabrica = ({
           {etiqueta}
         </div>
       ) : null}
+
+      {marcador ? <Marcador {...marcador} /> : null}
 
       {subtitulos && !escenaActual?.sinSubtitulos ? (
         <Subtitulos

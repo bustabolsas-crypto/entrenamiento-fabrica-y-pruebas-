@@ -206,7 +206,7 @@ export const producirVideo = async (archivoGuion, opciones = {}) => {
     const modo = opciones.sinVoz ? 'estimado' : opciones.vozLocal ? 'local' : 'edge';
     voces = generarVoces(escenasVoz, { voz: v.id, velocidad: guion.velocidad || v.velocidad, tono: guion.tono || v.tono, respaldo: v.respaldo, carpeta, modo, cache: guion.vozCache && path.join(RUTAS.raiz, guion.vozCache), soloCache: opciones.soloCache, sinRespaldo: !!guion.sinRespaldo });
   }
-  voces = voces.map((v, i) => ({ ...v, palabras: marcarEnfasis(v.palabras, narraciones[i].enfasis) }));
+  voces = voces.map((v, i) => ({ ...v, palabras: marcarEnfasis(marcarEnfasis(v.palabras, narraciones[i].enfasis), narraciones[i].peligro || [], 'peligro') }));
 
   // 4. Tiempos, transiciones, cámara, efectos y props listas (se puede volver a armar si el revisor visual cambia algo)
   const armar = (g) => {
@@ -240,6 +240,7 @@ export const producirVideo = async (archivoGuion, opciones = {}) => {
       cuenta: g.cuenta,
       escenas: plan.escenas,
       efectos: plan.efectos,
+      ...(plan.marcador ? { marcador: plan.marcador } : {}), // marcador encima de todo el video (base 10)
       palabras: tiempos.palabras,
       estiloSubtitulos: g.subtitulos === false ? 'ninguno' : (g.estiloSubtitulos || estilo.subtitulos || 'karaoke'),
       colorSubtitulos: g.colorSubtitulos || estilo.colorSubtitulos || undefined,
@@ -356,8 +357,8 @@ export const producirVideo = async (archivoGuion, opciones = {}) => {
       if (p !== ultimo) { ultimo = p; process.stdout.write(`  render ${p * 10}%\r`); }
     },
   });
-  if (guion.vozPropia || guion.estilo === 'clips' || guion.estilo === 'curso') {
-    // clips con audio del stream (y lecciones del curso): se nivela a -14 LUFS (lo que esperan TikTok/Shorts); el video no se toca
+  if (process.env.NIVELAR !== '0') {
+    // todo video se nivela a -14 LUFS (lo que esperan TikTok/Shorts; la base 10 va de -20 a -11 y los nuestros salían en -19); el video no se toca
     const tmp = salida.replace(/\.mp4$/, '.nivel.mp4');
     const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', salida, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', tmp]);
     if (r.status === 0) fs.renameSync(tmp, salida); else fs.rmSync(tmp, { force: true });

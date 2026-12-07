@@ -54,6 +54,14 @@ HOW YOU WRITE
 - Talk like a real person: short sentences, plain words, second person ("you"). Write numbers as digits (1963, 20,000).
 - In every line mark 1 or 2 key words with *asterisks* (they get highlighted in the captions).
 - Only true, well-known facts. If you're not sure about a number, leave it out.
+- THE RECIPE OF 10/10 VIDEOS (the best on TikTok, measured Dec 6 2026):
+  · Hook: something impossible, counterintuitive or that happens to YOU, in 18 words max; and BEFORE SECOND 8 a second reason to stay
+    (a shock stat, a surprise answer or a promise: "and at the end I'll tell you why…").
+  · A TWIST every 15-25 seconds ("but", "and yet", "here's the catch", a fact that flips everything). Mark the twist word with
+    ~tildes~ (it turns red in the captions).
+  · 2 or more comparisons to something familiar ("as heavy as two elephants", "like toothpaste").
+  · The payoff REFRAMES the hook's question (doesn't just answer it) and the ending loops back to the first image or leaves a question.
+  · If it's a story: a named hero who's on screen almost all the time.
 - "muestra": a few words describing a CONCRETE IMAGE (a place from the inside, an object, a person doing something, a map, a side-by-side).
   Never "text with the number": if it's a number, say which object or scene represents it. Write "muestra" in English.
 
@@ -148,6 +156,15 @@ DIRECTING RULES (a critic checks them; if they fail, the video is rejected)
     as a different piece for variety (e.g. PopaBarco "listo" → "tirar" → "corre" → "medir", plus "encuadre" medio to move in).
     Numbers live INSIDE an object (a plaque, a pennant, a mark on the rope, a clock), never floating. The hook opens on the most
     alive image of the mechanism, not on an empty landscape.
+14. SOMETHING NEW EVERY ~1 SECOND (10/10 videos never go 2 s without something new; a shot can be long if the camera travels):
+    - "apariciones": things that ENTER THE WORLD when the voice says a word, one every 3-4 words:
+      [{ "en": "word", "icono": "icon name", "texto": "max 3 words", "cifra": { "de": 0, "a": 200000, "unidad": "t" },
+         "x": 540, "y": 1130, "tamano": 260, "entra": "pop|cae|sube|desliza-izq|desliza-der|crece", "hasta": "word" }]
+      Put them in the free area of the drawing (usually the bottom half), never over the caption (y≈1430). Numbers COUNT ("cifra").
+    - "tomas": [{ "en": "word", "viaje": true, "encuadre": { "zoom": 1.3, "x": 600, "y": 1000 } }]: the camera travels to what the voice names.
+    - "giro": "word" on the twist scene: sound hit + shake.
+    - Optional at script level: "marcador": { "titulo": "SURVIVAL", "unidad": "%", "valores": [{ "escena": 2, "en": "word", "valor": 41 }] }
+      (the story's state, rising and falling on top of the whole video) and "estiloSubtitulos": "bloque".
 
 ${['cartoon', 'comic', 'vectorial'].includes(estilo) ? `CARTOON RULES WITH CHARACTERS
 - Tell the fact as a STORY with 2 or 3 recurring characters (the "cast"): each with one trait that never changes in the whole video

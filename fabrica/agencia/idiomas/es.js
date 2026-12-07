@@ -41,6 +41,14 @@ CÓMO ESCRIBES
 - Habla como persona: frases cortas, palabras sencillas, segunda persona ("tú"). Usa números con dígitos (1963, 20,000).
 - En cada frase marca 1 o 2 palabras clave con *asteriscos* (se resaltan en los subtítulos).
 - Solo datos verdaderos y conocidos. Si no estás seguro de una cifra, no la pongas.
+- RECETA DE LOS VIDEOS 10 (los mejores de TikTok, medidos el 6 dic 2026):
+  · Gancho: algo imposible, contraintuitivo o que te pasa a ti, en máximo 18 palabras; y ANTES DEL SEGUNDO 8 una segunda razón para
+    quedarse (un dato-choque, una respuesta sorpresa o una promesa: "y al final te digo por qué…").
+  · Un GIRO cada 15-25 segundos ("pero", "y aun así", "el problema es…", un dato que cambia todo). Marca la palabra del giro con
+    ~tildes~ (sale roja en los subtítulos).
+  · 2 o más comparaciones con algo conocido ("lo que pesan dos elefantes", "como una pasta de dientes").
+  · El pago REFORMULA la pregunta del gancho (no solo la contesta) y el cierre vuelve a la primera imagen (bucle) o deja una pregunta.
+  · Si es una historia: un protagonista con nombre que sale casi siempre.
 - "muestra": describe en pocas palabras una IMAGEN CONCRETA (un lugar por dentro, un objeto, una persona haciendo algo, un mapa, una comparación). Nunca "texto con el dato": si es un número, di qué objeto o escena lo representa.
 
 RESPONDE SOLO ESTE JSON:
@@ -128,6 +136,15 @@ REGLAS DE DIRECCIÓN (las revisa un crítico; si no se cumplen, el video se rech
     como pieza distinta para la variedad (ej. PopaBarco "listo" → "tirar" → "corre" → "medir", y "encuadre" medio para acercarte).
     Los números van DENTRO de un objeto (placa, banderín, marca en la cuerda, reloj), nunca flotando. El gancho abre con la imagen más
     viva del mecanismo, no con un paisaje vacío.
+14. ALGO NUEVO CADA ~1 SEGUNDO (los videos 10 nunca pasan 2 s sin algo nuevo; la toma puede ser larga si la cámara viaja):
+    - "apariciones": cosas que ENTRAN AL MUNDO cuando la voz dice una palabra, una cada 3-4 palabras:
+      [{ "en": "palabra", "icono": "nombre en inglés", "texto": "máx 3 palabras", "cifra": { "de": 0, "a": 200000, "unidad": "t" },
+         "x": 540, "y": 1130, "tamano": 260, "entra": "pop|cae|sube|desliza-izq|desliza-der|crece", "hasta": "palabra" }]
+      Van en la zona libre del dibujo (la mitad de abajo casi siempre), nunca encima del subtítulo (y≈1430). Las cifras CUENTAN ("cifra").
+    - "tomas": [{ "en": "palabra", "viaje": true, "encuadre": { "zoom": 1.3, "x": 600, "y": 1000 } }]: la cámara viaja a lo que nombra la voz.
+    - "giro": "palabra" en la escena del giro: golpe de sonido + sacudida.
+    - Opcional en el guion: "marcador": { "titulo": "PROBABILIDAD", "unidad": "%", "valores": [{ "escena": 2, "en": "palabra", "valor": 41 }] }
+      (el estado de la historia que sube y baja encima de todo el video) y "estiloSubtitulos": "bloque".
 
 ${['cartoon', 'comic', 'vectorial'].includes(estilo) ? `REGLAS DE CARICATURA CON PERSONAJES
 - Cuenta el dato como una HISTORIA con 2 o 3 personajes fijos (el "elenco"): cada uno con un rasgo que no cambia en todo el video

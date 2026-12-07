@@ -97,6 +97,13 @@
    "lugar": "cubierta",
    "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
    "revisado": "Claude: aprobado"
+  },
+  {
+   "id": "muelle-noche-sinluna",
+   "archivo": "remotion-app/public/fondos-ia/muelle-noche-sinluna.jpg",
+   "lugar": "muelle-noche",
+   "origen": "muelle-noche-2 con la Luna borrada (para 'sin Luna')",
+   "revisado": "Claude: aprobado"
   }
  ],
  "rechazados": {

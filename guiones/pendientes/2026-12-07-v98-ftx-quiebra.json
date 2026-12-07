@@ -1,0 +1,258 @@
+{
+ "cuenta": "prueba_cripto_historias",
+ "estilo": "cartoon",
+ "titulo": "El genio de las criptos que terminó en la cárcel",
+ "gancho": "Era el joven más rico de las criptos… y terminó con 25 años de cárcel.",
+ "descripcionPost": "Sam Bankman-Fried fundó FTX, una de las casas de cambio de cripto más grandes. En noviembre de 2022 quebró: había usado dinero de los clientes en otra empresa suya. En 2023 lo declararon culpable de fraude y en marzo de 2024 lo sentenciaron a 25 años de prisión. Esto es una historia, no un consejo de inversión.",
+ "hashtags": [
+  "ftx",
+  "cripto",
+  "historias",
+  "fraude",
+  "noticias"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Era el joven más rico de las criptos… y terminó con *25 años* de cárcel.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "rico",
+     "icono": "fluent:money-bag",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "cárcel",
+     "icono": "fluent:locked",
+     "x": 780,
+     "y": 830,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "25 años"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Fundó *FTX*, una de las casas de cambio más grandes del mundo.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "office-building",
+      "texto": "FTX",
+      "palabra": "FTX",
+      "efecto": "crece"
+     },
+     {
+      "icono": "globe-showing-americas",
+      "texto": "mundial"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Salía en anuncios, en estadios, con ~famosos~.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "celebrar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "anuncios",
+     "icono": "fluent:television",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "estadios",
+     "icono": "fluent:stadium",
+     "x": 780,
+     "y": 830,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "giro": "famosos"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Pero en noviembre de *2022* la gente quiso sacar su dinero… y no estaba.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "pensar",
+      "expresion": "serio",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "2022",
+     "icono": "fluent:calendar",
+     "x": 780,
+     "y": 560,
+     "tamano": 130,
+     "entra": "pop",
+     "texto": "nov 2022"
+    },
+    {
+     "en": "dinero",
+     "icono": "fluent:money-with-wings",
+     "x": 780,
+     "y": 830,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "dinero",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 750
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Había usado el dinero de los *clientes* en otra empresa suya.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#ffe3e3,#fff5f5)",
+    "items": [
+     {
+      "icono": "busts-in-silhouette",
+      "texto": "clientes",
+      "palabra": "clientes"
+     },
+     {
+      "icono": "office-building",
+      "texto": "otra empresa",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "En *2024* lo sentenciaron a 25 años de prisión.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "normal",
+      "expresion": "serio",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "sentenciaron",
+     "icono": "fluent:balance-scale",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop",
+     "texto": "2024 · 25 años"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Moraleja: que sea famoso no significa que sea ~seguro~. Aprende a revisar: curso en el *perfil*.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "serio",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "seguro",
+     "icono": "fluent:shield",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "perfil",
+     "icono": "fluent:graduation-cap",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "seguro"
+  }
+ ],
+ "lugar": "ciudad",
+ "protagonista": [
+  "money"
+ ]
+}

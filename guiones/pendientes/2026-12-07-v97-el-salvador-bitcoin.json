@@ -1,0 +1,259 @@
+{
+ "cuenta": "prueba_cripto_historias",
+ "estilo": "cartoon",
+ "titulo": "El país que hizo del bitcoin su dinero",
+ "gancho": "Un país hizo del bitcoin su dinero oficial.",
+ "descripcionPost": "El 7 de septiembre de 2021, El Salvador se volvió el primer país en hacer del bitcoin una moneda de curso legal, junto al dólar. Dio 30 dólares en bitcoin a cada persona que bajara la app Chivo. En 2025, por un acuerdo con el FMI, dejó de ser obligatorio aceptarlo. Esto es una historia, no un consejo de inversión.",
+ "hashtags": [
+  "bitcoin",
+  "elsalvador",
+  "cripto",
+  "historia",
+  "noticias"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Un país hizo del bitcoin su ~dinero~ oficial.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "país",
+     "icono": "bandera:sv",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "bitcoin",
+     "icono": "fluent:coin",
+     "x": 780,
+     "y": 830,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "giro": "dinero"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Fue *El Salvador*, el 7 de septiembre de 2021.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "bandera:sv",
+      "texto": "El Salvador",
+      "palabra": "Salvador",
+      "efecto": "crece"
+     },
+     {
+      "icono": "calendar",
+      "texto": "7 sep 2021"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Junto al dólar, en las tiendas se podía pagar con *bitcoin*.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "fluent:mobile-phone"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "dólar",
+     "icono": "fluent:dollar-banknote",
+     "x": 700,
+     "y": 560,
+     "tamano": 130,
+     "entra": "pop"
+    },
+    {
+     "en": "bitcoin",
+     "icono": "fluent:coin",
+     "x": 860,
+     "y": 600,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "El gobierno regaló *30 dólares* en bitcoin a quien bajara su app.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#d3f9d8,#ebfbee)",
+    "items": [
+     {
+      "icono": "mobile-phone",
+      "texto": "app"
+     },
+     {
+      "icono": "wrapped-gift",
+      "texto": "30 USD",
+      "palabra": "dólares",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Pero mucha gente lo cambió a dólares ~luego luego~.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "cambió",
+     "icono": "fluent:currency-exchange",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "giro": "luego luego",
+   "tomas": [
+    {
+     "en": "cambió",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 650
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "En *2025*, por un acuerdo con el FMI, dejó de ser obligatorio aceptarlo.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "normal",
+      "expresion": "neutral",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "2025",
+     "icono": "fluent:calendar",
+     "x": 780,
+     "y": 560,
+     "tamano": 130,
+     "entra": "pop",
+     "texto": "2025"
+    },
+    {
+     "en": "obligatorio",
+     "icono": "fluent:cross-mark",
+     "x": 780,
+     "y": 830,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Un experimento de todo un país. Para entender cripto sin promesas: curso en el *perfil*.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "experimento",
+     "icono": "fluent:test-tube",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "perfil",
+     "icono": "fluent:graduation-cap",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "pueblo",
+ "protagonista": [
+  "bitcoin"
+ ]
+}

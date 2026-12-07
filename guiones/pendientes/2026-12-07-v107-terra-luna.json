@@ -1,0 +1,257 @@
+{
+ "cuenta": "prueba_cripto_historias",
+ "estilo": "cartoon",
+ "titulo": "La moneda \"estable\" que se desplomó",
+ "gancho": "Una moneda \"estable\" se desplomó en una semana.",
+ "descripcionPost": "En mayo de 2022, la stablecoin TerraUSD (UST), que debía valer siempre 1 dólar, perdió su paridad y su moneda hermana Luna se desplomó casi a cero en días. Se calcula que se esfumaron unos 40 mil millones de dólares. Esto es una historia, no un consejo de inversión.",
+ "hashtags": [
+  "terra",
+  "luna",
+  "cripto",
+  "historias",
+  "stablecoin"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Una moneda \"estable\" se ~desplomó~ en una semana.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "moneda",
+     "icono": "fluent:coin",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "desplomó",
+     "icono": "fluent:chart-decreasing",
+     "x": 780,
+     "y": 830,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ],
+   "giro": "desplomó"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Se llamaba *TerraUSD* y debía valer siempre 1 dólar.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "coin",
+      "texto": "UST",
+      "palabra": "TerraUSD"
+     },
+     {
+      "icono": "dollar-banknote",
+      "texto": "= 1 USD",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Para sostenerse usaba otra moneda, su hermana *Luna*.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Luna",
+     "icono": "fluent:crescent-moon",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "hermana",
+     "icono": "fluent:link",
+     "x": 780,
+     "y": 830,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "En *mayo de 2022*, mucha gente quiso salirse al mismo tiempo.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "serio",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "2022",
+     "icono": "fluent:calendar",
+     "x": 780,
+     "y": 560,
+     "tamano": 130,
+     "entra": "pop",
+     "texto": "mayo 2022"
+    },
+    {
+     "en": "salirse",
+     "icono": "fluent:person-running",
+     "x": 780,
+     "y": 830,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "salirse",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 750
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "El dólar \"estable\" bajó… y Luna se fue casi a *cero*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#ffe3e3,#fff5f5)",
+    "items": [
+     {
+      "icono": "chart-decreasing",
+      "texto": "UST"
+     },
+     {
+      "icono": "crescent-moon",
+      "texto": "≈ 0",
+      "palabra": "cero",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Se esfumaron unos *40 mil millones* de dólares.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "triste",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "esfumaron",
+     "icono": "fluent:money-with-wings",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop",
+     "texto": "~40,000 M USD"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "\"Estable\" no siempre es ~seguro~. Entiende antes de comprar: curso en el *perfil*.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "cruzados",
+      "expresion": "serio",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "seguro",
+     "icono": "fluent:warning",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "perfil",
+     "icono": "fluent:graduation-cap",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "seguro"
+  }
+ ],
+ "lugar": "ciudad",
+ "protagonista": [
+  "moneda"
+ ]
+}

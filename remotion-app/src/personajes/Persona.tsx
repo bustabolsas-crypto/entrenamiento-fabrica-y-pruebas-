@@ -55,9 +55,12 @@ const oscurecer = (hex: string, f = 0.8) => {
 export const Persona = ({
   piel = 'media', cabello = 'corto', colorCabello = '#2b1b12', ropa = '#3b82f6', pantalon = '#1f2937', cuerpo = 'normal',
   accion, lentes = false, gorra = false, casco = false, careta = false, mandil = false, bigote = false, corbata = false, sostiene, zetas,
-  pose: poseDada = 'normal', expresion = 'neutral', hablando = false, mirando = 'der', caminando = false,
+  pose: poseDada = 'normal', expresion: expresionDada = 'neutral', hablando = false, mirando = 'der', caminando = false,
   trazo = 'vectorial', alto = 520, semilla = 0,
 }: PersonaProps) => {
+  // sinónimos que usan los guiones (antes caían en la cara neutral sin avisar)
+  const ALIAS: Record<string, ExpresionPersona> = { pensando: 'confundido', emocionado: 'riendo', preocupado: 'triste', serio: 'enojado', contento: 'feliz', alegre: 'feliz', miedo: 'asustado', sorpresa: 'sorprendido' };
+  const expresion: ExpresionPersona = ALIAS[expresionDada as string] ?? expresionDada;
   const risa = useT().risa;
   const f0 = useCurrentFrame(); // cuadros desde que empezó la escena (para gestos)
   // si sostiene algo y no se pidió otra pose, lo sostiene enfrente

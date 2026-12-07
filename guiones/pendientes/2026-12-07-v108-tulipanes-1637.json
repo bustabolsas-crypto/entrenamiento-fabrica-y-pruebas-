@@ -1,0 +1,294 @@
+{
+ "cuenta": "prueba_bolsa_historias",
+ "estilo": "cartoon",
+ "titulo": "Cuando un tulipán valía más que una casa",
+ "gancho": "Hubo un tiempo en que un tulipán costaba más que una casa.",
+ "descripcionPost": "En Holanda, en los años 1630, los bulbos de tulipán se volvieron una moda y su precio se disparó: algunos se vendieron por más que una casa en Ámsterdam. En febrero de 1637 los compradores desaparecieron y los precios se desplomaron. Es uno de los ejemplos de burbuja más famosos. Esto es una historia, no un consejo de inversión.",
+ "hashtags": [
+  "tulipanes",
+  "burbuja",
+  "historia",
+  "bolsa",
+  "datoscuriosos"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Hubo un tiempo en que un ~tulipán~ costaba más que una casa.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "fluent:tulip"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "tulipán",
+     "icono": "fluent:tulip",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "casa",
+     "icono": "fluent:house",
+     "x": 780,
+     "y": 830,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ],
+   "giro": "tulipán"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Fue en *Holanda*, en los años 1630.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "bandera:nl",
+      "texto": "Holanda",
+      "palabra": "Holanda",
+      "efecto": "crece"
+     },
+     {
+      "icono": "windmill",
+      "texto": "1630s"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Los tulipanes eran nuevos y raros: tenerlos era de ~ricos~.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "celebrar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "raros",
+     "icono": "fluent:gem-stone",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "ricos",
+     "icono": "fluent:crown",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "ricos"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "La gente compraba bulbos para *revenderlos* más caros.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "bulbos",
+     "icono": "fluent:onion",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "revenderlos",
+     "icono": "fluent:chart-increasing",
+     "x": 780,
+     "y": 830,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "revenderlos",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 750
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Algunos se vendieron por más que una *casa* en Ámsterdam.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#ffe3ec,#fff0f5)",
+    "items": [
+     {
+      "icono": "tulip",
+      "texto": "1 bulbo"
+     },
+     {
+      "icono": "house",
+      "texto": "1 casa",
+      "palabra": "casa",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "En *febrero de 1637*, de repente, ya nadie quiso comprar.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "1637",
+     "icono": "fluent:calendar",
+     "x": 780,
+     "y": 560,
+     "tamano": 130,
+     "entra": "pop",
+     "texto": "feb 1637"
+    },
+    {
+     "en": "nadie",
+     "icono": "fluent:cross-mark",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Los precios se ~desplomaron~ y muchos se quedaron con flores carísimas.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "normal",
+      "expresion": "triste",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "desplomaron",
+     "icono": "fluent:chart-decreasing",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ],
+   "giro": "desplomaron"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Si algo sube solo porque todos lo compran, ojo. Aprende a distinguirlo: curso en el *perfil*.",
+   "props": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "ojo",
+     "icono": "fluent:eye",
+     "x": 780,
+     "y": 560,
+     "tamano": 140,
+     "entra": "pop"
+    },
+    {
+     "en": "perfil",
+     "icono": "fluent:graduation-cap",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "campo",
+ "protagonista": [
+  "tulipán"
+ ]
+}

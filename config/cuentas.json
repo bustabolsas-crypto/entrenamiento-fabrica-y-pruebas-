@@ -714,8 +714,7 @@
       "tono": "Curioso, claro, sin prometer dinero.",
       "voces": [
         "jorge",
-        "paloma",
-        "alonso"
+        "dalia"
       ],
       "musica": [
         "lofi",
@@ -729,11 +728,7 @@
         "Cifras solo de noticias reales con fecha."
       ],
       "estilos": {
-        "noticias": 2,
-        "pizarron": 2,
-        "techui": 1,
-        "cinetico": 1,
-        "isometrico": 1
+        "cartoon": 1
       },
       "duracion": "corto",
       "generos": [
@@ -758,8 +753,7 @@
       "tono": "Curioso, claro, sin prometer dinero.",
       "voces": [
         "jorge",
-        "paloma",
-        "alonso"
+        "dalia"
       ],
       "musica": [
         "lofi",
@@ -773,11 +767,7 @@
         "Cifras solo de noticias reales con fecha."
       ],
       "estilos": {
-        "noticias": 2,
-        "pizarron": 2,
-        "techui": 1,
-        "cinetico": 1,
-        "isometrico": 1
+        "cartoon": 1
       },
       "duracion": "corto",
       "generos": [

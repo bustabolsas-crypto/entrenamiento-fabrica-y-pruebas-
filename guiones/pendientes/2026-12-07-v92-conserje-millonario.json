@@ -1,0 +1,309 @@
+{
+ "cuenta": "prueba_bolsa_historias",
+ "estilo": "cartoon",
+ "titulo": "El conserje que dejó 8 millones de dólares",
+ "gancho": "Era conserje… y al morir dejó 8 millones de dólares.",
+ "descripcionPost": "Ronald Read trabajó como empleado de gasolinera y conserje en Vermont. Vivía con poco y compraba acciones de empresas que pagaban dividendos, y las guardaba por décadas. Al morir en 2014 tenía unos 8 millones de dólares y dejó gran parte a un hospital y una biblioteca. Fuente: The Wall Street Journal. Esto es una historia, no un consejo de inversión.",
+ "hashtags": [
+  "bolsa",
+  "inversion",
+  "historias",
+  "dinero",
+  "paciencia"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Era conserje… y al morir dejó *8 millones* de dólares.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "conserje",
+     "icono": "fluent:broom",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "millones",
+     "icono": "fluent:money-bag",
+     "x": 780,
+     "y": 840,
+     "tamano": 170,
+     "entra": "pop",
+     "texto": "8 M USD"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Se llamaba *Ronald Read* y vivía en Vermont.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "normal",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Read",
+     "icono": "fluent:old-man",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "Vermont",
+     "icono": "fluent:snow-capped-mountain",
+     "x": 780,
+     "y": 830,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Trabajó en una *gasolinera* y luego de conserje.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "fuel-pump",
+      "texto": "gasolinera",
+      "palabra": "gasolinera"
+     },
+     {
+      "icono": "broom",
+      "texto": "conserje"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Vivía con poco… y con lo que ahorraba compraba ~acciones~.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "fluent:page-facing-up"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "ahorraba",
+     "icono": "fluent:pig-money",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "acciones",
+     "icono": "fluent:chart-increasing",
+     "x": 780,
+     "y": 830,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ],
+   "giro": "acciones"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "De empresas que pagan *dividendos*, y no las vendía en décadas.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#d3f9d8,#ebfbee)",
+    "items": [
+     {
+      "icono": "office-building",
+      "texto": "empresas"
+     },
+     {
+      "icono": "coin",
+      "texto": "dividendos",
+      "palabra": "dividendos",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "décadas",
+     "icono": "fluent:hourglass-done",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Cuando murió en *2014*, nadie sabía que tenía tanto.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "2014",
+     "icono": "fluent:calendar",
+     "x": 780,
+     "y": 560,
+     "tamano": 130,
+     "entra": "pop",
+     "texto": "2014"
+    },
+    {
+     "en": "nadie",
+     "icono": "fluent:see-no-evil-monkey",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "nadie",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 750
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Dejó casi todo a un *hospital* y una biblioteca.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "celebrar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "hospital",
+     "icono": "fluent:hospital",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "biblioteca",
+     "icono": "fluent:books",
+     "x": 780,
+     "y": 830,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Paciencia, no suerte. Si quieres aprender cómo funciona, el curso de bolsa está en el *perfil*.",
+   "props": {
+    "lugar": "pueblo",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Paciencia",
+     "icono": "fluent:hourglass-done",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "perfil",
+     "icono": "fluent:graduation-cap",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "pueblo",
+ "protagonista": [
+  "acciones"
+ ]
+}

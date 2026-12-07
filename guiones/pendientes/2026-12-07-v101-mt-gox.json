@@ -1,0 +1,303 @@
+{
+ "cuenta": "prueba_cripto_historias",
+ "estilo": "cartoon",
+ "titulo": "La casa de cambio que perdió casi todo",
+ "gancho": "Una casa de cambio perdió 850,000 bitcoins… y nadie sabía.",
+ "descripcionPost": "Mt. Gox, en Tokio, llegó a manejar la mayoría de las operaciones de bitcoin del mundo. En febrero de 2014 se declaró en quiebra: faltaban unos 850,000 bitcoins por robos que nadie había detectado durante años. Los clientes esperaron más de 10 años para recibir parte de su dinero. Esto es una historia, no un consejo de inversión.",
+ "hashtags": [
+  "bitcoin",
+  "cripto",
+  "historia",
+  "mtgox",
+  "seguridad"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Una casa de cambio perdió *850,000 bitcoins*… y nadie se dio cuenta.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "bitcoins",
+     "icono": "fluent:coin",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop",
+     "cifra": {
+      "a": 850000,
+      "unidad": " BTC"
+     }
+    },
+    {
+     "en": "nadie",
+     "icono": "fluent:see-no-evil-monkey",
+     "x": 780,
+     "y": 840,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Se llamaba *Mt. Gox* y estaba en Tokio.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "office-building",
+      "texto": "Mt. Gox",
+      "palabra": "Gox",
+      "efecto": "crece"
+     },
+     {
+      "icono": "japanese-castle",
+      "texto": "Tokio"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Tokio",
+     "icono": "bandera:jp",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Llegó a mover la ~mayoría~ de los bitcoins que se compraban en el mundo.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "mayoría",
+     "icono": "fluent:globe-showing-americas",
+     "x": 780,
+     "y": 560,
+     "tamano": 170,
+     "entra": "pop"
+    },
+    {
+     "en": "mundo",
+     "icono": "fluent:chart-increasing",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "mayoría"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Pero unos hackers le robaban poco a poco, durante *años*.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "pensar",
+      "expresion": "serio",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "hackers",
+     "icono": "fluent:ninja",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "años",
+     "icono": "fluent:hourglass-done",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "hackers",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 650
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "En *febrero de 2014* cerró y se declaró en quiebra.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#ffe3e3,#fff5f5)",
+    "items": [
+     {
+      "icono": "locked",
+      "texto": "cerró"
+     },
+     {
+      "icono": "calendar",
+      "texto": "feb 2014",
+      "palabra": "2014",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Miles de clientes esperaron más de *10 años* para recuperar algo.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "normal",
+      "expresion": "triste",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "clientes",
+     "icono": "fluent:busts-in-silhouette",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "años",
+     "icono": "fluent:calendar",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop",
+     "texto": "10+ años"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Lección: si no controlas tus llaves, ~no~ son tus monedas.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "serio",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "llaves",
+     "icono": "fluent:key",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "monedas",
+     "icono": "fluent:coin",
+     "x": 780,
+     "y": 820,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "no"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Eso y más lo explicamos en el curso de cripto. Link en el *perfil*.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "curso",
+     "icono": "fluent:graduation-cap",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "ciudad",
+ "protagonista": [
+  "bitcoin"
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "cuenta": "prueba_cripto_historias",
+ "estilo": "cartoon",
+ "titulo": "Le quedan 2 intentos para abrir su fortuna",
+ "gancho": "Este programador tiene 7,002 bitcoins… y olvidó la contraseña.",
+ "descripcionPost": "Stefan Thomas, programador en San Francisco, guardó las llaves de 7,002 bitcoins en una memoria IronKey que se borra sola después de 10 intentos fallidos. Olvidó la contraseña y, según The New York Times (2021), le quedaban solo 2 intentos. Esto es una historia, no un consejo de inversión.",
+ "hashtags": [
+  "bitcoin",
+  "cripto",
+  "contraseña",
+  "historias",
+  "seguridad"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Este programador tiene *7,002 bitcoins*… y olvidó la contraseña.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "bitcoins",
+     "icono": "fluent:coin",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop",
+     "cifra": {
+      "a": 7002,
+      "unidad": " BTC"
+     }
+    },
+    {
+     "en": "contraseña",
+     "icono": "fluent:locked",
+     "x": 780,
+     "y": 840,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Se llama *Stefan Thomas* y vive en San Francisco.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "normal",
+      "expresion": "neutral",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Stefan",
+     "icono": "fluent:technologist",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "Francisco",
+     "icono": "fluent:bridge-at-night",
+     "x": 780,
+     "y": 830,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Guardó sus llaves en una *memoria especial*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "key",
+      "texto": "llaves"
+     },
+     {
+      "icono": "floppy-disk",
+      "texto": "IronKey",
+      "palabra": "memoria",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "especial",
+     "icono": "fluent:shield",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Si fallas *10 veces*, se borra para siempre.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#ffe3e3,#fff5f5)",
+    "items": [
+     {
+      "icono": "cross-mark",
+      "texto": "10 errores"
+     },
+     {
+      "icono": "wastebasket",
+      "texto": "se borra",
+      "palabra": "borra",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Ya intentó *8* contraseñas. Todas mal.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "pensar",
+      "expresion": "preocupado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "8",
+     "icono": "fluent:keyboard",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop",
+     "texto": "8/10"
+    },
+    {
+     "en": "mal",
+     "icono": "fluent:cross-mark",
+     "x": 780,
+     "y": 820,
+     "tamano": 130,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "8",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 650
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Le quedan ~dos~ intentos.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sorpresa",
+      "expresion": "asustado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "intentos",
+     "icono": "fluent:hourglass-not-done",
+     "x": 780,
+     "y": 600,
+     "tamano": 170,
+     "entra": "pop",
+     "texto": "2"
+    }
+   ],
+   "giro": "dos"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Por eso: anota tus claves en papel y guárdalas en un lugar *seguro*.",
+   "props": {
+    "lugar": "recamara",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "fluent:page-facing-up"
+      },
+      "escala": 1.1
+     }
+    ],
+    "hora": "noche"
+   },
+   "apariciones": [
+    {
+     "en": "papel",
+     "icono": "fluent:page-facing-up",
+     "x": 780,
+     "y": 560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "seguro",
+     "icono": "fluent:locked-with-key",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Esto y más viene en el curso de cripto. Link en el *perfil*.",
+   "props": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "elenco": "sofi",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "curso",
+     "icono": "fluent:graduation-cap",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "recamara",
+ "protagonista": [
+  "bitcoin",
+  "contraseña"
+ ]
+}

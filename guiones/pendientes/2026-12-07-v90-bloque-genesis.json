@@ -1,0 +1,259 @@
+{
+ "cuenta": "prueba_cripto_historias",
+ "estilo": "cartoon",
+ "titulo": "El mensaje escondido en el primer bitcoin",
+ "gancho": "El primer bloque de bitcoin trae un mensaje escondido.",
+ "descripcionPost": "El 3 de enero de 2009 se creó el primer bloque de bitcoin, el \"bloque génesis\". Su creador, Satoshi Nakamoto, dejó dentro el titular del periódico The Times de ese día sobre un segundo rescate a los bancos. Nadie sabe quién es Satoshi. Esto es una historia, no un consejo de inversión.",
+ "hashtags": [
+  "bitcoin",
+  "satoshi",
+  "cripto",
+  "historia",
+  "misterio"
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  },
+  "sofi": {
+   "piel": "clara",
+   "cabello": "largo",
+   "colorCabello": "#3b2416",
+   "ropa": "#7b61ff",
+   "pantalon": "#264653"
+  }
+ },
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "El primer bloque de bitcoin trae un ~mensaje~ escondido.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "fluent:magnifying-glass-tilted-left"
+      },
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "bloque",
+     "icono": "fluent:package",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "mensaje",
+     "icono": "fluent:envelope",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "mensaje"
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Se creó el *3 de enero de 2009*.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#bfe0ff,#eef7ff)",
+    "items": [
+     {
+      "icono": "calendar",
+      "texto": "3 ene 2009",
+      "palabra": "enero",
+      "efecto": "crece"
+     },
+     {
+      "icono": "package",
+      "texto": "bloque 0"
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "2009",
+     "icono": "fluent:coin",
+     "x": 540,
+     "y": 1250,
+     "tamano": 120,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Lo hizo alguien llamado *Satoshi Nakamoto*… que nadie sabe quién es.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "pensar",
+      "expresion": "pensando",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "Satoshi",
+     "icono": "fluent:ninja",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "nadie",
+     "icono": "fluent:red-question-mark",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Dentro del bloque dejó el *titular* del periódico de ese día.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "senalar",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "titular",
+     "icono": "fluent:newspaper",
+     "x": 780,
+     "y": 600,
+     "tamano": 180,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "titular",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 650,
+      "y": 650
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "Objetos",
+   "narracion": "Hablaba de un *segundo rescate* a los bancos.",
+   "props": {
+    "modo": "versus",
+    "colorFondo": "linear-gradient(#e7f5ff,#f8f9fa)",
+    "items": [
+     {
+      "icono": "bank",
+      "texto": "bancos"
+     },
+     {
+      "icono": "money-with-wings",
+      "texto": "rescate",
+      "palabra": "rescate",
+      "efecto": "crece"
+     }
+    ]
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Muchos creen que era su ~razón~: dinero que no dependa de los bancos.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "celebrar",
+      "expresion": "emocionado",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "razón",
+     "icono": "fluent:light-bulb",
+     "x": 780,
+     "y": 560,
+     "tamano": 160,
+     "entra": "pop"
+    },
+    {
+     "en": "bancos",
+     "icono": "fluent:bank",
+     "x": 780,
+     "y": 830,
+     "tamano": 140,
+     "entra": "pop"
+    }
+   ],
+   "giro": "razón"
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Si quieres entender cómo funciona por dentro, el curso está en el *perfil*.",
+   "props": {
+    "lugar": "noche",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "pose": "cruzados",
+      "expresion": "feliz",
+      "x": 0.3,
+      "escala": 1.1
+     }
+    ]
+   },
+   "apariciones": [
+    {
+     "en": "curso",
+     "icono": "fluent:graduation-cap",
+     "x": 780,
+     "y": 600,
+     "tamano": 160,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "lugar": "noche",
+ "protagonista": [
+  "coin"
+ ]
+}

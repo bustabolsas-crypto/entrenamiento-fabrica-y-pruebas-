@@ -139,7 +139,8 @@ export const unirVoces = (segmentos, huecos, destino) => {
   const filtros = [];
   segmentos.forEach((s, i) => {
     entradas.push('-i', s.archivo);
-    filtros.push(`[${i}:a]aresample=44100,apad=pad_dur=${huecos[i].toFixed(3)}[a${i}]`);
+    const recorte = s.recorte ? `atrim=start=${s.recorte.desde.toFixed(3)}:end=${s.recorte.hasta.toFixed(3)},asetpts=PTS-STARTPTS,` : '';
+    filtros.push(`[${i}:a]${recorte}aresample=44100,apad=pad_dur=${huecos[i].toFixed(3)}[a${i}]`);
   });
   const concat = segmentos.map((_, i) => `[a${i}]`).join('') + `concat=n=${segmentos.length}:v=0:a=1[out]`;
   execFileSync(BIN.ffmpeg, [

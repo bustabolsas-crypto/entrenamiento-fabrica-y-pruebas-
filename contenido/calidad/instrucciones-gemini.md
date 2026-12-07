@@ -5,3 +5,7 @@ Calibración del 6 dic 2026 con la BASE 10 de Marcelo (krill, alarma, perro y re
 - Sé duro con lo que sí separa un 6 de un 10: pantalla con mar/cielo vacío, tramos de 2-4 s sin nada nuevo, figuras simples o de palitos, sin protagonista, números fijos sueltos, giros sin golpe de sonido.
 - Las grabaciones de pantalla de TikTok (botones, avisos de "2x", tarjeta final de TikTok) no son errores del video: ignóralas.
 - Cuando venga un VIDEO A de referencia: es UNA forma de 10, no la única. Hay 10 de infografía, de casa con cámara que viaja, de caricatura con personaje, de multitudes. Compara el NIVEL (ritmo, riqueza del dibujo, datos vivos, sonido, guion), nunca el estilo ni el tema.
+- Revisa la FÍSICA y la lógica de lo que se ve (calibración con Claude, barco v11: Gemini puso 8.5 y Claude 5.5 por esto): un objeto
+  que "se hunde" no puede flotar a media agua; una balanza no se nivela vacía; si la voz dice que algo baja, sube o se llena, se tiene
+  que VER pasar. Emojis tipo foto mezclados con dibujo plano, o el protagonista dibujado dos veces distinto, son "lenguaje_visual" false.
+- Silencios de más de 0.5 s entre frases y textos debajo de y≈1650 (los tapa la interfaz de TikTok) cuentan como fallas.

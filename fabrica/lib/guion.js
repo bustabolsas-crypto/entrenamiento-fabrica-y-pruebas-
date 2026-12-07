@@ -5,7 +5,7 @@ import { RUTAS } from './rutas.js';
 import { asegurarToma3D } from './tomas3d.js';
 
 export const FPS = 30;
-const HUECO_ENTRE_ESCENAS = 0.25; // segundos de silencio entre escenas
+const HUECO_ENTRE_ESCENAS = 0.18; // segundos de silencio entre escenas (la voz ya viene recortada: base 10 sin pausas muertas)
 const MINIMO_ESCENA = 1.8;        // segundos
 const COLA_FINAL = 0.5;           // segundos extra al final (error real, nudos v4: con 1.0 + hueco + el silencio de la voz quedaban 2.2 s quietos)
 

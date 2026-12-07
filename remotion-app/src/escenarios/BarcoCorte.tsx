@@ -14,7 +14,8 @@ import { useT } from '../idioma';
 type Props = {
   duracionFrames?: number;
   cuenta?: string;
-  momento?: 'clavo' | 'hueco' | 'empuje' | 'agua' | 'pesa'; // pesa: balanza en el muelle, 1 litro de acero contra 8 de agua
+  momento?: 'clavo' | 'hueco' | 'empuje' | 'agua' | 'pesa' | 'inunda'; // pesa: balanza en el muelle, 1 litro de acero contra 8 de agua; inunda: le entra agua y se hunde
+  aguaDulce?: boolean; // río: se hunde un poco más que en el mar
   texto?: string;
   carga?: boolean;
   hora?: 'atardecer' | 'noche' | 'dia';
@@ -23,7 +24,7 @@ type Props = {
 };
 const clamp = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 
-export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'empuje', texto, carga = false, hora = 'atardecer', cara, mira = 0 }) => {
+export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'empuje', texto, carga = false, hora = 'atardecer', cara, mira = 0, aguaDulce = false }) => {
   const P = PALETAS[hora] ?? PALETAS.atardecer;
   const f = useCurrentFrame();
   const t = useT();
@@ -35,7 +36,10 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
   const cx = W * 0.56, ancho = 560 * k, calado = 230 * k;
   const casco = `M${cx - ancho / 2} ${agua - 70 * k} L${cx + ancho / 2} ${agua - 70 * k} L${cx + ancho / 2 - 70 * k} ${agua + calado} L${cx - ancho / 2 + 90 * k} ${agua + calado} Z`;
   const interior = `M${cx - ancho / 2 + 26 * k} ${agua - 50 * k} L${cx + ancho / 2 - 26 * k} ${agua - 50 * k} L${cx + ancho / 2 - 86 * k} ${agua + calado - 22 * k} L${cx - ancho / 2 + 110 * k} ${agua + calado - 22 * k} Z`;
-  const luz = momento === 'hueco' ? interpolate(f, [D * 0.1, D * 0.35], [0, 1], clamp) : momento === 'agua' || momento === 'empuje' ? 0.4 : 0; // el aire de adentro se ve en todas las tomas
+  const lleno = momento === 'inunda' ? interpolate(f, [D * 0.1, D * 0.8], [0, 1], { ...clamp, easing: (t) => t * t }) : 0;
+  const luz = momento === 'hueco' ? interpolate(f, [D * 0.1, D * 0.35], [0.4, 1], clamp) : momento === 'agua' || momento === 'empuje' ? 0.4 : momento === 'inunda' ? 0.4 * (1 - Math.min(1, lleno * 4)) : 0; // el aire de adentro se ve en todas las tomas (sin pasar por negro)
+  // cuánto se hunde: con carga y en agua dulce más (se ve la física), y 'inunda' se va al fondo
+  const hundimiento = (carga ? interpolate(f, [0, D * 0.5], [0, 45 * k], clamp) : 0) + (aguaDulce ? interpolate(f, [0, D * 0.5], [0, 35 * k], clamp) : 0) + lleno * 620 * k;
   const sAgua = momento === 'agua' ? spring({ frame: f - D * 0.15, fps, config: { damping: 14 } }) : 0;
   const clavoY = momento === 'clavo' ? interpolate(f, [D * 0.1, D * 0.75], [agua - 200 * k, H * 0.6], { ...clamp, easing: (t) => t * t * (3 - 2 * t) }) : 0;
 
@@ -94,7 +98,7 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
           <path d={casco} transform={`translate(${-W * 0.22 * sAgua} 0)`} fill="#7fc4ff" opacity={0.28 * sAgua} stroke="#bfe3ff" strokeWidth={4 * k} strokeDasharray={`${14 * k} ${10 * k}`} />
         )}
         {/* el barco de acero: casco cortado, fondo rojo, remaches, puente y chimenea */}
-        <g transform={`translate(0 ${momento === 'pesa' ? H : meceo})`}>
+        <g transform={`translate(0 ${momento === 'pesa' ? H : meceo + hundimiento}) rotate(${lleno * 9} ${cx} ${agua})`}>
           {carga && [0, 1, 2].map((fila) => [0, 1, 2, 3, 4].map((c) => (
             <rect key={`${fila}-${c}`} x={cx - 250 * k + c * 66 * k} y={agua - 70 * k - (fila + 1) * 46 * k} width={62 * k} height={42 * k} rx={3 * k}
               fill={['#c0392b', '#2e86c1', '#d68910', '#1e8449', '#7d3c98'][(c + fila * 2) % 5]} stroke="#1c2330" strokeWidth={2 * k} />
@@ -129,6 +133,12 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
           <path d={casco} fill="url(#bcCasco)" stroke="#2a313c" strokeWidth={5 * k} />
           <path d={casco} fill="#a8322a" clipPath="url(#bcFondo)" />
           <path d={interior} fill={luz > 0 ? '#f7e6c4' : '#1d2430'} opacity={luz > 0 ? 0.25 + 0.65 * luz : 0.85} />
+          {lleno > 0 && (
+            <g>
+              <clipPath id="bcInterior"><path d={interior} /></clipPath>
+              <rect x={cx - ancho / 2} y={agua + calado - (calado + 50 * k) * lleno} width={ancho} height={(calado + 50 * k) * lleno + 10} fill="#3d8bd9" opacity={0.85} clipPath="url(#bcInterior)" />
+            </g>
+          )}
           {Array.from({ length: 7 }).map((_, i) => {
             const x = cx - ancho / 2 + 50 * k + i * 76 * k;
             return (
@@ -159,8 +169,9 @@ export const BarcoCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'e
         {/* clavo de acero que se hunde */}
         {momento === 'pesa' && (() => {
           // balanza: un cubo de acero (1 L) pesa como casi 8 cubos de agua
-          const bx = W * 0.5, by = agua - 300 * k, inc = interpolate(spring({ frame: f - D * 0.1, fps, config: { damping: 10 } }), [0, 1], [14, 0]);
           const n = Math.min(8, Math.floor(interpolate(f, [D * 0.15, D * 0.7], [0, 8.99], clamp)));
+          // inclinada hacia el acero; se va enderezando cubo por cubo y solo se nivela con el 8o (error real v11: se nivelaba vacía)
+          const bx = W * 0.5, by = agua - 300 * k, inc = interpolate(spring({ frame: f - D * 0.15 - n * 2, fps, config: { damping: 12 } }) * n, [0, 8], [14, 0], clamp);
           const brazo = 200 * k, ang = (inc * Math.PI) / 180;
           const ly = by + Math.sin(ang) * brazo, ry = by - Math.sin(ang) * brazo;
           return (

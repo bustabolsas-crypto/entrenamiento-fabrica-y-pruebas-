@@ -207,6 +207,17 @@ export const producirVideo = async (archivoGuion, opciones = {}) => {
     voces = generarVoces(escenasVoz, { voz: v.id, velocidad: guion.velocidad || v.velocidad, tono: guion.tono || v.tono, respaldo: v.respaldo, carpeta, modo, cache: guion.vozCache && path.join(RUTAS.raiz, guion.vozCache), soloCache: opciones.soloCache, sinRespaldo: !!guion.sinRespaldo });
   }
   voces = voces.map((v, i) => ({ ...v, palabras: marcarEnfasis(marcarEnfasis(v.palabras, narraciones[i].enfasis), narraciones[i].peligro || [], 'peligro') }));
+  // Sin silencios muertos entre frases (base 10: ninguna pausa > 0.25-0.9 s; los nuestros tenían 0.75-1.25 s en cada cambio de escena):
+  // la voz de cada escena se recorta del inicio de la 1a palabra al final de la última (+ un respiro corto).
+  if (process.env.RECORTE_VOZ !== '0' && !guion.vozPropia && !opciones.vozArchivo) {
+    voces = voces.map((v) => {
+      if (!v.archivo || !v.palabras?.length) return v;
+      const desde = Math.max(0, v.palabras[0].inicio - 0.04);
+      const hasta = Math.min(v.duracion, v.palabras[v.palabras.length - 1].fin + 0.14);
+      if (hasta - desde < 0.3 || (desde < 0.05 && v.duracion - hasta < 0.05)) return v;
+      return { ...v, recorte: { desde, hasta }, duracion: hasta - desde, palabras: v.palabras.map((p) => ({ ...p, inicio: +(p.inicio - desde).toFixed(3), fin: +(p.fin - desde).toFixed(3) })) };
+    });
+  }
 
   // 4. Tiempos, transiciones, cámara, efectos y props listas (se puede volver a armar si el revisor visual cambia algo)
   const armar = (g) => {

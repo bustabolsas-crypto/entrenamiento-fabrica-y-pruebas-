@@ -239,7 +239,17 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
           const y0 = resto.y ?? 900;
           if (Math.abs(y0 - subY) < tam / 2 + 80) resto.y = y0 < subY ? subY - tam / 2 - 85 : subY + tam / 2 + 85;
         } else if (Math.abs((resto.y ?? 900) - subY) < 90) resto.y = (resto.y ?? 900) < subY ? subY - 95 : subY + 95;
-        const yEt = (resto.y ?? 900) + (resto.etiqueta?.dy ?? (resto.icono ? tam * 0.62 + 40 : 0));
+        // Zona segura de TikTok: abajo de y≈1640 lo tapan la descripción y los botones; a los lados, que no se salga del cuadro
+        const BAJO = 1640;
+        if ((resto.y ?? 900) + (resto.icono ? tam / 2 : 40) > BAJO) resto.y = BAJO - (resto.icono ? tam / 2 : 40);
+        if (resto.icono) resto.x = Math.max(tam / 2 + 20, Math.min(1080 - tam / 2 - 20, resto.x ?? 540));
+        else if (resto.texto || resto.cifra) { // píldora sola: que no se corte en la orilla (error real v13: "¡FLOTA!", "MAR: agua salada")
+          const largo = String(resto.texto ?? '').length + (resto.cifra ? String(resto.cifra.a ?? '').length + String(resto.cifra.unidad ?? '').length + 3 : 0);
+          const medio = (largo * 0.62 * 54 + 76) / 2;
+          resto.x = Math.max(medio + 16, Math.min(1080 - medio - 16, resto.x ?? 540));
+        }
+        let yEt = (resto.y ?? 900) + (resto.etiqueta?.dy ?? (resto.icono ? tam * 0.62 + 40 : 0));
+        if ((resto.texto || resto.cifra) && resto.icono && yEt + 40 > BAJO) { resto.etiqueta = { ...(resto.etiqueta || {}), dy: -((resto.etiqueta?.dy ?? tam * 0.62 + 40)) }; yEt = (resto.y ?? 900) + resto.etiqueta.dy; }
         if ((resto.texto || resto.cifra) && resto.icono && Math.abs(yEt - subY) < 90) resto.etiqueta = { ...(resto.etiqueta || {}), dy: -((resto.etiqueta?.dy ?? tam * 0.62 + 40)) };
         apariciones.push({ ...resto, frame: Math.max(0, Math.min(e.duracion - 1, f)), ...(fh != null ? { hasta: fh } : {}) });
         // cada aparición suena (base 10: un efecto cada 1.4-2 s, pegado a lo que aparece)

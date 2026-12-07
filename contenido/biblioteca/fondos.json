@@ -1,0 +1,306 @@
+{
+ "como_se_usa": "Cada fondo tiene un TIPO. Los estilos de animación (lista 'estilosEstrictos') solo usan fondos 'dibujo' para que todo el video se vea del mismo trazo; los demás estilos (datos, noticias, documental, clips) pueden usar cualquiera. La regla fondo-no-combina lo revisa.",
+ "tipos": {
+  "dibujo": "lugares dibujados con código, mismo trazo que el refri y el mayday (contorno negro, colores planos, todo se mueve). EscenaPersonajes con \"lugar\".",
+  "ia": "imagen hecha con IA gratis (sd-turbo), con mucho detalle; EscenaPersonajes con \"fondoIA\". Solo para estilos libres.",
+  "foto": "foto real (biblioteca 2D, p. ej. seamless-sky-backgrounds). Solo estilos libres o cuando el tema lo pide (animales reales, lugares reales).",
+  "3d": "fondos de Blender (npm run fondos-yt) para estilos 3D o monitos."
+ },
+ "estilosEstrictos": [
+  "cartoon",
+  "kurzgesagt",
+  "comic",
+  "monitos",
+  "pizarron",
+  "vectorial",
+  "isometrico",
+  "memphis",
+  "bauhaus",
+  "caricatura3d",
+  "juguete3d",
+  "plastilina3d",
+  "lowpoly3d",
+  "mundo"
+ ],
+ "fondos": [
+  {
+   "id": "campo",
+   "tipo": "dibujo",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "lugar": "campo"
+   },
+   "nota": "montañas, árboles, granero, pasto con flores"
+  },
+  {
+   "id": "pueblo",
+   "tipo": "dibujo",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "lugar": "pueblo"
+   },
+   "nota": "casas de colores"
+  },
+  {
+   "id": "ciudad",
+   "tipo": "dibujo",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "lugar": "ciudad"
+   },
+   "nota": "edificios"
+  },
+  {
+   "id": "salon",
+   "tipo": "dibujo",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "lugar": "salon"
+   },
+   "nota": "pizarrón, reloj, piso de madera"
+  },
+  {
+   "id": "cocina",
+   "tipo": "dibujo",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "lugar": "cocina"
+   },
+   "nota": "refri, estufa, alacena (la del refri)"
+  },
+  {
+   "id": "playa",
+   "tipo": "dibujo",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "lugar": "playa"
+   },
+   "nota": "sol con rayos, palmeras, espuma que va y viene, sombrilla, estrellas de mar"
+  },
+  {
+   "id": "noche",
+   "tipo": "dibujo",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "lugar": "noche"
+   },
+   "nota": "cielo con estrellas y luna, pasto"
+  },
+  {
+   "id": "recamara",
+   "tipo": "dibujo",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "lugar": "recamara"
+   },
+   "nota": "cama, buró, ventana (hora dia/noche)"
+  },
+  {
+   "id": "muelle",
+   "tipo": "dibujo",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "lugar": "muelle"
+   },
+   "nota": "muelle de madera sobre el mar, faroles, lanchita (hora dia/noche, de noche sin luna)"
+  },
+  {
+   "id": "azotea",
+   "tipo": "dibujo",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "lugar": "azotea"
+   },
+   "nota": "azotea mexicana: tinaco negro, tendedero, macetas, casas"
+  },
+  {
+   "id": "cabina",
+   "tipo": "dibujo",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "lugar": "cabina"
+   },
+   "nota": "cabina de avión: parabrisas con nubes que pasan, relojes que se mueven"
+  },
+  {
+   "id": "cubierta",
+   "tipo": "dibujo",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "lugar": "cubierta"
+   },
+   "nota": "velero: vela que se infla, timón, barriles, cuerdas"
+  },
+  {
+   "id": "faro",
+   "tipo": "dibujo",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "lugar": "faro"
+   },
+   "nota": "faro en acantilado con luz que gira, olas en las rocas, mirador de pasto"
+  },
+  {
+   "id": "cocina-1",
+   "tipo": "ia",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "fondoIA": "cocina-1"
+   },
+   "nota": "cocina"
+  },
+  {
+   "id": "cocina-2",
+   "tipo": "ia",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "fondoIA": "cocina-2"
+   },
+   "nota": "cocina"
+  },
+  {
+   "id": "salon-2",
+   "tipo": "ia",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "fondoIA": "salon-2"
+   },
+   "nota": "salon"
+  },
+  {
+   "id": "mar-1",
+   "tipo": "ia",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "fondoIA": "mar-1"
+   },
+   "nota": "mar"
+  },
+  {
+   "id": "mar-2",
+   "tipo": "ia",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "fondoIA": "mar-2"
+   },
+   "nota": "mar"
+  },
+  {
+   "id": "azotea-1",
+   "tipo": "ia",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "fondoIA": "azotea-1"
+   },
+   "nota": "azotea"
+  },
+  {
+   "id": "azotea-3",
+   "tipo": "ia",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "fondoIA": "azotea-3"
+   },
+   "nota": "azotea"
+  },
+  {
+   "id": "cabina-2",
+   "tipo": "ia",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "fondoIA": "cabina-2"
+   },
+   "nota": "cabina"
+  },
+  {
+   "id": "cabina-3",
+   "tipo": "ia",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "fondoIA": "cabina-3"
+   },
+   "nota": "cabina"
+  },
+  {
+   "id": "cielo-solo-2",
+   "tipo": "ia",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "fondoIA": "cielo-solo-2"
+   },
+   "nota": "cielo-solo"
+  },
+  {
+   "id": "playa-1",
+   "tipo": "ia",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "fondoIA": "playa-1"
+   },
+   "nota": "playa"
+  },
+  {
+   "id": "faro-3",
+   "tipo": "ia",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "fondoIA": "faro-3"
+   },
+   "nota": "faro"
+  },
+  {
+   "id": "muelle-noche-2",
+   "tipo": "ia",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "fondoIA": "muelle-noche-2"
+   },
+   "nota": "muelle-noche"
+  },
+  {
+   "id": "cubierta-3",
+   "tipo": "ia",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "fondoIA": "cubierta-3"
+   },
+   "nota": "cubierta"
+  },
+  {
+   "id": "muelle-noche-sinluna",
+   "tipo": "ia",
+   "como": {
+    "pieza": "EscenaPersonajes",
+    "fondoIA": "muelle-noche-sinluna"
+   },
+   "nota": "muelle-noche"
+  },
+  {
+   "id": "b2d:seamless-sky-backgrounds",
+   "tipo": "foto",
+   "como": "imagen de la biblioteca 2D",
+   "nota": "cielos de foto"
+  },
+  {
+   "id": "fondos-yt",
+   "tipo": "3d",
+   "como": "npm run fondos-yt (Blender)",
+   "nota": "un fondo fijo por lugar para monitos/YouTube horizontal"
+  }
+ ],
+ "rechazados_ia": {
+  "cielo-1": "varios soles",
+  "cielo-2": "varios soles",
+  "salon-1": "escritorios flotando",
+  "cabina-1": "tablero repetido raro",
+  "azotea-2": "sin tinaco claro",
+  "cielo-solo-1": "plano",
+  "cielo-solo-3": "nubes amontonadas",
+  "faro-1": "dos faros",
+  "faro-2": "tres faros",
+  "muelle-noche-1": "dos lunas",
+  "muelle-noche-3": "dos lunas",
+  "playa-2": "sombrilla flotando",
+  "playa-3": "sombrilla flotando"
+ }
+}

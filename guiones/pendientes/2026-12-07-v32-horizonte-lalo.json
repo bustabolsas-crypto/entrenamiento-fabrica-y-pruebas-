@@ -1,0 +1,455 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "kurzgesagt",
+ "titulo": "¿Qué tan lejos está el horizonte?",
+ "protagonista": [
+  "mar",
+  "horizonte",
+  "barco"
+ ],
+ "lugar": "mar",
+ "descripcionPost": "Para una persona de 1.70 m parada en la playa, el horizonte está a unos 4.7 km, porque la Tierra es curva. Desde 100 m de altura se ve hasta unos 36 km. Por eso los barcos desaparecen de abajo hacia arriba. Fuente: NOAA.",
+ "hashtags": [
+  "datoscuriosos",
+  "mar",
+  "sabiasque",
+  "ciencia",
+  "tierra"
+ ],
+ "gancho": "¿Qué tan lejos está esa línea del horizonte?",
+ "escenas": [
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "¿Qué tan *lejos* ves cuando miras el mar desde la playa?",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "escala": 1.15,
+      "pose": "sostener",
+      "expresion": "sorprendido",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "telescope"
+      }
+     }
+    ]
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "lejos",
+     "icono": "fluent:eye",
+     "x": 780,
+     "y": 1150,
+     "tamano": 210,
+     "entra": "pop"
+    },
+    {
+     "en": "playa",
+     "icono": "fluent:beach-with-umbrella",
+     "x": 850,
+     "y": 1120,
+     "tamano": 200,
+     "entra": "sube"
+    }
+   ]
+  },
+  {
+   "pieza": "CurvaHorizonte",
+   "narracion": "Parece el fin del mundo…",
+   "props": {
+    "observador": "playa",
+    "hora": "dia",
+    "tramo": "acerca"
+   },
+   "camara": "alejar",
+   "apariciones": [
+    {
+     "en": "fin",
+     "icono": "fluent:globe-showing-americas",
+     "x": 820,
+     "y": 1150,
+     "tamano": 200,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "fin",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.12,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "CurvaHorizonte",
+   "narracion": "…~pero~ está mucho más *cerca* de lo que crees.",
+   "props": {
+    "observador": "playa",
+    "hora": "dia",
+    "tramo": "acerca"
+   },
+   "camara": "empuje",
+   "encuadre": {
+    "tipo": "medio",
+    "x": 540,
+    "y": 900
+   },
+   "giro": "pero",
+   "apariciones": [
+    {
+     "en": "cerca",
+     "texto": "¿5 km?",
+     "x": 300,
+     "y": 1150,
+     "entra": "pop",
+     "etiqueta": {
+      "color": "#f59e0b"
+     }
+    }
+   ],
+   "tomas": [
+    {
+     "en": "cerca",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.12,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "CurvaHorizonte",
+   "narracion": "Es que la Tierra es *curva*: el barco se esconde detrás.",
+   "props": {
+    "observador": "playa",
+    "hora": "dia",
+    "tramo": "detras"
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "curva",
+     "icono": "fluent:globe-showing-americas",
+     "x": 260,
+     "y": 1120,
+     "tamano": 190,
+     "entra": "crece"
+    },
+    {
+     "en": "barco",
+     "icono": "fluent:sailboat",
+     "x": 820,
+     "y": 1120,
+     "tamano": 170,
+     "entra": "desliza-der"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "curva",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.12,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Si mides 1.70…",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "escala": 1.15,
+      "pose": "sostener",
+      "expresion": "feliz",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "regla"
+      }
+     }
+    ]
+   },
+   "camara": "empuje",
+   "apariciones": [
+    {
+     "en": "1.70",
+     "icono": "fluent:straight-ruler",
+     "x": 780,
+     "y": 1150,
+     "tamano": 190,
+     "entra": "cae",
+     "texto": "1.70 m",
+     "etiqueta": {
+      "dy": 160
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "CurvaHorizonte",
+   "narracion": "…ves hasta unos *4.7* kilómetros.",
+   "props": {
+    "observador": "playa",
+    "hora": "dia",
+    "tramo": "acerca",
+    "distancia": "4.7 km",
+    "alturaTexto": "1.70 m"
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "ves",
+     "icono": "fluent:eye",
+     "x": 820,
+     "y": 1120,
+     "tamano": 170,
+     "entra": "pop"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "4",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.12,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "CurvaHorizonte",
+   "narracion": "Por eso, cuando un barco se aleja, ~primero~ desaparece el *casco*…",
+   "props": {
+    "observador": "playa",
+    "hora": "dia",
+    "tramo": "casco"
+   },
+   "camara": "fija",
+   "encuadre": {
+    "tipo": "medio",
+    "x": 700,
+    "y": 1000
+   },
+   "giro": "primero",
+   "tomas": [
+    {
+     "en": "se",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.12,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "CurvaHorizonte",
+   "narracion": "…y al final las *velas*.",
+   "props": {
+    "observador": "playa",
+    "hora": "dia",
+    "tramo": "velas"
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "velas",
+     "icono": "fluent:sailboat",
+     "x": 540,
+     "y": 1120,
+     "tamano": 190,
+     "entra": "sube"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "final",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.12,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "narracion": "Por eso los faros y los vigías van *arriba*.",
+   "props": {
+    "lugar": "faro",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "escala": 1.15,
+      "pose": "senalar",
+      "expresion": "emocionado",
+      "x": 0.3
+     }
+    ]
+   },
+   "camara": "alejar",
+   "apariciones": [
+    {
+     "en": "faros",
+     "icono": "fluent:office-building",
+     "x": 780,
+     "y": 1120,
+     "tamano": 200,
+     "entra": "sube"
+    },
+    {
+     "en": "arriba",
+     "icono": "fluent:up-arrow",
+     "x": 840,
+     "y": 1120,
+     "tamano": 170,
+     "entra": "sube"
+    }
+   ]
+  },
+  {
+   "pieza": "CurvaHorizonte",
+   "narracion": "Desde 100 metros de altura…",
+   "props": {
+    "observador": "alto",
+    "hora": "dia",
+    "tramo": "acerca",
+    "alturaTexto": "100 m"
+   },
+   "camara": "empuje",
+   "encuadre": {
+    "tipo": "medio",
+    "x": 250,
+    "y": 850
+   },
+   "apariciones": [
+    {
+     "en": "100",
+     "icono": "fluent:office-building",
+     "x": 250,
+     "y": 1120,
+     "tamano": 200,
+     "entra": "cae",
+     "cifra": {
+      "de": 0,
+      "a": 100,
+      "unidad": "m"
+     },
+     "etiqueta": {
+      "dy": -160
+     }
+    }
+   ],
+   "tomas": [
+    {
+     "en": "metros",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.12,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "CurvaHorizonte",
+   "narracion": "…ves hasta *36 kilómetros*.",
+   "props": {
+    "observador": "alto",
+    "hora": "dia",
+    "tramo": "acerca",
+    "distancia": "36 km",
+    "vista": "catalejo"
+   },
+   "camara": "fija",
+   "apariciones": [
+    {
+     "en": "36",
+     "icono": "fluent:telescope",
+     "x": 820,
+     "y": 1120,
+     "tamano": 200,
+     "entra": "pop",
+     "cifra": {
+      "de": 5,
+      "a": 36,
+      "unidad": "km"
+     },
+     "etiqueta": {
+      "dy": -160
+     }
+    }
+   ],
+   "tomas": [
+    {
+     "en": "36",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.12,
+      "x": 540,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "EscenaPersonajes",
+   "props": {
+    "lugar": "playa",
+    "personajes": [
+     {
+      "elenco": "lalo",
+      "escala": 1.15,
+      "pose": "saludar",
+      "expresion": "riendo",
+      "x": 0.3,
+      "sostiene": {
+       "icono": "telescope"
+      }
+     }
+    ]
+   },
+   "narracion": "Así que el horizonte no es el fin del mundo… es donde la Tierra se *curva*.",
+   "apariciones": [
+    {
+     "en": "curva",
+     "icono": "fluent:globe-showing-americas",
+     "x": 540,
+     "y": 1120,
+     "tamano": 210,
+     "entra": "crece"
+    }
+   ]
+  }
+ ],
+ "estiloSubtitulos": "bloque",
+ "elenco": {
+  "lalo": {
+   "piel": "media",
+   "cabello": "chino",
+   "colorCabello": "#2b1b12",
+   "ropa": "#2a9d8f",
+   "pantalon": "#264653",
+   "gorra": "#e76f51"
+  }
+ }
+}

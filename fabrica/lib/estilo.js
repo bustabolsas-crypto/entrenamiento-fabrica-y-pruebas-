@@ -8,7 +8,8 @@ import { RUTAS } from './rutas.js';
 
 const DIR_ESTILOS = path.join(RUTAS.raiz, 'estilos');
 const DIR_SFX = path.join(RUTAS.public, 'sfx');
-const EFECTOS_QUE_SACUDEN = new Set(['golpe', 'impacto', 'sello', 'explosion', 'trueno', 'braam', 'juego-impact', 'juego-boss']);
+const EFECTOS_QUE_SACUDEN = new Set(['golpe', 'impacto', 'sello', 'explosion', 'trueno', 'braam', 'braam-corto', 'juego-impact', 'juego-boss']);
+const GOLPES_GIRO = ['golpe', 'zap', 'whoosh-corto', 'juego-hit', 'ding'];
 
 export const cargarEstilo = (id = 'basico') => {
   const archivo = path.join(DIR_ESTILOS, id, 'estilo.json');
@@ -88,6 +89,9 @@ const ONOMATOPEYAS = { ding: '¡DING!', golpe: '¡PUM!', impacto: '¡PAF!', boin
 const ONOMATOPEYAS_EN = { ding: 'DING!', golpe: 'BAM!', impacto: 'POW!', boing: 'BOING!', explosion: 'BOOM!', pop: 'POP!', zap: 'ZAP!', caida: 'CRASH!', timbre: 'RING!', platillo: 'TSSS!', salto: 'HOP!', trueno: 'CRASH!' };
 
 export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEscena, fps = 30 }) => {
+  // giros del video: el grande (braam) es el primero que cae después del 40% del video; los demás, golpes chicos
+  const giros = (guion.escenas || []).map((x, k) => (x.giro ? k : -1)).filter((k) => k >= 0);
+  const giroGrande = giros.find((k) => k >= (guion.escenas.length - 1) * 0.4) ?? giros[giros.length - 1];
   const fichas = Object.fromEntries((indice?.piezas || []).map((p) => [p.id, p]));
   const efectos = [];
   const avisos = [];
@@ -140,7 +144,11 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
       const ws = palabrasPorEscena[i] || [];
       const j = typeof g.giro === 'string' ? ws.findIndex((w) => igual(w.texto, g.giro)) : -1;
       const fg = j >= 0 ? Math.round(ws[j].inicio * fps) : 2;
-      agregar(existeSfx('braam') ? 'braam' : 'impacto', fg, 0.6);
+      // Solo UN giro grande por video lleva el "braam" (corto y bajito); los demás, golpes chicos que van cambiando.
+      // (error real, 7 dic: el braam de 2.4 s sonaba 10 dB arriba de la voz y salía 2-4 veces por video; se sentía forzado)
+      const ordenGiro = giros.indexOf(i);
+      const efectoGiro = i === giroGrande && existeSfx('braam-corto') ? 'braam-corto' : GOLPES_GIRO.filter(existeSfx)[Math.max(0, ordenGiro) % GOLPES_GIRO.filter(existeSfx).length] || 'impacto';
+      agregar(efectoGiro, fg, efectoGiro === 'braam-corto' ? 0.35 : 0.3);
       if (!g.sinSacudida) sacudidas.push(fg);
     }
 

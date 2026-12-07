@@ -1,0 +1,516 @@
+{
+ "cuenta": "prueba_datos_que_no_sabias",
+ "estilo": "kurzgesagt",
+ "titulo": "¿Por qué flota un barco de acero?",
+ "lugar": "mar",
+ "protagonista": [
+  "barco"
+ ],
+ "escenas": [
+  {
+   "pieza": "BarcoCorte",
+   "props": {
+    "momento": "clavo",
+    "cara": "sorprendido",
+    "mira": -1
+   },
+   "narracion": "Un barco de *200 mil* toneladas flota… ~pero~ un clavo de *acero* se hunde. ¿Por qué?",
+   "tomas": [
+    {
+     "en": "clavo",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 300,
+      "y": 900
+     }
+    }
+   ],
+   "apariciones": [
+    {
+     "en": "200",
+     "icono": "fluent:package",
+     "x": 605,
+     "y": 640,
+     "tamano": 150,
+     "entra": "cae",
+     "cifra": {
+      "de": 0,
+      "a": 200000,
+      "unidad": "t"
+     },
+     "etiqueta": {
+      "dy": -150
+     }
+    },
+    {
+     "en": "flota",
+     "texto": "¡FLOTA!",
+     "x": 800,
+     "y": 1120,
+     "entra": "pop",
+     "etiqueta": {
+      "color": "#34d399"
+     }
+    },
+    {
+     "en": "hunde",
+     "texto": "SE HUNDE",
+     "x": 260,
+     "y": 1250,
+     "entra": "pop",
+     "etiqueta": {
+      "color": "#ef4444"
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "BarcoCorte",
+   "props": {
+    "momento": "hueco",
+    "cara": "feliz",
+    "mira": 0
+   },
+   "narracion": "La respuesta está en algo que no se ve: el *aire*.",
+   "apariciones": [
+    {
+     "en": "algo",
+     "icono": "fluent:magnifying-glass-tilted-left",
+     "x": 300,
+     "y": 1130,
+     "tamano": 299,
+     "entra": "sube"
+    },
+    {
+     "en": "ve",
+     "icono": "fluent:eye",
+     "x": 780,
+     "y": 1130,
+     "tamano": 260,
+     "entra": "pop"
+    },
+    {
+     "en": "aire",
+     "x": 300,
+     "y": 600,
+     "texto": "AIRE",
+     "entra": "pop",
+     "etiqueta": {
+      "color": "#7dd3fc"
+     }
+    }
+   ],
+   "tomas": [
+    {
+     "en": "aire",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 605,
+      "y": 1000
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "BarcoCorte",
+   "props": {
+    "momento": "pesa",
+    "texto": "7.8 kg por litro"
+   },
+   "narracion": "Un litro de acero pesa *7.8 kilos*… casi *8 veces* más que un litro de agua.",
+   "apariciones": [
+    {
+     "en": "acero",
+     "texto": "1 litro de acero",
+     "x": 270,
+     "y": 1100,
+     "entra": "pop"
+    },
+    {
+     "en": "8",
+     "texto": "veces más",
+     "cifra": {
+      "de": 1,
+      "a": 8,
+      "unidad": "×"
+     },
+     "x": 700,
+     "y": 1250,
+     "entra": "pop"
+    },
+    {
+     "en": "agua",
+     "icono": "fluent:droplet",
+     "x": 830,
+     "y": 1130,
+     "tamano": 221,
+     "entra": "cae"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "8",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.25,
+      "x": 540,
+      "y": 900
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "BarcoCorte",
+   "props": {
+    "momento": "agua",
+    "texto": "agua apartada",
+    "cara": "feliz",
+    "mira": -0.5
+   },
+   "narracion": "Al entrar al mar, el casco *aparta* un montón de agua.",
+   "apariciones": [
+    {
+     "en": "mar",
+     "icono": "fluent:tropical-fish",
+     "x": 200,
+     "y": 1700,
+     "tamano": 200,
+     "entra": "desliza-izq"
+    },
+    {
+     "en": "aparta",
+     "icono": "fluent:water-wave",
+     "x": 150,
+     "y": 1130,
+     "tamano": 200,
+     "entra": "desliza-izq"
+    },
+    {
+     "en": "montón",
+     "icono": "fluent:water-wave",
+     "x": 930,
+     "y": 1130,
+     "tamano": 200,
+     "entra": "desliza-der"
+    }
+   ],
+   "tomas": [
+    {
+     "en": "aparta",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.3,
+      "x": 500,
+      "y": 1000
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "BarcoCorte",
+   "props": {
+    "momento": "empuje",
+    "cara": "orgulloso",
+    "mira": 0
+   },
+   "narracion": "Y aquí está el truco: esa agua lo ~empuja~ hacia arriba.",
+   "apariciones": [
+    {
+     "en": "truco",
+     "icono": "fluent:light-bulb",
+     "x": 250,
+     "y": 1130,
+     "tamano": 240,
+     "entra": "pop"
+    },
+    {
+     "en": "empuja",
+     "icono": "fluent:up-arrow",
+     "x": 600,
+     "y": 1130,
+     "tamano": 260,
+     "entra": "sube"
+    },
+    {
+     "en": "arriba",
+     "icono": "fluent:up-arrow",
+     "x": 900,
+     "y": 1130,
+     "tamano": 220,
+     "entra": "sube"
+    },
+    {
+     "en": "agua",
+     "icono": "fluent:balance-scale",
+     "x": 540,
+     "y": 1680,
+     "tamano": 220,
+     "entra": "pop"
+    }
+   ],
+   "giro": "empuja"
+  },
+  {
+   "pieza": "BarcoCorte",
+   "props": {
+    "momento": "hueco",
+    "cara": "feliz",
+    "mira": -1
+   },
+   "narracion": "*Arquímedes* lo explicó hace unos *2,200* años.",
+   "apariciones": [
+    {
+     "en": "Arquímedes",
+     "icono": "fluent:scroll",
+     "x": 300,
+     "y": 1130,
+     "tamano": 230,
+     "entra": "cae",
+     "texto": "Arquímedes",
+     "etiqueta": {
+      "dy": 180
+     }
+    },
+    {
+     "en": "explicó",
+     "icono": "fluent:light-bulb",
+     "x": 560,
+     "y": 1560,
+     "tamano": 150,
+     "entra": "pop"
+    },
+    {
+     "en": "2,200",
+     "icono": "fluent:hourglass-done",
+     "x": 790,
+     "y": 1130,
+     "tamano": 200,
+     "entra": "pop",
+     "cifra": {
+      "de": 0,
+      "a": 2200,
+      "unidad": "años"
+     },
+     "etiqueta": {
+      "dy": 180
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "BarcoCorte",
+   "props": {
+    "momento": "agua",
+    "cara": "orgulloso",
+    "mira": 0
+   },
+   "narracion": "Por eso flota: el agua que aparta pesa *lo mismo* que el barco.",
+   "apariciones": [
+    {
+     "en": "agua",
+     "icono": "fluent:droplet",
+     "x": 330,
+     "y": 1130,
+     "tamano": 221,
+     "entra": "cae",
+     "texto": "agua",
+     "etiqueta": {
+      "dy": 150
+     }
+    },
+    {
+     "en": "mismo",
+     "icono": "fluent:balance-scale",
+     "x": 605,
+     "y": 1130,
+     "tamano": 299,
+     "entra": "pop",
+     "texto": "=",
+     "etiqueta": {
+      "dy": -170
+     }
+    },
+    {
+     "en": "barco",
+     "x": 780,
+     "y": 780,
+     "texto": "barco",
+     "entra": "pop",
+     "etiqueta": {
+      "dx": 120,
+      "dy": 330,
+      "linea": true
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "BarcoCorte",
+   "props": {
+    "momento": "agua",
+    "carga": true,
+    "cara": "sorprendido",
+    "mira": 0.5
+   },
+   "narracion": "~Pero~ si lo cargas, se hunde un poco más… hasta una raya pintada en el casco.",
+   "apariciones": [
+    {
+     "en": "cargas",
+     "icono": "fluent:package",
+     "x": 250,
+     "y": 1130,
+     "tamano": 234,
+     "entra": "cae"
+    },
+    {
+     "en": "hunde",
+     "icono": "fluent:down-arrow",
+     "x": 605,
+     "y": 1130,
+     "tamano": 234,
+     "entra": "pop"
+    },
+    {
+     "en": "raya",
+     "x": 880,
+     "y": 830,
+     "texto": "LÍNEA DE CARGA",
+     "entra": "pop",
+     "etiqueta": {
+      "dx": -120,
+      "dy": 420,
+      "linea": true
+     }
+    }
+   ],
+   "tomas": [
+    {
+     "en": "raya",
+     "viaje": true,
+     "encuadre": {
+      "zoom": 1.35,
+      "x": 760,
+      "y": 1000
+     }
+    }
+   ],
+   "giro": "Pero"
+  },
+  {
+   "pieza": "BarcoCorte",
+   "props": {
+    "momento": "agua",
+    "cara": "asustado",
+    "mira": -1,
+    "aguaDulce": true
+   },
+   "narracion": "Y en un *río* se hunde ~más~ que en el mar: el agua dulce pesa *menos*.",
+   "apariciones": [
+    {
+     "en": "río",
+     "texto": "RÍO: agua dulce",
+     "x": 330,
+     "y": 1130,
+     "entra": "desliza-izq",
+     "etiqueta": {
+      "color": "#60a5fa"
+     }
+    },
+    {
+     "en": "mar",
+     "texto": "MAR: agua salada",
+     "x": 760,
+     "y": 1250,
+     "entra": "desliza-der"
+    },
+    {
+     "en": "menos",
+     "icono": "fluent:down-arrow",
+     "x": 605,
+     "y": 1560,
+     "tamano": 150,
+     "entra": "pop"
+    }
+   ]
+  },
+  {
+   "pieza": "BarcoCorte",
+   "props": {
+    "momento": "hueco",
+    "cara": "orgulloso",
+    "mira": 0
+   },
+   "narracion": "Así que un barco no flota *a pesar* del acero… flota porque carga un montón de *aire*.",
+   "apariciones": [
+    {
+     "en": "acero",
+     "texto": "acero",
+     "x": 300,
+     "y": 1130,
+     "entra": "pop",
+     "etiqueta": {
+      "color": "#94a3b8"
+     }
+    },
+    {
+     "en": "carga",
+     "icono": "fluent:bubbles",
+     "x": 520,
+     "y": 1680,
+     "tamano": 195,
+     "entra": "sube"
+    },
+    {
+     "en": "aire",
+     "icono": "fluent:bubbles",
+     "x": 780,
+     "y": 1130,
+     "tamano": 247,
+     "entra": "sube",
+     "texto": "AIRE",
+     "etiqueta": {
+      "dy": 170
+     }
+    }
+   ]
+  },
+  {
+   "pieza": "BarcoCorte",
+   "props": {
+    "momento": "inunda",
+    "cara": "asustado",
+    "mira": -1
+   },
+   "narracion": "Si le entra agua, el aire se va… y vuelve a ser un *clavo*.",
+   "apariciones": [
+    {
+     "en": "agua",
+     "icono": "fluent:droplet",
+     "x": 605,
+     "y": 640,
+     "tamano": 140,
+     "entra": "cae"
+    },
+    {
+     "en": "va",
+     "icono": "fluent:bubbles",
+     "x": 700,
+     "y": 700,
+     "tamano": 150,
+     "entra": "sube",
+     "hasta": "clavo"
+    },
+    {
+     "en": "clavo",
+     "texto": "¿Y si fuera de madera?",
+     "x": 540,
+     "y": 1250,
+     "entra": "pop"
+    }
+   ]
+  }
+ ],
+ "estiloSubtitulos": "bloque"
+}

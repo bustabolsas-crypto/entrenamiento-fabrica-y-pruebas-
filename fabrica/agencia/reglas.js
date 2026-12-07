@@ -1,3 +1,4 @@
+import fs from 'fs';
 // Revisor de guion con REGLAS MEDIBLES (sin IA, gratis, siempre igual).
 // Cada regla salió de un error real (ver contenido/fallas.md). Lo que se puede medir no se le pregunta a la IA.
 //
@@ -221,6 +222,16 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
       if (!sale) falla('sin-protagonista', T(`Nunca se ve el protagonista (${prot.join(', ')}). Ponlo en pantalla (ícono en Objetos o FichaEspecie).`, `The main subject (${prot.join(', ')}) never appears. Put it on screen (icon in Objetos or FichaEspecie).`));
     } else falla('sin-protagonista', T('Falta "protagonista" en el guion: la cosa de la que trata el video (ej. ["pulpo"]), para revisar que salga en pantalla.', 'Missing "protagonista" in the script: what the video is about (e.g. ["octopus"]), to check it appears on screen.'), undefined, false);
   }
+
+  // Fondos que no combinan con el estilo (7 dic, Marcelo): en un video de animación no va un fondo de IA o de foto
+  // (se nota la mezcla, como en horizonte y luna). Catálogo y tipos en contenido/biblioteca/fondos.json.
+  try {
+    const catFondos = JSON.parse(fs.readFileSync(new URL('../../contenido/biblioteca/fondos.json', import.meta.url), 'utf8'));
+    if ((catFondos.estilosEstrictos || []).includes(guion.estilo)) {
+      const malas = escenas.map((e, i) => ({ e, i })).filter(({ e }) => e?.props?.fondoIA);
+      for (const { e, i } of malas.slice(0, 3)) falla('fondo-no-combina', T(`Fondo de IA ("${e.props.fondoIA}") en un video de animación "${guion.estilo}": usa un lugar dibujado ("lugar") del mismo trazo. Lista en contenido/biblioteca/fondos.json.`, `AI background ("${e.props.fondoIA}") in an animated "${guion.estilo}" video: use a drawn place ("lugar") in the same style. List in contenido/biblioteca/fondos.json.`), i + 1, true);
+    }
+  } catch { /* sin catálogo de fondos */ }
 
   // 4e-bis. UN SOLO MUNDO: si el guion dice dónde pasa ("lugar") y hay escenarios de ese lugar, ninguna escena se sale
   // (espacio, tablero negro, cuarto, otra hora, fondo liso). Los satélites/GPS se dibujan en el cielo del mismo mundo.

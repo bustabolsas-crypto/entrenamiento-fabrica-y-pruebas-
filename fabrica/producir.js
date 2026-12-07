@@ -56,15 +56,19 @@ const elegir = (lista) => lista[Math.floor(Math.random() * lista.length)];
 // Si falta la carpeta de ese tipo, avisa (corre: npm run musica).
 // los tipos de música también con nombre en inglés (kit en inglés): "happy" = la carpeta "alegre"
 const MUSICA_EN = { happy: 'alegre', fun: 'divertida', mystery: 'misterio', suspense: 'suspenso', chill: 'lofi', lofi: 'lofi', corporate: 'corporativa', epic: 'epica', cinematic: 'cinematica', documentary: 'documental', energetic: 'energetica', emotional: 'emotiva', kids: 'infantil', news: 'noticias', tech: 'tecno', horror: 'terror', none: 'ninguna' };
-const elegirMusica = (pedido) => {
-  const elegida = Array.isArray(pedido) ? elegir(pedido) : pedido;
+// La pista se elige por el título (siempre la misma para el mismo video, distinta entre videos): al azar se repetía mucho
+// la misma canción (7 dic, Marcelo: "hay que variarle más"). 41 pistas CC0 nuevas en curiosa/documental/misterio/energetica.
+const hashTexto = (t) => { let h = 2166136261; for (const c of String(t || '')) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h; };
+const elegirMusica = (pedido, semilla) => {
+  const porSemilla = (lista, sal) => (semilla ? lista[hashTexto(semilla + sal) % lista.length] : elegir(lista));
+  const elegida = Array.isArray(pedido) ? porSemilla(pedido, 'cat') : pedido;
   const categoria = MUSICA_EN[elegida] || elegida;
   if (!categoria || categoria === 'ninguna') return undefined;
   if (!fs.existsSync(path.join(RUTAS.musica, categoria))) log(tx(`  Aviso: no hay música "${categoria}". Corre: npm run musica`, `  Note: no "${categoria}" music yet. Run: npm run music`));
   const dir = path.join(RUTAS.musica, categoria);
   if (!fs.existsSync(dir)) return undefined;
   const pistas = fs.readdirSync(dir).filter((f) => /\.(mp3|m4a|wav|ogg)$/i.test(f));
-  return pistas.length ? `musica/${categoria}/${elegir(pistas)}` : undefined;
+  return pistas.length ? `musica/${categoria}/${porSemilla(pistas.sort(), 'pista')}` : undefined;
 };
 
 // La música generada empieza con una intro bajita (~8 s): el gancho quedaba casi en silencio.
@@ -267,7 +271,7 @@ export const producirVideo = async (archivoGuion, opciones = {}) => {
     };
     return { tiempos, plan, inputProps };
   };
-  const musica = elegirMusica(guion.musica || cuenta.musica);
+  const musica = elegirMusica(guion.musica || cuenta.musica, guion.titulo);
   const musicaDesde = inicioMusica(musica);
   let guionActual = guion;
   let { tiempos, plan, inputProps } = armar(guionActual);

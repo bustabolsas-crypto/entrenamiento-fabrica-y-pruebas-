@@ -68,6 +68,32 @@ export const OlaCorte: React.FC<Props> = ({ duracionFrames = 120, momento = 'cir
             <stop offset="0" stopColor={P.agua[0]} /><stop offset="0.45" stopColor={P.agua[1]} /><stop offset="1" stopColor={P.agua[2]} />
           </linearGradient>
         </defs>
+        {/* vida del cielo y del horizonte (7 dic, Marcelo: "se ve muy vacía, solo figuras moviéndose"): nubes que pasan,
+            gaviotas y una islita con palmeras en el horizonte. Va detrás de la ola. */}
+        {Array.from({ length: 4 }).map((_, i) => {
+          const x = ((f * (0.5 + i * 0.15) + i * 330) % (W + 500)) - 250, y = H * (0.06 + (i % 3) * 0.06);
+          return (
+            <g key={`nube${i}`} transform={`translate(${x} ${y}) scale(${(0.8 + (i % 2) * 0.5) * k})`} opacity={0.92}>
+              <ellipse cx={0} cy={0} rx={90} ry={34} fill="#ffffff" /><ellipse cx={-50} cy={8} rx={60} ry={28} fill="#ffffff" />
+              <ellipse cx={45} cy={-16} rx={62} ry={40} fill="#ffffff" /><ellipse cx={0} cy={18} rx={120} ry={18} fill="#eef6ff" />
+            </g>
+          );
+        })}
+        {Array.from({ length: 3 }).map((_, i) => {
+          const x = ((f * (1.4 + i * 0.3) + i * 400) % (W + 200)) - 100, y = H * (0.2 + i * 0.03) + Math.sin(f / 9 + i) * 10 * k, a = Math.sin(f / 4 + i) * 10 * k;
+          return <path key={`gav${i}`} d={`M${x - 24 * k} ${y + a * 0.3} Q${x - 11 * k} ${y - 13 * k - a} ${x} ${y} Q${x + 11 * k} ${y - 13 * k - a} ${x + 24 * k} ${y + a * 0.3}`} fill="none" stroke="#2b3a55" strokeWidth={5 * k} strokeLinecap="round" />;
+        })}
+        {momento !== 'gigante' && (
+          <g transform={`translate(${W * 0.12} ${nivel - 6 * k})`}>
+            <ellipse cx={0} cy={0} rx={150 * k} ry={30 * k} fill="#e9c98f" />
+            {[-40, 30].map((x, i) => (
+              <g key={i} transform={`translate(${x * k} ${-10 * k}) scale(${k * (i ? 0.8 : 1)})`}>
+                <path d={`M -6 0 Q 0 -90 ${14 + Math.sin(f / 25 + i) * 4} -170 L ${24 + Math.sin(f / 25 + i) * 4} -168 Q 8 -90 6 0 Z`} fill="#8a5a35" />
+                {[-50, -10, 30, 80, 130].map((a, j) => <path key={j} transform={`translate(${18 + Math.sin(f / 25 + i) * 4} -168) rotate(${a + Math.sin(f / 20 + j) * 5})`} d="M 0 0 Q 40 -24 90 6 Q 46 -4 0 8 Z" fill={j % 2 ? '#2f9e44' : '#40c057'} />)}
+              </g>
+            ))}
+          </g>
+        )}
 
         {momento === 'viento' && (
           <>

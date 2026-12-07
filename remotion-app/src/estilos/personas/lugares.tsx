@@ -5,8 +5,8 @@
  */
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 
-export type Lugar = 'campo' | 'pueblo' | 'ciudad' | 'salon' | 'cocina' | 'playa' | 'noche' | 'recamara';
-export const LUGARES: Lugar[] = ['campo', 'pueblo', 'ciudad', 'salon', 'cocina', 'playa', 'noche'];
+export type Lugar = 'campo' | 'pueblo' | 'ciudad' | 'salon' | 'cocina' | 'playa' | 'noche' | 'recamara' | 'muelle' | 'azotea' | 'cabina' | 'cubierta' | 'faro';
+export const LUGARES: Lugar[] = ['campo', 'pueblo', 'ciudad', 'salon', 'cocina', 'playa', 'noche', 'muelle', 'azotea', 'cabina', 'cubierta', 'faro'];
 
 const L = '#1d1712'; // contorno
 const azar = (i: number) => Math.abs(Math.sin(i * 91.7 + 3.1) * 4373.13) % 1;
@@ -83,6 +83,40 @@ const Camino = ({ desde = 1130 }: { desde?: number }) => (
       const y1 = desde + 40 + t1 * (1900 - desde);
       return <path key={i} d={`M ${540 - 4 - t0 * 14} ${y0} L ${540 + 4 + t0 * 14} ${y0} L ${540 + 4 + t1 * 14} ${y1} L ${540 - 4 - t1 * 14} ${y1} Z`} fill="#fff" />;
     })}
+  </g>
+);
+
+
+// ---- piezas sueltas para los lugares nuevos (todo plano con contorno, mismo estilo del refri y la cocina) ----
+const Palmera = ({ x, y, e = 1, f }: { x: number; y: number; e?: number; f: number }) => {
+  const m = Math.sin(f / 22 + x) * 4;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${e})`}>
+      <path d="M -14 0 Q -4 -180 28 -340 L 46 -336 Q 18 -180 14 0 Z" fill="#a0703f" stroke={L} strokeWidth={5} strokeLinejoin="round" />
+      {[-60, -20, 20, 60, 100, 150].map((a, i) => (
+        <path key={i} transform={`translate(36 -338) rotate(${a + m})`} d="M 0 0 Q 70 -40 150 10 Q 80 -8 0 12 Z" fill={i % 2 ? '#3fa34d' : '#4cbb5a'} stroke={L} strokeWidth={4} strokeLinejoin="round" />
+      ))}
+      <circle cx={30} cy={-330} r={12} fill="#7a4b26" stroke={L} strokeWidth={3} /><circle cx={46} cy={-326} r={12} fill="#7a4b26" stroke={L} strokeWidth={3} />
+    </g>
+  );
+};
+const SolRayos = ({ x, y, r = 85, f }: { x: number; y: number; r?: number; f: number }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <g transform={`rotate(${f * 0.4})`}>{Array.from({ length: 12 }).map((_, i) => <path key={i} transform={`rotate(${i * 30})`} d={`M ${r + 14} -9 L ${r + 46} 0 L ${r + 14} 9 Z`} fill="#ffd23f" stroke={L} strokeWidth={3} />)}</g>
+    <circle r={r} fill="#ffe066" stroke={L} strokeWidth={5} />
+  </g>
+);
+const Gaviotas = ({ f, n = 3 }: { f: number; n?: number }) => (
+  <g>{Array.from({ length: n }).map((_, i) => { const x = ((f * (1.2 + i * 0.3) + i * 380) % 1300) - 120; const y = 420 + i * 70 + Math.sin(f / 9 + i) * 12; const a = Math.sin(f / 4 + i) * 10; return <path key={i} d={`M ${x - 26} ${y + a * 0.4} Q ${x - 12} ${y - 14 - a} ${x} ${y} Q ${x + 12} ${y - 14 - a} ${x + 26} ${y + a * 0.4}`} fill="none" stroke={L} strokeWidth={5} strokeLinecap="round" />; })}</g>
+);
+const Estrellas = ({ f, n = 40, alto = 900 }: { f: number; n?: number; alto?: number }) => (
+  <g>{Array.from({ length: n }).map((_, i) => <circle key={i} cx={azar(i) * 1080} cy={azar(i + 3) * alto} r={2 + (i % 3)} fill="#fff" opacity={0.4 + 0.6 * ((Math.sin(f / 10 + i) + 1) / 2)} />)}</g>
+);
+const Mar = ({ f, y, color = '#2f9ee0', oscuro = '#1f7fbf', h = 260 }: { f: number; y: number; color?: string; oscuro?: string; h?: number }) => (
+  <g>
+    <rect x="-20" y={y} width="1120" height={h} fill={color} stroke={L} strokeWidth={5} />
+    <rect x="-20" y={y + h * 0.55} width="1120" height={h * 0.45} fill={oscuro} />
+    {[0, 1, 2, 3].map((i) => <path key={i} d={`M ${-120 + ((f * (1.2 + i * 0.3) + i * 330) % 1320)} ${y + 30 + i * (h / 5)} q 30 -14 60 0 q 30 14 60 0`} fill="none" stroke="#ffffffcc" strokeWidth={6} strokeLinecap="round" />)}
   </g>
 );
 
@@ -198,13 +232,190 @@ export const FondoLugar = ({ lugar = 'campo', lejosSvg, camino, hora }: { lugar?
       </g>
     );
   } else if (lugar === 'playa') {
+    // playa viva (7 dic, Marcelo: "se ve muy vacía, solo figuras"): sol con rayos, nubes, gaviotas, palmeras, espuma que va y viene,
+    // arena mojada, sombrilla, toalla, conchas y estrellas de mar
+    const ola = Math.sin(f / 24);
     escena = (
       <g>
-        <Cielo arriba="#48b8f0" abajo="#bfe9ff" />
-        <Nubes f={f} n={3} />
-        <rect x="-20" y="1000" width="1120" height="260" fill="#2f9ee0" stroke={L} strokeWidth={5} />
-        {[0, 1, 2].map((i) => <path key={i} d={`M ${-100 + ((f * 1.5 + i * 400) % 1300)} ${1060 + i * 60} q 30 -16 60 0 q 30 16 60 0`} fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" />)}
+        <Cielo arriba="#48b8f0" abajo="#bfe9ff" sol={false} />
+        <SolRayos x={830} y={260} f={f} />
+        <Nubes f={f} n={4} />
+        <Gaviotas f={f} />
+        <path d="M -20 1000 Q 160 930 330 990 Q 470 940 600 1000 L 600 1010 L -20 1010 Z" fill="#7aa6c9" stroke={L} strokeWidth={4} opacity={0.7} />
+        <Mar f={f} y={1000} h={250} />
         <path d="M -20 1230 Q 540 1170 1100 1240 L 1100 2420 L -20 2420 Z" fill="#f6d98b" stroke={L} strokeWidth={5} />
+        <path d={`M -20 ${1236 + ola * 18} Q 270 ${1200 + ola * 22} 540 ${1222 + ola * 16} T 1100 ${1238 + ola * 18} L 1100 ${1290 + ola * 18} Q 540 ${1270 + ola * 14} -20 ${1296 + ola * 18} Z`} fill="#e3c372" />
+        <path d={`M -20 ${1232 + ola * 18} Q 140 ${1214 + ola * 22} 270 ${1226 + ola * 20} Q 400 ${1204 + ola * 22} 540 ${1220 + ola * 16} Q 700 ${1206 + ola * 20} 830 ${1226 + ola * 18} Q 960 ${1214 + ola * 20} 1100 ${1234 + ola * 18}`} fill="none" stroke="#ffffff" strokeWidth={14} strokeLinecap="round" />
+        {Array.from({ length: 9 }).map((_, i) => <circle key={i} cx={60 + i * 120 + Math.sin(f / 10 + i) * 8} cy={1238 + ola * 18 + (i % 2) * 8} r={8} fill="#fff" stroke={L} strokeWidth={2} />)}
+        <Palmera x={90} y={1330} e={1.15} f={f} />
+        <Palmera x={1010} y={1300} e={0.95} f={f + 40} />
+        <g transform="translate(760 1320)">
+          <path d="M 0 0 L 8 -250" stroke={L} strokeWidth={8} />
+          <path d="M -150 -230 Q 8 -340 166 -230 Z" fill="#ef476f" stroke={L} strokeWidth={5} strokeLinejoin="round" />
+          <path d="M -150 -230 Q -70 -300 8 -258 Q 90 -300 166 -230" fill="#fff" stroke={L} strokeWidth={4} opacity={0.9} />
+        </g>
+        <rect x="560" y="1340" width="240" height="70" rx="12" fill="#06d6a0" stroke={L} strokeWidth={5} transform="rotate(-4 680 1375)" />
+        {[[200, 1620, '#ff8fa3'], [880, 1700, '#ffd166'], [460, 1800, '#ff8fa3']].map(([x, y, c], i) => (
+          <path key={i} transform={`translate(${x} ${y}) scale(1.2)`} d="M 0 -24 L 7 -8 L 24 -7 L 11 4 L 15 22 L 0 12 L -15 22 L -11 4 L -24 -7 L -7 -8 Z" fill={c as string} stroke={L} strokeWidth={3} strokeLinejoin="round" />
+        ))}
+        {[[330, 1560], [640, 1680], [960, 1560]].map(([x, y], i) => <path key={`c${i}`} transform={`translate(${x} ${y})`} d="M -16 6 Q 0 -22 16 6 Z" fill="#fff4e0" stroke={L} strokeWidth={3} />)}
+      </g>
+    );
+  } else if (lugar === 'muelle') {
+    // muelle de madera sobre el mar; hora "noche" = cielo con estrellas (luna solo si hora es "noche" y no pide sinLuna vía lejos)
+    const noche = hora === 'noche';
+    escena = (
+      <g>
+        <Cielo arriba={noche ? '#0f1b3d' : '#48b8f0'} abajo={noche ? '#2b3f7a' : '#bfe9ff'} sol={false} />
+        {noche ? <Estrellas f={f} /> : <SolRayos x={830} y={260} f={f} />}
+        {noche ? null : <Nubes f={f} n={3} />}
+        <Mar f={f} y={900} h={700} color={noche ? '#1d3a78' : '#2f9ee0'} oscuro={noche ? '#152a5a' : '#1f7fbf'} />
+        {/* faroles */}
+        {[160, 920].map((x, i) => (
+          <g key={i}>
+            <rect x={x - 10} y={820} width={20} height={480} fill="#7a4b26" stroke={L} strokeWidth={5} />
+            <rect x={x - 32} y={760} width={64} height={80} rx={8} fill={noche ? '#ffd166' : '#fff4c2'} stroke={L} strokeWidth={5} />
+            {noche ? <circle cx={x} cy={800} r={90 + Math.sin(f / 10 + i) * 6} fill="#ffd16633" /> : null}
+          </g>
+        ))}
+        {/* tablones en perspectiva */}
+        <path d="M 330 1000 L 750 1000 L 1180 2420 L -100 2420 Z" fill="#b5835a" stroke={L} strokeWidth={6} />
+        {Array.from({ length: 12 }).map((_, i) => { const t = Math.pow(i / 12, 1.7); const y = 1000 + t * 1420; return <path key={i} d={`M ${330 - t * 430} ${y} L ${750 + t * 430} ${y}`} stroke="#8a5a35" strokeWidth={5} />; })}
+        {/* barandal */}
+        <path d="M 300 1000 L -60 1900 M 780 1000 L 1140 1900" stroke="#6d3f24" strokeWidth={16} strokeLinecap="round" />
+        {/* lanchita que se mece */}
+        <g transform={`translate(${620 + Math.sin(f / 40) * 30} ${960 + Math.sin(f / 15) * 6})`}>
+          <path d="M -90 0 L 90 0 L 60 40 L -60 40 Z" fill="#e76f51" stroke={L} strokeWidth={5} strokeLinejoin="round" />
+        </g>
+      </g>
+    );
+  } else if (lugar === 'azotea') {
+    // azotea mexicana: tinaco negro en su base, tendedero con ropa, macetas, otras casas y cielo con sol
+    escena = (
+      <g>
+        <Cielo arriba="#5ec4f5" abajo="#d6f1ff" sol={false} />
+        <SolRayos x={860} y={250} f={f} />
+        <Nubes f={f} n={3} />
+        {[[-20, 1050, 300, 260, '#f4a261'], [250, 1000, 260, 320, '#e9c46a'], [800, 1030, 320, 280, '#90be6d']].map(([x, y, w, h, c], i) => (
+          <g key={i}><rect x={x as number} y={(y as number) - (h as number) + 300} width={w as number} height={h as number} fill={c as string} stroke={L} strokeWidth={5} />
+            {[0, 1].map((k) => <rect key={k} x={(x as number) + 40 + k * 110} y={(y as number) - (h as number) + 340} width={60} height={60} fill="#bfe3ff" stroke={L} strokeWidth={4} />)}</g>
+        ))}
+        {/* tinaco */}
+        <g transform="translate(820 1180)">
+          <rect x={-120} y={-30} width={240} height={30} fill="#9aa0a6" stroke={L} strokeWidth={5} />
+          <rect x={-100} y={-50} width={20} height={50} fill="#6c757d" /><rect x={80} y={-50} width={20} height={50} fill="#6c757d" />
+          <path d="M -110 -60 L -110 -330 Q -110 -380 0 -385 Q 110 -380 110 -330 L 110 -60 Z" fill="#2b2d31" stroke={L} strokeWidth={6} />
+          {[-280, -200, -130].map((y) => <path key={y} d={`M -110 ${y} L 110 ${y}`} stroke="#3d4046" strokeWidth={8} />)}
+          <ellipse cx={0} cy={-385} rx={50} ry={14} fill="#3d4046" stroke={L} strokeWidth={4} />
+          <path d="M 110 -100 L 170 -100 L 170 60" fill="none" stroke="#adb5bd" strokeWidth={14} />
+        </g>
+        {/* piso de la azotea con impermeabilizante rojo y pretil */}
+        <rect x="-20" y="1180" width="1120" height="1300" fill="#c8553d" stroke={L} strokeWidth={6} />
+        {Array.from({ length: 10 }).map((_, i) => <path key={i} d={`M -20 ${1260 + i * 90} L 1100 ${1260 + i * 90}`} stroke="#b04a34" strokeWidth={4} />)}
+        <rect x="-20" y="1140" width="1120" height="60" fill="#e9e3d6" stroke={L} strokeWidth={5} />
+        {/* tendedero */}
+        <path d="M 40 760 L 40 1150 M 560 760 L 560 1150" stroke="#6c757d" strokeWidth={10} />
+        <path d={`M 40 780 Q 300 ${830 + Math.sin(f / 20) * 6} 560 780`} fill="none" stroke={L} strokeWidth={4} />
+        {[[110, '#ef476f'], [230, '#118ab2'], [360, '#ffd166'], [470, '#06d6a0']].map(([x, c], i) => (
+          <rect key={i} x={(x as number) - 40} y={800 + Math.sin(i) * 6} width={80} height={110 - i * 10} fill={c as string} stroke={L} strokeWidth={4} transform={`rotate(${Math.sin(f / 18 + i) * 4} ${x} 800)`} />
+        ))}
+        {/* macetas */}
+        {[[120, 1330], [960, 1360]].map(([x, y], i) => (
+          <g key={`m${i}`} transform={`translate(${x} ${y})`}>
+            <path d="M -50 0 L 50 0 L 38 80 L -38 80 Z" fill="#d77a3c" stroke={L} strokeWidth={5} />
+            {[-30, 0, 30].map((a) => <ellipse key={a} cx={a * 0.8} cy={-40} rx={22} ry={50} transform={`rotate(${a + Math.sin(f / 25) * 3})`} fill="#3fa34d" stroke={L} strokeWidth={4} />)}
+          </g>
+        ))}
+      </g>
+    );
+  } else if (lugar === 'cabina') {
+    // cabina de avión: parabrisas con cielo y nubes que pasan, tablero con relojes que se mueven, palancas
+    escena = (
+      <g>
+        <rect width="1080" height="2420" fill="#2b2d42" />
+        <path d="M 40 160 L 1040 160 L 980 760 L 100 760 Z" fill="#7cc6f2" stroke={L} strokeWidth={10} strokeLinejoin="round" />
+        <clipPath id="parabrisas"><path d="M 40 160 L 1040 160 L 980 760 L 100 760 Z" /></clipPath>
+        <g clipPath="url(#parabrisas)">
+          <rect x="0" y="560" width="1080" height="220" fill="#ffffff" opacity={0.85} />
+          {Array.from({ length: 5 }).map((_, i) => { const x = 1200 - ((f * (3 + i) + i * 300) % 1500); return <ellipse key={i} cx={x} cy={300 + i * 80} rx={120 - i * 10} ry={34} fill="#fff" stroke={L} strokeWidth={4} />; })}
+          <SolRayos x={860} y={260} r={50} f={f} />
+        </g>
+        <path d="M 540 160 L 540 760" stroke="#2b2d42" strokeWidth={30} />
+        {/* tablero */}
+        <path d="M -20 760 L 1100 760 L 1100 1220 L -20 1220 Z" fill="#40434e" stroke={L} strokeWidth={8} />
+        {Array.from({ length: 8 }).map((_, i) => { const x = 120 + (i % 4) * 280; const y = 880 + Math.floor(i / 4) * 210; const a = Math.sin(f / (20 + i * 5) + i) * 60; return (
+          <g key={i} transform={`translate(${x} ${y})`}>
+            <circle r={78} fill="#111" stroke="#adb5bd" strokeWidth={8} />
+            {i % 3 === 1 ? <><rect x={-60} y={-60} width={120} height={60} fill="#4ea8de" /><rect x={-60} y={0} width={120} height={60} fill="#a0703f" /><path transform={`rotate(${a / 6})`} d="M -60 0 L 60 0" stroke="#fff" strokeWidth={6} /></>
+              : <path transform={`rotate(${a})`} d="M 0 0 L 0 -60" stroke="#ffd166" strokeWidth={8} strokeLinecap="round" />}
+            <circle r={8} fill="#adb5bd" />
+          </g>
+        ); })}
+        {Array.from({ length: 14 }).map((_, i) => <circle key={`l${i}`} cx={90 + i * 66} cy={1180} r={10} fill={(Math.floor(f / 15) + i) % 4 === 0 ? '#06d6a0' : '#555'} />)}
+        <rect x="-20" y="1220" width="1120" height="1200" fill="#353845" stroke={L} strokeWidth={6} />
+        <rect x="490" y="1240" width="100" height="220" rx="16" fill="#6c757d" stroke={L} strokeWidth={6} />
+        {[510, 550].map((x) => <rect key={x} x={x} y={1180 + Math.sin(f / 30) * 8} width={24} height={110} rx={10} fill="#e63946" stroke={L} strokeWidth={4} />)}
+      </g>
+    );
+  } else if (lugar === 'cubierta') {
+    // cubierta de un velero: mástil, vela que se infla, cuerdas, timón que gira, barriles y mar al fondo
+    const infla = Math.sin(f / 30) * 14;
+    escena = (
+      <g>
+        <Cielo arriba="#48b8f0" abajo="#bfe9ff" sol={false} />
+        <SolRayos x={880} y={230} f={f} r={70} />
+        <Nubes f={f} n={3} />
+        <Gaviotas f={f} n={2} />
+        <g transform={`rotate(${Math.sin(f / 35) * 1.5} 540 1300)`}>
+          <Mar f={f} y={930} h={330} />
+          <rect x="500" y="140" width="40" height="1160" fill="#8a5a35" stroke={L} strokeWidth={6} />
+          <path d={`M 540 200 Q ${780 + infla} 520 540 900 Z`} fill="#fffaf0" stroke={L} strokeWidth={6} strokeLinejoin="round" />
+          <path d={`M 500 260 Q ${330 - infla} 560 500 880 Z`} fill="#f1e9d8" stroke={L} strokeWidth={6} strokeLinejoin="round" />
+          {[[540, 150, 1060, 1180], [500, 150, 20, 1180], [540, 400, 980, 1180]].map(([x1, y1, x2, y2], i) => <path key={i} d={`M ${x1} ${y1} L ${x2} ${y2}`} stroke="#5a3d22" strokeWidth={4} />)}
+          {/* barandal y cubierta */}
+          <rect x="-20" y="1160" width="1120" height="40" fill="#6d3f24" stroke={L} strokeWidth={5} />
+          {Array.from({ length: 12 }).map((_, i) => <rect key={i} x={i * 96} y={1200} width={16} height={100} fill="#6d3f24" stroke={L} strokeWidth={3} />)}
+          <rect x="-20" y="1290" width="1120" height="1200" fill="#c48a52" stroke={L} strokeWidth={6} />
+          {Array.from({ length: 12 }).map((_, i) => <path key={i} d={`M -20 ${1290 + i * 80} L 1100 ${1290 + i * 80}`} stroke="#a87445" strokeWidth={5} />)}
+          {/* timón */}
+          <g transform={`translate(880 1240) rotate(${Math.sin(f / 40) * 25})`}>
+            <circle r={110} fill="none" stroke="#7a4b26" strokeWidth={22} />
+            {Array.from({ length: 8 }).map((_, i) => <path key={i} transform={`rotate(${i * 45})`} d="M 0 0 L 0 -150" stroke="#7a4b26" strokeWidth={16} strokeLinecap="round" />)}
+            <circle r={26} fill="#a0703f" stroke={L} strokeWidth={5} />
+          </g>
+          {/* barriles y rollo de cuerda */}
+          {[[110, 1420], [230, 1440]].map(([x, y], i) => (
+            <g key={i} transform={`translate(${x} ${y})`}><rect x={-60} y={-140} width={120} height={140} rx={30} fill="#a0703f" stroke={L} strokeWidth={5} />
+              {[-110, -30].map((yy) => <path key={yy} d={`M -60 ${yy} L 60 ${yy}`} stroke="#5a3d22" strokeWidth={8} />)}</g>
+          ))}
+          <g transform="translate(420 1560)">{[0, 1, 2].map((k) => <ellipse key={k} cx={0} cy={-k * 14} rx={90 - k * 10} ry={26} fill="none" stroke="#d9b47a" strokeWidth={14} />)}</g>
+        </g>
+      </g>
+    );
+  } else if (lugar === 'faro') {
+    // faro en un acantilado con olas que pegan en las rocas
+    escena = (
+      <g>
+        <Cielo arriba="#48b8f0" abajo="#d6f1ff" sol={false} />
+        <SolRayos x={180} y={260} f={f} r={70} />
+        <Nubes f={f} n={3} />
+        <Gaviotas f={f} />
+        <Mar f={f} y={1000} h={900} />
+        <path d="M 520 2420 L 520 1180 Q 600 1060 760 1050 L 1100 1040 L 1100 2420 Z" fill="#8d8d8d" stroke={L} strokeWidth={6} />
+        <path d="M 560 1150 Q 700 1080 1100 1070 L 1100 1110 Q 760 1120 600 1190 Z" fill="#6fbf4a" stroke={L} strokeWidth={5} />
+        <g transform="translate(840 1060)">
+          <path d="M -70 0 L -50 -560 L 50 -560 L 70 0 Z" fill="#fff" stroke={L} strokeWidth={6} />
+          {[-120, -280, -440].map((y) => <path key={y} d={`M ${-66 + (-y / 560) * 16} ${y} L ${66 - (-y / 560) * 16} ${y} L ${64 - (-(y - 70) / 560) * 16} ${y - 70} L ${-64 + (-(y - 70) / 560) * 16} ${y - 70} Z`} fill="#e63946" />)}
+          <rect x={-60} y={-660} width={120} height={100} fill="#ffd166" stroke={L} strokeWidth={6} />
+          <path d="M -80 -660 L 0 -740 L 80 -660 Z" fill="#e63946" stroke={L} strokeWidth={6} strokeLinejoin="round" />
+          <path transform={`rotate(${Math.sin(f / 20) * 35} 0 -610)`} d="M 0 -610 L -520 -700 L -520 -520 Z" fill="#fff3b0" opacity={0.45} />
+        </g>
+        {[0, 1, 2].map((i) => { const t = ((f + i * 25) % 75) / 75; return <circle key={i} cx={560 + i * 30} cy={1200 - t * 120} r={20 + t * 40} fill="#fff" opacity={1 - t} />; })}
+        {/* mirador de pasto en primer plano: donde se para el personaje (sin esto flotaba sobre el mar) */}
+        <path d="M -20 1390 Q 300 1340 640 1380 Q 880 1400 1100 1370 L 1100 2420 L -20 2420 Z" fill="#6fbf4a" stroke={L} strokeWidth={6} />
+        <path d="M -20 1470 Q 420 1430 1100 1460 L 1100 2420 L -20 2420 Z" fill="#5cab3c" />
+        {[80, 300, 560, 840].map((x, i) => <path key={i} d={`M ${x} ${1700 + (i % 2) * 90} l -8 -22 M ${x} ${1700 + (i % 2) * 90} l 0 -28 M ${x} ${1700 + (i % 2) * 90} l 8 -22`} stroke="#3d8a2a" strokeWidth={5} strokeLinecap="round" />)}
+        <path d="M 40 1385 L 40 1300 M 260 1365 L 260 1280 M 40 1310 L 260 1290" stroke="#8a5a35" strokeWidth={10} strokeLinecap="round" />
       </g>
     );
   } else if (lugar === 'recamara') {

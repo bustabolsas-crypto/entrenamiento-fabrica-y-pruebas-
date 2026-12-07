@@ -2,7 +2,7 @@
  * (semitono) y utilidades para dibujar caminos y mover cosas sobre ellos.
  */
 import type { CSSProperties, ReactNode } from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { SERIF, MANO } from '../../fuentes';
 
 export const TINTA = '#3b2a1a';
@@ -14,18 +14,9 @@ export const VERDE = '#5b7a3a';
 /** Hoja de papel con fibras, manchas suaves y orillas más oscuras. */
 export const Papel = ({ children, color = PAPEL }: { children?: ReactNode; color?: string }) => (
   <AbsoluteFill style={{ background: color }}>
-    <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
-      <filter id="fibras-papel">
-        <feTurbulence type="fractalNoise" baseFrequency="0.8 0.04" numOctaves={3} seed={4} />
-        <feColorMatrix values="0 0 0 0 0.23  0 0 0 0 0.16  0 0 0 0 0.1  0 0 0 0.10 0" />
-      </filter>
-      <filter id="manchas-papel">
-        <feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves={2} seed={9} />
-        <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.38  0 0 0 0 0.18  0 0 0 0.35 -0.08" />
-      </filter>
-      <rect width={1080} height={1920} filter="url(#fibras-papel)" />
-      <rect width={1080} height={1920} filter="url(#manchas-papel)" />
-    </svg>
+    {/* fibras y manchas del papel: imagen ya hecha (texturas/papel.webp, sale del mismo filtro). Con feTurbulence en vivo
+        el render en GitHub tardaba más de una hora (error real: monarca, 7 dic). */}
+    <Img src={staticFile('texturas/papel.webp')} style={{ position: 'absolute', inset: 0, width: 1080, height: 1920 }} />
     <AbsoluteFill style={{ boxShadow: 'inset 0 0 220px rgba(80,50,20,0.45)' }} />
     {children}
   </AbsoluteFill>

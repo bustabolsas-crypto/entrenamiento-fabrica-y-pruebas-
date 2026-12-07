@@ -37,7 +37,8 @@ export const calificar = async (video, { gemini = process.env.CALIDAD_GEMINI !==
     } catch (e) { jueces.gemini = { error: String(e.message).slice(0, 160) }; }
   }
   const notas = Object.values(jueces).map((j) => j.calificacion).filter((n) => typeof n === 'number');
-  const calificacion = notas.length ? +Math.min(...notas).toFixed(1) : null; // la más baja manda: así no se cuela nada malo
+  // Promedio de los jueces (calibrado con la base 10: los 7 videos base salen 8.3-9.9 y los nuestros 3-6)
+  const calificacion = notas.length ? +(notas.reduce((a, b) => a + b, 0) / notas.length).toFixed(1) : null;
   // CICLO 8.5 (regla de Marcelo, 6 dic): 10 = los videos base. Menos de 8.5 → se mejora y se vuelve a calificar.
   // 8.5 o más → se publica, y lo que faltó para el 10 se arregla en la fábrica para el siguiente video.
   return {

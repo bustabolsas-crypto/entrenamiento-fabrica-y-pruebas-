@@ -1,0 +1,199 @@
+{
+ "cuenta": "prueba_historias_ab",
+ "estilo": "cine2d",
+ "titulo": "What would you do if your daughter's ride went the wrong way?",
+ "gancho": "Your 16-year-old ordered a ride home at 11 PM… and it took a different route.",
+ "descripcionPost": "Fiction. What would you do: A or B? Comment and part 2 shows what she did and what safety experts recommend.",
+ "hashtags": [
+  "whatwouldyoudo",
+  "storytime",
+  "AorB",
+  "suspense",
+  "part1"
+ ],
+ "lugar": "casa de noche",
+ "escenas": [
+  {
+   "pieza": "CelularCine",
+   "narracion": "Your 16-year-old ordered a ride home at *11 PM*.",
+   "props": {
+    "modo": "chat",
+    "contacto": "Emma",
+    "hora": "11:02",
+    "mensajes": [
+     {
+      "de": "otro",
+      "texto": "Got a ride mom 🚕",
+      "hora": "11:02"
+     },
+     {
+      "de": "yo",
+      "texto": "Text me when you're home",
+      "hora": "11:02"
+     },
+     {
+      "de": "otro",
+      "texto": "Ok, 12 min",
+      "hora": "11:03"
+     }
+    ],
+    "rotulo": "11 PM"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "MapaNoche",
+   "narracion": "The trip should take *12 minutes*.",
+   "props": {
+    "ruta": [
+     [
+      180,
+      1440
+     ],
+     [
+      180,
+      1000
+     ],
+     [
+      540,
+      1000
+     ]
+    ],
+    "pin": "casa",
+    "rotulo": "12 minutes"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "MapaNoche",
+   "narracion": "But 20 minutes later, the car is on a street you *don't know*.",
+   "props": {
+    "ruta": [
+     [
+      180,
+      1440
+     ],
+     [
+      180,
+      1000
+     ],
+     [
+      900,
+      1000
+     ],
+     [
+      900,
+      100
+     ]
+    ],
+    "pin": "pregunta",
+    "rotulo": "20 min · wrong way"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "You call her. *No answer*.",
+   "props": {
+    "modo": "llamada",
+    "contacto": "Emma",
+    "llamadas": 6,
+    "hora": "11:24",
+    "rotulo": "No answer"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "You text her. Delivered… but *not read*.",
+   "props": {
+    "modo": "chat",
+    "contacto": "Emma",
+    "hora": "11:26",
+    "mensajes": [
+     {
+      "de": "yo",
+      "texto": "Where are you?",
+      "hora": "11:25"
+     },
+     {
+      "de": "yo",
+      "texto": "Please answer",
+      "hora": "11:26"
+     }
+    ],
+    "rotulo": "Not read"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "You can still see her *location*: the car keeps moving.",
+   "props": {
+    "modo": "ubicacion",
+    "contacto": "Emma",
+    "compartida": true,
+    "hora": "11:27",
+    "nota": "2.5 miles from home",
+    "rotulo": "Still moving"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PersonaCine",
+   "narracion": "Your husband is out of town. You're *alone*, keys in hand.",
+   "props": {
+    "persona": {
+     "piel": "#d9a07a",
+     "pelo": "#2a1a14",
+     "peinado": "largo",
+     "ropa": "#4a5a7a"
+    },
+    "expresion": "asustada",
+    "sostiene": "llaves",
+    "rotulo": "You're alone"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EleccionAB",
+   "narracion": "Two options. *A*: call 911 and share her location.",
+   "props": {
+    "persona": {
+     "piel": "#d9a07a",
+     "pelo": "#2a1a14",
+     "peinado": "largo",
+     "ropa": "#4a5a7a"
+    },
+    "a": {
+     "texto": "Call 911",
+     "icono": "fluent:telephone-receiver"
+    },
+    "b": {
+     "texto": "Go get her",
+     "icono": "fluent:automobile"
+    },
+    "parte": "Part 2: what she did"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PersonaCine",
+   "narracion": "*B*: get in the car and follow her yourself. What would you do? Comment *A* or *B*.",
+   "props": {
+    "persona": {
+     "piel": "#d9a07a",
+     "pelo": "#2a1a14",
+     "peinado": "largo",
+     "ropa": "#4a5a7a"
+    },
+    "expresion": "decidida",
+    "sostiene": "oreja",
+    "rotulo": "A or B?"
+   },
+   "apariciones": []
+  }
+ ],
+ "idioma": "en",
+ "voz": "andrew"
+}

@@ -1,0 +1,169 @@
+{
+ "cuenta": "prueba_historias_ab",
+ "estilo": "cine2d",
+ "titulo": "¿Le prestarías tu celular a tu mejor amigo?",
+ "gancho": "Tu mejor amigo te pide tu celular \"para una llamada\"… y se tarda 20 minutos.",
+ "descripcionPost": "Historia de ficción. ¿Qué harías tú: A o B? Comenta y en la parte 2 te digo qué pasó.",
+ "hashtags": [
+  "quéharías",
+  "historias",
+  "AoB",
+  "amistad",
+  "parte1"
+ ],
+ "lugar": "casa de noche",
+ "escenas": [
+  {
+   "pieza": "PersonaCine",
+   "narracion": "Tu mejor amigo te pide tu celular \"para una *llamada*\"…",
+   "props": {
+    "persona": {
+     "piel": "#e8b58f",
+     "pelo": "#3a2418",
+     "peinado": "corto",
+     "ropa": "#2f5d50"
+    },
+    "expresion": "neutral",
+    "sostiene": "celular",
+    "rotulo": "Solo una llamada"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Se va al baño con él… y se tarda *20 minutos*.",
+   "props": {
+    "modo": "notificacion",
+    "contacto": "Batería",
+    "hora": "21:14",
+    "mensajes": [
+     {
+      "texto": "Batería baja: 9%"
+     }
+    ],
+    "rotulo": "20 minutos"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Cuando te lo devuelve, ves un chat *borrado* con alguien que no conoces.",
+   "props": {
+    "modo": "chat",
+    "contacto": "Desconocido",
+    "hora": "21:36",
+    "mensajes": [
+     {
+      "de": "otro",
+      "texto": "Mensaje eliminado",
+      "hora": "21:20"
+     },
+     {
+      "de": "otro",
+      "texto": "Mensaje eliminado",
+      "hora": "21:31"
+     }
+    ],
+    "rotulo": "Borrado"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Y una transferencia que no hiciste: *$2,000*.",
+   "props": {
+    "modo": "notificacion",
+    "contacto": "Tu banco",
+    "hora": "21:37",
+    "mensajes": [
+     {
+      "texto": "Transferencia enviada: $2,000"
+     }
+    ],
+    "rotulo": "$2,000"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PersonaCine",
+   "narracion": "Él dice que fue un ~error~ y que mañana te lo regresa.",
+   "props": {
+    "persona": {
+     "piel": "#e8b58f",
+     "pelo": "#3a2418",
+     "peinado": "corto",
+     "ropa": "#2f5d50"
+    },
+    "expresion": "preocupada",
+    "sostiene": "oreja",
+    "rotulo": "\"Fue un error\""
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "MapaNoche",
+   "narracion": "Pero en su ubicación, sale en un lugar donde *nunca* va.",
+   "props": {
+    "ruta": [
+     [
+      540,
+      1440
+     ],
+     [
+      540,
+      1000
+     ],
+     [
+      900,
+      1000
+     ],
+     [
+      900,
+      560
+     ]
+    ],
+    "pin": "alerta",
+    "rotulo": "¿Qué hace ahí?"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EleccionAB",
+   "narracion": "Opción *A*: confías en él y esperas a mañana.",
+   "props": {
+    "persona": {
+     "piel": "#e8b58f",
+     "pelo": "#3a2418",
+     "peinado": "corto",
+     "ropa": "#2f5d50"
+    },
+    "a": {
+     "texto": "Confiar",
+     "icono": "fluent:handshake"
+    },
+    "b": {
+     "texto": "Reclamar ya",
+     "icono": "fluent:police-car-light"
+    },
+    "parte": "Parte 2: qué pasó"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PersonaCine",
+   "narracion": "Opción *B*: le reclamas ya y avisas al banco. ¿Qué harías tú? Comenta *A* o *B*.",
+   "props": {
+    "persona": {
+     "piel": "#e8b58f",
+     "pelo": "#3a2418",
+     "peinado": "corto",
+     "ropa": "#2f5d50"
+    },
+    "expresion": "decidida",
+    "sostiene": "celular",
+    "rotulo": "¿A o B?"
+   },
+   "apariciones": []
+  }
+ ]
+}

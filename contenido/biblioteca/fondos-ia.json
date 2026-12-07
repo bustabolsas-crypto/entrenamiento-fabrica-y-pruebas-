@@ -90,6 +90,13 @@
    "lugar": "muelle-noche",
    "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
    "revisado": "Claude: aprobado"
+  },
+  {
+   "id": "cubierta-3",
+   "archivo": "remotion-app/public/fondos-ia/cubierta-3.jpg",
+   "lugar": "cubierta",
+   "origen": "sd-turbo + RealESRGAN (workflow fondos-gratis, 7 dic 2026)",
+   "revisado": "Claude: aprobado"
   }
  ],
  "rechazados": {

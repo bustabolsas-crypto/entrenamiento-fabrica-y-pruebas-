@@ -7,6 +7,8 @@ import { fileURLToPath } from 'url';
 import { medir } from './medidor.js';
 import { PREGUNTAS } from './preguntas.js';
 
+export const PUBLICABLE = 8.5; // ver CALIDAD-AUTOMATICA.md
+
 const MALAS = Object.fromEntries(PREGUNTAS.map((p) => [p.id, p]));
 
 /** Lista de errores legible a partir de las respuestas de los jueces. */
@@ -35,9 +37,17 @@ export const calificar = async (video, { gemini = process.env.CALIDAD_GEMINI !==
     } catch (e) { jueces.gemini = { error: String(e.message).slice(0, 160) }; }
   }
   const notas = Object.values(jueces).map((j) => j.calificacion).filter((n) => typeof n === 'number');
+  const calificacion = notas.length ? +Math.min(...notas).toFixed(1) : null; // la más baja manda: así no se cuela nada malo
+  // CICLO 8.5 (regla de Marcelo, 6 dic): 10 = los videos base. Menos de 8.5 → se mejora y se vuelve a calificar.
+  // 8.5 o más → se publica, y lo que faltó para el 10 se arregla en la fábrica para el siguiente video.
   return {
-    calificacion: notas.length ? +Math.min(...notas).toFixed(1) : null, // la más baja manda: así no se cuela nada malo
+    calificacion,
+    veredicto: calificacion == null ? 'sin-calificar' : calificacion >= PUBLICABLE ? 'publicar' : 'mejorar',
     errores: guiaDeErrores(jueces),
+    faltaPara10: [
+      ...guiaDeErrores(jueces),
+      ...(jueces.gemini?.problemas ?? []).map((p) => `${p.segundo ?? '?'}s: ${p.que}`),
+    ],
     jueces,
   };
 };

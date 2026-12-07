@@ -100,7 +100,7 @@ const main = async () => {
         if (process.env.CALIDAD !== '0') {
           try {
             calidad = await (await import('./calidad/calificar.js')).calificar(r.salida);
-            log(`  ⭐ calidad ${calidad.calificacion ?? '?'}/10 (local ${calidad.jueces.local?.calificacion ?? '-'} · gemini ${calidad.jueces.gemini?.calificacion ?? '-'})${calidad.errores.length ? ' · ' + calidad.errores.join(', ') : ''}`);
+            log(`  ⭐ calidad ${calidad.calificacion ?? '?'}/10 → ${calidad.veredicto === 'publicar' ? 'PUBLICAR' : 'MEJORAR'} (local ${calidad.jueces.local?.calificacion ?? '-'} · gemini ${calidad.jueces.gemini?.calificacion ?? '-'})${calidad.errores.length ? ' · ' + calidad.errores.join(', ') : ''}`);
           } catch (e) { log(`  Aviso: no se pudo calificar (${String(e.message).slice(0, 100)})`); }
         }
         detalle.push({ guion: path.basename(archivo), estado: 'listo', salida: path.relative(RUTAS.raiz, r.salida), ...(calidad ? { calidad } : {}) });

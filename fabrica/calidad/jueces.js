@@ -59,6 +59,28 @@ export const comparar = (filas = leer()) => {
   return { tabla, difPreguntas, errorMedio: { gemini: error('gemini'), local: error('local') } };
 };
 
+/** Qué errores se repiten en los videos de la fábrica (los que hay que arreglar EN LA FÁBRICA para que no vuelvan).
+ *  Escribe contenido/calidad/LECCIONES.md. Solo cuenta videos nuestros (no referencias). */
+export const lecciones = (filas = leer(), ultimos = 40) => {
+  const by = {};
+  for (const f of filas) if (['gemini', 'local'].includes(f.juez)) (by[clave(f.video)] ??= {})[f.juez] = f;
+  const nuestros = Object.entries(by).filter(([k]) => !/^[0-9a-f]{8}$/.test(k) && !/^b10-/.test(k)).slice(-ultimos);
+  const cuenta = {};
+  const ejemplos = {};
+  for (const [video, j] of nuestros) {
+    for (const p of PREGUNTAS) {
+      const malo = ['gemini', 'local'].some((juez) => j[juez]?.respuestas?.[p.id] === p.mala);
+      if (malo) { cuenta[p.id] = (cuenta[p.id] ?? 0) + 1; (ejemplos[p.id] ??= []).push(video); }
+    }
+  }
+  const n = nuestros.length || 1;
+  const filasT = Object.entries(cuenta).sort((a, b) => b[1] - a[1])
+    .map(([id, c]) => `| ${id} | ${c}/${n} (${Math.round((100 * c) / n)}%) | ${PREGUNTAS.find((p) => p.id === id).texto} | ${ejemplos[id].slice(-3).join(', ')} |`);
+  const texto = `# Lecciones: errores que más se repiten (últimos ${n} videos)\n\nGenerado por \`npm run calidad -- lecciones\`. El de arriba es el siguiente que se arregla EN LA FÁBRICA (regla, pieza o instrucción), para que no vuelva a salir.\n\n| error | videos | qué es | ejemplos |\n|---|---|---|---|\n${filasT.join('\n')}\n`;
+  fs.writeFileSync(path.join(CARPETA, 'LECCIONES.md'), texto);
+  return texto;
+};
+
 /** Trae las calificaciones automáticas que la fábrica dejó en los resumen-*.json de la bandeja (necesita gh). */
 export const bajarDeLaBandeja = (repo = process.env.PRIVADO || 'bustabolsas-crypto/proyectos-video-v2') => {
   const yaEstan = new Set(leer().map((f) => `${clave(f.video)}|${f.juez}`));
@@ -116,7 +138,10 @@ export const entrenarLocal = async (filas = leer()) => {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [cmd, arch] = process.argv.slice(2);
-  if (cmd === 'bajar') {
+  if (cmd === 'lecciones') {
+    const t = lecciones();
+    console.log(t);
+  } else if (cmd === 'bajar') {
     const n = bajarDeLaBandeja();
     console.log(`${n} calificación(es) nuevas de la bandeja agregadas.`);
   } else if (cmd === 'entrenar') {

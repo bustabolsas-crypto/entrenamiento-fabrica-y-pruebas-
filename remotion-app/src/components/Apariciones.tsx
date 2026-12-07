@@ -30,7 +30,7 @@ const Una = ({ a }: { a: Aparicion }) => {
   const { fps } = useVideoConfig();
   const t = frame - a.frame;
   if (t < 0) return null;
-  const x = a.x ?? 540, y = a.y ?? 900, tam = a.tamano ?? 220;
+  const x = a.x ?? 540, y = a.y ?? 900, tam = Math.round((a.tamano ?? 220) * 1.2); // 7 dic: los íconos se veían chicos junto a los personajes
   const s = spring({ frame: t, fps, config: { damping: 10, stiffness: 220, mass: 0.6 } });
   // salida: se encoge en 8 frames
   const sale = a.hasta != null ? interpolate(frame, [a.hasta, a.hasta + 8], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1;

@@ -5,8 +5,8 @@
  */
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 
-export type Lugar = 'campo' | 'pueblo' | 'ciudad' | 'salon' | 'cocina' | 'playa' | 'noche' | 'recamara' | 'muelle' | 'azotea' | 'cabina' | 'cubierta' | 'faro' | 'puente';
-export const LUGARES: Lugar[] = ['campo', 'pueblo', 'ciudad', 'salon', 'cocina', 'playa', 'noche', 'muelle', 'azotea', 'cabina', 'cubierta', 'faro', 'puente'];
+export type Lugar = 'campo' | 'pueblo' | 'ciudad' | 'salon' | 'cocina' | 'playa' | 'noche' | 'recamara' | 'muelle' | 'azotea' | 'cabina' | 'cubierta' | 'faro' | 'puente' | 'bosque' | 'desierto' | 'nieve' | 'laboratorio';
+export const LUGARES: Lugar[] = ['campo', 'pueblo', 'ciudad', 'salon', 'cocina', 'playa', 'noche', 'muelle', 'azotea', 'cabina', 'cubierta', 'faro', 'puente', 'bosque', 'desierto', 'nieve', 'laboratorio'];
 
 const L = '#1d1712'; // contorno
 const azar = (i: number) => Math.abs(Math.sin(i * 91.7 + 3.1) * 4373.13) % 1;
@@ -480,6 +480,93 @@ export const FondoLugar = ({ lugar = 'campo', lejosSvg, camino, hora }: { lugar?
             <circle cx={x} cy={865} r={110 + Math.sin(f / 9 + i) * 8} fill="#ffd16630" />
           </g>
         ))}
+      </g>
+    );
+  } else if (lugar === 'bosque') {
+    // bosque de pinos con niebla, troncos y hongos; luz que entra entre los árboles
+    const pino = (x: number, y: number, e: number, c: string, k: string) => (
+      <g key={k} transform={`translate(${x} ${y}) scale(${e}) rotate(${Math.sin(f / 50 + x) * 1.2})`}>
+        <rect x={-16} y={-40} width={32} height={120} fill="#7a4a2a" stroke={L} strokeWidth={5} />
+        {[0, 1, 2].map((j) => <path key={j} d={`M ${-150 + j * 30} ${-40 - j * 120} L 0 ${-260 - j * 120} L ${150 - j * 30} ${-40 - j * 120} Z`} fill={c} stroke={L} strokeWidth={6} strokeLinejoin="round" />)}
+      </g>
+    );
+    escena = (
+      <g>
+        <rect width="1080" height="1300" fill="#bfe3d0" />
+        <path d="M 300 0 L 520 0 L 760 1200 L 420 1200 Z" fill="#fffbe0" opacity={0.35 + 0.05 * Math.sin(f / 40)} />
+        {[0, 1, 2, 3, 4, 5].map((i) => pino(-40 + i * 220, 1000, 0.75, '#6fae8a', `l${i}`))}
+        <rect x="-20" y={900} width="1120" height="200" fill="#e9f5ee" opacity={0.55} />
+        {[0, 1, 2, 3].map((i) => pino(30 + i * 340 + (i % 2) * 40, 1220, 1.05, i % 2 ? '#2f8f5b' : '#3aa36a', `c${i}`))}
+        <rect x="-20" y="1200" width="1120" height="760" fill="#5c8a3a" stroke={L} strokeWidth={5} />
+        <path d="M -20 1240 Q 270 1210 540 1240 T 1100 1240" fill="none" stroke="#4a7530" strokeWidth={8} />
+        {[[150, 1290], [880, 1310]].map(([x, y], i) => (
+          <g key={i}><rect x={x - 8} y={y - 10} width={16} height={34} rx={6} fill="#f6efe0" stroke={L} strokeWidth={4} />
+            <path d={`M ${x - 34} ${y - 6} Q ${x} ${y - 52} ${x + 34} ${y - 6} Z`} fill="#e63946" stroke={L} strokeWidth={4} />
+            <circle cx={x - 10} cy={y - 22} r={5} fill="#fff" /><circle cx={x + 12} cy={y - 16} r={4} fill="#fff" /></g>
+        ))}
+        {Array.from({ length: 6 }).map((_, i) => <circle key={i} cx={(i * 190 + f * 0.6) % 1100} cy={500 + 300 * azar(i + 3) + Math.sin(f / 20 + i) * 20} r={4} fill="#fffbe0" opacity={0.7} />)}
+      </g>
+    );
+  } else if (lugar === 'desierto') {
+    // dunas, cactus, sol fuerte y aire que tiembla
+    const cactus = (x: number, y: number, e: number, k: string) => (
+      <g key={k} transform={`translate(${x} ${y}) scale(${e})`}>
+        <rect x={-28} y={-260} width={56} height={260} rx={28} fill="#4caf50" stroke={L} strokeWidth={6} />
+        <path d="M -28 -130 L -80 -130 Q -96 -130 -96 -150 L -96 -200" fill="none" stroke={L} strokeWidth={46} strokeLinecap="round" />
+        <path d="M -28 -130 L -80 -130 Q -96 -130 -96 -150 L -96 -200" fill="none" stroke="#4caf50" strokeWidth={34} strokeLinecap="round" />
+        <path d="M 28 -170 L 70 -170 Q 86 -170 86 -190 L 86 -230" fill="none" stroke={L} strokeWidth={46} strokeLinecap="round" />
+        <path d="M 28 -170 L 70 -170 Q 86 -170 86 -190 L 86 -230" fill="none" stroke="#4caf50" strokeWidth={34} strokeLinecap="round" />
+      </g>
+    );
+    escena = (
+      <g>
+        <Cielo arriba="#ffb35c" abajo="#ffe8b8" sol={false} />
+        <SolRayos x={820} y={300} r={110} f={f} />
+        <path d="M -20 1010 Q 250 880 520 1000 T 1100 960 L 1100 1300 L -20 1300 Z" fill="#f2c27b" stroke={L} strokeWidth={5} />
+        <path d="M -20 1160 Q 300 1040 640 1150 T 1100 1110 L 1100 1960 L -20 1960 Z" fill="#e8a95a" stroke={L} strokeWidth={5} />
+        {cactus(180, 1200, 0.9, 'a')}{cactus(900, 1250, 1.1, 'b')}{cactus(600, 1010, 0.45, 'c')}
+        {[0, 1, 2].map((i) => <path key={i} d={`M ${200 + i * 300} ${1500 + i * 60} q 40 -${12 + Math.sin(f / 8 + i) * 6} 80 0 t 80 0`} fill="none" stroke="#fff6" strokeWidth={5} strokeLinecap="round" />)}
+      </g>
+    );
+  } else if (lugar === 'nieve') {
+    // montaña nevada con pinos blancos y copos que caen
+    escena = (
+      <g>
+        <Cielo arriba="#8fc8f0" abajo="#e8f6ff" sol={false} />
+        <path d="M -40 1100 L 300 520 L 520 820 L 760 430 L 1120 1100 Z" fill="#9db7cc" stroke={L} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M 300 520 L 380 650 L 330 640 L 290 700 L 240 620 Z M 760 430 L 850 590 L 790 570 L 750 640 L 700 540 Z" fill="#fff" stroke={L} strokeWidth={4} strokeLinejoin="round" />
+        <rect x="-20" y="1100" width="1120" height="860" fill="#f4fbff" stroke={L} strokeWidth={5} />
+        <path d="M -20 1180 Q 300 1120 620 1190 T 1100 1160" fill="none" stroke="#d3e8f5" strokeWidth={10} />
+        {[[120, 1160, 0.8], [960, 1180, 1]].map(([x, y, e], i) => (
+          <g key={i} transform={`translate(${x} ${y}) scale(${e})`}>
+            <rect x={-14} y={-30} width={28} height={70} fill="#7a4a2a" stroke={L} strokeWidth={5} />
+            {[0, 1, 2].map((j) => <path key={j} d={`M ${-120 + j * 25} ${-30 - j * 95} L 0 ${-210 - j * 95} L ${120 - j * 25} ${-30 - j * 95} Z`} fill={j % 2 ? '#e9f6ff' : '#2f8f5b'} stroke={L} strokeWidth={5} strokeLinejoin="round" />)}
+          </g>
+        ))}
+        {Array.from({ length: 40 }).map((_, i) => <circle key={i} cx={(azar(i) * 1100 + Math.sin(f / 25 + i) * 30) % 1100} cy={(azar(i + 50) * 1900 + f * (2 + azar(i + 9) * 2)) % 1900} r={4 + azar(i + 7) * 5} fill="#fff" stroke="#c9dceb" strokeWidth={1.5} />)}
+      </g>
+    );
+  } else if (lugar === 'laboratorio') {
+    // laboratorio: pizarra blanca, repisas con matraces que burbujean, mesa de trabajo
+    const matraz = (x: number, y: number, c: string, k: string) => (
+      <g key={k}>
+        <path d={`M ${x - 14} ${y - 90} L ${x - 14} ${y - 50} L ${x - 50} ${y} L ${x + 50} ${y} L ${x + 14} ${y - 50} L ${x + 14} ${y - 90} Z`} fill="#e8f7ff" stroke={L} strokeWidth={5} strokeLinejoin="round" />
+        <path d={`M ${x - 36} ${y - 18} L ${x + 36} ${y - 18} L ${x + 50} ${y} L ${x - 50} ${y} Z`} fill={c} />
+        {[0, 1, 2].map((j) => <circle key={j} cx={x - 10 + j * 10} cy={y - 30 - ((f * 1.5 + j * 20) % 70)} r={4} fill={c} opacity={0.8} />)}
+      </g>
+    );
+    escena = (
+      <g>
+        <rect width="1080" height="2420" fill="#e7eef5" />
+        {Array.from({ length: 12 }).map((_, i) => <rect key={i} x={(i % 6) * 180} y={150 + Math.floor(i / 6) * 120} width={180} height={120} fill="none" stroke="#d3dde8" strokeWidth={3} />)}
+        <rect x="300" y="330" width="480" height="300" rx="10" fill="#fff" stroke="#8d99a6" strokeWidth={14} />
+        <path d="M 340 560 L 420 470 L 500 520 L 600 410 L 740 380" fill="none" stroke="#3a86ff" strokeWidth={8} strokeLinecap="round" />
+        <rect x="20" y="720" width="260" height="18" fill="#b0bec5" stroke={L} strokeWidth={4} />
+        <rect x="800" y="720" width="260" height="18" fill="#b0bec5" stroke={L} strokeWidth={4} />
+        {matraz(90, 720, '#06d6a0', 'm1')}{matraz(210, 720, '#ef476f', 'm2')}{matraz(880, 720, '#ffd166', 'm3')}{matraz(1000, 720, '#118ab2', 'm4')}
+        <rect x="-20" y="1180" width="1120" height="70" fill="#455a64" stroke={L} strokeWidth={5} />
+        <rect x="-20" y="1250" width="1120" height="710" fill="#cfd8dc" stroke={L} strokeWidth={5} />
+        {Array.from({ length: 7 }).map((_, i) => <path key={i} d={`M ${i * 180 - 20} 1250 L ${i * 180 - 20} 1960`} stroke="#b0bec5" strokeWidth={4} />)}
       </g>
     );
   } else if (lugar === 'noche') {

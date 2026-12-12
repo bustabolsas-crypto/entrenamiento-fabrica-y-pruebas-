@@ -50,7 +50,7 @@ const sinAcentos = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 // inglés es español aunque no esté en la lista de arriba ("cuidado", "establo", "escondida"). Probado contra 226,000
 // palabras de texto en inglés: solo 28 dudosas, casi todas jerga de programación (van en EXTRA_INGLES).
 // Las palabras con Mayúscula Inicial no se juzgan con el diccionario (nombres: Patricio, June, Lucian); las de la lista sí.
-const EXTRA_INGLES = new Set(['api', 'apis', 'seo', 'ansi', 'neo', 'nano', 'algo', 'todo', 'val', 'paren', 'versa', 'facto', 'util', 'iterable', 'iterables', 'latin', 'ver', 'cal', 'fifo', 'deque', 'len', 'june', 'oreo', 'abra', 'coro', 'cread', 'frac', 'popen', 'fileno', 'evalue', 'datas', 'nin', 'taz', 'sudo', 'hilo', 'bolin', 'fada', 'guido', 'indice', 'lol', 'omg', 'tbh']);
+const EXTRA_INGLES = new Set(['christmas', 'january', 'february', 'april', 'june', 'july', 'august', 'september', 'october', 'november', 'december', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'api', 'apis', 'seo', 'ansi', 'neo', 'nano', 'algo', 'todo', 'val', 'paren', 'versa', 'facto', 'util', 'iterable', 'iterables', 'latin', 'ver', 'cal', 'fifo', 'deque', 'len', 'june', 'oreo', 'abra', 'coro', 'cread', 'frac', 'popen', 'fileno', 'evalue', 'datas', 'nin', 'taz', 'sudo', 'hilo', 'bolin', 'fada', 'guido', 'indice', 'lol', 'omg', 'tbh']);
 let DIC = undefined;
 const diccionarios = () => {
   if (DIC !== undefined) return DIC;

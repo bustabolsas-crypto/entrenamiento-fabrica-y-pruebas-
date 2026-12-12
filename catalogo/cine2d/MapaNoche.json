@@ -8,7 +8,8 @@
     "ruta": "opcional: lista de puntos [x,y] (x en 180/540/900, y en 100/560/1000/1440)",
     "pin": "opcional: pregunta | casa | alerta",
     "carro": "opcional: true/false",
-    "rotulo": "opcional (2-4 palabras)"
+    "rotulo": "opcional (2-4 palabras)",
+    "marcador": "opcional: {etiqueta, valor, color?} marcador fijo arriba (saldo, llamadas, hora); repítelo en todas las escenas cambiando el valor"
   },
   "ejemplo": {
     "pin": "pregunta",

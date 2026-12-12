@@ -1,0 +1,192 @@
+{
+ "cuenta": "prueba_historias_ab",
+ "estilo": "cine2d",
+ "titulo": "¿Venderías tu lugar en la fila?",
+ "gancho": "Llevas 9 horas formada… y te ofrecen dinero por tu lugar.",
+ "descripcionPost": "Historia de ficción. ¿Qué harías tú: A o B? Comenta y en la parte 2 te digo qué hizo.",
+ "hashtags": [
+  "quéharías",
+  "AoB",
+  "historias",
+  "concierto",
+  "parte1"
+ ],
+ "lugar": "casa de noche",
+ "escenas": [
+  {
+   "pieza": "PersonaCine",
+   "narracion": "Llevas *9 horas* formada para los últimos boletos del concierto.",
+   "props": {
+    "persona": {
+     "piel": "#e8b58f",
+     "pelo": "#5a3020",
+     "peinado": "largo",
+     "ropa": "#6a3d9a"
+    },
+    "expresion": "neutral",
+    "sostiene": "celular",
+    "rotulo": "9 horas",
+    "marcador": {
+     "etiqueta": "Te ofrecen",
+     "valor": "$0"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Quedan *20* boletos. Tú eres la número 18.",
+   "props": {
+    "modo": "notificacion",
+    "contacto": "Boletera",
+    "hora": "05:12",
+    "mensajes": [
+     {
+      "texto": "Quedan 20 boletos. Tu lugar: 18"
+     }
+    ],
+    "rotulo": "Eres la 18",
+    "marcador": {
+     "etiqueta": "Te ofrecen",
+     "valor": "$0"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PersonaCine",
+   "narracion": "Llega un señor y te ofrece *2 mil* pesos por tu lugar.",
+   "props": {
+    "persona": {
+     "piel": "#e8b58f",
+     "pelo": "#5a3020",
+     "peinado": "largo",
+     "ropa": "#6a3d9a"
+    },
+    "expresion": "seria",
+    "sostiene": null,
+    "rotulo": "$2,000",
+    "marcador": {
+     "etiqueta": "Te ofrecen",
+     "valor": "$2,000"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Le dices que no. Sube a *10 mil*.",
+   "props": {
+    "modo": "chat",
+    "contacto": "Señor de la fila",
+    "hora": "05:20",
+    "mensajes": [
+     {
+      "de": "otro",
+      "texto": "Te doy 10 mil, ahorita",
+      "hora": "05:20"
+     }
+    ],
+    "rotulo": "$10,000",
+    "marcador": {
+     "etiqueta": "Te ofrecen",
+     "valor": "$10,000"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Tu mejor amiga te escribe: \"¿ya casi? ¡No me falles!\"",
+   "props": {
+    "modo": "chat",
+    "contacto": "Mejor amiga",
+    "hora": "05:22",
+    "mensajes": [
+     {
+      "de": "otro",
+      "texto": "¿Ya casi?? 😭",
+      "hora": "05:22"
+     },
+     {
+      "de": "otro",
+      "texto": "¡No me falles!",
+      "hora": "05:22"
+     }
+    ],
+    "rotulo": "Tu amiga",
+    "marcador": {
+     "etiqueta": "Te ofrecen",
+     "valor": "$10,000"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PersonaCine",
+   "narracion": "Y el señor saca el efectivo: *25 mil*. Última oferta.",
+   "props": {
+    "persona": {
+     "piel": "#e8b58f",
+     "pelo": "#5a3020",
+     "peinado": "largo",
+     "ropa": "#6a3d9a"
+    },
+    "expresion": "asustada",
+    "sostiene": null,
+    "rotulo": "$25,000",
+    "marcador": {
+     "etiqueta": "Te ofrecen",
+     "valor": "$25,000"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EleccionAB",
+   "narracion": "Opción *A*: vendes tu lugar. Opción *B*: te quedas con tu boleto.",
+   "props": {
+    "persona": {
+     "piel": "#e8b58f",
+     "pelo": "#5a3020",
+     "peinado": "largo",
+     "ropa": "#6a3d9a"
+    },
+    "a": {
+     "texto": "Vender",
+     "icono": "fluent:money-bag"
+    },
+    "b": {
+     "texto": "Quedarme",
+     "icono": "fluent:admission-tickets"
+    },
+    "parte": "Parte 2: qué hizo",
+    "marcador": {
+     "etiqueta": "Te ofrecen",
+     "valor": "$25,000"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PersonaCine",
+   "narracion": "¿Qué harías tú? Comenta *A* o *B*.",
+   "props": {
+    "persona": {
+     "piel": "#e8b58f",
+     "pelo": "#5a3020",
+     "peinado": "largo",
+     "ropa": "#6a3d9a"
+    },
+    "expresion": "decidida",
+    "sostiene": "celular",
+    "rotulo": "¿A o B?",
+    "marcador": {
+     "etiqueta": "Te ofrecen",
+     "valor": "$25,000"
+    }
+   },
+   "apariciones": []
+  }
+ ]
+}

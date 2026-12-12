@@ -9,7 +9,8 @@
     "expresion": "opcional: preocupada | seria | asustada | decidida | neutral",
     "sostiene": "opcional: celular | llaves | oreja (celular en la oreja, para llamadas) | null",
     "mirar": "opcional: -1 a 1",
-    "rotulo": "opcional"
+    "rotulo": "opcional",
+    "marcador": "opcional: {etiqueta, valor, color?} marcador fijo arriba (saldo, llamadas, hora); repítelo en todas las escenas cambiando el valor"
   },
   "ejemplo": {
     "persona": {

@@ -13,7 +13,8 @@
     "compartida": "opcional: para ubicacion: true/false",
     "nota": "opcional: para ubicacion: texto chico",
     "hora": "opcional: hora del celular, ej. 23:47",
-    "rotulo": "opcional, cartel naranja (2-4 palabras)"
+    "rotulo": "opcional, cartel naranja (2-4 palabras)",
+    "marcador": "opcional: {etiqueta, valor, color?} marcador fijo arriba (saldo, llamadas, hora); repítelo en todas las escenas cambiando el valor"
   },
   "ejemplo": {
     "modo": "llamada",

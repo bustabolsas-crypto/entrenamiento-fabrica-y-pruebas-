@@ -47,14 +47,27 @@ const Rotulo = ({ texto, f, desde = 10 }: { texto?: string; f: number; desde?: n
   );
 };
 
+
+/** Marcador fijo de la historia (saldo, contador, reloj): sale arriba en todas las escenas que lo pidan. */
+export interface MarcadorCine { etiqueta: string; valor: string; color?: string }
+const Marcador = ({ m }: { m?: MarcadorCine }) => {
+  if (!m) return null;
+  return (
+    <div style={{ position: 'absolute', top: 40, left: 40, padding: '12px 22px', borderRadius: 16, background: 'rgba(15,10,8,.9)', border: `4px solid ${m.color ?? NAR}`, zIndex: 5 }}>
+      <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 24, color: '#bba', textTransform: 'uppercase' }}>{m.etiqueta}</div>
+      <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 52, color: m.color ?? NAR2, lineHeight: 1 }}>{m.valor}</div>
+    </div>
+  );
+};
+
 /* ================= CELULAR ================= */
 interface Mensaje { de?: 'yo' | 'otro'; texto: string; hora?: string }
 interface PropsCel {
   modo?: 'chat' | 'llamada' | 'ubicacion' | 'marcar' | 'notificacion';
   contacto?: string; mensajes?: Mensaje[]; llamadas?: number; numero?: string; compartida?: boolean; nota?: string;
-  hora?: string; rotulo?: string; inclinar?: number; duracionFrames: number;
+  hora?: string; rotulo?: string; inclinar?: number; marcador?: MarcadorCine; duracionFrames: number;
 }
-export const CelularCine = ({ modo = 'chat', contacto = 'Mamá', mensajes = [], llamadas = 9, numero = '911', compartida = true, nota, hora = '23:47', rotulo, inclinar = -8, duracionFrames }: PropsCel) => {
+export const CelularCine = ({ modo = 'chat', contacto = 'Mamá', mensajes = [], llamadas = 9, numero = '911', compartida = true, nota, hora = '23:47', rotulo, inclinar = -8, marcador, duracionFrames }: PropsCel) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const T = useT();
@@ -174,13 +187,14 @@ export const CelularCine = ({ modo = 'chat', contacto = 'Mamá', mensajes = [], 
       </div>
       <Rotulo texto={rotulo} f={f} desde={duracionFrames * 0.35} />
       <CapaCine f={f} />
+      <Marcador m={marcador} />
     </AbsoluteFill>
   );
 };
 
 /* ================= MAPA DE NOCHE ================= */
-interface PropsMapa { ruta?: number[][]; pin?: 'pregunta' | 'casa' | 'alerta'; rotulo?: string; carro?: boolean; duracionFrames: number }
-export const MapaNoche = ({ ruta = [[180, 1500], [180, 1000], [540, 1000], [540, 560], [900, 560]], pin = 'pregunta', rotulo, carro = true, duracionFrames }: PropsMapa) => {
+interface PropsMapa { ruta?: number[][]; pin?: 'pregunta' | 'casa' | 'alerta'; rotulo?: string; carro?: boolean; marcador?: MarcadorCine; duracionFrames: number }
+export const MapaNoche = ({ ruta = [[180, 1500], [180, 1000], [540, 1000], [540, 560], [900, 560]], pin = 'pregunta', rotulo, carro = true, marcador, duracionFrames }: PropsMapa) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = interpolate(f, [8, duracionFrames * 0.8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -250,6 +264,7 @@ export const MapaNoche = ({ ruta = [[180, 1500], [180, 1000], [540, 1000], [540,
       </div>
       <Rotulo texto={rotulo} f={f} desde={duracionFrames * 0.4} />
       <CapaCine f={f} />
+      <Marcador m={marcador} />
     </AbsoluteFill>
   );
 };
@@ -257,7 +272,7 @@ export const MapaNoche = ({ ruta = [[180, 1500], [180, 1000], [540, 1000], [540,
 /* ================= PERSONA DIBUJADA CON LUZ ================= */
 type Expr = 'preocupada' | 'seria' | 'asustada' | 'decidida' | 'neutral';
 interface PersonaDef { piel?: string; pelo?: string; peinado?: 'largo' | 'corto' | 'chongo'; ropa?: string; edad?: 'adulta' | 'joven' }
-interface PropsPersona { persona?: PersonaDef; expresion?: Expr; sostiene?: 'celular' | 'llaves' | 'oreja' | null; rotulo?: string; mirar?: number; lado?: number; duracionFrames: number }
+interface PropsPersona { persona?: PersonaDef; expresion?: Expr; sostiene?: 'celular' | 'llaves' | 'oreja' | null; rotulo?: string; mirar?: number; lado?: number; marcador?: MarcadorCine; duracionFrames: number }
 export const Persona2D = ({ p, expresion = 'neutral', sostiene, mirar = 0, f }: { p: PersonaDef; expresion?: Expr; sostiene?: 'celular' | 'llaves' | 'oreja' | null; mirar?: number; f: number }) => {
   const piel = p.piel ?? '#d9a07a', pelo = p.pelo ?? '#2a1a14', ropa = p.ropa ?? '#4a5a7a';
   const resp = Math.sin(f / 22) * 4;
@@ -341,7 +356,7 @@ const Cuarto = ({ f }: { f: number }) => (
   </AbsoluteFill>
 );
 
-export const PersonaCine = ({ persona = {}, expresion = 'preocupada', sostiene = null, rotulo, mirar = 0, lado = 0, duracionFrames }: PropsPersona) => {
+export const PersonaCine = ({ persona = {}, expresion = 'preocupada', sostiene = null, rotulo, mirar = 0, lado = 0, marcador, duracionFrames }: PropsPersona) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const entra = spring({ frame: f, fps, config: { damping: 18 } });
@@ -354,13 +369,14 @@ export const PersonaCine = ({ persona = {}, expresion = 'preocupada', sostiene =
       </div>
       <Rotulo texto={rotulo} f={f} desde={duracionFrames * 0.35} />
       <CapaCine f={f} />
+      <Marcador m={marcador} />
     </AbsoluteFill>
   );
 };
 
 /* ================= ELECCIÓN A / B ================= */
 interface Opcion { texto: string; icono?: string; iconoSvg?: string }
-export const EleccionAB = ({ persona = {}, a, b, parte, duracionFrames }: { persona?: PersonaDef; a: Opcion; b: Opcion; parte?: string; duracionFrames: number }) => {
+export const EleccionAB = ({ persona = {}, a, b, parte, marcador, duracionFrames }: { persona?: PersonaDef; a: Opcion; b: Opcion; parte?: string; marcador?: MarcadorCine; duracionFrames: number }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const T = useT();
@@ -389,6 +405,7 @@ export const EleccionAB = ({ persona = {}, a, b, parte, duracionFrames }: { pers
         <div style={{ padding: '18px 36px', borderRadius: 18, border: `5px solid ${NAR}`, background: 'rgba(30,18,12,.92)', fontFamily: SANS, fontWeight: 900, fontSize: 52, color: NAR2, textTransform: 'uppercase' }}>{parte ?? T.parte2 ?? 'Parte 2'}</div>
       </div>
       <CapaCine f={f} />
+      <Marcador m={marcador} />
     </AbsoluteFill>
   );
 };

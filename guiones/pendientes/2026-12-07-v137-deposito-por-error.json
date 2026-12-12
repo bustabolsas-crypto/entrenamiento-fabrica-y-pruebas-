@@ -1,0 +1,173 @@
+{
+ "cuenta": "prueba_historias_ab",
+ "estilo": "cine2d",
+ "titulo": "¿Regresarías $250,000 depositados por error?",
+ "gancho": "Te llegaron 250 mil pesos a tu cuenta… por error.",
+ "descripcionPost": "Historia de ficción. Ojo: el \"depósito por error\" es una estafa conocida. ¿Qué harías tú: A o B? En la parte 2 te digo qué pasó y qué recomiendan los bancos.",
+ "hashtags": [
+  "quéharías",
+  "AoB",
+  "estafas",
+  "historias",
+  "parte1"
+ ],
+ "lugar": "casa de noche",
+ "escenas": [
+  {
+   "pieza": "CelularCine",
+   "narracion": "Te llegaron *250 mil* pesos a tu cuenta… por error.",
+   "props": {
+    "modo": "notificacion",
+    "contacto": "Tu banco",
+    "hora": "22:41",
+    "mensajes": [
+     {
+      "texto": "Depósito recibido: $250,000.00"
+     }
+    ],
+    "rotulo": "No es tuyo",
+    "marcador": {
+     "etiqueta": "Tu saldo",
+     "valor": "$253,200"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PersonaCine",
+   "narracion": "Tú tenías *3,200*. Nada más.",
+   "props": {
+    "persona": {
+     "piel": "#d9a07a",
+     "pelo": "#1a1210",
+     "peinado": "corto",
+     "ropa": "#3d5a80"
+    },
+    "expresion": "asustada",
+    "sostiene": "celular",
+    "rotulo": "Tenías $3,200",
+    "marcador": {
+     "etiqueta": "Tu saldo",
+     "valor": "$253,200"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Cinco minutos después, te escribe un número que no conoces.",
+   "props": {
+    "modo": "chat",
+    "contacto": "Desconocido",
+    "hora": "22:46",
+    "mensajes": [
+     {
+      "de": "otro",
+      "texto": "Hola, me equivoqué de cuenta 🙏",
+      "hora": "22:46"
+     },
+     {
+      "de": "otro",
+      "texto": "¿Me lo regresas a esta otra?",
+      "hora": "22:46"
+     }
+    ],
+    "rotulo": "Desconocido",
+    "marcador": {
+     "etiqueta": "Tu saldo",
+     "valor": "$253,200"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Te manda otra cuenta y te pide que se lo *transfieras* ya.",
+   "props": {
+    "modo": "chat",
+    "contacto": "Desconocido",
+    "hora": "22:48",
+    "mensajes": [
+     {
+      "de": "otro",
+      "texto": "Es urgente, es para un hospital",
+      "hora": "22:48"
+     },
+     {
+      "de": "otro",
+      "texto": "CLABE 0123…9876",
+      "hora": "22:48"
+     }
+    ],
+    "rotulo": "Urgente",
+    "marcador": {
+     "etiqueta": "Tu saldo",
+     "valor": "$253,200"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Y luego te empieza a *llamar*. Una y otra vez.",
+   "props": {
+    "modo": "llamada",
+    "contacto": "Desconocido",
+    "llamadas": 7,
+    "hora": "22:52",
+    "rotulo": "7 llamadas",
+    "marcador": {
+     "etiqueta": "Tu saldo",
+     "valor": "$253,200"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EleccionAB",
+   "narracion": "Opción *A*: le regresas el dinero a la cuenta que te dio.",
+   "props": {
+    "persona": {
+     "piel": "#d9a07a",
+     "pelo": "#1a1210",
+     "peinado": "corto",
+     "ropa": "#3d5a80"
+    },
+    "a": {
+     "texto": "Regresarlo",
+     "icono": "fluent:money-with-wings"
+    },
+    "b": {
+     "texto": "Llamar al banco",
+     "icono": "fluent:bank"
+    },
+    "parte": "Parte 2: qué pasó",
+    "marcador": {
+     "etiqueta": "Tu saldo",
+     "valor": "$253,200"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PersonaCine",
+   "narracion": "Opción *B*: no tocas nada y llamas a tu banco. ¿Qué harías tú? Comenta *A* o *B*.",
+   "props": {
+    "persona": {
+     "piel": "#d9a07a",
+     "pelo": "#1a1210",
+     "peinado": "corto",
+     "ropa": "#3d5a80"
+    },
+    "expresion": "decidida",
+    "sostiene": "oreja",
+    "rotulo": "¿A o B?",
+    "marcador": {
+     "etiqueta": "Tu saldo",
+     "valor": "$253,200"
+    }
+   },
+   "apariciones": []
+  }
+ ]
+}

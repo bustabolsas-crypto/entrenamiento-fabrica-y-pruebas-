@@ -8,7 +8,8 @@
     "persona": "opcional: la misma de PersonaCine",
     "a": "{texto (máx 14), icono?}",
     "b": "{texto (máx 14), icono?}",
-    "parte": "opcional, ej. 'Parte 2: qué hizo'"
+    "parte": "opcional, ej. 'Parte 2: qué hizo'",
+    "marcador": "opcional: {etiqueta, valor, color?} marcador fijo arriba (saldo, llamadas, hora); repítelo en todas las escenas cambiando el valor"
   },
   "ejemplo": {
     "a": {

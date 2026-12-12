@@ -1,0 +1,18 @@
+{
+  "id": "PantallaDividida",
+  "tipo": "cine2d",
+  "estilo": "cine2d",
+  "descripcion": "Pantalla partida en dos (arriba / abajo) con VS al centro: dos personas, dos caminos al mismo tiempo, cada mitad con su título y un dato que aparece.",
+  "usarPara": "Comparar dos formas de hacer lo mismo (papás estrictos vs relajados, ahorrar vs gastar). El dato de cada mitad es el resultado de ese camino.",
+  "props": {
+    "arriba": "{titulo (máx 18), persona?, expresion?, sostiene?, dato? (máx 40), color?}",
+    "abajo": "{titulo (máx 18), persona?, expresion?, sostiene?, dato? (máx 40), color?}",
+    "marcador": "opcional: {etiqueta, valor, color?}"
+  },
+  "ejemplo": {
+    "arriba": { "titulo": "Ahorra", "expresion": "seria", "dato": "$50 al día" },
+    "abajo": { "titulo": "Gasta", "expresion": "neutral", "sostiene": "celular", "dato": "$0 al mes" }
+  },
+  "sfx": [ { "efecto": "impacto", "frame": 6 } ],
+  "subtitulosY": 1700
+}

@@ -84,7 +84,7 @@ import { Cine3D } from '../estilos/cine/Cine3D';
 import { Objetos } from '../recursos/Objetos';
 import { QuePrefieres } from '../estilos/historias/QuePrefieres';
 import { AcertijoReglas, CuentaRegresiva, RespondeComentario } from '../estilos/acertijo/Acertijo';
-import { CelularCine, MapaNoche, PersonaCine, EleccionAB } from '../estilos/cine2d/Cine';
+import { CelularCine, MapaNoche, PersonaCine, EleccionAB, PantallaDividida } from '../estilos/cine2d/Cine';
 import { PreguntaRapida, CartelNivel, SigueElVaso, MedidorRanking } from '../estilos/retos/Retos';
 import { EscenaSombra } from '../estilos/sombra/Sombra';
 // Documental de ciencia
@@ -183,6 +183,7 @@ export const PIEZAS: Record<string, ComponentType<any>> = {
   MapaNoche,
   PersonaCine,
   EleccionAB,
+  PantallaDividida,
   PreguntaRapida,
   CartelNivel,
   SigueElVaso,

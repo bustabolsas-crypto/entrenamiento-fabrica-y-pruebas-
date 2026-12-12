@@ -409,3 +409,40 @@ export const EleccionAB = ({ persona = {}, a, b, parte, marcador, duracionFrames
     </AbsoluteFill>
   );
 };
+
+/* ================= PANTALLA DIVIDIDA (dos caminos al mismo tiempo) ================= */
+interface Lado { titulo: string; persona?: PersonaDef; expresion?: Expr; sostiene?: 'celular' | 'llaves' | 'oreja' | null; dato?: string; color?: string }
+export const PantallaDividida = ({ arriba, abajo, marcador, duracionFrames }: { arriba: Lado; abajo: Lado; marcador?: MarcadorCine; duracionFrames: number }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const Mitad = ({ l, y, retraso }: { l: Lado; y: number; retraso: number }) => {
+    const s = spring({ frame: f - retraso, fps, config: { damping: 16 } });
+    const sd = spring({ frame: f - retraso - duracionFrames * 0.3, fps, config: { damping: 11 } });
+    const c = l.color ?? NAR;
+    return (
+      <div style={{ position: 'absolute', left: 0, top: y, width: 1080, height: 950, overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', inset: 0, transform: `scale(1) translateY(${-180}px)` }}><Cuarto f={f + retraso * 7} /></div>
+        <div style={{ position: 'absolute', left: 0, top: -330, width: 1080, height: 1500, transform: `scale(${0.9 + 0.03 * interpolate(f, [0, duracionFrames], [0, 1])}) translateX(${(1 - s) * (y ? 300 : -300)}px)`, transformOrigin: '50% 15%', opacity: s }}>
+          <Persona2D p={l.persona ?? {}} expresion={l.expresion ?? 'neutral'} sostiene={l.sostiene ?? null} f={f + retraso} />
+        </div>
+        <div style={{ position: 'absolute', left: 40, top: 40, padding: '14px 26px', borderRadius: 16, background: 'rgba(20,12,9,.92)', border: `5px solid ${c}`,
+          fontFamily: SANS, fontWeight: 900, fontSize: 46, color: '#fff', textTransform: 'uppercase', transform: `scale(${s})`, transformOrigin: 'left center' }}>{l.titulo}</div>
+        {l.dato ? (
+          <div style={{ position: 'absolute', right: 40, top: 40, maxWidth: 520, padding: '16px 24px', borderRadius: 18, background: c, color: TINTA,
+            fontFamily: SANS, fontWeight: 900, fontSize: 44, lineHeight: 1.05, textAlign: 'right', transform: `scale(${sd}) rotate(-2deg)`, transformOrigin: 'right center' }}>{l.dato}</div>
+        ) : null}
+      </div>
+    );
+  };
+  return (
+    <AbsoluteFill style={{ background: '#0f0a08' }}>
+      <Mitad l={arriba} y={0} retraso={0} />
+      <Mitad l={abajo} y={970} retraso={10} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 950, height: 20, background: NAR, boxShadow: `0 0 40px ${NAR}` }} />
+      <div style={{ position: 'absolute', left: 540 - 70, top: 890, width: 140, height: 140, borderRadius: '50%', background: TINTA, border: `8px solid ${NAR}`,
+        display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SANS, fontWeight: 900, fontSize: 56, color: NAR2 }}>VS</div>
+      <CapaCine f={f} />
+      <Marcador m={marcador} />
+    </AbsoluteFill>
+  );
+};

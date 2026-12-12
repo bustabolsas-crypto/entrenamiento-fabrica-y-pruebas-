@@ -16,7 +16,7 @@ export const PALABRAS_POR_SEGUNDO = 2.7; // voz de Edge a +5%
 export const PIEZAS_TEXTO = new Set(['TextoCinetico', 'Dato', 'HookTexto', 'StatBig', 'CifraNeon', 'TarjetaTitulo', 'TituloCapitulo', 'Declaracion', 'Portada', 'Lista', 'QuoteEditorial', 'ListaNumerada']);
 // Piezas con movimiento propio (cámara 3D, cosas que se dibujan o recorren): aguantan tomas más largas
 export const TOMAS_POR_CAMARA = new Set(['Mundo3D', 'MundoIso', 'Recorrido', 'Cine3D']);
-export const PIEZAS_DINAMICAS = new Set(['EscenaSombra', 'PreguntaRapida', 'CartelNivel', 'SigueElVaso', 'MedidorRanking', 'CelularCine', 'MapaNoche', 'PersonaCine', 'EleccionAB', 'Toma3D', 'OlaCorte', 'MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'PopaBarco', 'ManoCuerda', 'DiagramaCenital', 'Cine3D', 'Mundo3D', 'MundoCorte', 'MundoIso', 'CorteTierra', 'Recorrido', 'QuePrefieres', 'CitaCuaderno', 'PizarronClase', 'TerminalComando', 'GraficaLinea', 'BarrasDuelo', 'OrbitaAgentes', 'VentanaApp', 'Objetos', 'EscenaPersonajes', 'FichaEspecie', 'MockupWhatsApp', 'NotificationStack', 'ReciboAnimado', 'VinetaComic', 'Microbios', 'MapaNoticia', 'FlechaCambio', 'LineaTiempo', 'UltimaHora', 'EscenaMonitos', 'FinalYT', 'Producto', 'AcertijoReglas', 'CuentaRegresiva', 'RespondeComentario']);
+export const PIEZAS_DINAMICAS = new Set(['EscenaSombra', 'PreguntaRapida', 'CartelNivel', 'SigueElVaso', 'MedidorRanking', 'CelularCine', 'MapaNoche', 'PersonaCine', 'EleccionAB', 'PantallaDividida', 'Toma3D', 'OlaCorte', 'MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'PopaBarco', 'ManoCuerda', 'DiagramaCenital', 'Cine3D', 'Mundo3D', 'MundoCorte', 'MundoIso', 'CorteTierra', 'Recorrido', 'QuePrefieres', 'CitaCuaderno', 'PizarronClase', 'TerminalComando', 'GraficaLinea', 'BarrasDuelo', 'OrbitaAgentes', 'VentanaApp', 'Objetos', 'EscenaPersonajes', 'FichaEspecie', 'MockupWhatsApp', 'NotificationStack', 'ReciboAnimado', 'VinetaComic', 'Microbios', 'MapaNoticia', 'FlechaCambio', 'LineaTiempo', 'UltimaHora', 'EscenaMonitos', 'FinalYT', 'Producto', 'AcertijoReglas', 'CuentaRegresiva', 'RespondeComentario']);
 // Piezas que MUESTRAN cosas (lugares, objetos, personajes): al menos la mitad del video debería ser de estas
 export const PIEZAS_VISUALES = new Set(['EscenaSombra', 'MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'CieloNubes', 'PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', ...PIEZAS_DINAMICAS, 'EdificioSilueta', 'Periodico', 'Personaje', 'ReporteLupa', 'MascotaHabla', 'PhoneTilt', 'PolaroidCierre', 'AbanicoTarjetas', 'Testimonio', 'FuenteNoticia']);
 
@@ -80,6 +80,7 @@ const novedadesPropias = (e) => {
   if (e?.pieza === 'MapaNoche') return rot + 2 + (p.carro === false ? 0 : 1);
   if (e?.pieza === 'PersonaCine') return rot + (p.sostiene ? 1 : 0);
   if (e?.pieza === 'EleccionAB') return 3;
+  if (e?.pieza === 'PantallaDividida') return 3 + (p.arriba?.dato ? 1 : 0) + (p.abajo?.dato ? 1 : 0);
   if (e?.pieza === 'EscenaSombra') return (p.frase || '').split(/\s+/).length + ({ multitud: 3, escalera: 6, circulo: 3, meta: 2 }[p.modo] ?? 1);
   if (e?.pieza === 'PreguntaRapida') return 3 + Math.ceil(p.segundos ?? 3);
   if (e?.pieza === 'CartelNivel') return 2 + (p.reglas || []).length;
@@ -111,7 +112,7 @@ export const LIMITES = {
 // El monito y el pizarrón PRESENTAN (hablan, escriben): no cuentan como "mostrar la cosa"
 export const PIEZAS_PRESENTADOR = new Set(['MascotaHabla', 'PizarronClase']);
 // Piezas que ENSEÑAN la cosa de la que se habla (objeto, animal, lugar, gente haciendo algo)
-export const PIEZAS_MUESTRAN = new Set(['EscenaSombra', 'PreguntaRapida', 'CartelNivel', 'SigueElVaso', 'MedidorRanking', 'CelularCine', 'MapaNoche', 'PersonaCine', 'EleccionAB', 'Toma3D', 'OlaCorte', 'MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'CieloNubes', 'PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', 'Objetos', 'FichaEspecie', 'Microbios', 'CorteTierra', 'Recorrido', 'DiagramaCenital', 'MundoCorte',
+export const PIEZAS_MUESTRAN = new Set(['EscenaSombra', 'PreguntaRapida', 'CartelNivel', 'SigueElVaso', 'MedidorRanking', 'CelularCine', 'MapaNoche', 'PersonaCine', 'EleccionAB', 'PantallaDividida', 'Toma3D', 'OlaCorte', 'MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'CieloNubes', 'PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', 'Objetos', 'FichaEspecie', 'Microbios', 'CorteTierra', 'Recorrido', 'DiagramaCenital', 'MundoCorte',
   'MundoIso', 'Mundo3D', 'Cine3D', 'EscenaPersonajes', 'VinetaComic', 'MapaNoticia', 'Producto', 'QuePrefieres', 'EscenaMonitos', 'PhoneTilt',
   'MockupWhatsApp', 'EdificioSilueta', 'ClipJuego']);
 

@@ -1,0 +1,96 @@
+{
+ "cuenta": "prueba_retos",
+ "estilo": "retos",
+ "titulo": "50 vasos, 1 bolita",
+ "gancho": "Cincuenta vasos. Una bolita. Nadie la sigue.",
+ "descripcionPost": "Sigue el vaso de la bolita dorada y elige el número antes de que se levante. ¿En qué nivel caíste? Comenta.",
+ "hashtags": [
+  "reto",
+  "siguelabolita",
+  "juegodeatencion",
+  "retovisual",
+  "vasos"
+ ],
+ "lugar": "mesa de juego",
+ "escenas": [
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Cincuenta vasos. Una bolita. Nadie la sigue.",
+   "props": {
+    "titulo": "50 vasos",
+    "reglas": [
+     {
+      "texto": "Una bolita. ¿La sigues?"
+     }
+    ],
+    "color": "verde"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Mira bien dónde está. Los vasos se mueven de a varios a la vez. Al final, elige el número.",
+   "props": {
+    "titulo": "Reto de ojo",
+    "reglas": [
+     {
+      "texto": "Sigue el vaso de la bolita"
+     },
+     {
+      "texto": "Elige el número antes de que se levante",
+      "bien": true
+     }
+    ],
+    "color": "verde"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "VasosArriba",
+   "narracion": "Ahí va.",
+   "props": {
+    "vasos": 50,
+    "pasos": 20,
+    "pares": 6,
+    "alcance": 1,
+    "nivel": 5,
+    "semilla": 21,
+    "pausa": 4.5
+   },
+   "apariciones": [],
+   "duracionMinima": 27.9,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 6.7,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.7,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "¿Qué número elegiste? Comenta antes de ver la respuesta.",
+   "props": {
+    "titulo": "¿Qué número?",
+    "reglas": [
+     {
+      "texto": "Comenta tu número",
+      "bien": true
+     }
+    ],
+    "color": "morado"
+   },
+   "apariciones": []
+  }
+ ]
+}

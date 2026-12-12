@@ -1,5 +1,5 @@
 {
-  "_nota": "Cuentas de PRUEBA del repo de entrenamiento: no se publican, solo sirven para probar estilos y la pirámide.",
+  "_nota": "Cada cuenta es un canal. 'estilos' dice en qué estilos salen sus videos y cuántos de cada uno (pesos). 'activa': false = todavía no se produce con --todas. Para agregar una cuenta, copia un bloque, cambia el id y agrega su tema en remotion-app/src/temas.ts (si no, usa el tema por defecto).",
   "reglasGlobales": [
     "Español mexicano neutro, natural, como si una persona lo contara.",
     "Sin emojis nunca.",
@@ -18,7 +18,72 @@
     "End with the account's CTA or a provocative question."
   ],
   "cuentas": {
-    "prueba_miedo_nocturno": {
+    "somos_digitaliza": {
+      "handle": "@somos_digitaliza",
+      "plataformas": [
+        "tiktok",
+        "instagram"
+      ],
+      "nicho": "Automatización con IA para PYMES en México: bots de WhatsApp, apps y sitios web aplicados a negocios reales.",
+      "audiencia": "Dueños de negocios pequeños y medianos en México.",
+      "tono": "Directo, profesional, sin tecnicismos.",
+      "voces": [
+        "jorge",
+        "dalia",
+        "paloma"
+      ],
+      "musica": [
+        "corporativa",
+        "tecno"
+      ],
+      "cta": "Escríbenos por WhatsApp",
+      "videosPorDia": 4,
+      "marca": true,
+      "reglas": [
+        "No mostrar precios."
+      ],
+      "estilos": {
+        "techui": 3,
+        "isometrico": 2,
+        "pizarron": 2,
+        "cinetico": 1,
+        "basico": 1
+      },
+      "duracion": "corto"
+    },
+    "distribuidora_bk": {
+      "handle": "@distribuidora.bk",
+      "plataformas": [
+        "tiktok",
+        "instagram",
+        "facebook"
+      ],
+      "nicho": "Bolsas y empaque para negocios en Mérida: plásticas, biodegradables, de papel.",
+      "audiencia": "Comercios, restaurantes y empresas que usan bolsas en volumen.",
+      "tono": "Cercano, útil, de oficio.",
+      "voces": [
+        "dalia",
+        "jorge"
+      ],
+      "musica": [
+        "corporativa",
+        "alegre"
+      ],
+      "cta": "Cotiza por WhatsApp",
+      "videosPorDia": 3,
+      "marca": false,
+      "reglas": [
+        "No mostrar precios."
+      ],
+      "estilos": {
+        "isometrico": 2,
+        "cartoon": 2,
+        "juguete3d": 1,
+        "basico": 1
+      },
+      "duracion": "corto"
+    },
+    "miedo_nocturno": {
       "handle": "@miedo.nocturno",
       "plataformas": [
         "tiktok",
@@ -37,6 +102,7 @@
         "misterio",
         "suspenso"
       ],
+      "cta": "Sigue para la parte 2",
       "videosPorDia": 3,
       "marca": false,
       "reglas": [
@@ -54,9 +120,12 @@
         "misterio",
         "series"
       ],
-      "activa": true
+      "vende": {
+        "tipo": "curso",
+        "curso": "videos"
+      }
     },
-    "prueba_datos_que_no_sabias": {
+    "datos_que_no_sabias": {
       "handle": "@datos.que.no.sabias",
       "plataformas": [
         "tiktok",
@@ -76,6 +145,7 @@
         "misterio",
         "cinematica"
       ],
+      "cta": "Sigue para más datos así",
       "videosPorDia": 6,
       "marca": false,
       "reglas": [],
@@ -96,9 +166,12 @@
         "listas",
         "mente"
       ],
-      "activa": true
+      "vende": {
+        "tipo": "curso",
+        "curso": "videos"
+      }
     },
-    "prueba_cosas_que_pasan": {
+    "cosas_que_pasan": {
       "handle": "@cosas.que.pasan",
       "plataformas": [
         "tiktok",
@@ -117,6 +190,7 @@
         "alegre",
         "energetica"
       ],
+      "cta": "Coméntame qué opinas",
       "videosPorDia": 4,
       "marca": false,
       "reglas": [],
@@ -132,9 +206,12 @@
         "humor",
         "historias"
       ],
-      "activa": true
+      "vende": {
+        "tipo": "curso",
+        "curso": "videos"
+      }
     },
-    "prueba_que_pasaria_si": {
+    "que_pasaria_si": {
       "handle": "(por definir)",
       "plataformas": [
         "youtube"
@@ -151,6 +228,7 @@
         "lofi",
         "cinematica"
       ],
+      "cta": "Suscríbete para el siguiente ¿qué pasaría si?",
       "videosPorDia": 1,
       "marca": false,
       "reglas": [
@@ -163,11 +241,14 @@
       "generos": [
         "youtube_largo"
       ],
-      "activa": true
+      "vende": {
+        "tipo": "curso",
+        "curso": "videos"
+      }
     },
-    "prueba_finanzas_claras": {
+    "finanzas_claras": {
       "handle": "@por_definir",
-      "activa": true,
+      "activa": false,
       "plataformas": [
         "tiktok",
         "instagram"
@@ -184,6 +265,7 @@
         "lofi",
         "corporativa"
       ],
+      "cta": "Guárdalo para cuando lo necesites",
       "videosPorDia": 10,
       "marca": false,
       "reglas": [],
@@ -199,9 +281,9 @@
         "finanzas"
       ]
     },
-    "prueba_trucos_escuela": {
+    "trucos_escuela": {
       "handle": "@por_definir",
-      "activa": true,
+      "activa": false,
       "plataformas": [
         "tiktok",
         "instagram"
@@ -218,6 +300,7 @@
         "lofi",
         "alegre"
       ],
+      "cta": "Mándaselo a quien tenga examen",
       "videosPorDia": 10,
       "marca": false,
       "reglas": [],
@@ -233,9 +316,9 @@
         "listas"
       ]
     },
-    "prueba_noticias_mundo": {
+    "noticias_mundo": {
       "handle": "@por_definir",
-      "activa": true,
+      "activa": false,
       "plataformas": [
         "tiktok",
         "instagram"
@@ -250,6 +333,7 @@
       "musica": [
         "noticias"
       ],
+      "cta": "Sígueme para entender las noticias",
       "videosPorDia": 10,
       "marca": false,
       "reglas": [],
@@ -263,9 +347,9 @@
         "noticias"
       ]
     },
-    "prueba_noticias_del_dia": {
+    "noticias_del_dia": {
       "handle": "@por_definir",
-      "activa": true,
+      "activa": false,
       "plataformas": [
         "tiktok",
         "instagram",
@@ -281,6 +365,7 @@
       "musica": [
         "noticias"
       ],
+      "cta": "Sígueme para entender las noticias del día",
       "videosPorDia": 5,
       "marca": false,
       "reglas": [
@@ -320,9 +405,9 @@
         "ClipJuego"
       ]
     },
-    "prueba_tec_ia": {
+    "tec_ia": {
       "handle": "@por_definir",
-      "activa": true,
+      "activa": false,
       "plataformas": [
         "tiktok",
         "instagram"
@@ -339,6 +424,7 @@
         "tecno",
         "energetica"
       ],
+      "cta": "Sígueme para más herramientas",
       "videosPorDia": 10,
       "marca": false,
       "reglas": [],
@@ -353,7 +439,76 @@
         "tecnologia"
       ]
     },
-    "prueba_gta_momentos": {
+    "marca_leva": {
+      "handle": "@por_definir",
+      "activa": false,
+      "plataformas": [
+        "tiktok",
+        "instagram"
+      ],
+      "nicho": "Leva: productos de limpieza para el hogar (detergente, suavizante). Trucos de limpieza y por qué Leva rinde más.",
+      "audiencia": "Amas y amos de casa en México.",
+      "tono": "Cercano, útil, con humor ligero.",
+      "voces": [
+        "dalia",
+        "salome"
+      ],
+      "musica": [
+        "alegre",
+        "infantil"
+      ],
+      "cta": "Pide Leva por WhatsApp",
+      "videosPorDia": 10,
+      "marca": false,
+      "reglas": [],
+      "estilos": {
+        "juguete3d": 2,
+        "cartoon": 2,
+        "basico": 1,
+        "bauhaus": 1
+      },
+      "duracion": "corto"
+    },
+    "producto_ganador_1": {
+      "handle": "@por_definir",
+      "activa": false,
+      "plataformas": [
+        "tiktok",
+        "instagram"
+      ],
+      "nicho": "Producto ganador de la tienda Shopify (se define después): problema, demostración, beneficios, oferta.",
+      "audiencia": "Compradores en línea de México.",
+      "tono": "Directo, con urgencia, sin exagerar.",
+      "voces": [
+        "dalia-rapida",
+        "jorge-rapido"
+      ],
+      "musica": [
+        "energetica",
+        "alegre"
+      ],
+      "cta": "Cómpralo en el link del perfil",
+      "videosPorDia": 10,
+      "marca": false,
+      "reglas": [
+        "Solo lo que está en contenido/productos/<id>/producto.json: nada de reseñas, testimonios ni cifras inventadas."
+      ],
+      "estilos": {
+        "producto": 4,
+        "basico": 1,
+        "cinetico": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "producto"
+      ],
+      "objetivo": "producto",
+      "vende": {
+        "tipo": "producto",
+        "producto": "ejemplo"
+      }
+    },
+    "gta_momentos": {
       "handle": "@gta_momentos_mx",
       "plataformas": [
         "tiktok",
@@ -369,12 +524,24 @@
       "musica": [
         "tecno"
       ],
+      "cta": "Síguenos para la parte dos",
       "videosPorDia": 6,
       "estilos": {
         "clips": 1
       },
       "duracion": "corto",
       "juego": "GTA 6",
+      "campana": {
+        "nombre": "Content Rewards: GTA 6",
+        "plataforma": "contentrewards",
+        "link": "",
+        "reglas": "",
+        "aviso": "",
+        "duracion": [
+          15,
+          60
+        ]
+      },
       "clips": true,
       "postiz": {
         "tiktok": "",
@@ -400,9 +567,184 @@
         "gta 6",
         "gta 6 momentos"
       ],
-      "activa": true
+      "vende": {
+        "tipo": "curso",
+        "curso": "clips"
+      }
     },
-    "prueba_recetas_rapidas": {
+    "clips_mrbeast": {
+      "handle": "@clips_mrbeast_mx",
+      "plataformas": [
+        "tiktok",
+        "youtube",
+        "instagram"
+      ],
+      "nicho": "Los mejores momentos de MrBeast (campaña de Vyro).",
+      "audiencia": "Jóvenes que ven retos y dinero.",
+      "tono": "Rápido, sorpresa.",
+      "voces": [
+        "andrew",
+        "brian"
+      ],
+      "musica": [
+        "tecno"
+      ],
+      "cta": "Síguenos para más",
+      "videosPorDia": 6,
+      "estilos": {
+        "clips": 1
+      },
+      "duracion": "corto",
+      "idioma": "en",
+      "campana": {
+        "nombre": "MrBeast (Vyro)",
+        "plataforma": "vyro",
+        "link": "",
+        "reglas": "",
+        "aviso": "",
+        "duracion": [
+          15,
+          60
+        ]
+      },
+      "clips": true,
+      "encuadre": "auto",
+      "postiz": {
+        "tiktok": "",
+        "youtube": "",
+        "instagram": ""
+      },
+      "buscarCampanas": [
+        "mrbeast",
+        "beast"
+      ],
+      "creador": "MrBeast",
+      "canales": [
+        {
+          "plataforma": "youtube",
+          "canal": "MrBeast",
+          "cortesPorVideo": 5,
+          "ultimos": 3
+        }
+      ],
+      "generos": [
+        "clips"
+      ],
+      "rama": "historias",
+      "vende": {
+        "tipo": "curso",
+        "curso": "clips"
+      },
+      "ctaEn": "Follow for more"
+    },
+    "clips_espanol": {
+      "handle": "@clips_en_espanol",
+      "plataformas": [
+        "tiktok",
+        "youtube",
+        "instagram"
+      ],
+      "nicho": "Clips de creadores en español con campaña en Content Rewards.",
+      "audiencia": "Hispanohablantes 16-35.",
+      "tono": "Directo.",
+      "voces": [
+        "jorge"
+      ],
+      "musica": [
+        "tecno"
+      ],
+      "cta": "Síguenos para más",
+      "videosPorDia": 6,
+      "estilos": {
+        "clips": 1
+      },
+      "duracion": "corto",
+      "idioma": "es",
+      "campana": {
+        "nombre": "Content Rewards (español)",
+        "plataforma": "contentrewards",
+        "link": "",
+        "reglas": "",
+        "aviso": "",
+        "duracion": [
+          15,
+          60
+        ]
+      },
+      "clips": true,
+      "encuadre": "auto",
+      "postiz": {
+        "tiktok": "",
+        "youtube": "",
+        "instagram": ""
+      },
+      "buscarCampanas": [
+        "español",
+        "espanol",
+        "clips de",
+        "por cada 1",
+        "visitas",
+        "spanish",
+        "latam",
+        "méxico",
+        "mexico"
+      ],
+      "generos": [
+        "clips"
+      ],
+      "rama": "historias",
+      "vende": {
+        "tipo": "curso",
+        "curso": "clips"
+      }
+    },
+    "clips_danirep": {
+      "handle": "@danirep_momentos",
+      "plataformas": [
+        "tiktok",
+        "youtube",
+        "instagram"
+      ],
+      "nicho": "Los mejores momentos de los streams de DaniRep (GTA RP, maratón 24/7).",
+      "audiencia": "Fans de DaniRep y de GTA en español, 13-30.",
+      "tono": "Rápido, chistoso, mexicano.",
+      "voces": [
+        "jorge"
+      ],
+      "musica": [
+        "tecno"
+      ],
+      "cta": "Síguenos para más de DaniRep",
+      "videosPorDia": 8,
+      "estilos": {
+        "clips": 1
+      },
+      "duracion": "corto",
+      "idioma": "es",
+      "clips": true,
+      "creador": "DaniRep",
+      "juego": "GTA",
+      "canales": [
+        {
+          "plataforma": "twitch",
+          "canal": "thedanirep"
+        }
+      ],
+      "postiz": {
+        "tiktok": "",
+        "youtube": "",
+        "instagram": ""
+      },
+      "generos": [
+        "clips",
+        "gaming"
+      ],
+      "vende": {
+        "tipo": "curso",
+        "curso": "clips"
+      }
+    },
+    "recetas_rapidas": {
       "plataformas": [
         "tiktok",
         "instagram",
@@ -431,6 +773,7 @@
       "nicho": "Recetas rápidas y fáciles: de 3 ingredientes, en 10 minutos, 'mejor que el restaurante', comida del mundo y la ciencia de la comida.",
       "audiencia": "Gente de 16 a 40 que cocina en casa con poco tiempo y poco dinero.",
       "tono": "Antojable, rápido, práctico.",
+      "cta": "Guárdala para hacerla hoy",
       "estilos": {
         "cartoon": 2,
         "vectorial": 2,
@@ -443,12 +786,224 @@
         "recetas fáciles",
         "recetas con 3 ingredientes"
       ],
-      "activa": true
+      "vende": {
+        "tipo": "curso",
+        "curso": "videos"
+      }
     },
-    "prueba_facts_you_didnt_know": {
+    "clips_campanas": {
+      "handle": "(por definir)",
+      "plataformas": [
+        "tiktok",
+        "youtube",
+        "instagram"
+      ],
+      "nicho": "Clips de la campaña que mejor pague en ese momento (cualquier tema), con nuestro estilo: gancho arriba, subtítulos palabra por palabra y formato vertical.",
+      "audiencia": "Público general en inglés (la mayoría de las campañas que mejor pagan buscan vistas de EE.UU./Reino Unido).",
+      "tono": "Rápido y directo.",
+      "voces": [
+        "andrew",
+        "brian"
+      ],
+      "musica": [
+        "tecno"
+      ],
+      "cta": "Síguenos para más",
+      "videosPorDia": 4,
+      "estilos": {
+        "clips": 1
+      },
+      "duracion": "corto",
+      "idioma": "en",
+      "campana": {
+        "nombre": "(la que mejor pague)",
+        "plataforma": "contentrewards",
+        "link": "",
+        "reglas": "",
+        "aviso": "",
+        "duracion": [
+          15,
+          60
+        ]
+      },
+      "clips": true,
+      "encuadre": "auto",
+      "postiz": {
+        "tiktok": "",
+        "youtube": "",
+        "instagram": ""
+      },
+      "buscarCampanas": [
+        "*"
+      ],
+      "generos": [
+        "clips"
+      ],
+      "rama": "historias",
+      "excluirCampanas": [
+        "casino",
+        "apuesta",
+        "\\bbet",
+        "glp",
+        "omegle",
+        "omeo",
+        "chat",
+        "crypto",
+        "forex",
+        "trading",
+        "fundingpips",
+        "\\[(nordics|france|germany|uk|arabic|brazil|japan|korea)\\]",
+        "arabic",
+        "عربي"
+      ],
+      "ctaEn": "Follow for more"
+    },
+    "curso": {
+      "handle": "(curso)",
+      "plataformas": [],
+      "nicho": "Lecciones de los cursos (no se publica en redes).",
+      "audiencia": "Alumnos que empiezan desde cero.",
+      "tono": "Claro, paciente y cercano.",
+      "voces": [
+        "jorge-maestro"
+      ],
+      "musica": [
+        "lofi"
+      ],
+      "cta": "",
+      "videosPorDia": 0,
+      "estilos": {
+        "curso": 1
+      },
+      "duracion": "largo",
+      "idioma": "es",
+      "generos": [
+        "cursos"
+      ]
+    },
+    "tienda_general": {
+      "handle": "@por_definir",
+      "activa": false,
+      "plataformas": [
+        "tiktok",
+        "instagram"
+      ],
+      "nicho": "Tienda con varios productos: la historia de cada uno y el link para comprarlo.",
+      "audiencia": "Compradores en línea de México.",
+      "tono": "Directo, con urgencia, sin exagerar.",
+      "voces": [
+        "dalia-rapida",
+        "jorge-rapido"
+      ],
+      "musica": [
+        "energetica",
+        "alegre"
+      ],
+      "cta": "Cómpralo en el link del perfil",
+      "videosPorDia": 3,
+      "marca": false,
+      "reglas": [
+        "Solo lo que está en contenido/productos/<id>/producto.json: nada de reseñas, testimonios ni cifras inventadas."
+      ],
+      "estilos": {
+        "cartoon": 2,
+        "producto": 1,
+        "kurzgesagt": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "producto"
+      ],
+      "objetivo": "producto",
+      "vende": {
+        "tipo": "tienda",
+        "productos": [
+          "ejemplo"
+        ]
+      }
+    },
+    "cripto_historias": {
+      "handle": "@por_definir",
+      "activa": false,
+      "plataformas": [
+        "tiktok",
+        "instagram"
+      ],
+      "nicho": "Historias de criptomonedas: quién las inventó, por qué subió o se desplomó una, estafas famosas. Cierra con el curso de cripto.",
+      "audiencia": "Jóvenes y adultos de México y Latinoamérica que quieren entender el dinero.",
+      "tono": "Curioso, claro, sin prometer dinero.",
+      "voces": [
+        "jorge",
+        "dalia"
+      ],
+      "musica": [
+        "lofi",
+        "corporativa"
+      ],
+      "cta": "El curso está en el link del perfil",
+      "videosPorDia": 10,
+      "marca": false,
+      "reglas": [
+        "Nunca decir compra, vende ni prometer ganancias.",
+        "Cifras solo de noticias reales con fecha."
+      ],
+      "estilos": {
+        "cartoon": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "finanzas",
+        "curso"
+      ],
+      "objetivo": "curso",
+      "vende": {
+        "tipo": "curso",
+        "curso": "cripto"
+      }
+    },
+    "bolsa_historias": {
+      "handle": "@por_definir",
+      "activa": false,
+      "plataformas": [
+        "tiktok",
+        "instagram"
+      ],
+      "nicho": "Historias de la bolsa: la acción que más subió y por qué, empresas que quebraron, crisis famosas. Cierra con el curso de bolsa.",
+      "audiencia": "Jóvenes y adultos de México y Latinoamérica que quieren entender el dinero.",
+      "tono": "Curioso, claro, sin prometer dinero.",
+      "voces": [
+        "jorge",
+        "dalia"
+      ],
+      "musica": [
+        "lofi",
+        "corporativa"
+      ],
+      "cta": "El curso está en el link del perfil",
+      "videosPorDia": 10,
+      "marca": false,
+      "reglas": [
+        "Nunca decir compra, vende ni prometer ganancias.",
+        "Cifras solo de noticias reales con fecha."
+      ],
+      "estilos": {
+        "cartoon": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "finanzas",
+        "curso"
+      ],
+      "objetivo": "curso",
+      "vende": {
+        "tipo": "curso",
+        "curso": "bolsa"
+      }
+    },
+    "facts_you_didnt_know": {
       "_nota": "Gemela en inglés de datos_que_no_sabias (agencia en inglés: fabrica/agencia/idiomas/en.js). Apagada hasta abrir la cuenta.",
       "handle": "@por_definir",
-      "activa": true,
+      "activa": false,
       "idioma": "en",
       "plataformas": [
         "tiktok",
@@ -473,6 +1028,7 @@
         "misterio",
         "cinematica"
       ],
+      "cta": "Follow for more facts like this",
       "ctaEn": "Follow for more facts like this",
       "videosPorDia": 6,
       "marca": false,
@@ -499,12 +1055,16 @@
         "did you know facts",
         "psychology facts",
         "fun facts shorts"
-      ]
+      ],
+      "vende": {
+        "tipo": "curso",
+        "curso": "videos"
+      }
     },
-    "prueba_news_today": {
+    "news_today": {
       "_nota": "Gemela en inglés de noticias_del_dia: medios en inglés (config/fuentes-noticias-en.json), agencia en inglés. Apagada hasta abrir la cuenta.",
       "handle": "@por_definir",
-      "activa": true,
+      "activa": false,
       "idioma": "en",
       "plataformas": [
         "tiktok",
@@ -524,6 +1084,7 @@
       "musica": [
         "noticias"
       ],
+      "cta": "Follow to understand the news every day",
       "ctaEn": "Follow to understand the news every day",
       "videosPorDia": 5,
       "marca": false,
@@ -574,75 +1135,7 @@
         "ClipJuego"
       ]
     },
-    "prueba_general": {
-      "handle": "@datos.que.no.sabias",
-      "plataformas": [
-        "tiktok",
-        "instagram",
-        "youtube"
-      ],
-      "nicho": "Cuenta de prueba general (marcas y productos de ejemplo).",
-      "audiencia": "Público general curioso, 16 a 40 años.",
-      "tono": "Curioso, narrativa estilo documental, ritmo rápido.",
-      "voces": [
-        "dalia",
-        "jorge",
-        "alonso",
-        "paloma"
-      ],
-      "musica": [
-        "curiosa",
-        "documental",
-        "misterio",
-        "cinematica"
-      ],
-      "videosPorDia": 6,
-      "marca": false,
-      "reglas": [],
-      "estilos": {
-        "kurzgesagt": 2,
-        "pizarron": 2,
-        "lowpoly3d": 2,
-        "vectorial": 1,
-        "mundo": 1,
-        "cinetico": 1,
-        "vangogh": 1,
-        "psicodelico": 1,
-        "documental": 2
-      },
-      "duracion": "corto",
-      "generos": [
-        "datos",
-        "listas",
-        "mente"
-      ],
-      "activa": true
-    },
-    "curso": {
-      "handle": "(curso)",
-      "plataformas": [],
-      "nicho": "Lecciones de los cursos (no se publica en redes).",
-      "audiencia": "Alumnos que empiezan desde cero.",
-      "tono": "Claro, paciente y cercano.",
-      "voces": [
-        "jorge-maestro"
-      ],
-      "musica": [
-        "lofi"
-      ],
-      "cta": "",
-      "videosPorDia": 0,
-      "estilos": {
-        "curso": 1
-      },
-      "duracion": "largo",
-      "idioma": "es",
-      "generos": [
-        "cursos"
-      ],
-      "activa": false
-    },
-    "prueba_acertijos": {
+    "acertijos": {
       "handle": "@acertijos.genio",
       "plataformas": [
         "tiktok",
@@ -672,7 +1165,7 @@
       ],
       "activa": true
     },
-    "prueba_historias_ab": {
+    "historias_ab": {
       "handle": "@que.harias",
       "plataformas": [
         "tiktok",
@@ -702,85 +1195,7 @@
       ],
       "activa": true
     },
-    "prueba_cripto_historias": {
-      "handle": "@por_definir",
-      "activa": false,
-      "plataformas": [
-        "tiktok",
-        "instagram"
-      ],
-      "nicho": "Historias de criptomonedas: quién las inventó, por qué subió o se desplomó una, estafas famosas. Cierra con el curso de cripto.",
-      "audiencia": "Jóvenes y adultos de México y Latinoamérica que quieren entender el dinero.",
-      "tono": "Curioso, claro, sin prometer dinero.",
-      "voces": [
-        "jorge",
-        "dalia"
-      ],
-      "musica": [
-        "lofi",
-        "corporativa"
-      ],
-      "cta": "El curso está en el link del perfil",
-      "videosPorDia": 10,
-      "marca": false,
-      "reglas": [
-        "Nunca decir compra, vende ni prometer ganancias.",
-        "Cifras solo de noticias reales con fecha."
-      ],
-      "estilos": {
-        "cartoon": 1
-      },
-      "duracion": "corto",
-      "generos": [
-        "finanzas",
-        "curso"
-      ],
-      "objetivo": "curso",
-      "vende": {
-        "tipo": "curso",
-        "curso": "cripto"
-      }
-    },
-    "prueba_bolsa_historias": {
-      "handle": "@por_definir",
-      "activa": false,
-      "plataformas": [
-        "tiktok",
-        "instagram"
-      ],
-      "nicho": "Historias de la bolsa: la acción que más subió y por qué, empresas que quebraron, crisis famosas. Cierra con el curso de bolsa.",
-      "audiencia": "Jóvenes y adultos de México y Latinoamérica que quieren entender el dinero.",
-      "tono": "Curioso, claro, sin prometer dinero.",
-      "voces": [
-        "jorge",
-        "dalia"
-      ],
-      "musica": [
-        "lofi",
-        "corporativa"
-      ],
-      "cta": "El curso está en el link del perfil",
-      "videosPorDia": 10,
-      "marca": false,
-      "reglas": [
-        "Nunca decir compra, vende ni prometer ganancias.",
-        "Cifras solo de noticias reales con fecha."
-      ],
-      "estilos": {
-        "cartoon": 1
-      },
-      "duracion": "corto",
-      "generos": [
-        "finanzas",
-        "curso"
-      ],
-      "objetivo": "curso",
-      "vende": {
-        "tipo": "curso",
-        "curso": "bolsa"
-      }
-    },
-    "prueba_retos": {
+    "retos": {
       "handle": "@retos.rapidos",
       "plataformas": [
         "tiktok",
@@ -810,7 +1225,7 @@
       ],
       "activa": true
     },
-    "prueba_motivacion": {
+    "motivacion": {
       "handle": "@ahora.o.nunca",
       "plataformas": [
         "tiktok",

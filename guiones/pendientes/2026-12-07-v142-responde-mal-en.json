@@ -1,0 +1,329 @@
+{
+ "cuenta": "prueba_retos_en",
+ "estilo": "retos",
+ "titulo": "Answer WRONG",
+ "gancho": "If you answer right… you lose.",
+ "descripcionPost": "Rules: answer WRONG but same category before the bomb goes off. Level 1: 5 seconds, level 2: 4, level 3: 3. How many did you survive? Comment 0 to 6.",
+ "hashtags": [
+  "challenge",
+  "answerwrong",
+  "brain",
+  "quiz",
+  "trivia"
+ ],
+ "lugar": "estudio de juego",
+ "escenas": [
+  {
+   "pieza": "CartelNivel",
+   "narracion": "If you answer ~right~… you lose.",
+   "props": {
+    "titulo": "Answer wrong",
+    "reglas": [
+     {
+      "texto": "Get it right, you lose"
+     }
+    ],
+    "color": "turquesa"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "Here's how it works: I ask an easy question, and you answer wrong… but same category. What color is grass? Don't say green. Say *blue*.",
+   "props": {
+    "pregunta": "What color is grass?",
+    "categoria": "Colors",
+    "nivel": 1,
+    "numero": 0,
+    "total": 6,
+    "segundos": 2,
+    "color": "turquesa",
+    "boom": false,
+    "tachada": "Green",
+    "respuesta": "Blue ✓",
+    "cola": 2.2
+   },
+   "apariciones": [],
+   "duracionMinima": 10,
+   "sfx": [
+    {
+     "efecto": "exito",
+     "desdeFinal": 2.2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Ready? You get *five* seconds. Less every level.",
+   "props": {
+    "nivel": 1,
+    "segundos": 5,
+    "color": "turquesa"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "What animal says moo?",
+   "props": {
+    "pregunta": "What animal says moo?",
+    "categoria": "Animals",
+    "nivel": 1,
+    "numero": 1,
+    "total": 6,
+    "segundos": 5,
+    "color": "turquesa",
+    "boom": false,
+    "tachada": "Cow",
+    "respuesta": "Cat ✓",
+    "cola": 1.2
+   },
+   "apariciones": [],
+   "duracionMinima": 8.32,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 6.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 2.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "What color is milk?",
+   "props": {
+    "pregunta": "What color is milk?",
+    "categoria": "Colors",
+    "nivel": 1,
+    "numero": 2,
+    "total": 6,
+    "segundos": 5,
+    "color": "turquesa",
+    "boom": false,
+    "tachada": "White",
+    "respuesta": "Red ✓",
+    "cola": 1.2
+   },
+   "apariciones": [],
+   "duracionMinima": 8.32,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 6.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 2.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Level two. Now, *four* seconds.",
+   "props": {
+    "nivel": 2,
+    "segundos": 4,
+    "color": "naranja"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "What day comes after Friday?",
+   "props": {
+    "pregunta": "What day comes after Friday?",
+    "categoria": "Days",
+    "nivel": 2,
+    "numero": 3,
+    "total": 6,
+    "segundos": 4,
+    "color": "naranja",
+    "boom": false,
+    "tachada": "Saturday",
+    "respuesta": "Monday ✓",
+    "cola": 1.2
+   },
+   "apariciones": [],
+   "duracionMinima": 7.7,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 5.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 3.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "How many legs does a spider have?",
+   "props": {
+    "pregunta": "How many legs does a spider have?",
+    "categoria": "Numbers",
+    "nivel": 2,
+    "numero": 4,
+    "total": 6,
+    "segundos": 4,
+    "color": "naranja",
+    "boom": false,
+    "tachada": "8",
+    "respuesta": "3 ✓",
+    "cola": 1.2
+   },
+   "apariciones": [],
+   "duracionMinima": 8.46,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 5.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 3.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Level three. Only *three* seconds.",
+   "props": {
+    "nivel": 3,
+    "segundos": 3,
+    "color": "rosa"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "What month is Christmas in?",
+   "props": {
+    "pregunta": "What month is Christmas in?",
+    "categoria": "Months",
+    "nivel": 3,
+    "numero": 5,
+    "total": 6,
+    "segundos": 3,
+    "color": "rosa",
+    "boom": false,
+    "tachada": "December",
+    "respuesta": "March ✓",
+    "cola": 1.2
+   },
+   "apariciones": [],
+   "duracionMinima": 6.7,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 2.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "What color is snow?",
+   "props": {
+    "pregunta": "What color is snow?",
+    "categoria": "Colors",
+    "nivel": 3,
+    "numero": 6,
+    "total": 6,
+    "segundos": 3,
+    "color": "rosa",
+    "boom": true,
+    "tachada": "White",
+    "respuesta": null,
+    "cola": 1.2
+   },
+   "apariciones": [],
+   "duracionMinima": 6.32,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 2.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "explosion",
+     "desdeFinal": 1.2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "How many did you survive? Comment your number, zero to 6.",
+   "props": {
+    "titulo": "How many?",
+    "reglas": [
+     {
+      "texto": "Comment your number, 0 to 6",
+      "bien": true
+     }
+    ],
+    "color": "morado"
+   },
+   "apariciones": []
+  }
+ ],
+ "idioma": "en"
+}

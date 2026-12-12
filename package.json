@@ -1,5 +1,5 @@
 {
-  "name": "entrenamiento-fabrica",
+  "name": "proyectos-video",
   "version": "2.0.0",
   "private": true,
   "type": "module",
@@ -43,8 +43,18 @@
     "fondos-yt": "node fabrica/fondos-yt.js",
     "salud": "node fabrica/salud.js",
     "probar-todo": "node fabrica/probar-todo.js",
+    "clips-unir": "node fabrica/clips/unir.js",
+    "kit": "node herramientas/armar-kit.js",
+    "curso": "node herramientas/armar-curso.js",
     "lote": "node herramientas/lote.js",
-    "producto": "node herramientas/producto.js"
+    "producto": "node herramientas/producto.js",
+    "moda": "node herramientas/moda.js",
+    "diario": "node fabrica/diario/cli.js",
+    "shopify": "node herramientas/shopify.js",
+    "radar": "node herramientas/radar.js",
+    "calidad": "node fabrica/calidad/jueces.js",
+    "medir": "node fabrica/calidad/medidor.js",
+    "retos": "node fabrica/retos/responde-mal.js"
   },
   "dependencies": {
     "@dicebear/collection": "^9.4.2",

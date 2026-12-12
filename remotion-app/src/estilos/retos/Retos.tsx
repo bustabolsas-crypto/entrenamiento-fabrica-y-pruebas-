@@ -354,7 +354,7 @@ export const VasosArriba = ({ vasos = 12, columnas, pasos = 12, pares = 2, alcan
       if (par) {
         const desde = pos(lugar[i]), hacia = pos(par[0] === lugar[i] ? par[1] : par[0]);
         const dx = hacia.x - desde.x, dy = hacia.y - desde.y, L = Math.hypot(dx, dy) || 1;
-        const curva = Math.sin(e * Math.PI) * celda * 0.55 * (par[0] === lugar[i] ? 1 : -1); // se rodean, no se atraviesan
+        const curva = Math.sin(e * Math.PI) * celda * 0.45; // mismo signo: como cada uno va en sentido contrario, quedan de lados opuestos y se rodean (error real: con signo distinto se encimaban)
         x = desde.x + dx * e + (-dy / L) * curva; y = desde.y + dy * e + (dx / L) * curva;
         alto = Math.sin(e * Math.PI);
       }

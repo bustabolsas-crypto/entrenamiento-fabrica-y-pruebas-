@@ -1,0 +1,158 @@
+{
+ "cuenta": "prueba_retos_en",
+ "estilo": "retos",
+ "titulo": "From level 1 to 50",
+ "gancho": "From level one to *fifty*. How far can you go?",
+ "descripcionPost": "Follow the cup with the gold ball and pick the number before it lifts. What level did you fail? Comment.",
+ "hashtags": [
+  "challenge",
+  "followtheball",
+  "shellgame",
+  "eyetest",
+  "cups"
+ ],
+ "lugar": "mesa de juego",
+ "escenas": [
+  {
+   "pieza": "CartelNivel",
+   "narracion": "From level one to *fifty*. How far can you go?",
+   "props": {
+    "titulo": "From 1 to 50",
+    "reglas": [
+     {
+      "texto": "How far can you go?"
+     }
+    ],
+    "color": "verde"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Here's the game: the gold ball goes under one cup. I shuffle them. When they stop, you pick the number… then I lift it.",
+   "props": {
+    "titulo": "Eye test",
+    "reglas": [
+     {
+      "texto": "Follow the cup with the ball"
+     },
+     {
+      "texto": "Pick the number before it lifts",
+      "bien": true
+     }
+    ],
+    "color": "verde"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "SigueElVaso",
+   "narracion": "Level one: three cups. Here we go.",
+   "props": {
+    "vasos": 3,
+    "cambios": 8,
+    "semilla": 40,
+    "pausa": 3.5
+   },
+   "apariciones": [],
+   "duracionMinima": 14.5,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 5.7,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 3.7,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "VasosArriba",
+   "narracion": "Level two: twelve cups. Faster.",
+   "props": {
+    "vasos": 12,
+    "pasos": 12,
+    "pares": 2,
+    "alcance": 1,
+    "nivel": 2,
+    "semilla": 41,
+    "pausa": 4
+   },
+   "apariciones": [],
+   "duracionMinima": 18,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 6.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "VasosArriba",
+   "narracion": "Level three: ~fifty~ cups. Good luck.",
+   "props": {
+    "vasos": 50,
+    "pasos": 16,
+    "pares": 6,
+    "alcance": 1,
+    "nivel": 3,
+    "semilla": 42,
+    "pausa": 4
+   },
+   "apariciones": [],
+   "duracionMinima": 22,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 6.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "What level did you fail? Comment one, two, or three.",
+   "props": {
+    "titulo": "Your level?",
+    "reglas": [
+     {
+      "texto": "Comment your level: 1, 2 or 3",
+      "bien": true
+     }
+    ],
+    "color": "morado"
+   },
+   "apariciones": []
+  }
+ ],
+ "idioma": "en"
+}

@@ -1,0 +1,157 @@
+{
+ "cuenta": "prueba_retos",
+ "estilo": "retos",
+ "titulo": "Del nivel 1 al 50",
+ "gancho": "Del nivel uno al *cincuenta*. ¿Hasta dónde llegas?",
+ "descripcionPost": "Sigue el vaso de la bolita dorada y elige el número antes de que se levante. ¿En qué nivel caíste? Comenta.",
+ "hashtags": [
+  "reto",
+  "siguelabolita",
+  "juegodeatencion",
+  "retovisual",
+  "vasos"
+ ],
+ "lugar": "mesa de juego",
+ "escenas": [
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Del nivel uno al *cincuenta*. ¿Hasta dónde llegas?",
+   "props": {
+    "titulo": "Del 1 al 50",
+    "reglas": [
+     {
+      "texto": "¿Hasta dónde llegas?"
+     }
+    ],
+    "color": "verde"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Así se juega: la bolita dorada va debajo de un vaso. Los revuelvo. Cuando se detengan, tú eliges el número… y luego lo levanto.",
+   "props": {
+    "titulo": "Reto de ojo",
+    "reglas": [
+     {
+      "texto": "Sigue el vaso de la bolita"
+     },
+     {
+      "texto": "Elige el número antes de que se levante",
+      "bien": true
+     }
+    ],
+    "color": "verde"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "SigueElVaso",
+   "narracion": "Nivel uno: tres vasos. Ahí va.",
+   "props": {
+    "vasos": 3,
+    "cambios": 8,
+    "semilla": 21,
+    "pausa": 3.5
+   },
+   "apariciones": [],
+   "duracionMinima": 14.5,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 5.7,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 3.7,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "VasosArriba",
+   "narracion": "Nivel dos: doce vasos. Más rápido.",
+   "props": {
+    "vasos": 12,
+    "pasos": 12,
+    "pares": 2,
+    "alcance": 1,
+    "nivel": 2,
+    "semilla": 22,
+    "pausa": 4
+   },
+   "apariciones": [],
+   "duracionMinima": 18,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 6.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "VasosArriba",
+   "narracion": "Nivel tres: ~cincuenta~ vasos. Suerte.",
+   "props": {
+    "vasos": 50,
+    "pasos": 16,
+    "pares": 6,
+    "alcance": 1,
+    "nivel": 3,
+    "semilla": 23,
+    "pausa": 4
+   },
+   "apariciones": [],
+   "duracionMinima": 22,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 6.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "¿En qué nivel caíste? Comenta uno, dos o tres.",
+   "props": {
+    "titulo": "¿Dónde caíste?",
+    "reglas": [
+     {
+      "texto": "Comenta tu nivel: 1, 2 o 3",
+      "bien": true
+     }
+    ],
+    "color": "morado"
+   },
+   "apariciones": []
+  }
+ ]
+}

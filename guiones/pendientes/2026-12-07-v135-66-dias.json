@@ -1,0 +1,102 @@
+{
+ "cuenta": "prueba_motivacion",
+ "estilo": "sombra",
+ "titulo": "66 días",
+ "gancho": "Un hábito no tarda 21 días… tarda en promedio 66.",
+ "descripcionPost": "Un estudio del University College London (Lally y colegas, 2009) encontró que formar un hábito tardó en promedio 66 días, con casos de 18 a 254 días. Fallar un día no arruinó el proceso. Lo que cuenta es volver al día siguiente.",
+ "hashtags": [
+  "habitos",
+  "motivacion",
+  "disciplina",
+  "66dias",
+  "mentalidad"
+ ],
+ "lugar": "escenario oscuro",
+ "escenas": [
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "Un hábito no tarda 21 días… tarda en promedio 66.",
+   "props": {
+    "modo": "circulo",
+    "centro": "66",
+    "progreso": 1,
+    "pose": "parada",
+    "frase": "No son 21 días. Son *66*."
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "Lo midió un estudio de la University College London en 2009.",
+   "props": {
+    "modo": "solo",
+    "pose": "sentada",
+    "escritorio": true,
+    "frase": "Lo midieron en *2009*."
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "A algunas personas les tomó 18 días. A otras, 254.",
+   "props": {
+    "modo": "multitud",
+    "apagar": 0,
+    "filas": 3,
+    "columnas": 6,
+    "frase": "De *18* a 254 días."
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "Los primeros días cuestan. Mucho.",
+   "props": {
+    "modo": "escalera",
+    "frase": "Los primeros días *cuestan*."
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "Y lo mejor: fallar un día no arruinó nada.",
+   "props": {
+    "modo": "solo",
+    "pose": "cae",
+    "frase": "Fallar un día no arruina *nada*."
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "Lo que importa es volver al día siguiente.",
+   "props": {
+    "modo": "solo",
+    "pose": "camina",
+    "frase": "Lo que importa: *volver*."
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "Si empiezas hoy, en 66 días eres otra persona.",
+   "props": {
+    "modo": "meta",
+    "cruza": true,
+    "etiqueta": "DÍA 66",
+    "frase": "En 66 días eres *otra* persona."
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "Cuenta conmigo. Día uno.",
+   "props": {
+    "modo": "solo",
+    "pose": "brazos",
+    "frase": "Día *uno*."
+   },
+   "apariciones": []
+  }
+ ]
+}

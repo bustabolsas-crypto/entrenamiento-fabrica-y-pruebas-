@@ -1,0 +1,106 @@
+{
+ "cuenta": "prueba_motivacion",
+ "estilo": "sombra",
+ "titulo": "El 19% que sí lo logra",
+ "gancho": "De cada 100 personas que hacen un propósito… solo 19 lo cumplen.",
+ "descripcionPost": "Un estudio de John Norcross (Journal of Clinical Psychology, 2002) siguió a personas con propósitos de año nuevo: 77% seguía después de una semana, pero solo 19% después de dos años. La diferencia no fue la motivación, fue empezar y repetir. ¿En qué grupo vas a estar?",
+ "hashtags": [
+  "motivacion",
+  "disciplina",
+  "habitos",
+  "propositos",
+  "2027"
+ ],
+ "lugar": "escenario oscuro",
+ "escenas": [
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "De cada 100 personas que hacen un propósito… solo 19 lo cumplen.",
+   "props": {
+    "modo": "multitud",
+    "apagar": 0.81,
+    "filas": 5,
+    "columnas": 5,
+    "frase": "De cada 100… solo *19* lo cumplen."
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "Una semana después, casi todos siguen.",
+   "props": {
+    "modo": "multitud",
+    "apagar": 0.23,
+    "filas": 5,
+    "columnas": 5,
+    "frase": "Una semana después, casi *todos* siguen."
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "Pero cada \"mañana empiezo\" es un paso hacia atrás.",
+   "props": {
+    "modo": "meta",
+    "etiqueta": "HOY",
+    "frase": "Cada \"mañana empiezo\" es un paso *atrás*."
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "Saben exactamente qué hacer… y aun así no lo hacen.",
+   "props": {
+    "modo": "solo",
+    "pose": "sentada",
+    "escritorio": true,
+    "frase": "Saben qué hacer… y *no* lo hacen."
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "Dos años después, solo quedan 19 de 100.",
+   "props": {
+    "modo": "multitud",
+    "apagar": 0.81,
+    "filas": 5,
+    "columnas": 5,
+    "frase": "Dos años después: *19* de 100."
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "Lo que los separó no fue la motivación. Fue repetir.",
+   "props": {
+    "modo": "escalera",
+    "frase": "No fue la motivación. Fue *repetir*."
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "El año se está acabando. El reloj sigue corriendo.",
+   "props": {
+    "modo": "circulo",
+    "centro": "2026",
+    "progreso": 0.95,
+    "pose": "parada",
+    "frase": "El año se *acaba*."
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EscenaSombra",
+   "narracion": "Empieza hoy. Aunque sea pequeño.",
+   "props": {
+    "modo": "meta",
+    "cruza": true,
+    "etiqueta": "START",
+    "frase": "Empieza *hoy*."
+   },
+   "apariciones": []
+  }
+ ]
+}

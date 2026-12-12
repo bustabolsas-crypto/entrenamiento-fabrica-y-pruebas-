@@ -86,6 +86,7 @@ import { QuePrefieres } from '../estilos/historias/QuePrefieres';
 import { AcertijoReglas, CuentaRegresiva, RespondeComentario } from '../estilos/acertijo/Acertijo';
 import { CelularCine, MapaNoche, PersonaCine, EleccionAB } from '../estilos/cine2d/Cine';
 import { PreguntaRapida, CartelNivel, SigueElVaso, MedidorRanking } from '../estilos/retos/Retos';
+import { EscenaSombra } from '../estilos/sombra/Sombra';
 // Documental de ciencia
 import { FichaEspecie } from '../estilos/documental/FichaEspecie';
 import { CorteTierra } from '../estilos/documental/CorteTierra';
@@ -186,6 +187,7 @@ export const PIEZAS: Record<string, ComponentType<any>> = {
   CartelNivel,
   SigueElVaso,
   MedidorRanking,
+  EscenaSombra,
   FichaEspecie,
   CorteTierra,
   Recorrido,

@@ -1,0 +1,27 @@
+{
+  "id": "EscenaSombra",
+  "tipo": "sombra",
+  "estilo": "sombra",
+  "descripcion": "Motivación: fondo negro, foco de luz, figuras de palito blancas y la frase que se arma palabra por palabra (la palabra entre *asteriscos* en rojo). Modos: multitud (cuadrícula; una parte se apaga y cae), solo (parada, camina, sentada con escritorio, cae, brazos arriba), escalera (sube), circulo (aro de progreso con número/año), meta (línea de salida que cruza o no).",
+  "usarPara": "Videos de motivación, hábitos, disciplina y dinero, con datos reales.",
+  "props": {
+    "modo": "opcional: multitud | solo | escalera | circulo | meta",
+    "frase": "lo que dice la voz en esa escena (corto, máx 12 palabras), con *una* palabra en rojo",
+    "apagar": "opcional (multitud): fracción que se apaga, ej. 0.45",
+    "filas": "opcional",
+    "columnas": "opcional",
+    "pose": "opcional: parada | camina | sentada | cae | brazos",
+    "centro": "opcional (circulo): texto al centro, ej. 2026",
+    "progreso": "opcional (circulo): 0 a 1",
+    "escritorio": "opcional (solo): true",
+    "cruza": "opcional (meta): true = cruza la línea",
+    "etiqueta": "opcional (meta): texto de la línea, ej. START"
+  },
+  "ejemplo": {
+    "modo": "multitud",
+    "frase": "Casi la *mitad* nunca empezó.",
+    "apagar": 0.45
+  },
+  "sfx": [],
+  "subtitulosY": 1560
+}

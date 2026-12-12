@@ -1,0 +1,26 @@
+{
+  "id": "sombra",
+  "nombre": "Sombra (motivación)",
+  "descripcion": "Negro, foco de luz, palitos blancos, frase que se arma con una palabra roja. Sin subtítulos (el texto es la voz).",
+  "subtitulos": "ninguno",
+  "colorSubtitulos": "#ffffff",
+  "transiciones": [
+    "corte",
+    "corte"
+  ],
+  "camaras": [
+    "empuje"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.08,
+    "volumen": 0.35
+  },
+  "propsPorDefecto": {},
+  "piezas": [
+    "EscenaSombra"
+  ],
+  "efectos": [],
+  "onomatopeyas": false,
+  "palabrasPorToma": 12
+}

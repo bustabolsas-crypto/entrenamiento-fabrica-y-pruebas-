@@ -153,7 +153,7 @@ ${['cartoon', 'comic', 'vectorial'].includes(estilo) ? `REGLAS DE CARICATURA CON
 - Cuenta el dato como una HISTORIA con 2 o 3 personajes fijos (el "elenco"): cada uno con un rasgo que no cambia en todo el video
   (casco amarillo, careta de soldar, mandil rosa, lentes, bigote, corbata) y los mismos colores de ropa en todas las escenas.
 - Los personajes SOSTIENEN el objeto del que se habla ("sostiene": {"icono": "regla"}) y reaccionan con pose y expresión.
-- Pon el "lugar" donde pasa la historia (campo, pueblo, ciudad, salon = salón de clases, cocina, recamara, playa, noche); lo que sigue de la escena anterior se queda en el mismo lugar y, si ayuda, algo "lejos" en el horizonte.
+- Pon el "lugar" donde pasa la historia (campo, pueblo, ciudad, salon = salón de clases, cocina, recamara, playa, noche, bosque, desierto, nieve, laboratorio, azotea, muelle); elige el que va con el TEMA (frío → nieve, ciencia → laboratorio) y no repitas el de siempre; lo que sigue de la escena anterior se queda en el mismo lugar y, si ayuda, algo "lejos" en el horizonte.
 - Etiquetas cortas con "stickers" ("GEMELOS", "CALIENTE") y sonidos ding/golpe/boing en la palabra justa (salen letreros de cómic solos).
 - Las escenas largas se parten solas en acercamientos a las caras. Di a quién acercarse con "enfocar": índice del personaje
   del que habla la segunda mitad de la frase (o una lista si son varias tomas).

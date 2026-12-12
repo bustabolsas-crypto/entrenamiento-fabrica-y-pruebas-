@@ -174,7 +174,7 @@ ${['cartoon', 'comic', 'vectorial'].includes(estilo) ? `CARTOON RULES WITH CHARA
 - Tell the fact as a STORY with 2 or 3 recurring characters (the "cast"): each with one trait that never changes in the whole video
   (yellow hard hat, welding mask, pink apron, glasses, mustache, tie) and the same outfit colors in every scene.
 - Characters HOLD the object being discussed ("sostiene": {"icono": "ruler"}) and react with pose and expression.
-- Set the "lugar" where the story happens; what continues from the previous scene stays in the same place.
+- Set the "lugar" where the story happens (code values: campo, pueblo, ciudad, salon, cocina, recamara, playa, noche, bosque, desierto, nieve, laboratorio, azotea, muelle); pick the one that fits the TOPIC (cold → nieve, science → laboratorio), not the usual one; what continues from the previous scene stays in the same place.
 - Short labels with "stickers" (in English: "TWINS", "HOT") and ding/hit/boing sounds on the exact word.
 - Say who to zoom into with "enfocar": index of the character the second half of the line is about.
 - Alternate "plano": "abierto" (wide) with normal shots. The hook is NEVER wide: open close, with the question.

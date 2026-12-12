@@ -1,0 +1,328 @@
+{
+ "cuenta": "prueba_retos",
+ "estilo": "retos",
+ "titulo": "Responde MAL",
+ "gancho": "Si respondes bien… pierdes.",
+ "descripcionPost": "Reglas: responde MAL pero de lo mismo, antes de que explote la bomba. Nivel 1: 5 segundos, nivel 2: 4, nivel 3: 3. ¿Cuántas aguantaste? Comenta tu número del 0 al 6.",
+ "hashtags": [
+  "reto",
+  "respondemal",
+  "juego",
+  "retomental",
+  "trivia"
+ ],
+ "lugar": "estudio de juego",
+ "escenas": [
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Si respondes ~bien~… pierdes.",
+   "props": {
+    "titulo": "Responde mal",
+    "reglas": [
+     {
+      "texto": "Si aciertas, pierdes"
+     }
+    ],
+    "color": "turquesa"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "Así se juega: te hago una pregunta fácil, y tú contestas mal… pero de lo mismo. ¿De qué color es el pasto? No digas verde. Di *azul*.",
+   "props": {
+    "pregunta": "¿De qué color es el pasto?",
+    "categoria": "Colores",
+    "nivel": 1,
+    "numero": 0,
+    "total": 6,
+    "segundos": 2,
+    "color": "turquesa",
+    "boom": false,
+    "tachada": "Verde",
+    "respuesta": "Azul ✓",
+    "cola": 2.2
+   },
+   "apariciones": [],
+   "duracionMinima": 10,
+   "sfx": [
+    {
+     "efecto": "exito",
+     "desdeFinal": 2.2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Tienes *cinco* segundos. Y cada nivel, menos tiempo. ¿Listo?",
+   "props": {
+    "nivel": 1,
+    "segundos": 5,
+    "color": "turquesa"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿Qué animal dice mu?",
+   "props": {
+    "pregunta": "¿Qué animal dice mu?",
+    "categoria": "Animales",
+    "nivel": 1,
+    "numero": 1,
+    "total": 6,
+    "segundos": 5,
+    "color": "turquesa",
+    "boom": false,
+    "tachada": "Vaca",
+    "respuesta": "Gato ✓",
+    "cola": 1.2
+   },
+   "apariciones": [],
+   "duracionMinima": 8.32,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 6.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 2.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿De qué color es la leche?",
+   "props": {
+    "pregunta": "¿De qué color es la leche?",
+    "categoria": "Colores",
+    "nivel": 1,
+    "numero": 2,
+    "total": 6,
+    "segundos": 5,
+    "color": "turquesa",
+    "boom": false,
+    "tachada": "Blanca",
+    "respuesta": "Roja ✓",
+    "cola": 1.2
+   },
+   "apariciones": [],
+   "duracionMinima": 9.08,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 6.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 2.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Nivel dos. Ahora, *cuatro* segundos.",
+   "props": {
+    "nivel": 2,
+    "segundos": 4,
+    "color": "naranja"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿Qué día viene después del viernes?",
+   "props": {
+    "pregunta": "¿Qué día viene después del viernes?",
+    "categoria": "Días",
+    "nivel": 2,
+    "numero": 3,
+    "total": 6,
+    "segundos": 4,
+    "color": "naranja",
+    "boom": false,
+    "tachada": "Sábado",
+    "respuesta": "Lunes ✓",
+    "cola": 1.2
+   },
+   "apariciones": [],
+   "duracionMinima": 8.08,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 5.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 3.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿Cuántas patas tiene una araña?",
+   "props": {
+    "pregunta": "¿Cuántas patas tiene una araña?",
+    "categoria": "Números",
+    "nivel": 2,
+    "numero": 4,
+    "total": 6,
+    "segundos": 4,
+    "color": "naranja",
+    "boom": false,
+    "tachada": "8",
+    "respuesta": "3 ✓",
+    "cola": 1.2
+   },
+   "apariciones": [],
+   "duracionMinima": 7.7,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 5.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 3.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Nivel tres. Ahora, *tres* segundos.",
+   "props": {
+    "nivel": 3,
+    "segundos": 3,
+    "color": "rosa"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿En qué mes es Navidad?",
+   "props": {
+    "pregunta": "¿En qué mes es Navidad?",
+    "categoria": "Meses",
+    "nivel": 3,
+    "numero": 5,
+    "total": 6,
+    "segundos": 3,
+    "color": "rosa",
+    "boom": false,
+    "tachada": "Diciembre",
+    "respuesta": "Marzo ✓",
+    "cola": 1.2
+   },
+   "apariciones": [],
+   "duracionMinima": 6.7,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 2.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿De qué color es la nieve?",
+   "props": {
+    "pregunta": "¿De qué color es la nieve?",
+    "categoria": "Colores",
+    "nivel": 3,
+    "numero": 6,
+    "total": 6,
+    "segundos": 3,
+    "color": "rosa",
+    "boom": true,
+    "tachada": "Blanca",
+    "respuesta": null,
+    "cola": 1.2
+   },
+   "apariciones": [],
+   "duracionMinima": 7.08,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 2.2,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "explosion",
+     "desdeFinal": 1.2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "¿Cuántas aguantaste sin caer? Comenta tu número, del cero al 6.",
+   "props": {
+    "titulo": "¿Cuántas?",
+    "reglas": [
+     {
+      "texto": "Comenta tu número del 0 al 6",
+      "bien": true
+     }
+    ],
+    "color": "morado"
+   },
+   "apariciones": []
+  }
+ ]
+}

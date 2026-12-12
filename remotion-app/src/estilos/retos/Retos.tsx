@@ -76,16 +76,17 @@ const Bomba = ({ segs, f, total, x = 540, y = 820 }: { segs: number; f: number; 
 
 interface PropsPregunta {
   pregunta: string; categoria?: string; instruccion?: string; nivel?: number; numero?: number; total?: number; segundos?: number;
-  color?: keyof typeof COLORES; boom?: boolean; respuesta?: string; duracionFrames: number;
+  color?: keyof typeof COLORES; boom?: boolean; respuesta?: string; tachada?: string; cola?: number; duracionFrames: number;
 }
-export const PreguntaRapida = ({ pregunta, categoria, instruccion, nivel = 1, numero = 1, total = 12, segundos = 3, color = 'turquesa', boom = false, respuesta, duracionFrames }: PropsPregunta) => {
+export const PreguntaRapida = ({ pregunta, categoria, instruccion, nivel = 1, numero = 1, total = 12, segundos = 3, color = 'turquesa', boom = false, respuesta, tachada, cola = 1.1, duracionFrames }: PropsPregunta) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const T = useT();
   const c = COLORES[color] ?? COLORES.turquesa;
   const entra = spring({ frame: f, fps, config: { damping: 12 } });
-  const inicio = 6;
-  const fin = Math.min(duracionFrames - 10, inicio + segundos * fps);
+  // La bomba corre AL FINAL de la escena: primero se lee la pregunta con calma, luego el tiempo, luego se revela.
+  const fin = Math.max(6 + segundos * fps, duracionFrames - Math.round(cola * fps));
+  const inicio = fin - segundos * fps;
   const segs = Math.max(0, segundos - Math.max(0, f - inicio) / fps);
   const exploto = boom && f >= fin;
   const sBoom = spring({ frame: f - fin, fps, config: { damping: 8 } });
@@ -112,6 +113,11 @@ export const PreguntaRapida = ({ pregunta, categoria, instruccion, nivel = 1, nu
       ) : (
         <Bomba segs={segs} f={f} total={segundos} />
       )}
+      {tachada && f >= fin ? (
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 900, textAlign: 'center', transform: `scale(${sResp})` }}>
+          <span style={{ display: 'inline-block', background: '#fff', border: '7px solid #1d1d1d', borderRadius: 30, fontFamily: REDONDA, fontWeight: 700, fontSize: 64, color: '#ff3b3b', padding: '10px 40px', textDecoration: 'line-through', textDecorationThickness: 8 }}>✗ {tachada}</span>
+        </div>
+      ) : null}
       {respuesta && !exploto && f >= fin ? (
         <div style={{ position: 'absolute', left: 120, right: 120, top: 1020, textAlign: 'center', transform: `scale(${sResp})`, background: '#3ddc84', border: '7px solid #1d1d1d', borderRadius: 30, fontFamily: REDONDA, fontWeight: 700, fontSize: 64, color: '#1d1d1d', padding: '14px 10px' }}>{respuesta}</div>
       ) : null}

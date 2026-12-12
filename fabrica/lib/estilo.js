@@ -125,7 +125,7 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
     if (i > 0 && transicion !== 'corte' && sfxCfg.transicion) agregar(sfxCfg.transicion, 0, sfxCfg.volumenTransicion ?? 0.3);
 
     // Efectos que trae la pieza por defecto (ficha del catálogo)
-    if (!g.sinSfxPieza) for (const s0 of fichas[e.pieza]?.sfx || []) { const s = typeof s0 === 'string' ? { efecto: s0 } : s0; agregar(s.efecto, s.frame ?? 0, s.volumen ?? (AMBIENTE.has(s.efecto) ? 0.06 : undefined)); } // las fichas pueden traer solo el nombre (error real: salía "undefined" y no sonaba nada)
+    if (!g.sinSfxPieza) for (const s0 of fichas[e.pieza]?.sfx || []) { const s = typeof s0 === 'string' ? { efecto: s0 } : s0; agregar(s.efecto, s.desdeFinal != null ? e.duracion - s.desdeFinal * fps : (s.frame ?? 0), s.volumen ?? (AMBIENTE.has(s.efecto) ? 0.06 : undefined)); } // las fichas pueden traer solo el nombre (error real: salía "undefined" y no sonaba nada)
 
     // Efectos pedidos en el guion: en un segundo exacto o cuando la voz dice una palabra
     for (const s of g.sfx || []) {
@@ -136,7 +136,8 @@ export const planearEscenas = ({ guion, estilo, indice, escenasT, palabrasPorEsc
         if (p) seg = p.inicio;
         else avisos.push(`Escena ${i + 1}: la palabra "${s.palabra}" no está en la narración; el efecto va al inicio`);
       }
-      agregar(s.efecto, seg * fps, s.volumen);
+      // desdeFinal: segundos antes de que acabe la escena (la bomba de los retos corre al final, después de leer la pregunta)
+      agregar(s.efecto, s.desdeFinal != null ? e.duracion - s.desdeFinal * fps : seg * fps, s.volumen);
     }
 
     // Giro (base 10: cada giro lleva a la vez golpe de sonido y cambio visual): "giro": true o "giro": "palabra"

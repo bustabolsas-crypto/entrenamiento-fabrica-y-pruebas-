@@ -2,7 +2,7 @@
   "id": "PreguntaRapida",
   "tipo": "retos",
   "estilo": "retos",
-  "descripcion": "Trivia con tiempo tipo 'responde MAL': tablero fijo (nivel, 03/12, puntitos), tarjeta con la pregunta y su categoría, bomba con segundos que bajan; si se acaba, ¡BOOM! Mascota: un foco con cinta en la boca.",
+  "descripcion": "Trivia con tiempo tipo 'responde MAL': tablero fijo (nivel, 03/12, puntitos), tarjeta con la pregunta y su categoría, bomba con segundos que bajan; si se acaba, ¡BOOM! Mascota: un foco con cinta en la boca. La bomba corre al FINAL de la escena: primero se lee la pregunta con calma; pon duracionMinima = lectura + segundos + cola.",
   "usarPara": "Juegos de preguntas rápidas por niveles. Una escena por pregunta.",
   "props": {
     "pregunta": "texto (máx 40)",
@@ -14,7 +14,9 @@
     "segundos": "opcional: tiempo de la bomba",
     "color": "opcional: turquesa | naranja | rosa | morado | verde",
     "boom": "opcional: true = explota al final",
-    "respuesta": "opcional: se muestra al acabar el tiempo"
+    "respuesta": "opcional: se muestra al acabar el tiempo",
+    "tachada": "opcional: la respuesta correcta que aparece tachada en rojo al final (para el ejemplo de la explicación)",
+    "cola": "opcional: segundos después de que se acaba el tiempo (revelar). Default 1.1"
   },
   "ejemplo": {
     "pregunta": "¿Qué animal dice mu?",
@@ -25,11 +27,6 @@
     "total": 12,
     "segundos": 3
   },
-  "sfx": [
-    {
-      "efecto": "reloj",
-      "frame": 6
-    }
-  ],
+  "sfx": [],
   "subtitulosY": 1720
 }

@@ -1253,6 +1253,37 @@
         "motivacion"
       ],
       "activa": true
+    },
+    "retos_en": {
+      "handle": "@retos.rapidos",
+      "plataformas": [
+        "tiktok",
+        "instagram",
+        "youtube"
+      ],
+      "nicho": "Juegos que obligan a participar: responde mal, sigue la bolita, medidores y rankings, acertijos.",
+      "audiencia": "Público general 10 a 35 años.",
+      "tono": "Rápido, retador, divertido.",
+      "voces": [
+        "andrew",
+        "brian"
+      ],
+      "musica": [
+        "energetica",
+        "curiosa"
+      ],
+      "videosPorDia": 2,
+      "marca": false,
+      "reglas": [],
+      "estilos": {
+        "retos": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "retos"
+      ],
+      "activa": true,
+      "idioma": "en"
     }
   }
 }

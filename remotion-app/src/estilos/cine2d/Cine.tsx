@@ -270,7 +270,7 @@ export const MapaNoche = ({ ruta = [[180, 1500], [180, 1000], [540, 1000], [540,
 };
 
 /* ================= PERSONA DIBUJADA CON LUZ ================= */
-type Expr = 'preocupada' | 'seria' | 'asustada' | 'decidida' | 'neutral';
+type Expr = 'preocupada' | 'seria' | 'asustada' | 'decidida' | 'neutral' | 'feliz';
 interface PersonaDef { piel?: string; pelo?: string; peinado?: 'largo' | 'corto' | 'chongo'; ropa?: string; edad?: 'adulta' | 'joven' }
 interface PropsPersona { persona?: PersonaDef; expresion?: Expr; sostiene?: 'celular' | 'llaves' | 'oreja' | null; rotulo?: string; mirar?: number; lado?: number; marcador?: MarcadorCine; duracionFrames: number }
 export const Persona2D = ({ p, expresion = 'neutral', sostiene, mirar = 0, f, uid = '' }: { uid?: string; p: PersonaDef; expresion?: Expr; sostiene?: 'celular' | 'llaves' | 'oreja' | null; mirar?: number; f: number }) => {
@@ -278,8 +278,9 @@ export const Persona2D = ({ p, expresion = 'neutral', sostiene, mirar = 0, f, ui
   const resp = Math.sin(f / 22) * 4;
   const parp = (f % 110) > 104 ? 0.12 : 1;
   const ojoX = mirar * 6 + Math.sin(f / 50) * 2;
-  const cejas = { preocupada: [-12, 10], seria: [6, -6], asustada: [-16, 16], decidida: [10, -10], neutral: [0, 0] }[expresion];
-  const boca = { preocupada: 'M -38 0 Q 0 -14 38 0', seria: 'M -36 0 L 36 0', asustada: 'M -26 -6 Q 0 -26 26 -6 Q 0 26 -26 -6 Z', decidida: 'M -38 -4 Q 0 6 38 -4', neutral: 'M -34 0 Q 0 8 34 0' }[expresion];
+  if (!['preocupada', 'seria', 'asustada', 'decidida', 'neutral', 'feliz'].includes(expresion)) expresion = 'neutral'; // una expresión desconocida no tumba el video
+  const cejas = { preocupada: [-12, 10], seria: [6, -6], asustada: [-16, 16], decidida: [10, -10], neutral: [0, 0], feliz: [-4, 4] }[expresion];
+  const boca = { preocupada: 'M -38 0 Q 0 -14 38 0', seria: 'M -36 0 L 36 0', asustada: 'M -26 -6 Q 0 -26 26 -6 Q 0 26 -26 -6 Z', decidida: 'M -38 -4 Q 0 6 38 -4', neutral: 'M -34 0 Q 0 8 34 0', feliz: 'M -40 -6 Q 0 34 40 -6 Z' }[expresion];
   const sombra = 'rgba(70,30,15,.35)';
   const largo = (p.peinado ?? 'largo') === 'largo';
   const meneo = Math.sin(f / 30) * 6;

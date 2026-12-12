@@ -164,7 +164,7 @@ export const SigueElVaso = ({ vasos = 3, cambios = 8, semilla = 7, titulo, revel
   // posiciones: orden[i] = en qué lugar está el vaso i
   const pasos: [number, number][] = [];
   for (let k = 0; k < cambios; k++) { const a = Math.floor(azar(semilla * 31 + k) * n); let b = Math.floor(azar(semilla * 17 + k + 99) * (n - 1)); if (b >= a) b++; pasos.push([a, b]); }
-  const inicioMezcla = Math.round(fps * 1.6), finMezcla = Math.max(inicioMezcla + cambios * 6, duracionFrames - Math.round(fps * (2.2 + pausa)));
+  const inicioMezcla = Math.round(fps * 1.4), finMezcla = Math.max(inicioMezcla + cambios * 6, duracionFrames - Math.round(fps * (2.0 + pausa)));
   const finPausa = finMezcla + Math.round(fps * pausa); // pausa: los vasos quietos con número para que la gente elija
   const durPaso = (finMezcla - inicioMezcla) / cambios;
   const k = Math.max(0, Math.min(cambios, Math.floor((f - inicioMezcla) / durPaso)));
@@ -335,8 +335,8 @@ export const VasosArriba = ({ vasos = 12, columnas, pasos = 12, pares = 2, alcan
       plan.push(ps);
     }
   }
-  const inicioMezcla = Math.round(fps * 2.2);
-  const finMezcla = Math.max(inicioMezcla + pasos * 8, duracionFrames - Math.round(fps * (2.2 + pausa)));
+  const inicioMezcla = Math.round(fps * 1.4);
+  const finMezcla = Math.max(inicioMezcla + pasos * 8, duracionFrames - Math.round(fps * (2.0 + pausa)));
   const finPausa = finMezcla + Math.round(fps * pausa);
   const durPaso = (finMezcla - inicioMezcla) / pasos;
   const k = Math.max(0, Math.min(pasos, Math.floor((f - inicioMezcla) / durPaso)));

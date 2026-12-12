@@ -1,0 +1,203 @@
+{
+ "cuenta": "prueba_historias_ab",
+ "estilo": "cine2d",
+ "titulo": "¿Cuál sacó 9?",
+ "gancho": "Dos hermanos reprueban el mismo examen. Dos casas, dos soluciones.",
+ "descripcionPost": "Historia de ficción. Mismo examen reprobado, dos soluciones distintas. ¿Cuál crees que sacó 9 en el siguiente examen: A o B? En la parte 2 te digo.",
+ "hashtags": [
+  "quéharías",
+  "AoB",
+  "historias",
+  "papás",
+  "parte1"
+ ],
+ "lugar": "casa de noche",
+ "escenas": [
+  {
+   "pieza": "PantallaDividida",
+   "narracion": "Dos hermanos. Mismo examen *reprobado*. Dos casas distintas.",
+   "props": {
+    "arriba": {
+     "titulo": "Casa A",
+     "persona": {
+      "piel": "#c98a62",
+      "pelo": "#1a1210",
+      "peinado": "corto",
+      "ropa": "#2a9d8f"
+     },
+     "expresion": "asustada",
+     "sostiene": "celular"
+    },
+    "abajo": {
+     "titulo": "Casa B",
+     "persona": {
+      "piel": "#e8b58f",
+      "pelo": "#6b3a1f",
+      "peinado": "corto",
+      "ropa": "#e76f51"
+     },
+     "expresion": "asustada",
+     "sostiene": "celular"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PantallaDividida",
+   "narracion": "En la casa A: un mes *sin celular* hasta que suba la calificación.",
+   "props": {
+    "arriba": {
+     "titulo": "Casa A",
+     "persona": {
+      "piel": "#c98a62",
+      "pelo": "#1a1210",
+      "peinado": "corto",
+      "ropa": "#2a9d8f"
+     },
+     "expresion": "seria",
+     "dato": "1 mes sin celular",
+     "color": "#e63946"
+    },
+    "abajo": {
+     "titulo": "Casa B",
+     "persona": {
+      "piel": "#e8b58f",
+      "pelo": "#6b3a1f",
+      "peinado": "corto",
+      "ropa": "#e76f51"
+     },
+     "expresion": "neutral",
+     "sostiene": "celular"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PantallaDividida",
+   "narracion": "En la casa B: no hay castigo… pero su papá estudia con él *30 minutos* cada noche.",
+   "props": {
+    "arriba": {
+     "titulo": "Casa A",
+     "persona": {
+      "piel": "#c98a62",
+      "pelo": "#1a1210",
+      "peinado": "corto",
+      "ropa": "#2a9d8f"
+     },
+     "expresion": "seria",
+     "dato": "1 mes sin celular",
+     "color": "#e63946"
+    },
+    "abajo": {
+     "titulo": "Casa B",
+     "persona": {
+      "piel": "#e8b58f",
+      "pelo": "#6b3a1f",
+      "peinado": "corto",
+      "ropa": "#e76f51"
+     },
+     "expresion": "feliz",
+     "dato": "30 min diarios juntos",
+     "color": "#2a9d8f"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Pasa un mes. Llega el siguiente examen.",
+   "props": {
+    "modo": "notificacion",
+    "contacto": "Escuela",
+    "hora": "07:30",
+    "mensajes": [
+     {
+      "texto": "Hoy: examen de matemáticas"
+     }
+    ],
+    "rotulo": "Un mes después"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PantallaDividida",
+   "narracion": "Uno sacó *9*. El otro volvió a reprobar.",
+   "props": {
+    "arriba": {
+     "titulo": "Casa A",
+     "persona": {
+      "piel": "#c98a62",
+      "pelo": "#1a1210",
+      "peinado": "corto",
+      "ropa": "#2a9d8f"
+     },
+     "expresion": "asustada",
+     "dato": "¿9 o 5?",
+     "color": "#ffd166"
+    },
+    "abajo": {
+     "titulo": "Casa B",
+     "persona": {
+      "piel": "#e8b58f",
+      "pelo": "#6b3a1f",
+      "peinado": "corto",
+      "ropa": "#e76f51"
+     },
+     "expresion": "asustada",
+     "dato": "¿9 o 5?",
+     "color": "#ffd166"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EleccionAB",
+   "narracion": "¿Cuál crees que sacó 9? *A*: el castigo. *B*: estudiar juntos.",
+   "props": {
+    "persona": {
+     "piel": "#c98a62",
+     "pelo": "#1a1210",
+     "peinado": "corto",
+     "ropa": "#2a9d8f"
+    },
+    "a": {
+     "texto": "Castigo",
+     "icono": "fluent:locked"
+    },
+    "b": {
+     "texto": "Estudiar juntos",
+     "icono": "fluent:books"
+    },
+    "parte": "Parte 2: quién sacó 9"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PantallaDividida",
+   "narracion": "Comenta *A* o *B*. Mañana te digo quién fue… y por qué.",
+   "props": {
+    "arriba": {
+     "titulo": "A: Castigo",
+     "persona": {
+      "piel": "#c98a62",
+      "pelo": "#1a1210",
+      "peinado": "corto",
+      "ropa": "#2a9d8f"
+     },
+     "expresion": "decidida"
+    },
+    "abajo": {
+     "titulo": "B: Estudiar juntos",
+     "persona": {
+      "piel": "#e8b58f",
+      "pelo": "#6b3a1f",
+      "peinado": "corto",
+      "ropa": "#e76f51"
+     },
+     "expresion": "decidida"
+    }
+   },
+   "apariciones": []
+  }
+ ]
+}

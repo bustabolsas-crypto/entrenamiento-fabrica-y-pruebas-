@@ -186,7 +186,8 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
 
   // 3. Duración total
   const totalPalabras = escenas.reduce((s, e) => s + palabras(e.narracion).length, 0);
-  const segundos = totalPalabras / PALABRAS_POR_SEGUNDO;
+  // Cada escena dura lo que tarda la voz o su duracionMinima (retos: la bomba/los vasos corren en silencio)
+  const segundos = escenas.reduce((s, e) => s + Math.max(e.duracionMinima || 0, palabras(e.narracion).length / PALABRAS_POR_SEGUNDO), 0);
   const rango = { corto: [20, 62], medio: [40, 100], largo: [70, 125] }[duracion] || [20, 62]; // base 10: 39-102 s
   // YouTube largo (horizontal): de 30 s (pedazo de prueba) a 20 min
   if (guion.orientacion === 'horizontal' ? segundos > 1200 : segundos < rango[0] || segundos > rango[1]) falla('duracion', T(`Dura ~${Math.round(segundos)} s; para "${duracion}" debe estar entre ${rango[0]} y ${rango[1]} s.`, `It runs ~${Math.round(segundos)} s; a ${({ corto: 'short', medio: 'medium', largo: 'long' })[duracion] || duracion} video should be between ${rango[0]} and ${rango[1]} s.`), undefined, segundos > rango[1] + 15 || segundos < rango[0] - 8);

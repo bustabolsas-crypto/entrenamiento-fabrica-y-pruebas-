@@ -1,0 +1,114 @@
+{
+ "cuenta": "prueba_retos_en",
+ "estilo": "retos",
+ "titulo": "Follow the ball: 3 to 50 cups",
+ "gancho": "Follow the ball. *Easy* level.",
+ "descripcionPost": "Follow the cup with the gold ball and pick the number before it lifts. What level did you fail? Comment.",
+ "hashtags": [
+  "challenge",
+  "followtheball",
+  "shellgame",
+  "eyetest",
+  "cups"
+ ],
+ "lugar": "mesa de juego",
+ "escenas": [
+  {
+   "pieza": "SigueElVaso",
+   "narracion": "Follow the ball. *Easy* level.",
+   "props": {
+    "vasos": 3,
+    "cambios": 7,
+    "semilla": 40,
+    "pausa": 2.5,
+    "titulo": "Easy level"
+   },
+   "apariciones": [],
+   "duracionMinima": 10.1,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.5,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.8,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "VasosArriba",
+   "narracion": "Now it gets good: *twelve* cups.",
+   "props": {
+    "vasos": 12,
+    "pasos": 12,
+    "pares": 2,
+    "alcance": 1,
+    "nivel": 2,
+    "semilla": 41,
+    "pausa": 2.5,
+    "titulo": "12 cups"
+   },
+   "apariciones": [],
+   "duracionMinima": 12.5,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.5,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.8,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "VasosArriba",
+   "narracion": "Impossible level: *fifty* cups.",
+   "props": {
+    "vasos": 50,
+    "pasos": 16,
+    "pares": 6,
+    "alcance": 1,
+    "nivel": 3,
+    "semilla": 42,
+    "pausa": 3,
+    "titulo": "50 cups"
+   },
+   "apariciones": [],
+   "duracionMinima": 16,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 5,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.8,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Where did you lose it? Comment: easy, twelve, or fifty.",
+   "props": {
+    "titulo": "Your level?",
+    "reglas": [
+     {
+      "texto": "Easy, 12 or 50",
+      "bien": true
+     }
+    ],
+    "color": "morado"
+   },
+   "apariciones": []
+  }
+ ],
+ "idioma": "en"
+}

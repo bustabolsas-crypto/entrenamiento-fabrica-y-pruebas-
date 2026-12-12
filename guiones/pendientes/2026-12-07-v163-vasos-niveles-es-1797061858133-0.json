@@ -1,0 +1,113 @@
+{
+ "cuenta": "prueba_retos",
+ "estilo": "retos",
+ "titulo": "Sigue la pelota: de 3 a 50 vasos",
+ "gancho": "Sigue la pelota. Nivel *fácil*.",
+ "descripcionPost": "Sigue el vaso de la bolita dorada y elige el número antes de que se levante. ¿En qué nivel caíste? Comenta.",
+ "hashtags": [
+  "reto",
+  "siguelabolita",
+  "juegodeatencion",
+  "retovisual",
+  "vasos"
+ ],
+ "lugar": "mesa de juego",
+ "escenas": [
+  {
+   "pieza": "SigueElVaso",
+   "narracion": "Sigue la pelota. Nivel *fácil*.",
+   "props": {
+    "vasos": 3,
+    "cambios": 7,
+    "semilla": 21,
+    "pausa": 2.5,
+    "titulo": "Nivel fácil"
+   },
+   "apariciones": [],
+   "duracionMinima": 10.1,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.5,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.8,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "VasosArriba",
+   "narracion": "Ahí empieza lo bueno: *doce* vasos.",
+   "props": {
+    "vasos": 12,
+    "pasos": 12,
+    "pares": 2,
+    "alcance": 1,
+    "nivel": 2,
+    "semilla": 22,
+    "pausa": 2.5,
+    "titulo": "12 vasos"
+   },
+   "apariciones": [],
+   "duracionMinima": 12.5,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.5,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.8,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "VasosArriba",
+   "narracion": "Nivel imposible: *cincuenta* vasos.",
+   "props": {
+    "vasos": 50,
+    "pasos": 16,
+    "pares": 6,
+    "alcance": 1,
+    "nivel": 3,
+    "semilla": 23,
+    "pausa": 3,
+    "titulo": "50 vasos"
+   },
+   "apariciones": [],
+   "duracionMinima": 16,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 5,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.8,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "¿En qué nivel perdiste? Comenta: fácil, doce o cincuenta.",
+   "props": {
+    "titulo": "¿Dónde caíste?",
+    "reglas": [
+     {
+      "texto": "Fácil, 12 o 50",
+      "bien": true
+     }
+    ],
+    "color": "morado"
+   },
+   "apariciones": []
+  }
+ ]
+}

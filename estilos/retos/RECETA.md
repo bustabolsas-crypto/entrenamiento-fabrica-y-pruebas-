@@ -23,3 +23,8 @@ Juegos cortos que obligan a participar (referencias: 'Responde MAL', 'Snake 60',
 - `VasosArriba`: vista desde arriba, de 3 a 50 vasos; varios pares de vecinos se mueven a la vez. `SigueElVaso`: 3 vasos de lado.
 - niveles = 3 de lado → 12 desde arriba → 50 desde arriba. Cada ronda: mezcla en silencio → números quietos (pausa) → se levanta.
 - Cada video sale con semilla distinta: nunca dos iguales.
+
+## Vasos (notas de Marcelo, 12 dic): SIN explicación
+- Arranca directo: "Sigue la pelota. Nivel fácil." → "Ahí empieza lo bueno: doce vasos." → "Nivel imposible: cincuenta vasos." → "¿En qué nivel perdiste?".
+- Rápido: 0.55-0.6 s por cambio, pausa de 2.5-3 s con números. ~40 s el video.
+- Voz en inglés: nativas (aria, guy), no las multilingües (andrew/brian sonaban con acento).

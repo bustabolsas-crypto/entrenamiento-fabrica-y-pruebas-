@@ -1,0 +1,107 @@
+{
+ "cuenta": "prueba_retos",
+ "estilo": "retos",
+ "titulo": "Sigue la bolita: 3 rondas",
+ "gancho": "Sigue la pelota. Ronda uno, *fácil*.",
+ "descripcionPost": "Sigue el vaso de la bolita dorada y elige el número antes de que se levante. ¿En qué nivel caíste? Comenta.",
+ "hashtags": [
+  "reto",
+  "siguelabolita",
+  "juegodeatencion",
+  "retovisual",
+  "vasos"
+ ],
+ "lugar": "mesa de juego",
+ "escenas": [
+  {
+   "pieza": "SigueElVaso",
+   "narracion": "Sigue la pelota. Ronda uno, *fácil*.",
+   "props": {
+    "vasos": 3,
+    "cambios": 6,
+    "semilla": 9,
+    "pausa": 2.5,
+    "titulo": "Nivel fácil"
+   },
+   "apariciones": [],
+   "duracionMinima": 10.1,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.5,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.8,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "SigueElVaso",
+   "narracion": "Ronda dos. Más rápido.",
+   "props": {
+    "vasos": 3,
+    "cambios": 10,
+    "semilla": 10,
+    "pausa": 2.5,
+    "titulo": "Más rápido"
+   },
+   "apariciones": [],
+   "duracionMinima": 10.9,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.5,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.8,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "SigueElVaso",
+   "narracion": "Ronda tres. A toda velocidad.",
+   "props": {
+    "vasos": 3,
+    "cambios": 16,
+    "semilla": 11,
+    "pausa": 2.5,
+    "titulo": "Ronda final"
+   },
+   "apariciones": [],
+   "duracionMinima": 11.5,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 4.5,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.8,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "¿En cuántas le atinaste? Comenta del cero al tres.",
+   "props": {
+    "titulo": "¿Cuántas?",
+    "reglas": [
+     {
+      "texto": "Comenta del 0 al 3",
+      "bien": true
+     }
+    ],
+    "color": "morado"
+   },
+   "apariciones": []
+  }
+ ]
+}

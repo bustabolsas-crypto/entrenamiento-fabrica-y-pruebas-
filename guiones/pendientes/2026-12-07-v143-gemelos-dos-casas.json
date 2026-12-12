@@ -1,0 +1,196 @@
+{
+ "cuenta": "prueba_historias_ab",
+ "estilo": "cine2d",
+ "titulo": "¿Qué casa elegirías?",
+ "gancho": "Dos hermanos. Mismo examen reprobado. Dos casas distintas.",
+ "descripcionPost": "Historia de ficción. ¿Qué harías tú: A o B? Comenta y en la parte 2 te digo cómo le fue a cada uno.",
+ "hashtags": [
+  "quéharías",
+  "AoB",
+  "historias",
+  "papás",
+  "parte1"
+ ],
+ "lugar": "casa de noche",
+ "escenas": [
+  {
+   "pieza": "PantallaDividida",
+   "narracion": "Dos hermanos. Mismo examen *reprobado*. Dos casas distintas.",
+   "props": {
+    "arriba": {
+     "titulo": "Casa 1",
+     "persona": {
+      "piel": "#c98a62",
+      "pelo": "#1a1210",
+      "peinado": "corto",
+      "ropa": "#2a9d8f"
+     },
+     "expresion": "asustada",
+     "sostiene": "celular"
+    },
+    "abajo": {
+     "titulo": "Casa 2",
+     "persona": {
+      "piel": "#e8b58f",
+      "pelo": "#6b3a1f",
+      "peinado": "corto",
+      "ropa": "#e76f51"
+     },
+     "expresion": "asustada",
+     "sostiene": "celular"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PantallaDividida",
+   "narracion": "En la casa uno: *castigado* un mes. Sin celular.",
+   "props": {
+    "arriba": {
+     "titulo": "Casa 1",
+     "persona": {
+      "piel": "#c98a62",
+      "pelo": "#1a1210",
+      "peinado": "corto",
+      "ropa": "#2a9d8f"
+     },
+     "expresion": "seria",
+     "dato": "Sin celular 1 mes",
+     "color": "#e63946"
+    },
+    "abajo": {
+     "titulo": "Casa 2",
+     "persona": {
+      "piel": "#e8b58f",
+      "pelo": "#6b3a1f",
+      "peinado": "corto",
+      "ropa": "#e76f51"
+     },
+     "expresion": "neutral",
+     "sostiene": "celular"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PantallaDividida",
+   "narracion": "En la casa dos: \"no pasa nada, la próxima\".",
+   "props": {
+    "arriba": {
+     "titulo": "Casa 1",
+     "persona": {
+      "piel": "#c98a62",
+      "pelo": "#1a1210",
+      "peinado": "corto",
+      "ropa": "#2a9d8f"
+     },
+     "expresion": "seria",
+     "dato": "Sin celular 1 mes",
+     "color": "#e63946"
+    },
+    "abajo": {
+     "titulo": "Casa 2",
+     "persona": {
+      "piel": "#e8b58f",
+      "pelo": "#6b3a1f",
+      "peinado": "corto",
+      "ropa": "#e76f51"
+     },
+     "expresion": "neutral",
+     "sostiene": "celular",
+     "dato": "\"No pasa nada\"",
+     "color": "#2a9d8f"
+    }
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CelularCine",
+   "narracion": "Uno le *miente* a sus papás en el siguiente examen.",
+   "props": {
+    "modo": "chat",
+    "contacto": "Mamá",
+    "hora": "14:10",
+    "mensajes": [
+     {
+      "de": "otro",
+      "texto": "¿Cómo te fue?",
+      "hora": "14:10"
+     },
+     {
+      "de": "yo",
+      "texto": "Bien, saqué 9 👍",
+      "hora": "14:11"
+     }
+    ],
+    "rotulo": "Mintió"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PersonaCine",
+   "narracion": "El otro ni *estudia*. Total, no pasa nada.",
+   "props": {
+    "persona": {
+     "piel": "#e8b58f",
+     "pelo": "#6b3a1f",
+     "peinado": "corto",
+     "ropa": "#e76f51"
+    },
+    "expresion": "neutral",
+    "sostiene": "celular",
+    "rotulo": "Ni abrió el libro"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "EleccionAB",
+   "narracion": "Opción *A*: la casa estricta. Opción *B*: la casa relajada.",
+   "props": {
+    "persona": {
+     "piel": "#c98a62",
+     "pelo": "#1a1210",
+     "peinado": "corto",
+     "ropa": "#2a9d8f"
+    },
+    "a": {
+     "texto": "Estricta",
+     "icono": "fluent:locked"
+    },
+    "b": {
+     "texto": "Relajada",
+     "icono": "fluent:couch-and-lamp"
+    },
+    "parte": "Parte 2: cómo les fue"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PantallaDividida",
+   "narracion": "¿Cuál elegirías para tus hijos? Comenta *A* o *B*.",
+   "props": {
+    "arriba": {
+     "titulo": "A: Estricta",
+     "persona": {
+      "piel": "#c98a62",
+      "pelo": "#1a1210",
+      "peinado": "corto",
+      "ropa": "#2a9d8f"
+     },
+     "expresion": "decidida"
+    },
+    "abajo": {
+     "titulo": "B: Relajada",
+     "persona": {
+      "piel": "#e8b58f",
+      "pelo": "#6b3a1f",
+      "peinado": "corto",
+      "ropa": "#e76f51"
+     },
+     "expresion": "decidida"
+    }
+   },
+   "apariciones": []
+  }
+ ]
+}

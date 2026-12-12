@@ -273,7 +273,7 @@ export const MapaNoche = ({ ruta = [[180, 1500], [180, 1000], [540, 1000], [540,
 type Expr = 'preocupada' | 'seria' | 'asustada' | 'decidida' | 'neutral';
 interface PersonaDef { piel?: string; pelo?: string; peinado?: 'largo' | 'corto' | 'chongo'; ropa?: string; edad?: 'adulta' | 'joven' }
 interface PropsPersona { persona?: PersonaDef; expresion?: Expr; sostiene?: 'celular' | 'llaves' | 'oreja' | null; rotulo?: string; mirar?: number; lado?: number; marcador?: MarcadorCine; duracionFrames: number }
-export const Persona2D = ({ p, expresion = 'neutral', sostiene, mirar = 0, f }: { p: PersonaDef; expresion?: Expr; sostiene?: 'celular' | 'llaves' | 'oreja' | null; mirar?: number; f: number }) => {
+export const Persona2D = ({ p, expresion = 'neutral', sostiene, mirar = 0, f, uid = '' }: { uid?: string; p: PersonaDef; expresion?: Expr; sostiene?: 'celular' | 'llaves' | 'oreja' | null; mirar?: number; f: number }) => {
   const piel = p.piel ?? '#d9a07a', pelo = p.pelo ?? '#2a1a14', ropa = p.ropa ?? '#4a5a7a';
   const resp = Math.sin(f / 22) * 4;
   const parp = (f % 110) > 104 ? 0.12 : 1;
@@ -286,24 +286,24 @@ export const Persona2D = ({ p, expresion = 'neutral', sostiene, mirar = 0, f }: 
   return (
     <svg width="1080" height="1500" viewBox="0 0 1080 1500" style={{ overflow: 'visible' }}>
       <defs>
-        <radialGradient id="cp-piel" cx="40%" cy="35%" r="70%"><stop offset="0" stopColor={piel} /><stop offset="1" stopColor={piel} stopOpacity="1" /></radialGradient>
-        <linearGradient id="cp-luz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="rgba(255,170,100,.45)" /><stop offset=".5" stopColor="rgba(255,170,100,0)" /><stop offset="1" stopColor="rgba(0,0,0,.35)" /></linearGradient>
-        <linearGradient id="cp-ropa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={ropa} /><stop offset="1" stopColor="#111" /></linearGradient>
-        <linearGradient id="cp-pelo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={pelo} /><stop offset="1" stopColor="#000" /></linearGradient>
+        <radialGradient id={`cp-piel${uid}`} cx="40%" cy="35%" r="70%"><stop offset="0" stopColor={piel} /><stop offset="1" stopColor={piel} stopOpacity="1" /></radialGradient>
+        <linearGradient id={`cp-luz${uid}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="rgba(255,170,100,.45)" /><stop offset=".5" stopColor="rgba(255,170,100,0)" /><stop offset="1" stopColor="rgba(0,0,0,.35)" /></linearGradient>
+        <linearGradient id={`cp-ropa${uid}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={ropa} /><stop offset="1" stopColor="#111" /></linearGradient>
+        <linearGradient id={`cp-pelo${uid}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={pelo} /><stop offset="1" stopColor="#000" /></linearGradient>
       </defs>
       <g transform={`translate(540 ${760 + resp * 0.5})`}>
         {/* pelo de atrás */}
-        {largo ? <path d={`M -200 -330 Q -260 0 ${-230 + meneo} 360 L ${230 + meneo} 360 Q 260 0 200 -330 Z`} fill="url(#cp-pelo)" /> : null}
+        {largo ? <path d={`M -200 -330 Q -260 0 ${-230 + meneo} 360 L ${230 + meneo} 360 Q 260 0 200 -330 Z`} fill={`url(#cp-pelo${uid})`} /> : null}
         {/* torso */}
-        <path d={`M -330 740 Q -330 330 -160 270 L 160 270 Q 330 330 330 740 Z`} fill="url(#cp-ropa)" transform={`translate(0 ${resp})`} />
+        <path d={`M -330 740 Q -330 330 -160 270 L 160 270 Q 330 330 330 740 Z`} fill={`url(#cp-ropa${uid})`} transform={`translate(0 ${resp})`} />
         <path d="M -70 270 Q 0 340 70 270" fill="none" stroke="rgba(0,0,0,.35)" strokeWidth={10} transform={`translate(0 ${resp})`} />
         {/* cuello */}
         <path d="M -62 120 L -66 280 Q 0 320 66 280 L 62 120 Z" fill={piel} />
         <path d="M -62 170 Q 0 230 62 170 L 62 120 L -62 120 Z" fill={sombra} />
         {/* cabeza (se mueve tantito: respira, voltea) */}
         <g transform={`rotate(${Math.sin(f / 37) * 2.2 + mirar * 3} 0 100) translate(${Math.sin(f / 53) * 5} 0)`}>
-        <ellipse cx="0" cy="-60" rx="185" ry="230" fill="url(#cp-piel)" />
-        <ellipse cx="0" cy="-60" rx="185" ry="230" fill="url(#cp-luz)" />
+        <ellipse cx="0" cy="-60" rx="185" ry="230" fill={`url(#cp-piel${uid})`} />
+        <ellipse cx="0" cy="-60" rx="185" ry="230" fill={`url(#cp-luz${uid})`} />
         <ellipse cx="-188" cy="-40" rx="26" ry="50" fill={piel} /><ellipse cx="188" cy="-40" rx="26" ry="50" fill={piel} />
         {/* ojos */}
         {[-72, 72].map((ox, i) => (
@@ -319,7 +319,7 @@ export const Persona2D = ({ p, expresion = 'neutral', sostiene, mirar = 0, f }: 
         <g transform="translate(0 92)"><path d={boca} fill={expresion === 'asustada' ? '#5a1f18' : 'none'} stroke="#7a3a2e" strokeWidth={10} strokeLinecap="round" /></g>
         <ellipse cx="-110" cy="30" rx="34" ry="18" fill="rgba(230,110,90,.18)" /><ellipse cx="110" cy="30" rx="34" ry="18" fill="rgba(230,110,90,.18)" />
         {/* pelo de enfrente */}
-        <path d={largo ? `M -195 -110 Q -200 -320 0 -305 Q 200 -320 195 -110 Q 150 -250 20 -232 Q -90 -250 -150 -150 Q -170 -20 ${-200 + meneo * 0.5} 120 Z` : 'M -190 -90 Q -200 -320 0 -300 Q 200 -320 190 -90 Q 150 -240 0 -220 Q -150 -240 -190 -90 Z'} fill="url(#cp-pelo)" />
+        <path d={largo ? `M -195 -110 Q -200 -320 0 -305 Q 200 -320 195 -110 Q 150 -250 20 -232 Q -90 -250 -150 -150 Q -170 -20 ${-200 + meneo * 0.5} 120 Z` : 'M -190 -90 Q -200 -320 0 -300 Q 200 -320 190 -90 Q 150 -240 0 -220 Q -150 -240 -190 -90 Z'} fill={`url(#cp-pelo${uid})`} />
         <path d="M -60 -290 Q 20 -300 110 -260" fill="none" stroke="rgba(255,200,150,.25)" strokeWidth={10} strokeLinecap="round" />
         </g>
         {/* mano con objeto */}
@@ -423,7 +423,7 @@ export const PantallaDividida = ({ arriba, abajo, marcador, duracionFrames }: { 
       <div style={{ position: 'absolute', left: 0, top: y, width: 1080, height: 950, overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, transform: `scale(1) translateY(${-180}px)` }}><Cuarto f={f + retraso * 7} /></div>
         <div style={{ position: 'absolute', left: 0, top: -330, width: 1080, height: 1500, transform: `scale(${0.9 + 0.03 * interpolate(f, [0, duracionFrames], [0, 1])}) translateX(${(1 - s) * (y ? 300 : -300)}px)`, transformOrigin: '50% 15%', opacity: s }}>
-          <Persona2D p={l.persona ?? {}} expresion={l.expresion ?? 'neutral'} sostiene={l.sostiene ?? null} f={f + retraso} />
+          <Persona2D uid={y ? 'b' : 'a'} p={l.persona ?? {}} expresion={l.expresion ?? 'neutral'} sostiene={l.sostiene ?? null} f={f + retraso} />
         </div>
         <div style={{ position: 'absolute', left: 40, top: 40, padding: '14px 26px', borderRadius: 16, background: 'rgba(20,12,9,.92)', border: `5px solid ${c}`,
           fontFamily: SANS, fontWeight: 900, fontSize: 46, color: '#fff', textTransform: 'uppercase', transform: `scale(${s})`, transformOrigin: 'left center' }}>{l.titulo}</div>

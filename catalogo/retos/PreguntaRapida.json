@@ -1,0 +1,35 @@
+{
+  "id": "PreguntaRapida",
+  "tipo": "retos",
+  "estilo": "retos",
+  "descripcion": "Trivia con tiempo tipo 'responde MAL': tablero fijo (nivel, 03/12, puntitos), tarjeta con la pregunta y su categoría, bomba con segundos que bajan; si se acaba, ¡BOOM! Mascota: un foco con cinta en la boca.",
+  "usarPara": "Juegos de preguntas rápidas por niveles. Una escena por pregunta.",
+  "props": {
+    "pregunta": "texto (máx 40)",
+    "categoria": "opcional: ANIMALES, COLORES…",
+    "instruccion": "opcional: la regla, ej. 'DI OTRO ANIMAL'",
+    "nivel": "opcional: número",
+    "numero": "opcional: número de pregunta",
+    "total": "opcional: total de preguntas",
+    "segundos": "opcional: tiempo de la bomba",
+    "color": "opcional: turquesa | naranja | rosa | morado | verde",
+    "boom": "opcional: true = explota al final",
+    "respuesta": "opcional: se muestra al acabar el tiempo"
+  },
+  "ejemplo": {
+    "pregunta": "¿Qué animal dice mu?",
+    "categoria": "Animales",
+    "instruccion": "Di otro animal",
+    "nivel": 1,
+    "numero": 1,
+    "total": 12,
+    "segundos": 3
+  },
+  "sfx": [
+    {
+      "efecto": "reloj",
+      "frame": 6
+    }
+  ],
+  "subtitulosY": 1720
+}

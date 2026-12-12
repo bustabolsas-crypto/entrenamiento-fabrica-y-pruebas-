@@ -16,7 +16,7 @@ export const PALABRAS_POR_SEGUNDO = 2.7; // voz de Edge a +5%
 export const PIEZAS_TEXTO = new Set(['TextoCinetico', 'Dato', 'HookTexto', 'StatBig', 'CifraNeon', 'TarjetaTitulo', 'TituloCapitulo', 'Declaracion', 'Portada', 'Lista', 'QuoteEditorial', 'ListaNumerada']);
 // Piezas con movimiento propio (cámara 3D, cosas que se dibujan o recorren): aguantan tomas más largas
 export const TOMAS_POR_CAMARA = new Set(['Mundo3D', 'MundoIso', 'Recorrido', 'Cine3D']);
-export const PIEZAS_DINAMICAS = new Set(['CelularCine', 'MapaNoche', 'PersonaCine', 'EleccionAB', 'Toma3D', 'OlaCorte', 'MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'PopaBarco', 'ManoCuerda', 'DiagramaCenital', 'Cine3D', 'Mundo3D', 'MundoCorte', 'MundoIso', 'CorteTierra', 'Recorrido', 'QuePrefieres', 'CitaCuaderno', 'PizarronClase', 'TerminalComando', 'GraficaLinea', 'BarrasDuelo', 'OrbitaAgentes', 'VentanaApp', 'Objetos', 'EscenaPersonajes', 'FichaEspecie', 'MockupWhatsApp', 'NotificationStack', 'ReciboAnimado', 'VinetaComic', 'Microbios', 'MapaNoticia', 'FlechaCambio', 'LineaTiempo', 'UltimaHora', 'EscenaMonitos', 'FinalYT', 'Producto', 'AcertijoReglas', 'CuentaRegresiva', 'RespondeComentario']);
+export const PIEZAS_DINAMICAS = new Set(['PreguntaRapida', 'CartelNivel', 'SigueElVaso', 'MedidorRanking', 'CelularCine', 'MapaNoche', 'PersonaCine', 'EleccionAB', 'Toma3D', 'OlaCorte', 'MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'PopaBarco', 'ManoCuerda', 'DiagramaCenital', 'Cine3D', 'Mundo3D', 'MundoCorte', 'MundoIso', 'CorteTierra', 'Recorrido', 'QuePrefieres', 'CitaCuaderno', 'PizarronClase', 'TerminalComando', 'GraficaLinea', 'BarrasDuelo', 'OrbitaAgentes', 'VentanaApp', 'Objetos', 'EscenaPersonajes', 'FichaEspecie', 'MockupWhatsApp', 'NotificationStack', 'ReciboAnimado', 'VinetaComic', 'Microbios', 'MapaNoticia', 'FlechaCambio', 'LineaTiempo', 'UltimaHora', 'EscenaMonitos', 'FinalYT', 'Producto', 'AcertijoReglas', 'CuentaRegresiva', 'RespondeComentario']);
 // Piezas que MUESTRAN cosas (lugares, objetos, personajes): al menos la mitad del video debería ser de estas
 export const PIEZAS_VISUALES = new Set(['MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'CieloNubes', 'PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', ...PIEZAS_DINAMICAS, 'EdificioSilueta', 'Periodico', 'Personaje', 'ReporteLupa', 'MascotaHabla', 'PhoneTilt', 'PolaroidCierre', 'AbanicoTarjetas', 'Testimonio', 'FuenteNoticia']);
 
@@ -56,6 +56,9 @@ const tomaMundo = (e) => {
   const plano = (obj) => (!obj ? 'sin' : (obj.escala ?? 1.6) >= 2 ? 'cerca' : (obj.escala ?? 1.6) <= 0.9 ? 'lejos' : 'medio');
   if (e.pieza === 'MarAtardecer') return `MarAtardecer (${p.titulo ? 'titulo' : p.jalon ? `jalon${p.jalon.aleja ? ' aleja' : ''}` : p.luna === 'se-va' ? 'luna se va' : p.satelite ? 'satelite' : p.bandera ? 'bandera' : `barco ${plano(p.barco)}`})`;
   // cine 2D (historias A/B): cada modo del celular, cada mapa y cada expresión es otra toma
+  if (e.pieza === 'PreguntaRapida') return `PreguntaRapida (${p.numero ?? ''} ${p.pregunta ?? ''})`;
+  if (e.pieza === 'MedidorRanking') return `MedidorRanking (${p.mostrar ?? ''} ${p.soloRanking ? 'ranking' : ''})`;
+  if (e.pieza === 'CartelNivel') return `CartelNivel (${p.nivel ?? ''} ${p.titulo ?? ''})`;
   if (e.pieza === 'Cine3D') return `Cine3D (${typeof p.camara === 'string' ? p.camara : p.camara?.tipo ?? '-'} ${(p.actores || []).map((a) => a.id + ':' + (a.anim ?? '')).join('+')})`;
   if (e.pieza === 'CelularCine') return `CelularCine (${p.modo ?? 'chat'} ${p.contacto ?? ''} ${p.hora ?? ''})`;
   if (e.pieza === 'MapaNoche') return `MapaNoche (${p.pin ?? 'pregunta'} ${JSON.stringify(p.ruta ?? null)})`;
@@ -76,6 +79,10 @@ const novedadesPropias = (e) => {
   if (e?.pieza === 'MapaNoche') return rot + 2 + (p.carro === false ? 0 : 1);
   if (e?.pieza === 'PersonaCine') return rot + (p.sostiene ? 1 : 0);
   if (e?.pieza === 'EleccionAB') return 3;
+  if (e?.pieza === 'PreguntaRapida') return 3 + Math.ceil(p.segundos ?? 3);
+  if (e?.pieza === 'CartelNivel') return 2 + (p.reglas || []).length;
+  if (e?.pieza === 'SigueElVaso') return 3 + (p.cambios ?? 8);
+  if (e?.pieza === 'MedidorRanking') return typeof p.mostrar === 'number' ? 4 : (p.items || []).length * 3;
   if (e?.pieza === 'Cine3D') return rot + (p.actores || []).reduce((n, a) => n + 1 + (a.ir ? 1 : 0) + (a.anim_final ? 1 : 0) + (a.acciones || []).length, 0) + (p.tomas || []).length;
   if (e?.pieza === 'AcertijoReglas') return (p.filas || []).length * 2;
   if (e?.pieza === 'CuentaRegresiva') return Math.min(5, p.segundos ?? 5) + (p.pista ? 1 : 0);
@@ -102,7 +109,7 @@ export const LIMITES = {
 // El monito y el pizarrón PRESENTAN (hablan, escriben): no cuentan como "mostrar la cosa"
 export const PIEZAS_PRESENTADOR = new Set(['MascotaHabla', 'PizarronClase']);
 // Piezas que ENSEÑAN la cosa de la que se habla (objeto, animal, lugar, gente haciendo algo)
-export const PIEZAS_MUESTRAN = new Set(['CelularCine', 'MapaNoche', 'PersonaCine', 'EleccionAB', 'Toma3D', 'OlaCorte', 'MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'CieloNubes', 'PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', 'Objetos', 'FichaEspecie', 'Microbios', 'CorteTierra', 'Recorrido', 'DiagramaCenital', 'MundoCorte',
+export const PIEZAS_MUESTRAN = new Set(['PreguntaRapida', 'CartelNivel', 'SigueElVaso', 'MedidorRanking', 'CelularCine', 'MapaNoche', 'PersonaCine', 'EleccionAB', 'Toma3D', 'OlaCorte', 'MuelleMarea', 'BarcoCorte', 'RadioBarco', 'CurvaHorizonte', 'CorteMar', 'CieloNubes', 'PopaBarco', 'MarAtardecer', 'RelojArena', 'PlanetaTierra', 'Velocimetro', 'ManoCuerda', 'Objetos', 'FichaEspecie', 'Microbios', 'CorteTierra', 'Recorrido', 'DiagramaCenital', 'MundoCorte',
   'MundoIso', 'Mundo3D', 'Cine3D', 'EscenaPersonajes', 'VinetaComic', 'MapaNoticia', 'Producto', 'QuePrefieres', 'EscenaMonitos', 'PhoneTilt',
   'MockupWhatsApp', 'EdificioSilueta', 'ClipJuego']);
 
@@ -232,7 +239,7 @@ export const revisarReglas = (guion, { duracion = 'corto', estilo = guion.estilo
     // con un solo mundo (guion.lugar) la variedad la dan las tomas, no las piezas: cambiar de pieza rompería el mundo
     const enMundo = guion.lugar && (escenas.some((e) => lugarDeEscena(e) === guion.lugar) || escenas.every((e) => e.props?.lugar === guion.lugar));
     // historias con personajes (7 dic, Marcelo): cada lugar dibujado cuenta como otra toma; obligar a 5 piezas metía diapositivas
-    const conPersonajes = escenas.filter((e) => e.pieza === 'EscenaPersonajes').length >= escenas.length * 0.5 || ['cine2d', 'cine3d'].includes(guion.estilo);
+    const conPersonajes = escenas.filter((e) => e.pieza === 'EscenaPersonajes').length >= escenas.length * 0.5 || ['cine2d', 'cine3d', 'retos'].includes(guion.estilo);
     const tipos = enMundo || conPersonajes ? new Set(ids).size : new Set(escenas.map((e) => e.pieza)).size;
     if (!monitos && tipos < LIMITES.minPiezasCorto) falla('poca-variedad', T(`Solo usa ${tipos} piezas distintas (mínimo ${LIMITES.minPiezasCorto}). Cada video debe verse distinto al anterior.`, `It only uses ${tipos} different pieces (min ${LIMITES.minPiezasCorto}). Each video should look different from the last.`));
     // el protagonista (pulpo, teclado, Tierra…) tiene que aparecer: guion.protagonista = ['pulpo'] o se busca en el título

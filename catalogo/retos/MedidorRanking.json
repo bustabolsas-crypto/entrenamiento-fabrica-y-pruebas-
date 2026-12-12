@@ -1,0 +1,35 @@
+{
+  "id": "MedidorRanking",
+  "tipo": "retos",
+  "estilo": "retos",
+  "descripcion": "Comparación con medidor de aguja: cada participante aparece grande, la aguja sube hasta su valor, récord arriba; al final el ranking ordenado con barras.",
+  "usarPara": "¿Quién es más fuerte/rápido/pesado? Datos con fuente. Mejor: una escena por participante con \"mostrar\" y una última con \"soloRanking\".",
+  "props": {
+    "titulo": "texto",
+    "unidad": "opcional: kg, PSI, km/h…",
+    "items": "lista de {nombre, valor, icono?, nota?}",
+    "maximo": "opcional",
+    "ranking": "opcional: false para no mostrar el ranking final",
+    "mostrar": "opcional: índice del participante a mostrar (una escena por participante)",
+    "soloRanking": "opcional: true = solo el ranking final (última escena)"
+  },
+  "ejemplo": {
+    "titulo": "Fuerza de mordida",
+    "unidad": "PSI",
+    "items": [
+      {
+        "nombre": "Humano",
+        "valor": 162,
+        "icono": "bust-in-silhouette"
+      },
+      {
+        "nombre": "Cocodrilo",
+        "valor": 3700,
+        "icono": "crocodile",
+        "nota": "¡Récord!"
+      }
+    ]
+  },
+  "sfx": [],
+  "subtitulosY": 1560
+}

@@ -1,0 +1,45 @@
+{
+ "cuenta": "prueba_retos",
+ "estilo": "retos",
+ "titulo": "Sigue la bolita",
+ "gancho": "Sigue la bolita dorada. 15 cambios. No parpadees.",
+ "descripcionPost": "Tres vasos, una bolita y 15 cambios con final lento. ¿La seguiste hasta el final? Comenta si le atinaste.",
+ "hashtags": [
+  "reto",
+  "siguelabolita",
+  "juego",
+  "atencion",
+  "retovisual"
+ ],
+ "lugar": "estudio de juego",
+ "escenas": [
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Sigue la bolita ~dorada~. Quince cambios. No parpadees.",
+   "props": {
+    "titulo": "Reto de ojo",
+    "reglas": [
+     {
+      "texto": "3 vasos, 1 bolita"
+     },
+     {
+      "texto": "15 cambios, final lento",
+      "bien": true
+     }
+    ],
+    "color": "verde"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "SigueElVaso",
+   "narracion": "Mírala bien: está en el primer vaso. Ahí va… cambio, cambio, otro más. No le quites los ojos. Van rápido, pero tú puedes. Casi la mitad… sigue, sigue. Ahora más lento… atento al final… último cambio… ¿Dónde quedó? Ahí está. ¿Le atinaste? Comenta *sí* o *no*.",
+   "props": {
+    "vasos": 3,
+    "cambios": 15,
+    "semilla": 4
+   },
+   "apariciones": []
+  }
+ ]
+}

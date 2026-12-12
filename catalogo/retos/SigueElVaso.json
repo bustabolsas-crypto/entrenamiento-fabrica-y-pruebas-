@@ -1,0 +1,26 @@
+{
+  "id": "SigueElVaso",
+  "tipo": "retos",
+  "estilo": "retos",
+  "descripcion": "Juego del vaso: la bolita dorada se esconde, los vasos se revuelven con semilla (contador 'Cambio 06/15', final lento) y al final se levanta el vaso correcto.",
+  "usarPara": "Retos de atención. Una sola escena larga (12-25 s).",
+  "props": {
+    "vasos": "opcional: 2-6",
+    "cambios": "opcional: número de cambios",
+    "semilla": "opcional: número (cambia el orden)",
+    "titulo": "opcional",
+    "revelar": "opcional: false para dejar la respuesta a los comentarios"
+  },
+  "ejemplo": {
+    "vasos": 3,
+    "cambios": 15,
+    "semilla": 4
+  },
+  "sfx": [
+    {
+      "efecto": "whoosh-corto",
+      "frame": 48
+    }
+  ],
+  "subtitulosY": 1560
+}

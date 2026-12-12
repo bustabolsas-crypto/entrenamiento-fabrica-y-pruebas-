@@ -1,0 +1,33 @@
+{
+  "id": "CartelNivel",
+  "tipo": "retos",
+  "estilo": "retos",
+  "descripcion": "Cartel grande entre rondas ('NIVEL 2 · 2 SEGUNDOS') o de reglas (lista con + y !), con rayos girando y la mascota.",
+  "usarPara": "Inicio del juego (reglas) y cambio de nivel.",
+  "props": {
+    "nivel": "opcional: número",
+    "segundos": "opcional",
+    "titulo": "opcional: en vez de 'NIVEL n', ej. 'LAS REGLAS'",
+    "reglas": "opcional: lista de {texto, bien?}",
+    "color": "opcional: turquesa | naranja | rosa | morado | verde"
+  },
+  "ejemplo": {
+    "titulo": "Las reglas",
+    "reglas": [
+      {
+        "texto": "Acierta o tarda: pierdes"
+      },
+      {
+        "texto": "Respuesta falsa, misma categoría",
+        "bien": true
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "efecto": "impacto",
+      "frame": 2
+    }
+  ],
+  "subtitulosY": 1720
+}

@@ -1,0 +1,262 @@
+{
+ "cuenta": "prueba_retos",
+ "estilo": "retos",
+ "titulo": "Responde MAL",
+ "gancho": "Responde MAL… si puedes.",
+ "descripcionPost": "Reglas: responde MAL pero de la misma categoría, antes de que explote la bomba. Nivel 1: 3 segundos. Nivel 2: 2. Nivel 3: 1.5. ¿Cuántas aguantaste? Comenta tu número.",
+ "hashtags": [
+  "reto",
+  "respondemal",
+  "juego",
+  "trivia",
+  "retomental"
+ ],
+ "lugar": "estudio de juego",
+ "escenas": [
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Responde ~mal~… si puedes. Pero de la misma categoría.",
+   "props": {
+    "titulo": "Responde mal",
+    "reglas": [
+     {
+      "texto": "Si aciertas o tardas: pierdes"
+     },
+     {
+      "texto": "Falsa, pero de la misma categoría",
+      "bien": true
+     }
+    ],
+    "color": "turquesa"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿Qué animal dice mu? Di otro animal.",
+   "props": {
+    "pregunta": "¿Qué animal dice mu?",
+    "categoria": "Animales",
+    "instruccion": "Di otro animal",
+    "nivel": 1,
+    "numero": 1,
+    "total": 12,
+    "segundos": 3,
+    "color": "turquesa",
+    "boom": false
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿De qué color es la leche? Di otro color.",
+   "props": {
+    "pregunta": "¿De qué color es la leche?",
+    "categoria": "Colores",
+    "instruccion": "Di otro color",
+    "nivel": 1,
+    "numero": 2,
+    "total": 12,
+    "segundos": 3,
+    "color": "turquesa",
+    "boom": false
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿Cuánto es dos más dos? Di otro número.",
+   "props": {
+    "pregunta": "¿Cuánto es 2 + 2?",
+    "categoria": "Números",
+    "instruccion": "Di otro número",
+    "nivel": 1,
+    "numero": 3,
+    "total": 12,
+    "segundos": 3,
+    "color": "turquesa",
+    "boom": false
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿Qué fruta es amarilla y larga? Otra fruta.",
+   "props": {
+    "pregunta": "¿Qué fruta es amarilla y larga?",
+    "categoria": "Frutas",
+    "instruccion": "Di otra fruta",
+    "nivel": 1,
+    "numero": 4,
+    "total": 12,
+    "segundos": 3,
+    "color": "turquesa",
+    "boom": false
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Nivel dos. Ahora tienes *dos* segundos.",
+   "props": {
+    "nivel": 2,
+    "segundos": 2,
+    "color": "naranja"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿Qué día viene después del viernes?",
+   "props": {
+    "pregunta": "¿Qué día viene después del viernes?",
+    "categoria": "Días",
+    "instruccion": "Di otro día",
+    "nivel": 2,
+    "numero": 5,
+    "total": 12,
+    "segundos": 2,
+    "color": "naranja",
+    "boom": false
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿Qué animal maúlla?",
+   "props": {
+    "pregunta": "¿Qué animal maúlla?",
+    "categoria": "Animales",
+    "instruccion": "Di otro animal",
+    "nivel": 2,
+    "numero": 6,
+    "total": 12,
+    "segundos": 2,
+    "color": "naranja",
+    "boom": true
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿De qué color es el cielo?",
+   "props": {
+    "pregunta": "¿De qué color es el cielo?",
+    "categoria": "Colores",
+    "instruccion": "Di otro color",
+    "nivel": 2,
+    "numero": 7,
+    "total": 12,
+    "segundos": 2,
+    "color": "naranja",
+    "boom": false
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿Cuántas patas tiene una araña?",
+   "props": {
+    "pregunta": "¿Cuántas patas tiene una araña?",
+    "categoria": "Números",
+    "instruccion": "Di otro número",
+    "nivel": 2,
+    "numero": 8,
+    "total": 12,
+    "segundos": 2,
+    "color": "naranja",
+    "boom": false
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Nivel tres. *Uno punto cinco* segundos. Suerte.",
+   "props": {
+    "nivel": 3,
+    "segundos": 1.5,
+    "color": "rosa"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿Primera letra del abecedario?",
+   "props": {
+    "pregunta": "¿Primera letra del abecedario?",
+    "categoria": "Letras",
+    "instruccion": "Di otra letra",
+    "nivel": 3,
+    "numero": 9,
+    "total": 12,
+    "segundos": 1.5,
+    "color": "rosa",
+    "boom": false
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿De qué color es la nieve?",
+   "props": {
+    "pregunta": "¿De qué color es la nieve?",
+    "categoria": "Colores",
+    "instruccion": "Di otro color",
+    "nivel": 3,
+    "numero": 10,
+    "total": 12,
+    "segundos": 1.5,
+    "color": "rosa",
+    "boom": false
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿En qué mes es Navidad?",
+   "props": {
+    "pregunta": "¿En qué mes es Navidad?",
+    "categoria": "Meses",
+    "instruccion": "Di otro mes",
+    "nivel": 3,
+    "numero": 11,
+    "total": 12,
+    "segundos": 1.5,
+    "color": "rosa",
+    "boom": true
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "PreguntaRapida",
+   "narracion": "¿Cuántos días tiene una semana?",
+   "props": {
+    "pregunta": "¿Cuántos días tiene una semana?",
+    "categoria": "Números",
+    "instruccion": "Di otro número",
+    "nivel": 3,
+    "numero": 12,
+    "total": 12,
+    "segundos": 1.5,
+    "color": "rosa",
+    "boom": false
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "¿Cuántas aguantaste? Comenta tu número.",
+   "props": {
+    "titulo": "¿Cuántas?",
+    "reglas": [
+     {
+      "texto": "Comenta tu número del 0 al 12",
+      "bien": true
+     }
+    ],
+    "color": "morado"
+   },
+   "apariciones": []
+  }
+ ]
+}

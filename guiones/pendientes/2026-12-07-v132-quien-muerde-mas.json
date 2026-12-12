@@ -1,0 +1,401 @@
+{
+ "cuenta": "prueba_retos",
+ "estilo": "retos",
+ "titulo": "¿Quién muerde más fuerte?",
+ "gancho": "¿Quién muerde más fuerte? El último te va a sorprender.",
+ "descripcionPost": "Fuerza de mordida medida en libras por pulgada cuadrada (PSI) por el zoólogo Brady Barr para National Geographic: humano 162, león 650, tigre 1,050, gorila 1,300, jaguar 1,500, hipopótamo 1,800 y cocodrilo de agua salada 3,700. ¿Cuál te sorprendió?",
+ "hashtags": [
+  "animales",
+  "fuerzademordida",
+  "ranking",
+  "datoscuriosos",
+  "naturaleza"
+ ],
+ "lugar": "estudio de juego",
+ "escenas": [
+  {
+   "pieza": "MedidorRanking",
+   "narracion": "¿Quién muerde más fuerte? Empezamos contigo: un *humano*, 162.",
+   "props": {
+    "titulo": "Fuerza de mordida",
+    "unidad": "PSI",
+    "items": [
+     {
+      "nombre": "Humano",
+      "valor": 162,
+      "icono": "fluent:man"
+     },
+     {
+      "nombre": "León",
+      "valor": 650,
+      "icono": "fluent:lion"
+     },
+     {
+      "nombre": "Tigre",
+      "valor": 1050,
+      "icono": "fluent:tiger"
+     },
+     {
+      "nombre": "Gorila",
+      "valor": 1300,
+      "icono": "fluent:gorilla"
+     },
+     {
+      "nombre": "Jaguar",
+      "valor": 1500,
+      "icono": "fluent:leopard"
+     },
+     {
+      "nombre": "Hipopótamo",
+      "valor": 1800,
+      "icono": "fluent:hippopotamus"
+     },
+     {
+      "nombre": "Cocodrilo",
+      "valor": 3700,
+      "icono": "fluent:crocodile",
+      "nota": "¡Récord!"
+     }
+    ],
+    "mostrar": 0
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "MedidorRanking",
+   "narracion": "Un *león* ya muerde cuatro veces más fuerte que tú: 650.",
+   "props": {
+    "titulo": "Fuerza de mordida",
+    "unidad": "PSI",
+    "items": [
+     {
+      "nombre": "Humano",
+      "valor": 162,
+      "icono": "fluent:man"
+     },
+     {
+      "nombre": "León",
+      "valor": 650,
+      "icono": "fluent:lion"
+     },
+     {
+      "nombre": "Tigre",
+      "valor": 1050,
+      "icono": "fluent:tiger"
+     },
+     {
+      "nombre": "Gorila",
+      "valor": 1300,
+      "icono": "fluent:gorilla"
+     },
+     {
+      "nombre": "Jaguar",
+      "valor": 1500,
+      "icono": "fluent:leopard"
+     },
+     {
+      "nombre": "Hipopótamo",
+      "valor": 1800,
+      "icono": "fluent:hippopotamus"
+     },
+     {
+      "nombre": "Cocodrilo",
+      "valor": 3700,
+      "icono": "fluent:crocodile",
+      "nota": "¡Récord!"
+     }
+    ],
+    "mostrar": 1
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "MedidorRanking",
+   "narracion": "El *tigre* pasa los mil: 1,050.",
+   "props": {
+    "titulo": "Fuerza de mordida",
+    "unidad": "PSI",
+    "items": [
+     {
+      "nombre": "Humano",
+      "valor": 162,
+      "icono": "fluent:man"
+     },
+     {
+      "nombre": "León",
+      "valor": 650,
+      "icono": "fluent:lion"
+     },
+     {
+      "nombre": "Tigre",
+      "valor": 1050,
+      "icono": "fluent:tiger"
+     },
+     {
+      "nombre": "Gorila",
+      "valor": 1300,
+      "icono": "fluent:gorilla"
+     },
+     {
+      "nombre": "Jaguar",
+      "valor": 1500,
+      "icono": "fluent:leopard"
+     },
+     {
+      "nombre": "Hipopótamo",
+      "valor": 1800,
+      "icono": "fluent:hippopotamus"
+     },
+     {
+      "nombre": "Cocodrilo",
+      "valor": 3700,
+      "icono": "fluent:crocodile",
+      "nota": "¡Récord!"
+     }
+    ],
+    "mostrar": 2
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "MedidorRanking",
+   "narracion": "El *gorila*, que casi solo come plantas: 1,300.",
+   "props": {
+    "titulo": "Fuerza de mordida",
+    "unidad": "PSI",
+    "items": [
+     {
+      "nombre": "Humano",
+      "valor": 162,
+      "icono": "fluent:man"
+     },
+     {
+      "nombre": "León",
+      "valor": 650,
+      "icono": "fluent:lion"
+     },
+     {
+      "nombre": "Tigre",
+      "valor": 1050,
+      "icono": "fluent:tiger"
+     },
+     {
+      "nombre": "Gorila",
+      "valor": 1300,
+      "icono": "fluent:gorilla"
+     },
+     {
+      "nombre": "Jaguar",
+      "valor": 1500,
+      "icono": "fluent:leopard"
+     },
+     {
+      "nombre": "Hipopótamo",
+      "valor": 1800,
+      "icono": "fluent:hippopotamus"
+     },
+     {
+      "nombre": "Cocodrilo",
+      "valor": 3700,
+      "icono": "fluent:crocodile",
+      "nota": "¡Récord!"
+     }
+    ],
+    "mostrar": 3
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "MedidorRanking",
+   "narracion": "El *jaguar* rompe cráneos de un mordisco: 1,500.",
+   "props": {
+    "titulo": "Fuerza de mordida",
+    "unidad": "PSI",
+    "items": [
+     {
+      "nombre": "Humano",
+      "valor": 162,
+      "icono": "fluent:man"
+     },
+     {
+      "nombre": "León",
+      "valor": 650,
+      "icono": "fluent:lion"
+     },
+     {
+      "nombre": "Tigre",
+      "valor": 1050,
+      "icono": "fluent:tiger"
+     },
+     {
+      "nombre": "Gorila",
+      "valor": 1300,
+      "icono": "fluent:gorilla"
+     },
+     {
+      "nombre": "Jaguar",
+      "valor": 1500,
+      "icono": "fluent:leopard"
+     },
+     {
+      "nombre": "Hipopótamo",
+      "valor": 1800,
+      "icono": "fluent:hippopotamus"
+     },
+     {
+      "nombre": "Cocodrilo",
+      "valor": 3700,
+      "icono": "fluent:crocodile",
+      "nota": "¡Récord!"
+     }
+    ],
+    "mostrar": 4
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "MedidorRanking",
+   "narracion": "El *hipopótamo*, que parece tranquilo: 1,800.",
+   "props": {
+    "titulo": "Fuerza de mordida",
+    "unidad": "PSI",
+    "items": [
+     {
+      "nombre": "Humano",
+      "valor": 162,
+      "icono": "fluent:man"
+     },
+     {
+      "nombre": "León",
+      "valor": 650,
+      "icono": "fluent:lion"
+     },
+     {
+      "nombre": "Tigre",
+      "valor": 1050,
+      "icono": "fluent:tiger"
+     },
+     {
+      "nombre": "Gorila",
+      "valor": 1300,
+      "icono": "fluent:gorilla"
+     },
+     {
+      "nombre": "Jaguar",
+      "valor": 1500,
+      "icono": "fluent:leopard"
+     },
+     {
+      "nombre": "Hipopótamo",
+      "valor": 1800,
+      "icono": "fluent:hippopotamus"
+     },
+     {
+      "nombre": "Cocodrilo",
+      "valor": 3700,
+      "icono": "fluent:crocodile",
+      "nota": "¡Récord!"
+     }
+    ],
+    "mostrar": 5
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "MedidorRanking",
+   "narracion": "Y el campeón: el *cocodrilo* de agua salada. ¡3,700!",
+   "props": {
+    "titulo": "Fuerza de mordida",
+    "unidad": "PSI",
+    "items": [
+     {
+      "nombre": "Humano",
+      "valor": 162,
+      "icono": "fluent:man"
+     },
+     {
+      "nombre": "León",
+      "valor": 650,
+      "icono": "fluent:lion"
+     },
+     {
+      "nombre": "Tigre",
+      "valor": 1050,
+      "icono": "fluent:tiger"
+     },
+     {
+      "nombre": "Gorila",
+      "valor": 1300,
+      "icono": "fluent:gorilla"
+     },
+     {
+      "nombre": "Jaguar",
+      "valor": 1500,
+      "icono": "fluent:leopard"
+     },
+     {
+      "nombre": "Hipopótamo",
+      "valor": 1800,
+      "icono": "fluent:hippopotamus"
+     },
+     {
+      "nombre": "Cocodrilo",
+      "valor": 3700,
+      "icono": "fluent:crocodile",
+      "nota": "¡Récord!"
+     }
+    ],
+    "mostrar": 6
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "MedidorRanking",
+   "narracion": "Así queda el ranking. Medido por National Geographic. ¿Cuál te ~sorprendió~?",
+   "props": {
+    "titulo": "Fuerza de mordida",
+    "unidad": "PSI",
+    "items": [
+     {
+      "nombre": "Humano",
+      "valor": 162,
+      "icono": "fluent:man"
+     },
+     {
+      "nombre": "León",
+      "valor": 650,
+      "icono": "fluent:lion"
+     },
+     {
+      "nombre": "Tigre",
+      "valor": 1050,
+      "icono": "fluent:tiger"
+     },
+     {
+      "nombre": "Gorila",
+      "valor": 1300,
+      "icono": "fluent:gorilla"
+     },
+     {
+      "nombre": "Jaguar",
+      "valor": 1500,
+      "icono": "fluent:leopard"
+     },
+     {
+      "nombre": "Hipopótamo",
+      "valor": 1800,
+      "icono": "fluent:hippopotamus"
+     },
+     {
+      "nombre": "Cocodrilo",
+      "valor": 3700,
+      "icono": "fluent:crocodile",
+      "nota": "¡Récord!"
+     }
+    ],
+    "soloRanking": true
+   },
+   "apariciones": []
+  }
+ ]
+}

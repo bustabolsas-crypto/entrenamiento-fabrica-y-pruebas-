@@ -779,6 +779,65 @@
         "tipo": "curso",
         "curso": "bolsa"
       }
+    },
+    "prueba_retos": {
+      "handle": "@retos.rapidos",
+      "plataformas": [
+        "tiktok",
+        "instagram",
+        "youtube"
+      ],
+      "nicho": "Juegos que obligan a participar: responde mal, sigue la bolita, medidores y rankings, acertijos.",
+      "audiencia": "Público general 10 a 35 años.",
+      "tono": "Rápido, retador, divertido.",
+      "voces": [
+        "jorge",
+        "dalia"
+      ],
+      "musica": [
+        "energetica",
+        "curiosa"
+      ],
+      "videosPorDia": 2,
+      "marca": false,
+      "reglas": [],
+      "estilos": {
+        "retos": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "retos"
+      ],
+      "activa": true
+    },
+    "prueba_motivacion": {
+      "handle": "@ahora.o.nunca",
+      "plataformas": [
+        "tiktok",
+        "instagram",
+        "youtube"
+      ],
+      "nicho": "Motivación con datos y figuras de palito: disciplina, dinero, hábitos. Frases cortas, nada de promesas falsas.",
+      "audiencia": "16 a 35 años.",
+      "tono": "Serio, directo, pausado.",
+      "voces": [
+        "jorge"
+      ],
+      "musica": [
+        "cinematica",
+        "documental"
+      ],
+      "videosPorDia": 2,
+      "marca": false,
+      "reglas": [],
+      "estilos": {
+        "sombra": 1
+      },
+      "duracion": "corto",
+      "generos": [
+        "motivacion"
+      ],
+      "activa": true
     }
   }
 }

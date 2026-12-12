@@ -1,0 +1,33 @@
+{
+  "id": "retos",
+  "nombre": "Retos",
+  "descripcion": "Juegos que piden participar: preguntas con tiempo, el vaso, medidores y acertijos. Colores fuertes, tablero fijo, cierre que pide comentar.",
+  "subtitulos": "bloque",
+  "colorSubtitulos": "#ffd23f",
+  "transiciones": [
+    "corte",
+    "corte",
+    "zoom"
+  ],
+  "camaras": [
+    "fija"
+  ],
+  "sfx": {
+    "transicion": "whoosh-corto",
+    "volumenTransicion": 0.12,
+    "volumen": 0.45
+  },
+  "propsPorDefecto": {},
+  "piezas": [
+    "PreguntaRapida",
+    "CartelNivel",
+    "SigueElVaso",
+    "MedidorRanking",
+    "AcertijoReglas",
+    "CuentaRegresiva",
+    "RespondeComentario"
+  ],
+  "efectos": [],
+  "onomatopeyas": false,
+  "palabrasPorToma": 6
+}

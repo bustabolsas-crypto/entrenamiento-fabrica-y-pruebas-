@@ -156,7 +156,7 @@ export const CartelNivel = ({ nivel = 1, segundos, titulo, reglas = [], color = 
 };
 
 /* ================= SIGUE EL VASO ================= */
-export const SigueElVaso = ({ vasos = 3, cambios = 8, semilla = 7, titulo, revelar = true, duracionFrames }: { vasos?: number; cambios?: number; semilla?: number; titulo?: string; revelar?: boolean; duracionFrames: number }) => {
+export const SigueElVaso = ({ vasos = 3, cambios = 8, semilla = 7, titulo, revelar = true, pausa = 0, duracionFrames }: { vasos?: number; cambios?: number; semilla?: number; titulo?: string; revelar?: boolean; pausa?: number; duracionFrames: number }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const T = useT();
@@ -164,7 +164,8 @@ export const SigueElVaso = ({ vasos = 3, cambios = 8, semilla = 7, titulo, revel
   // posiciones: orden[i] = en qué lugar está el vaso i
   const pasos: [number, number][] = [];
   for (let k = 0; k < cambios; k++) { const a = Math.floor(azar(semilla * 31 + k) * n); let b = Math.floor(azar(semilla * 17 + k + 99) * (n - 1)); if (b >= a) b++; pasos.push([a, b]); }
-  const inicioMezcla = Math.round(fps * 1.6), finMezcla = Math.max(inicioMezcla + cambios * 6, duracionFrames - Math.round(fps * 2.2));
+  const inicioMezcla = Math.round(fps * 1.6), finMezcla = Math.max(inicioMezcla + cambios * 6, duracionFrames - Math.round(fps * (2.2 + pausa)));
+  const finPausa = finMezcla + Math.round(fps * pausa); // pausa: los vasos quietos con número para que la gente elija
   const durPaso = (finMezcla - inicioMezcla) / cambios;
   const k = Math.max(0, Math.min(cambios, Math.floor((f - inicioMezcla) / durPaso)));
   const t = f < inicioMezcla ? 0 : f >= finMezcla ? 1 : ((f - inicioMezcla) % durPaso) / durPaso;
@@ -174,7 +175,7 @@ export const SigueElVaso = ({ vasos = 3, cambios = 8, semilla = 7, titulo, revel
   const xDe = (p: number) => 540 + (p - (n - 1) / 2) * ancho;
   const pelota = 0; // la bolita va en el vaso 0
   const levantaIni = spring({ frame: f - 4, fps, config: { damping: 14 } }) * (1 - spring({ frame: f - inicioMezcla + 14, fps, config: { damping: 14 } }));
-  const levantaFin = revelar ? spring({ frame: f - finMezcla - 10, fps, config: { damping: 12 } }) : 0;
+  const levantaFin = revelar ? spring({ frame: f - finPausa - 10, fps, config: { damping: 12 } }) : 0;
   const lento = k < cambios && f >= inicioMezcla && cambios - k <= 2;
   return (
     <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 40%, #1f4d36 0%, #0f2a1d 70%, #08170f 100%)' }}>
@@ -191,13 +192,16 @@ export const SigueElVaso = ({ vasos = 3, cambios = 8, semilla = 7, titulo, revel
             const destino = lugar[i] === a ? b : a;
             const e = Easing.inOut(Easing.cubic)(t);
             x = xDe(lugar[i]) + (xDe(destino) - xDe(lugar[i])) * e;
-            y = 900 + Math.sin(e * Math.PI) * (lugar[i] === a ? -70 : 70);
+            y = 900 + Math.sin(e * Math.PI) * (lugar[i] === a ? -170 : 120);
           }
         }
         const sube = i === pelota ? (levantaIni + levantaFin) * 220 : levantaFin * 0;
-        const w = Math.min(300, ancho * 0.85);
+        const w = Math.min(300, ancho * 0.85) * (1 + (y - 900) / 1500);
+        const numero = f >= finMezcla ? spring({ frame: f - finMezcla, fps, config: { damping: 12 } }) : 0;
         return (
-          <div key={i}>
+          <div key={i} style={{ position: 'relative', zIndex: Math.round(y) }}>
+            {numero > 0.02 ? <div style={{ position: 'absolute', left: x - 50, top: 1075, width: 100, height: 100, borderRadius: '50%', background: '#f3d98b', border: '7px solid #3a2408', transform: `scale(${numero})`,
+              fontFamily: SANS, fontWeight: 900, fontSize: 64, color: '#3a2408', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{lugar[i] + 1}</div> : null}
             {i === pelota && (levantaIni > 0.05 || levantaFin > 0.05) ? <div style={{ position: 'absolute', left: x - 40, top: 1040 - 80 + (y - 900) * 0, width: 80, height: 80, borderRadius: '50%', background: 'radial-gradient(circle at 35% 35%, #fff3b0, #f2b705 60%, #a77800)', boxShadow: '0 0 40px #f2b705' }} /> : null}
             <svg width={w} height={w * 1.15} viewBox="0 0 200 230" style={{ position: 'absolute', left: x - w / 2, top: y + 140 - w * 1.15 - sube }}>
               {/* vaso boca abajo: angosto arriba, ancho abajo, con el borde abajo */}
@@ -209,8 +213,9 @@ export const SigueElVaso = ({ vasos = 3, cambios = 8, semilla = 7, titulo, revel
         );
       })}
       <div style={{ position: 'absolute', top: 1180, left: 0, right: 0, textAlign: 'center', fontFamily: SANS, fontWeight: 900, fontSize: 64, color: '#fff' }}>
-        {f < inicioMezcla ? (T.noLePierdas ?? 'No le pierdas la vista') : f < finMezcla ? `${T.cambio ?? 'Cambio'} ${String(Math.min(cambios, k + 1)).padStart(2, '0')} / ${cambios}` : (T.dondeEsta ?? '¿Dónde quedó?')}
+        {f < inicioMezcla ? (T.noLePierdas ?? 'No le pierdas la vista') : f < finMezcla ? `${T.cambio ?? 'Cambio'} ${String(Math.min(cambios, k + 1)).padStart(2, '0')} / ${cambios}` : ''}
       </div>
+      {f >= finMezcla ? <div style={{ position: 'absolute', top: 1220, left: 0, right: 0, textAlign: 'center', fontFamily: SANS, fontWeight: 900, fontSize: 72, color: '#fff' }}>{T.dondeEsta ?? '¿Dónde quedó?'}</div> : null}
       {lento ? <div style={{ position: 'absolute', top: 1270, left: 0, right: 0, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 40, color: '#f3d98b' }}>{T.finalLento ?? 'final lento…'}</div> : null}
     </AbsoluteFill>
   );

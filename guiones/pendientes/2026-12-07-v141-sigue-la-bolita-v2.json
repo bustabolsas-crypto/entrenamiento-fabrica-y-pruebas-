@@ -1,0 +1,93 @@
+{
+ "cuenta": "prueba_retos",
+ "estilo": "retos",
+ "titulo": "Sigue la bolita",
+ "gancho": "Te apuesto a que la pierdes.",
+ "descripcionPost": "Tres vasos, una bolita y 12 cambios. Antes de que se levante el vaso, elige: ¿1, 2 o 3? Comenta qué número dijiste.",
+ "hashtags": [
+  "reto",
+  "siguelabolita",
+  "juego",
+  "atencion",
+  "retovisual"
+ ],
+ "lugar": "estudio de juego",
+ "escenas": [
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Te apuesto a que la ~pierdes~.",
+   "props": {
+    "titulo": "Sigue la bolita",
+    "reglas": [
+     {
+      "texto": "Te apuesto a que la pierdes"
+     }
+    ],
+    "color": "verde"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Así se juega: la bolita dorada va debajo de un vaso. Los revuelvo doce veces. Al final, tú eliges: ¿uno, dos o tres?",
+   "props": {
+    "titulo": "Reto de ojo",
+    "reglas": [
+     {
+      "texto": "3 vasos, 1 bolita"
+     },
+     {
+      "texto": "12 cambios. Tú eliges 1, 2 o 3",
+      "bien": true
+     }
+    ],
+    "color": "verde"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "SigueElVaso",
+   "narracion": "Mírala bien: está aquí. Ahí va.",
+   "props": {
+    "vasos": 3,
+    "cambios": 12,
+    "semilla": 4,
+    "pausa": 3.5
+   },
+   "apariciones": [],
+   "duracionMinima": 16.3,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 5.7,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 3.7,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 1.8,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "¿Le atinaste? Comenta qué número ~elegiste~.",
+   "props": {
+    "titulo": "¿Le atinaste?",
+    "reglas": [
+     {
+      "texto": "Comenta tu número: 1, 2 o 3",
+      "bien": true
+     }
+    ],
+    "color": "morado"
+   },
+   "apariciones": []
+  }
+ ]
+}

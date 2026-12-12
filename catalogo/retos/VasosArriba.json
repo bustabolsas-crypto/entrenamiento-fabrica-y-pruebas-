@@ -1,0 +1,21 @@
+{
+  "id": "VasosArriba",
+  "tipo": "retos",
+  "estilo": "retos",
+  "descripcion": "Juego de los vasos visto DESDE ARRIBA (mesa de fieltro): de 3 a 50 vasos, uno tapa la bolita dorada. En cada paso se cambian varios pares de vasos vecinos a la vez. Al final se quedan quietos con número y se levanta el bueno.",
+  "usarPara": "Retos de atención por niveles (3, 6, 12, 20, 50 vasos). Una escena larga con duracionMinima = 2.2 + pasos*segPorPaso + pausa + 2.2.",
+  "props": {
+    "vasos": "cuántos vasos (3 a 50)",
+    "columnas": "opcional: columnas de la rejilla (si no, se calcula)",
+    "pasos": "cuántos cambios",
+    "pares": "cuántos pares se mueven a la vez en cada cambio (1 fácil, 4-6 difícil)",
+    "alcance": "opcional: 1 = solo vecinos (incluye diagonal); 2 = más lejos (más difícil)",
+    "semilla": "número para que cada video sea distinto",
+    "nivel": "opcional: número de nivel en el tablero",
+    "pausa": "opcional: segundos quietos con números para que la gente elija (default 3.5)",
+    "titulo": "opcional: texto antes de mezclar"
+  },
+  "ejemplo": { "vasos": 20, "pasos": 14, "pares": 3, "nivel": 4, "semilla": 9 },
+  "sfx": [],
+  "subtitulosY": 1720
+}

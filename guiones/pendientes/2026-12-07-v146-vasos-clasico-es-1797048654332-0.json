@@ -1,0 +1,151 @@
+{
+ "cuenta": "prueba_retos",
+ "estilo": "retos",
+ "titulo": "Sigue la bolita: 3 rondas",
+ "gancho": "Tres vasos. Tres rondas. Cada una más rápida.",
+ "descripcionPost": "Sigue el vaso de la bolita dorada y elige el número antes de que se levante. ¿En qué nivel caíste? Comenta.",
+ "hashtags": [
+  "reto",
+  "siguelabolita",
+  "juegodeatencion",
+  "retovisual",
+  "vasos"
+ ],
+ "lugar": "mesa de juego",
+ "escenas": [
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Tres vasos. Tres rondas. Cada una más rápida.",
+   "props": {
+    "titulo": "Sigue la bolita",
+    "reglas": [
+     {
+      "texto": "3 rondas, cada una más rápida"
+     }
+    ],
+    "color": "verde"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "Así se juega: la bolita dorada va debajo de un vaso. Los revuelvo. Cuando se detengan, tú eliges el número… y luego lo levanto.",
+   "props": {
+    "titulo": "Reto de ojo",
+    "reglas": [
+     {
+      "texto": "Sigue el vaso de la bolita"
+     },
+     {
+      "texto": "Elige el número antes de que se levante",
+      "bien": true
+     }
+    ],
+    "color": "verde"
+   },
+   "apariciones": []
+  },
+  {
+   "pieza": "SigueElVaso",
+   "narracion": "Ronda uno. Despacio.",
+   "props": {
+    "vasos": 3,
+    "cambios": 6,
+    "semilla": 21,
+    "pausa": 3.5
+   },
+   "apariciones": [],
+   "duracionMinima": 13.9,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 5.7,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 3.7,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "SigueElVaso",
+   "narracion": "Ronda dos. Más rápido.",
+   "props": {
+    "vasos": 3,
+    "cambios": 10,
+    "semilla": 22,
+    "pausa": 3.5
+   },
+   "apariciones": [],
+   "duracionMinima": 14.8,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 5.7,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 3.7,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "SigueElVaso",
+   "narracion": "Ronda tres. A toda velocidad.",
+   "props": {
+    "vasos": 3,
+    "cambios": 16,
+    "semilla": 23,
+    "pausa": 3.5
+   },
+   "apariciones": [],
+   "duracionMinima": 14.5,
+   "sfx": [
+    {
+     "efecto": "reloj",
+     "desdeFinal": 5.7,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "reloj",
+     "desdeFinal": 3.7,
+     "volumen": 0.5
+    },
+    {
+     "efecto": "exito",
+     "desdeFinal": 2,
+     "volumen": 0.6
+    }
+   ]
+  },
+  {
+   "pieza": "CartelNivel",
+   "narracion": "¿En cuántas le atinaste? Comenta del cero al tres.",
+   "props": {
+    "titulo": "¿Cuántas?",
+    "reglas": [
+     {
+      "texto": "Comenta del 0 al 3",
+      "bien": true
+     }
+    ],
+    "color": "morado"
+   },
+   "apariciones": []
+  }
+ ]
+}

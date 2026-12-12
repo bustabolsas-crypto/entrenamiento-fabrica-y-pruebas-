@@ -18,3 +18,8 @@ Juegos cortos que obligan a participar (referencias: 'Responde MAL', 'Snake 60',
 ## Otros
 - Datos de medidores siempre con fuente.
 - Sigue la bolita: falta mostrar dónde quedó al final y que los vasos no se encimen.
+
+## Juego de los vasos (sin IA: `npm run retos -- vasos --formato niveles|cincuenta|clasico --cantidad N [--idioma en]`)
+- `VasosArriba`: vista desde arriba, de 3 a 50 vasos; varios pares de vecinos se mueven a la vez. `SigueElVaso`: 3 vasos de lado.
+- niveles = 3 de lado → 12 desde arriba → 50 desde arriba. Cada ronda: mezcla en silencio → números quietos (pausa) → se levanta.
+- Cada video sale con semilla distinta: nunca dos iguales.

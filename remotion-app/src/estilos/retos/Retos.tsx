@@ -294,3 +294,104 @@ export const MedidorRanking = ({ titulo, unidad = 'kg', items = [], maximo, rank
     </AbsoluteFill>
   );
 };
+
+/* ================= VASOS DESDE ARRIBA (de 3 a 50 vasos, niveles) =================
+ * Vista cenital de una mesa: cada vaso es un círculo. Uno tapa la bolita dorada.
+ * En cada paso se cambian de lugar varios pares de vasos VECINOS a la vez (el de la bolita casi siempre).
+ * Al final: pausa con número en cada vaso para que la gente elija, y se levanta el bueno. */
+export const VasosArriba = ({ vasos = 12, columnas, pasos = 12, pares = 2, alcance = 1, semilla = 3, nivel, pausa = 3.5, revelar = true, titulo, duracionFrames }: {
+  vasos?: number; columnas?: number; pasos?: number; pares?: number; alcance?: number; semilla?: number; nivel?: number; pausa?: number; revelar?: boolean; titulo?: string; duracionFrames: number }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const T = useT();
+  const n = Math.max(2, Math.min(60, vasos));
+  const cols = columnas ?? (n <= 4 ? n : Math.max(3, Math.round(Math.sqrt(n * 960 / 1120))));
+  const filas = Math.ceil(n / cols);
+  // área de la mesa
+  const areaY0 = 360, areaY1 = 1480, areaX0 = 60, areaX1 = 1020;
+  const celda = Math.min((areaX1 - areaX0) / cols, (areaY1 - areaY0) / filas);
+  const diam = celda * 0.8;
+  const ox = 540 - (cols * celda) / 2 + celda / 2, oy = (areaY0 + areaY1) / 2 - (filas * celda) / 2 + celda / 2;
+  const resto = n % cols;
+  const pos = (s: number) => ({ x: ox + (s % cols) * celda + (resto && Math.floor(s / cols) === filas - 1 ? ((cols - resto) * celda) / 2 : 0), y: oy + Math.floor(s / cols) * celda }); // la última fila incompleta va centrada
+  const vecino = (a: number, b: number) => { const dc = Math.abs((a % cols) - (b % cols)), dr = Math.abs(Math.floor(a / cols) - Math.floor(b / cols)); return a !== b && b < n && dc <= alcance && dr <= alcance; };
+  const pelota = Math.floor(n / 2);
+  // plan de cambios: lista de pares de LUGARES por paso (determinista)
+  const plan: [number, number][][] = [];
+  {
+    const lugar = Array.from({ length: n }, (_, i) => i); // lugar[vaso] = lugar
+    let r = semilla * 1000;
+    const rnd = () => azar(r++);
+    for (let k = 0; k < pasos; k++) {
+      const usados = new Set<number>(); const ps: [number, number][] = [];
+      const intenta = (a: number) => {
+        const cands = Array.from({ length: n }, (_, b) => b).filter((b) => vecino(a, b) && !usados.has(b));
+        if (!cands.length || usados.has(a)) return;
+        const b = cands[Math.floor(rnd() * cands.length)]; usados.add(a); usados.add(b); ps.push([a, b]);
+      };
+      if (rnd() < 0.85 || n <= 3) intenta(lugar[pelota]);
+      for (let t = 0; t < pares * 3 && ps.length < pares; t++) intenta(Math.floor(rnd() * n));
+      for (const [a, b] of ps) { const va = lugar.indexOf(a), vb = lugar.indexOf(b); lugar[va] = b; lugar[vb] = a; }
+      plan.push(ps);
+    }
+  }
+  const inicioMezcla = Math.round(fps * 2.2);
+  const finMezcla = Math.max(inicioMezcla + pasos * 8, duracionFrames - Math.round(fps * (2.2 + pausa)));
+  const finPausa = finMezcla + Math.round(fps * pausa);
+  const durPaso = (finMezcla - inicioMezcla) / pasos;
+  const k = Math.max(0, Math.min(pasos, Math.floor((f - inicioMezcla) / durPaso)));
+  const t = f < inicioMezcla ? 0 : f >= finMezcla ? 1 : ((f - inicioMezcla) % durPaso) / durPaso;
+  const lugar = Array.from({ length: n }, (_, i) => i);
+  for (let j = 0; j < k && j < pasos; j++) for (const [a, b] of plan[j]) { const va = lugar.indexOf(a), vb = lugar.indexOf(b); lugar[va] = b; lugar[vb] = a; }
+  const levantaIni = spring({ frame: f - 6, fps, config: { damping: 14 } }) * (1 - spring({ frame: f - inicioMezcla + 16, fps, config: { damping: 14 } }));
+  const levantaFin = revelar ? spring({ frame: f - finPausa, fps, config: { damping: 12 } }) : 0;
+  const numeros = f >= finMezcla ? spring({ frame: f - finMezcla, fps, config: { damping: 12 } }) : 0;
+  const e = Easing.inOut(Easing.cubic)(t);
+  const dibujo = Array.from({ length: n }, (_, i) => {
+    let { x, y } = pos(lugar[i]); let alto = 0;
+    if (k < pasos && f >= inicioMezcla && f < finMezcla) {
+      const par = plan[k].find(([a, b]) => a === lugar[i] || b === lugar[i]);
+      if (par) {
+        const desde = pos(lugar[i]), hacia = pos(par[0] === lugar[i] ? par[1] : par[0]);
+        const dx = hacia.x - desde.x, dy = hacia.y - desde.y, L = Math.hypot(dx, dy) || 1;
+        const curva = Math.sin(e * Math.PI) * celda * 0.55 * (par[0] === lugar[i] ? 1 : -1); // se rodean, no se atraviesan
+        x = desde.x + dx * e + (-dy / L) * curva; y = desde.y + dy * e + (dx / L) * curva;
+        alto = Math.sin(e * Math.PI);
+      }
+    }
+    const lev = i === pelota ? Math.max(levantaIni, levantaFin) : 0;
+    return { i, x, y: y - lev * celda * 0.75, alto, lev, base: pos(lugar[i]) };
+  });
+  const bola = dibujo[pelota];
+  return (
+    <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 50%, #236b45 0%, #134a2f 60%, #0a2a1b 100%)' }}>
+      {/* textura de fieltro: rejilla muy suave */}
+      <AbsoluteFill style={{ backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 6px, transparent 6px 12px)' }} />
+      <div style={{ position: 'absolute', top: 110, left: 60, right: 60, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ background: '#1d1d1d', color: '#f3d98b', fontFamily: REDONDA, fontWeight: 700, fontSize: 42, padding: '10px 26px', borderRadius: 20, visibility: nivel ? 'visible' : 'hidden' }}>{T.nivel ?? 'NIVEL'} {nivel}</div>
+        <div style={{ background: '#f3d98b', color: '#1d1d1d', fontFamily: REDONDA, fontWeight: 700, fontSize: 42, padding: '10px 26px', borderRadius: 20, border: '5px solid #1d1d1d' }}>{n} {T.vasos ?? 'vasos'}</div>
+      </div>
+      <div style={{ position: 'absolute', top: 210, left: 0, right: 0, textAlign: 'center', fontFamily: SANS, fontWeight: 900, fontSize: 70, color: '#fff', textShadow: '0 4px 0 #0a2a1b' }}>
+        {f < inicioMezcla ? (titulo ?? T.noLePierdas ?? 'No le pierdas la vista') : f < finMezcla ? `${T.cambio ?? 'Cambio'} ${String(Math.min(pasos, k + 1)).padStart(2, '0')} / ${pasos}` : (T.dondeEsta ?? '¿Dónde quedó?')}
+      </div>
+      {/* bolita (debajo de su vaso) */}
+      {bola.lev > 0.03 ? <div style={{ position: 'absolute', left: bola.base.x - diam * 0.22, top: bola.base.y - diam * 0.22, width: diam * 0.44, height: diam * 0.44, borderRadius: '50%',
+        background: 'radial-gradient(circle at 35% 35%, #fff3b0, #f2b705 60%, #a77800)', boxShadow: `0 0 ${diam * 0.3}px #f2b705` }} /> : null}
+      {dibujo.sort((a, b) => a.alto + a.lev - (b.alto + b.lev)).map(({ i, x, y, alto, lev }) => {
+        const d = diam * (1 + alto * 0.12 + lev * 0.15);
+        return (
+          <div key={i}>
+            {/* sombra */}
+            <div style={{ position: 'absolute', left: x - d / 2 + 6 + alto * 10, top: y - d / 2 + 10 + alto * 14 + lev * celda * 0.6, width: d, height: d, borderRadius: '50%', background: 'rgba(0,0,0,.35)', filter: 'blur(4px)' }} />
+            {/* vaso visto desde arriba: fondo del vaso (arriba) + borde */}
+            <div style={{ position: 'absolute', left: x - d / 2, top: y - d / 2, width: d, height: d, borderRadius: '50%', background: 'radial-gradient(circle at 40% 38%, #f0b75a 0%, #c8892d 55%, #8a5a1a 100%)', border: `${Math.max(3, d * 0.06)}px solid #3a2408` }}>
+              <div style={{ position: 'absolute', left: '27%', top: '27%', width: '46%', height: '46%', borderRadius: '50%', background: 'radial-gradient(circle at 40% 38%, #f6c66e, #c98a30)', border: `${Math.max(2, d * 0.03)}px solid rgba(58,36,8,.6)` }} />
+              {numeros > 0.02 ? <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${numeros})`,
+                fontFamily: REDONDA, fontWeight: 700, fontSize: d * 0.42, color: '#1d1d1d', textShadow: '0 2px 0 #f7d58a' }}>{lugar[i] + 1}</div> : null}
+            </div>
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};

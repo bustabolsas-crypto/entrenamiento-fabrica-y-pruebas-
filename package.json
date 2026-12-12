@@ -54,7 +54,7 @@
     "radar": "node herramientas/radar.js",
     "calidad": "node fabrica/calidad/jueces.js",
     "medir": "node fabrica/calidad/medidor.js",
-    "retos": "node fabrica/retos/responde-mal.js"
+    "retos": "node fabrica/retos/cli.js"
   },
   "dependencies": {
     "@dicebear/collection": "^9.4.2",

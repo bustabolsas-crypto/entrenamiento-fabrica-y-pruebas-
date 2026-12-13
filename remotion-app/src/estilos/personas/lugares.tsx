@@ -5,8 +5,8 @@
  */
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 
-export type Lugar = 'campo' | 'pueblo' | 'ciudad' | 'salon' | 'cocina' | 'playa' | 'noche' | 'recamara' | 'muelle' | 'azotea' | 'cabina' | 'cubierta' | 'faro' | 'puente' | 'bosque' | 'desierto' | 'nieve' | 'laboratorio';
-export const LUGARES: Lugar[] = ['campo', 'pueblo', 'ciudad', 'salon', 'cocina', 'playa', 'noche', 'muelle', 'azotea', 'cabina', 'cubierta', 'faro', 'puente', 'bosque', 'desierto', 'nieve', 'laboratorio'];
+export type Lugar = 'campo' | 'pueblo' | 'ciudad' | 'salon' | 'cocina' | 'playa' | 'noche' | 'recamara' | 'muelle' | 'azotea' | 'cabina' | 'cubierta' | 'faro' | 'puente' | 'bosque' | 'desierto' | 'nieve' | 'laboratorio' | 'oficina' | 'bolsa' | 'banco' | 'noticiero' | 'servidores' | 'cafe';
+export const LUGARES: Lugar[] = ['campo', 'pueblo', 'ciudad', 'salon', 'cocina', 'playa', 'noche', 'muelle', 'azotea', 'cabina', 'cubierta', 'faro', 'puente', 'bosque', 'desierto', 'nieve', 'laboratorio', 'oficina', 'bolsa', 'banco', 'noticiero', 'servidores', 'cafe'];
 
 const L = '#1d1712'; // contorno
 const azar = (i: number) => Math.abs(Math.sin(i * 91.7 + 3.1) * 4373.13) % 1;
@@ -567,6 +567,152 @@ export const FondoLugar = ({ lugar = 'campo', lejosSvg, camino, hora }: { lugar?
         <rect x="-20" y="1180" width="1120" height="70" fill="#455a64" stroke={L} strokeWidth={5} />
         <rect x="-20" y="1250" width="1120" height="710" fill="#cfd8dc" stroke={L} strokeWidth={5} />
         {Array.from({ length: 7 }).map((_, i) => <path key={i} d={`M ${i * 180 - 20} 1250 L ${i * 180 - 20} 1960`} stroke="#b0bec5" strokeWidth={4} />)}
+      </g>
+    );
+  } else if (lugar === 'oficina') {
+    // oficina: ventanal con edificios, escritorio con monitor que dibuja una gráfica, planta y lámpara (sin palabras: sirve en es y en)
+    const barras = Array.from({ length: 9 }).map((_, i) => 40 + 30 * Math.sin(i * 1.3 + 1) + i * 8);
+    escena = (
+      <g>
+        <rect width="1080" height="2420" fill="#eef1f6" />
+        <rect x="120" y="170" width="840" height="560" rx="10" fill="#8ecae6" stroke={L} strokeWidth={8} />
+        {[[150, 420, 120], [290, 330, 150], [460, 390, 110], [590, 280, 140], [750, 360, 170]].map(([x, y, w], i) => (
+          <g key={i}><rect x={x} y={y} width={w} height={730 - y} fill={['#577590', '#4d908e', '#43aa8b', '#277da1', '#5a6f8a'][i]} stroke={L} strokeWidth={4} />
+            {Array.from({ length: 8 }).map((_, j) => <rect key={j} x={x + 15 + (j % 3) * (w / 3.2)} y={y + 20 + Math.floor(j / 3) * 55} width={w / 5} height={28} fill={(j + i + Math.floor(f / 40)) % 4 ? '#ffe8a3' : '#cfe3f0'} />)}</g>
+        ))}
+        <path d="M 540 170 L 540 730 M 120 450 L 960 450" stroke={L} strokeWidth={8} />
+        <rect x="-20" y="1060" width="1120" height="40" fill="#c8b6a6" stroke={L} strokeWidth={5} />
+        <rect x="300" y="800" width="480" height="270" rx="14" fill="#22303c" stroke={L} strokeWidth={8} />
+        <rect x="320" y="820" width="440" height="230" rx="6" fill="#0d1b2a" />
+        {barras.map((h, i) => <rect key={i} x={340 + i * 46} y={1030 - h * Math.min(1, (f - i * 4) / 30 + 0.2)} width={30} height={h * Math.min(1, (f - i * 4) / 30 + 0.2)} fill={i % 3 === 2 ? '#ef476f' : '#06d6a0'} />)}
+        <rect x="520" y="1070" width="40" height="40" fill="#22303c" />
+        <rect x="-20" y="1100" width="1120" height="150" fill="#8d6e63" stroke={L} strokeWidth={6} />
+        <rect x="-20" y="1250" width="1120" height="710" fill="#d9d4cc" stroke={L} strokeWidth={5} />
+        {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M ${i * 200} 1250 L ${i * 200 - 120} 1960`} stroke="#c9c2b8" strokeWidth={4} />)}
+        <g transform={`translate(70 1060) rotate(${Math.sin(f / 40) * 2})`}><rect x="-40" y="0" width="80" height="90" rx="10" fill="#e76f51" stroke={L} strokeWidth={5} />
+          {[-40, 0, 40].map((a, i) => <ellipse key={i} cx={a * 0.8} cy={-60 + Math.abs(a) * 0.4} rx="26" ry="70" fill="#52b788" stroke={L} strokeWidth={4} transform={`rotate(${a} 0 0)`} />)}</g>
+        <path d="M 960 1100 L 960 900 L 1010 860" fill="none" stroke={L} strokeWidth={8} /><path d="M 980 840 L 1060 880 L 1030 920 Z" fill="#ffd166" stroke={L} strokeWidth={5} />
+      </g>
+    );
+  } else if (lugar === 'bolsa') {
+    // piso de remates: tablero grande con flechas y números que cambian, pantallas, sin nombres de empresas reales
+    const filas = Array.from({ length: 6 }).map((_, i) => ({ sube: Math.sin(Math.floor(f / 45) + i * 2.1) > -0.2, v: (0.4 + Math.abs(Math.sin(i * 7.3 + Math.floor(f / 45))) * 8.6).toFixed(1) }));
+    escena = (
+      <g>
+        <rect width="1080" height="2420" fill="#1b263b" />
+        <rect x="60" y="140" width="960" height="620" rx="16" fill="#0b132b" stroke={L} strokeWidth={8} />
+        {filas.map((r, i) => (
+          <g key={i}>
+            <rect x="90" y={170 + i * 95} width="900" height="80" rx="8" fill={i % 2 ? '#111d36' : '#0e1830'} />
+            {Array.from({ length: 4 }).map((_, j) => <rect key={j} x={120 + j * 40} y={190 + i * 95} width="28" height="40" rx="4" fill="#3a506b" />)}
+            <path d={r.sube ? `M 520 ${240 + i * 95} L 550 ${190 + i * 95} L 580 ${240 + i * 95} Z` : `M 520 ${190 + i * 95} L 550 ${240 + i * 95} L 580 ${190 + i * 95} Z`} fill={r.sube ? '#06d6a0' : '#ef476f'} />
+            <text x="900" y={228 + i * 95} textAnchor="end" fontFamily="monospace" fontWeight="700" fontSize="52" fill={r.sube ? '#06d6a0' : '#ef476f'}>{r.sube ? '+' : '−'}{r.v}%</text>
+          </g>
+        ))}
+        <rect x="0" y="780" width="1080" height="70" fill="#0b132b" />
+        <g transform={`translate(${-((f * 4) % 540)} 0)`}>{Array.from({ length: 8 }).map((_, i) => <path key={i} d={`M ${i * 270 + 40} 830 l 30 -40 l 30 40 Z`} fill={i % 3 ? '#06d6a0' : '#ef476f'} transform={i % 3 ? '' : `rotate(180 ${i * 270 + 70} 810)`} />)}</g>
+        {[90, 420, 750].map((x, i) => (
+          <g key={x}><rect x={x} y="900" width="240" height="160" rx="10" fill="#22303c" stroke={L} strokeWidth={6} />
+            <path d={`M ${x + 20} 1030 ${Array.from({ length: 8 }).map((_, j) => `L ${x + 20 + j * 28} ${1000 - 50 * Math.abs(Math.sin(j * 0.9 + i + f / 50))}`).join(' ')}`} fill="none" stroke={i === 1 ? '#ef476f' : '#06d6a0'} strokeWidth={6} strokeLinejoin="round" />
+            <rect x={x + 100} y="1060" width="40" height="40" fill="#22303c" /></g>
+        ))}
+        <rect x="-20" y="1100" width="1120" height="150" fill="#415a77" stroke={L} strokeWidth={6} />
+        <rect x="-20" y="1250" width="1120" height="710" fill="#778da9" stroke={L} strokeWidth={5} />
+        {Array.from({ length: 7 }).map((_, i) => <path key={i} d={`M ${i * 180 - 20} 1250 L ${i * 180 - 20} 1960`} stroke="#6b7f99" strokeWidth={4} />)}
+      </g>
+    );
+  } else if (lugar === 'banco') {
+    // banco: columnas, ventanillas con vidrio y la puerta redonda de la bóveda (se abre un poco)
+    const giro = Math.sin(f / 60) * 12;
+    escena = (
+      <g>
+        <rect width="1080" height="2420" fill="#f1e9da" />
+        <path d="M 0 140 L 1080 140 L 1080 190 L 0 190 Z" fill="#d6c7a1" stroke={L} strokeWidth={6} />
+        {[60, 960].map((x) => <g key={x}><rect x={x} y="190" width="60" height="910" fill="#e8dcc0" stroke={L} strokeWidth={6} />{[0, 1, 2].map((j) => <path key={j} d={`M ${x + 15 + j * 15} 200 L ${x + 15 + j * 15} 1090`} stroke="#cbbd98" strokeWidth={4} />)}</g>)}
+        <g transform="translate(800 470) scale(0.72)">
+          <circle r="300" fill="#9aa5b1" stroke={L} strokeWidth={10} />
+          <circle r="250" fill="#b8c2cc" stroke={L} strokeWidth={6} />
+          <g transform={`rotate(${giro})`}>
+            {Array.from({ length: 6 }).map((_, i) => <rect key={i} x="-12" y="-230" width="24" height="70" rx="8" fill="#6c7a89" stroke={L} strokeWidth={4} transform={`rotate(${i * 60})`} />)}
+            <circle r="70" fill="#d4af37" stroke={L} strokeWidth={6} />
+            {[0, 60, 120].map((a) => <rect key={a} x="-110" y="-10" width="220" height="20" rx="10" fill="#d4af37" stroke={L} strokeWidth={4} transform={`rotate(${a})`} />)}
+          </g>
+        </g>
+        <rect x="-20" y="900" width="1120" height="200" fill="#8c6d46" stroke={L} strokeWidth={6} />
+        <rect x="170" y="300" width="380" height="300" rx="10" fill="#fffaf0" stroke={L} strokeWidth={6} />
+        <path d={`M 200 560 L 260 ${520 - 20 * Math.sin(f / 40)} L 330 500 L 400 ${450 - 15 * Math.sin(f / 30)} L 470 400 L 520 340`} fill="none" stroke="#2a9d8f" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+        {[150, 430, 710].map((x) => <g key={x}><rect x={x} y="760" width="220" height="150" fill="#cfefff" opacity={0.6} stroke={L} strokeWidth={5} /><circle cx={x + 110} cy="860" r="16" fill="#fff" stroke={L} strokeWidth={3} /></g>)}
+        <rect x="-20" y="1100" width="1120" height="150" fill="#a68a64" stroke={L} strokeWidth={6} />
+        <rect x="-20" y="1250" width="1120" height="710" fill="#e9e2d0" stroke={L} strokeWidth={5} />
+        {Array.from({ length: 6 }).map((_, i) => Array.from({ length: 4 }).map((_, j) => <rect key={`${i}-${j}`} x={i * 190 - 20} y={1250 + j * 180} width={190} height={180} fill={(i + j) % 2 ? '#ddd3bd' : 'none'} />))}
+      </g>
+    );
+  } else if (lugar === 'noticiero') {
+    // set de noticias: pantalla grande con mapa y barras, luces de estudio, escritorio curvo (sin letras)
+    escena = (
+      <g>
+        <rect width="1080" height="2420" fill="#0f1c3f" />
+        {Array.from({ length: 7 }).map((_, i) => <rect key={i} x={i * 160} y="120" width="10" height="1000" fill="#1d2d5c" />)}
+        <rect x="140" y="220" width="800" height="520" rx="18" fill="#13315c" stroke="#5aa9e6" strokeWidth={10} />
+        <ellipse cx="540" cy="480" rx={300 + Math.sin(f / 30) * 6} ry="190" fill="#1d4e89" stroke="#5aa9e6" strokeWidth={5} />
+        <path d="M 330 430 q 60 -70 130 -20 t 120 10 q 40 60 -30 100 t -140 10 z M 600 360 q 80 -40 140 20 q 20 60 -60 70 z M 640 530 q 50 10 60 60 q -40 30 -80 -10 z" fill="#4ea8de" stroke="#9bd0f5" strokeWidth={3} />
+        <circle cx={460 + Math.cos(f / 20) * 4} cy="450" r={14 + (f % 30) / 3} fill="none" stroke="#ef476f" strokeWidth={5} opacity={1 - (f % 30) / 30} />
+        <circle cx="460" cy="450" r="10" fill="#ef476f" />
+        {[0, 1, 2, 3].map((i) => <rect key={i} x={200 + i * 60} y={680 - 30 - i * 25} width="40" height={30 + i * 25} fill="#ffd166" />)}
+        {[[110, 80], [970, 80]].map(([x, y], i) => <g key={i}><path d={`M ${x} ${y} L ${x + (i ? -120 : 120)} ${y + 900}`} stroke="#ffffff10" strokeWidth={180} /><circle cx={x} cy={y} r="30" fill="#ffe8a3" stroke={L} strokeWidth={5} /></g>)}
+        <rect x="0" y="780" width="1080" height="60" fill="#ef476f" />
+        <g transform={`translate(${-((f * 5) % 360)} 0)`}>{Array.from({ length: 6 }).map((_, i) => <rect key={i} x={i * 360 + 40} y="800" width="220" height="20" rx="10" fill="#ffffffcc" />)}</g>
+        <path d="M 60 1100 Q 540 980 1020 1100 L 1020 1250 L 60 1250 Z" fill="#e0e1dd" stroke={L} strokeWidth={6} />
+        <path d="M 60 1100 Q 540 980 1020 1100" fill="none" stroke="#5aa9e6" strokeWidth={10} />
+        <rect x="-20" y="1250" width="1120" height="710" fill="#1b2a4a" stroke={L} strokeWidth={5} />
+        {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M 540 1250 L ${i * 216 - 20} 1960`} stroke="#23365e" strokeWidth={5} />)}
+      </g>
+    );
+  } else if (lugar === 'servidores') {
+    // cuarto de servidores (minería y datos): racks con focos que parpadean, cables y aire frío
+    escena = (
+      <g>
+        <rect width="1080" height="2420" fill="#0d1b2a" />
+        {[40, 300, 560, 820].map((x, i) => (
+          <g key={x}>
+            <rect x={x} y="170" width="220" height="930" rx="10" fill="#1b263b" stroke={L} strokeWidth={6} />
+            {Array.from({ length: 12 }).map((_, j) => (
+              <g key={j}>
+                <rect x={x + 18} y={195 + j * 74} width="184" height="56" rx="6" fill="#273549" stroke="#0b1320" strokeWidth={3} />
+                {[0, 1, 2].map((k) => <circle key={k} cx={x + 40 + k * 22} cy={223 + j * 74} r="6" fill={azar(i * 100 + j * 10 + k + Math.floor(f / 6)) > 0.45 ? ['#06d6a0', '#ffd166', '#4cc9f0'][k] : '#203040'} />)}
+                <rect x={x + 120} y={213 + j * 74} width="70" height="20" rx="4" fill="#0b1320" />
+              </g>
+            ))}
+          </g>
+        ))}
+        <path d="M 150 170 Q 150 100 430 100 Q 690 100 690 170 M 410 170 Q 410 120 930 120 L 930 170" fill="none" stroke="#f77f00" strokeWidth={10} />
+        {Array.from({ length: 10 }).map((_, i) => <path key={i} d={`M ${i * 110 + ((f * 2) % 110)} 1150 q 20 -12 40 0`} fill="none" stroke="#4cc9f055" strokeWidth={5} strokeLinecap="round" />)}
+        <rect x="-20" y="1100" width="1120" height="150" fill="#2b3a4f" stroke={L} strokeWidth={6} />
+        <rect x="-20" y="1250" width="1120" height="710" fill="#415a77" stroke={L} strokeWidth={5} />
+        {Array.from({ length: 6 }).map((_, i) => Array.from({ length: 4 }).map((_, j) => <rect key={`${i}-${j}`} x={i * 190 - 10} y={1260 + j * 180} width={170} height={160} fill="none" stroke="#5c7594" strokeWidth={4} />))}
+      </g>
+    );
+  } else if (lugar === 'cafe') {
+    // cafetería: barra con cafetera que echa vapor, pizarrón con dibujos (sin letras), lámparas colgantes y ventana a la calle
+    escena = (
+      <g>
+        <rect width="1080" height="2420" fill="#f3e1c7" />
+        {Array.from({ length: 12 }).map((_, i) => <rect key={i} x={i * 90} y="0" width="45" height="1100" fill="#ead2ae" />)}
+        <rect x="560" y="220" width="440" height="440" rx="10" fill="#a9def9" stroke={L} strokeWidth={8} />
+        <rect x="560" y="520" width="440" height="140" fill="#c9c9c9" />
+        {[600, 760, 900].map((x, i) => <rect key={x} x={x} y={380 - i * 30} width="90" height={140 + i * 30} fill={['#b5838d', '#6d6875', '#e5989b'][i]} stroke={L} strokeWidth={4} />)}
+        <path d="M 780 220 L 780 660 M 560 440 L 1000 440" stroke={L} strokeWidth={8} />
+        <rect x="80" y="240" width="380" height="300" rx="8" fill="#2d3a2e" stroke="#8d6e63" strokeWidth={14} />
+        <path d="M 130 330 q 30 -40 60 0 q -30 40 -60 0 M 250 300 l 40 0 l -10 60 l -20 0 z M 330 330 a 30 30 0 1 0 60 0 a 30 30 0 1 0 -60 0 M 140 440 l 220 0 M 140 480 l 160 0" fill="none" stroke="#f1faee" strokeWidth={5} strokeLinecap="round" />
+        {[200, 540, 880].map((x) => <g key={x}><path d={`M ${x} 0 L ${x} 120`} stroke={L} strokeWidth={4} /><path d={`M ${x - 50} 170 Q ${x} 100 ${x + 50} 170 Z`} fill="#2a9d8f" stroke={L} strokeWidth={5} /><ellipse cx={x} cy="178" rx="26" ry="10" fill="#ffe8a3" opacity={0.8 + 0.2 * Math.sin(f / 12)} /></g>)}
+        <rect x="-20" y="900" width="1120" height="200" fill="#6f4e37" stroke={L} strokeWidth={6} />
+        <rect x="120" y="760" width="160" height="150" rx="12" fill="#adb5bd" stroke={L} strokeWidth={6} />
+        <rect x="160" y="850" width="40" height="50" rx="6" fill="#fff" stroke={L} strokeWidth={4} />
+        {[0, 1, 2].map((i) => <path key={i} d={`M ${170 + i * 12} ${840 - ((f * 1.6 + i * 25) % 90)} q 10 -15 0 -30`} fill="none" stroke="#ffffffaa" strokeWidth={6} strokeLinecap="round" opacity={1 - ((f * 1.6 + i * 25) % 90) / 90} />)}
+        {[420, 520, 620].map((x, i) => <g key={x}><rect x={x} y="860" width="60" height="40" rx="8" fill={['#e76f51', '#f4a261', '#2a9d8f'][i]} stroke={L} strokeWidth={4} /></g>)}
+        <rect x="-20" y="1100" width="1120" height="150" fill="#8d6e63" stroke={L} strokeWidth={6} />
+        <rect x="-20" y="1250" width="1120" height="710" fill="#c8a97e" stroke={L} strokeWidth={5} />
+        {Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M -20 ${1290 + i * 80} L 1100 ${1290 + i * 80}`} stroke="#b08f64" strokeWidth={4} />)}
       </g>
     );
   } else if (lugar === 'noche') {

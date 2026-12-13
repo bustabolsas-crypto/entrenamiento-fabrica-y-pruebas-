@@ -1,0 +1,80 @@
+# Intenta crear la máquina gratis de Oracle (Ampere 2 OCPU / 12 GB) cada 15 minutos hasta que haya lugar.
+# Cuando ya existe, se apaga solo (para no gastar minutos de GitHub).
+# Secretos (Settings → Secrets → Actions): OCI_USER, OCI_FINGERPRINT, OCI_TENANCY, OCI_REGION, OCI_KEY, OCI_SSH_PUB
+name: Oracle - crear fabrica
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+concurrency: oracle-fabrica
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  intentar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: ¿Ya están los secretos?
+        env:
+          K: ${{ secrets.OCI_KEY }}
+        run: |
+          if [ -z "$K" ]; then echo "Faltan los secretos OCI_* en este repo"; echo "SIN=1" >> "$GITHUB_ENV"; fi
+      - name: Instalar OCI CLI
+        if: env.SIN != '1'
+        run: pip install -q oci-cli
+      - name: Configurar llave (solo en esta máquina, se borra al terminar)
+        if: env.SIN != '1'
+        env:
+          OCI_USER: ${{ secrets.OCI_USER }}
+          OCI_FINGERPRINT: ${{ secrets.OCI_FINGERPRINT }}
+          OCI_TENANCY: ${{ secrets.OCI_TENANCY }}
+          OCI_REGION: ${{ secrets.OCI_REGION }}
+          OCI_KEY: ${{ secrets.OCI_KEY }}
+          OCI_SSH_PUB: ${{ secrets.OCI_SSH_PUB }}
+        run: |
+          mkdir -p ~/.oci
+          printf '%s\n' "$OCI_KEY" > ~/.oci/key.pem
+          chmod 600 ~/.oci/key.pem
+          printf '[DEFAULT]\nuser=%s\nfingerprint=%s\ntenancy=%s\nregion=%s\nkey_file=~/.oci/key.pem\n' \
+            "$OCI_USER" "$OCI_FINGERPRINT" "$OCI_TENANCY" "$OCI_REGION" > ~/.oci/config
+          chmod 600 ~/.oci/config
+          printf '%s\n' "$OCI_SSH_PUB" > ~/fabrica.pub
+      - name: Crear fabrica si todavía no existe
+        if: env.SIN != '1'
+        env:
+          C: ${{ secrets.OCI_TENANCY }}
+        run: |
+          set -u
+          export SUPPRESS_LABEL_WARNING=True
+          YA=$(oci compute instance list -c "$C" --display-name fabrica --query "data[?\"lifecycle-state\"!='TERMINATED'] | length(@)" --raw-output)
+          if [ "${YA:-0}" != "0" ]; then echo "✅ fabrica ya existe. Apago este workflow."; echo "LISTO=1" >> "$GITHUB_ENV"; exit 0; fi
+          VCN=$(oci network vcn list -c "$C" --display-name red-fabrica --query 'data[0].id' --raw-output)
+          SUB=$(oci network subnet list -c "$C" --vcn-id "$VCN" --query "data[?contains(\"display-name\",'public')].id | [0]" --raw-output)
+          AD=$(oci iam availability-domain list -c "$C" --query 'data[0].name' --raw-output)
+          IMG=$(oci compute image list -c "$C" --operating-system "Canonical Ubuntu" --operating-system-version "24.04" --shape VM.Standard.A1.Flex --sort-by TIMECREATED --sort-order DESC --query 'data[0].id' --raw-output)
+          if oci compute instance launch --no-retry -c "$C" --availability-domain "$AD" --display-name fabrica \
+               --shape VM.Standard.A1.Flex --shape-config '{"ocpus":2,"memoryInGBs":12}' \
+               --image-id "$IMG" --subnet-id "$SUB" --assign-public-ip true --boot-volume-size-in-gbs 100 \
+               --ssh-authorized-keys-file ~/fabrica.pub --query 'data."lifecycle-state"' --raw-output 2>/tmp/err.txt; then
+            echo "🎉 LISTO: fabrica creada"
+            echo "LISTO=1" >> "$GITHUB_ENV"
+            echo "### 🎉 fabrica creada en Oracle" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Sin lugar: $(grep -o '"message": "[^"]*' /tmp/err.txt | head -1 | cut -c13-120)"
+          fi
+      - name: Apagar el reintento cuando ya hay máquina
+        if: env.LISTO == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable oracle-fabrica.yml -R "$GITHUB_REPOSITORY"
+      - name: Borrar llave
+        if: always()
+        run: rm -rf ~/.oci ~/fabrica.pub

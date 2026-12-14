@@ -1,4 +1,5 @@
-# Intenta crear la máquina gratis de Oracle (Ampere 2 OCPU / 12 GB) cada 15 minutos hasta que haya lugar.
+# Intenta crear la máquina gratis de Oracle (Ampere 2 OCPU / 12 GB) cada 10 minutos, sin parar, hasta que haya lugar.
+# Cada corrida dura ~5.5 h y al terminar se vuelve a lanzar sola (no depende del horario de GitHub, que a veces no dispara).
 # Cuando ya existe, se apaga solo (para no gastar minutos de GitHub).
 # Secretos (Settings → Secrets → Actions): OCI_USER, OCI_FINGERPRINT, OCI_TENANCY, OCI_REGION, OCI_KEY, OCI_SSH_PUB
 name: Oracle - crear fabrica
@@ -8,7 +9,9 @@ on:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
-concurrency: oracle-fabrica
+concurrency:
+  group: oracle-fabrica
+  cancel-in-progress: false
 
 permissions:
   actions: write
@@ -17,7 +20,7 @@ permissions:
 jobs:
   intentar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     steps:
       - uses: actions/setup-python@v5
         with:
@@ -47,34 +50,40 @@ jobs:
             "$OCI_USER" "$OCI_FINGERPRINT" "$OCI_TENANCY" "$OCI_REGION" > ~/.oci/config
           chmod 600 ~/.oci/config
           printf '%s\n' "$OCI_SSH_PUB" > ~/fabrica.pub
-      - name: Crear fabrica si todavía no existe
+      - name: Crear fabrica (reintenta cada 10 min por ~5.5 horas)
         if: env.SIN != '1'
         env:
           C: ${{ secrets.OCI_TENANCY }}
         run: |
           set -u
           export SUPPRESS_LABEL_WARNING=True
-          YA=$(oci compute instance list -c "$C" --display-name fabrica --query "data[?\"lifecycle-state\"!='TERMINATED'] | length(@)" --raw-output)
-          if [ "${YA:-0}" != "0" ]; then echo "✅ fabrica ya existe. Apago este workflow."; echo "LISTO=1" >> "$GITHUB_ENV"; exit 0; fi
           VCN=$(oci network vcn list -c "$C" --display-name red-fabrica --query 'data[0].id' --raw-output)
           SUB=$(oci network subnet list -c "$C" --vcn-id "$VCN" --query "data[?contains(\"display-name\",'public')].id | [0]" --raw-output)
           AD=$(oci iam availability-domain list -c "$C" --query 'data[0].name' --raw-output)
           IMG=$(oci compute image list -c "$C" --operating-system "Canonical Ubuntu" --operating-system-version "24.04" --shape VM.Standard.A1.Flex --sort-by TIMECREATED --sort-order DESC --query 'data[0].id' --raw-output)
-          if oci compute instance launch --no-retry -c "$C" --availability-domain "$AD" --display-name fabrica \
-               --shape VM.Standard.A1.Flex --shape-config '{"ocpus":2,"memoryInGBs":12}' \
-               --image-id "$IMG" --subnet-id "$SUB" --assign-public-ip true --boot-volume-size-in-gbs 100 \
-               --ssh-authorized-keys-file ~/fabrica.pub --query 'data."lifecycle-state"' --raw-output 2>/tmp/err.txt; then
-            echo "🎉 LISTO: fabrica creada"
-            echo "LISTO=1" >> "$GITHUB_ENV"
-            echo "### 🎉 fabrica creada en Oracle" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "Sin lugar: $(grep -o '"message": "[^"]*' /tmp/err.txt | head -1 | cut -c13-120)"
-          fi
+          for i in $(seq 1 32); do
+            YA=$(oci compute instance list -c "$C" --display-name fabrica --query "data[?\"lifecycle-state\"!='TERMINATED'] | length(@)" --raw-output)
+            if [ "${YA:-0}" != "0" ]; then echo "✅ fabrica ya existe."; echo "LISTO=1" >> "$GITHUB_ENV"; exit 0; fi
+            if oci compute instance launch --no-retry -c "$C" --availability-domain "$AD" --display-name fabrica \
+                 --shape VM.Standard.A1.Flex --shape-config '{"ocpus":2,"memoryInGBs":12}' \
+                 --image-id "$IMG" --subnet-id "$SUB" --assign-public-ip true --boot-volume-size-in-gbs 100 \
+                 --ssh-authorized-keys-file ~/fabrica.pub --query 'data."lifecycle-state"' --raw-output 2>/tmp/err.txt; then
+              echo "🎉 LISTO: fabrica creada"; echo "### 🎉 fabrica creada en Oracle" >> "$GITHUB_STEP_SUMMARY"
+              echo "LISTO=1" >> "$GITHUB_ENV"; exit 0
+            fi
+            echo "Intento $i $(date -u +%H:%M) sin lugar: $(grep -o '"message": "[^"]*' /tmp/err.txt | head -1 | cut -c13-100)"
+            sleep 600
+          done
       - name: Apagar el reintento cuando ya hay máquina
         if: env.LISTO == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow disable oracle-fabrica.yml -R "$GITHUB_REPOSITORY"
+      - name: Seguir intentando (se vuelve a lanzar sola)
+        if: always() && env.LISTO != '1' && env.SIN != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run oracle-fabrica.yml -R "$GITHUB_REPOSITORY" --ref main
       - name: Borrar llave
         if: always()
         run: rm -rf ~/.oci ~/fabrica.pub

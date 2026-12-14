@@ -44,7 +44,8 @@ DUCK
 chmod 700 "$HOME/duckdns/duck.sh"
 bash "$HOME/duckdns/duck.sh"
 grep -q OK "$HOME/duckdns/duck.log" || { echo "DuckDNS no respondió OK: revisa el nombre y el token"; exit 1; }
-( crontab -l 2>/dev/null | grep -v duckdns/duck.sh; echo "*/5 * * * * $HOME/duckdns/duck.sh >/dev/null 2>&1" ) | crontab -
+# (sin tareas previas, "crontab -l" falla y con pipefail tumbaba el script sin avisar: error real 14 dic)
+{ crontab -l 2>/dev/null | grep -v duckdns/duck.sh || true; echo "*/5 * * * * $HOME/duckdns/duck.sh >/dev/null 2>&1"; } | crontab -
 
 paso "5/7 Bajando el docker-compose oficial de Postiz"
 if [[ ! -d "$CARPETA" ]]; then git clone --depth 1 https://github.com/gitroomhq/postiz-docker-compose "$CARPETA"; fi
